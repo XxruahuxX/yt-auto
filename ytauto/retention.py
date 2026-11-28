@@ -70,14 +70,16 @@ def ratio_at(curve: list[tuple[float, float, float]], x: float) -> float:
     return curve[-1][1]
 
 
-def biggest_drop(curve: list[tuple[float, float, float]], skip: float = 0.05) -> tuple[float, float]:
+def biggest_drop(curve: list[tuple[float, float, float]], skip: float = 0.05,
+                 tail: float = 0.9) -> tuple[float, float]:
     """(fracción del vídeo, caída) del mayor descenso entre puntos seguidos.
 
-    Se ignora el primer 5 %: ahí siempre cae por los que deslizan al instante.
+    Se ignoran el primer 5 % (los que deslizan al instante) y el último 10 % (la salida
+    natural al acabar, que ya se ve en la columna «Final»).
     """
     best = (0.0, 0.0)
     for (_, y0, _), (x1, y1, _) in zip(curve, curve[1:]):
-        if x1 > skip and y0 - y1 > best[1]:
+        if skip < x1 < tail and y0 - y1 > best[1]:
             best = (x1, y0 - y1)
     return best
 

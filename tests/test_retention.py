@@ -32,3 +32,8 @@ def test_section():
     assert "| serie | 1 | 80 %" in text and "Vídeo B" not in text
     assert "s 15" in text
     assert "Sin datos" in section(rows, {})
+
+
+def test_biggest_drop_ignores_end():
+    c = [(i / 100, 0.5, 0.5) for i in range(96)] + [(i / 100, 0.1, 0.5) for i in range(96, 101)]
+    assert biggest_drop(c) == (0.0, 0.0)
