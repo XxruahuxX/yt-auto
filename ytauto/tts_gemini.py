@@ -213,6 +213,50 @@ def cached(text: str, style: str | None = None, voice: str | None = None) -> Pat
     return p if p.exists() else None
 
 
+_WHISPER = None
+_FUGA = ("acento", "peninsular", "tiktok", "párrafo", "parrafo", "director", "tono cercano", "ritmo rápido")
+
+
+def _palabras(t: str) -> list[str]:
+    import re  # noqa: PLC0415
+    import unicodedata  # noqa: PLC0415
+    t = unicodedata.normalize("NFKD", t.lower())
+    t = "".join(c for c in t if not unicodedata.combining(c))
+    return re.findall(r"[a-zñ0-9]+", t)
+
+
+def verificar(x: np.ndarray, texto: str) -> tuple[bool, str]:
+    """Transcribe el audio con faster-whisper y comprueba que dice el texto (y no las notas de
+    dirección: Gemini a veces lee el estilo en voz alta). Sin faster-whisper, solo mira la duración."""
+    global _WHISPER
+    esperado = _palabras(texto)
+    seg = len(x) / SR_IN
+    if seg > 0.75 * len(esperado) + 3:
+        return False, f"demasiado largo ({seg:.1f} s)"
+    try:
+        from faster_whisper import WhisperModel  # noqa: PLC0415
+    except ImportError:
+        return True, "sin whisper"
+    if _WHISPER is None:
+        _WHISPER = WhisperModel("small", compute_type="int8")
+    a = x.astype(np.float32)
+    if a.dtype.kind != "f" or np.abs(a).max() > 1.5:
+        a = a / 32768.0
+    n = int(len(a) * 16000 / SR_IN)
+    a = np.interp(np.linspace(0, len(a) - 1, n), np.arange(len(a)), a).astype(np.float32)
+    segs, _ = _WHISPER.transcribe(a, language="es")
+    oido = " ".join(sg.text for sg in segs)
+    low = " ".join(_palabras(oido))
+    if any(f in low for f in (" ".join(_palabras(w)) for w in _FUGA)) and not any(
+            f in " ".join(esperado) for f in (" ".join(_palabras(w)) for w in _FUGA)):
+        return False, "ha leído las notas de dirección: " + oido[:80]
+    oi = set(_palabras(oido))
+    cubiertas = sum(w in oi for w in esperado) / max(1, len(esperado))
+    if cubiertas < 0.6:
+        return False, f"solo coincide el {cubiertas:.0%} del texto: " + oido[:80]
+    return True, f"{cubiertas:.0%}"
+
+
 def tts_batch(texts: list[str], outs: list[Path], style: str | None = None,
               voice: str | None = None) -> list[float]:
     """Una sola petición para todo el guion; escribe un wav por escena y devuelve duraciones.
@@ -221,7 +265,15 @@ def tts_batch(texts: list[str], outs: list[Path], style: str | None = None,
     style, voice = _cfg(style, voice)
     keys = [_key(t, style, voice) for t in texts]
     if not all(k.exists() for k in keys):
-        x = _request("\n\n".join(t.strip() for t in texts), style, voice)
+        txt = "\n\n".join(t.strip() for t in texts)
+        for intento in range(4):
+            x = _request(txt, style, voice)
+            ok, motivo = verificar(x, txt)
+            if ok:
+                break
+            print(f"Gemini TTS: audio no válido ({motivo}); repito ({intento + 1}/4)", file=sys.stderr)
+        else:
+            raise RuntimeError("Gemini TTS: tras 4 intentos el audio no coincide con el texto")
         CACHE.mkdir(parents=True, exist_ok=True)
         for part, k in zip(split(x, texts), keys):
             tmp = k.with_suffix(".tmp.wav")

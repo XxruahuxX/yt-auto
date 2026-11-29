@@ -1,0 +1,36 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1240
+mascot: false
+experiment: concentracion
+title: "LA CONCENTRACIÓN · Capítulo 6: El espía 🤖⚽ #shorts"
+description: |
+  Atrapan al droide espía… y se pone a escanearlos. A Cristiano le sale «1 % gimnasio» y Haaland cree que es una tostadora. Pero el espía ya ha mandado su señal. Mañana, capítulo 7 👀
+  Parodia animada: personajes caricaturizados e historia de ficción.
+  #fútbol #animación3d #messi #cristiano #neymar #haaland #mbappé #shorts
+tags: [la concentración, serie fútbol, animación 3d, messi, cristiano ronaldo, neymar, haaland, mbappé, lamine yamal, droides, parodia, fyp]
+hook: "La Concentración · Cap. 6"
+scenes:
+  - anim: x_3d_persigue
+    say: "Persiguen al droide espía por todo el campo. Mbappé lo alcanza en dos segundos."
+    highlight: "espía Mbappé"
+    sfx: [whoosh]
+  - anim: x_3d_vestuario
+    say: "Se lo llevan al vestuario. Y el droide empieza a escanearlos, uno a uno."
+    highlight: "vestuario escanearlos"
+  - anim: x_3d_cr7
+    say: "Cristiano: noventa y nueve por ciento humano. Uno por ciento gimnasio."
+    highlight: "humano gimnasio"
+  - anim: x_3d_messi
+    say: "Messi: error. Demasiado tranquilo para escanear."
+    highlight: "error tranquilo"
+  - anim: x_3d_haaland
+    say: "Haaland intenta comérselo. Cree que es una tostadora."
+    highlight: "comérselo tostadora"
+  - anim: x_3d_senal
+    say: "Entonces, el droide manda una señal al espacio. Los droides adelantan el partido a mañana."
+    highlight: "señal mañana"
+  - anim: x_3d_adios
+    say: "Y antes de apagarse, el espía les dice: joder, qué lentos sois. Continuará."
+    highlight: "lentos Continuará"

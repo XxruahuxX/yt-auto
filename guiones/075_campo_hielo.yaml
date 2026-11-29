@@ -1,0 +1,33 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1240
+mascot: false
+experiment: que-pasaria_3d
+title: "¿Y si los cracks jugaran en un campo de HIELO? 🧊⚽ #shorts"
+description: |
+  Cristiano, Mbappé, Haaland y Messi en un campo de hielo. Solo uno lo tiene controlado… ¿Quién ganaría? 👇
+  Parodia animada: personajes caricaturizados e historia de ficción.
+  #fútbol #animación3d #messi #cristiano #mbappé #haaland #quepasaria #shorts
+tags: [qué pasaría si, campo de hielo, messi, cristiano ronaldo, mbappé, haaland, animación 3d, parodia, fyp]
+hook: "¿Y si…?"
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Qué pasaría si los cracks jugaran en un campo de hielo?"
+    highlight: "campo hielo"
+    sfx: [whoosh]
+  - anim: x_3d_cr7
+    say: "Cristiano chuta con todo… resbala… y acaba él dentro de la portería."
+    highlight: "resbala portería"
+  - anim: x_3d_mbappe
+    say: "Mbappé arranca a toda velocidad… y no sabe frenar."
+    highlight: "velocidad frenar"
+  - anim: x_3d_haaland
+    say: "Haaland decide ir andando. Como un pingüino."
+    highlight: "andando pingüino"
+  - anim: x_3d_messi
+    say: "Y Messi… regatea igual que siempre. Como si el hielo no existiera. Gol."
+    highlight: "regatea Gol"
+  - anim: x_3d_cierre
+    say: "¿Quién ganaría en un campo de hielo? Responde con un nombre."
+    highlight: "ganaría nombre"
