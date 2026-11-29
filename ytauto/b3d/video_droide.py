@@ -19,6 +19,7 @@ from .video_penalti import FPS, F, bola, camera, celebrar, chute, jarras, vida
 KY = GY + 0.45          # línea del portero droide
 HOMBRO_Z = 1.15
 BRAZO = 0.62            # largo del brazo sin estirar (hasta el centro del guante)
+CRACK = os.environ.get("CRACK", "cr7")   # el crack de las escenas genéricas
 
 
 # ------------------------------------------------------------------ portero droide
@@ -157,7 +158,7 @@ def s_gancho(sc, dur):
 
 
 def s_cr7(sc, dur):
-    _parada(sc, dur, "cr7", (-2.3, KY - 0.1, 1.9), 1.5)
+    _parada(sc, dur, CRACK, (-2.3, KY - 0.1, 1.9), 1.5)
 
 
 def s_mbappe(sc, dur):
@@ -228,7 +229,7 @@ def s_messi(sc, dur):
 
 
 def s_cierre(sc, dur):
-    p = crack("cr7")
+    p = crack(CRACK)
     r, brazos, ojos, boca = portero()
     key(r, 1, location=Vector((0, KY, 0.25)), rotation_euler=(0.35, 0.2, math.pi))     # tumbado de lado, humeando
     key(r, F(dur), location=Vector((0, KY, 0.25)), rotation_euler=(0.35, 0.2, math.pi))
@@ -254,11 +255,11 @@ def s_cierre(sc, dur):
 
 
 def s_raso(sc, dur):
-    _parada(sc, dur, "cr7", (2.4, KY - 0.1, 0.45), 1.15, desde=(1.6, 6.5, 0), pasos=3.2)
+    _parada(sc, dur, CRACK, (2.4, KY - 0.1, 0.45), 1.15, desde=(1.6, 6.5, 0), pasos=3.2)
 
 
 def s_fuerte(sc, dur):
-    s_haaland(sc, dur, k="cr7")
+    s_haaland(sc, dur, k=CRACK)
 
 
 def s_falta(sc, dur):
