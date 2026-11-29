@@ -1,0 +1,36 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1240
+mascot: false
+experiment: que-pasaria_3d
+title: "¿Y si los cracks jugaran con un balón GIGANTE? ⚽😱 #shorts"
+description: |
+  Haaland, Mbappé y Messi contra un balón de cinco metros. Y un dato real: en la final del Mundial de 1930 jugaron cada parte con un balón distinto. ¿Quién marcaría primero? 👇
+  Parodia animada: personajes caricaturizados e historia de ficción.
+  #fútbol #animación3d #messi #mbappé #haaland #mundial1930 #quepasaria #shorts
+tags: [qué pasaría si, balón gigante, messi, mbappé, haaland, mundial 1930, animación 3d, parodia, dato curioso, fyp]
+hook: "¿Y si…?"
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Y si el balón midiera cinco metros?"
+    highlight: "cinco metros"
+    sfx: [whoosh]
+  - anim: x_3d_haaland
+    say: "Haaland lo cabecea con todas sus fuerzas… y el que sale rebotado es él."
+    highlight: "rebotado él"
+  - anim: x_3d_mbappe
+    say: "Mbappé corre detrás del balón… hasta que el balón empieza a correr detrás de él."
+    highlight: "detrás él"
+  - anim: x_3d_dato
+    say: "Dato real: en la final del primer Mundial, Argentina y Uruguay no se ponían de acuerdo con el balón. Jugaron una parte con cada uno."
+    highlight: "Dato real cada uno"
+  - anim: x_3d_dato2
+    say: "Con el balón argentino ganaba Argentina. Con el uruguayo, ganó Uruguay."
+    highlight: "Argentina Uruguay"
+  - anim: x_3d_messi
+    say: "Y Messi… se sube encima y lo conduce como en un circo."
+    highlight: "encima circo"
+  - anim: x_3d_cierre
+    say: "¿Quién marcaría el primer gol con el balón gigante? Responde con un nombre."
+    highlight: "primer gol nombre"
