@@ -76,7 +76,7 @@ def bailar(p, f0, f1, cada=8, amp=1.0, fase=0):
     """Baile de discoteca: brazo arriba alterno, cadera que gira y rebote."""
     for i, f in enumerate(range(f0, f1 + 1, cada)):
         k = (i + fase) % 4
-        up = ((-2.8 * amp, 0.4), (0.1, -0.3)) if k in (0, 1) else ((0.1, 0.3), (-2.8 * amp, -0.4))
+        up = ((-0.3, 2.5 * amp), (0.1, -0.3)) if k in (0, 1) else ((0.1, 0.3), (-0.3, -2.5 * amp))
         p.pose(f, hips=(-0.15 if k % 2 else 0.05, 0.05 if k % 2 else -0.15), knees=(0.35, 0.35) if k % 2 else (0.1, 0.1),
                shoulders=up, elbows=(-0.4, -0.4), lean=0.05, pelvis_z=-0.06 if k % 2 else 0.0,
                twist=0.35 * amp * (1 if k < 2 else -1))
@@ -125,7 +125,7 @@ def s_jura(sc, dur):
     ne = ps["neymar"]
     sala_fiesta(F(dur))
     ne.place((0, -0.3, 0), 0, 1)
-    ne.pose(1, shoulders=((-1.2, 0.2), (-2.6, -0.4)), elbows=(-1.0, -0.3))   # bota en una mano, la otra arriba
+    ne.pose(1, shoulders=((-1.2, 0.2), (-0.3, -2.4)), elbows=(-1.0, -0.3))   # bota en una mano, la otra arriba
     ne.expresion(1, "sorpresa")
     hablar(ne, F(0.2), F(dur - 0.3), "picaro", "grito", cada=5)
     ne.cabeza(F(1.0), 0.25, 0, 0.1)
@@ -158,12 +158,12 @@ def s_tarta(sc, dur):
         ha.pose(f, shoulders=((-0.9, 0.1), (-1.6, -0.2) if arriba else (-0.7, -0.1)), elbows=(-0.6, -2.3 if arriba else -0.5),
                 lean=0.15)
         ha.expresion(f, "grito" if arriba else "feliz")
-    mb.place((0.75, -0.4, 0), -0.2, 1)
+    mb.place((0.95, -0.4, 0), -0.2, 1)
     mb.expresion(1, "picaro")
     bailar(mb, 1, F(dur), cada=4, amp=1.0, fase=1)              # el doble de rápido
     vida(ha, dur, 104)
     vida(mb, dur, 105)
-    camera(sc, "c1", 0, dur, (0.1, -2.45, 1.55), (0.1, -2.3, 1.5), (0.1, -0.4, 1.15), lens=20)
+    camera(sc, "c1", 0, dur, (0.1, -2.45, 1.55), (0.1, -2.3, 1.5), (0.15, -0.4, 1.15), lens=18)
 
 
 def s_tele(sc, dur):
@@ -225,16 +225,16 @@ def s_droide(sc, dur):
 def s_caras(sc, dur):
     ps = reparto(["cr7", "messi", "neymar"])
     sala_fiesta(F(dur))
-    for j, (k, x) in enumerate((("cr7", -0.5), ("messi", 0.0), ("neymar", 0.5))):
+    for j, (k, x) in enumerate((("cr7", -0.8), ("messi", 0.0), ("neymar", 0.8))):
         p = ps[k]
-        p.place((x, -0.6 - 0.1 * (j % 2), 0), 0, 1)
+        p.place((x, -0.6 + 0.15 * (j % 2), 0), -0.25 * x, 1)
         p.reposo(1)
         p.expresion(1, "sorpresa")
         p.mirar(1, 0, 0.1)
         p.expresion(F(1.2 + 0.1 * j), "grito")
-        p.pose(F(1.3), shoulders=((-0.6, 0.6), (-0.6, -0.6)), elbows=(-1.9, -1.9))   # manos a la cabeza
+        p.pose(F(1.3), shoulders=((0.05, 0.35), (0.05, -0.35)), elbows=(-0.3, -0.3))   # brazos abiertos del susto, sin tocar a nadie
         vida(p, dur, 110 + j)
-    camera(sc, "c1", 0, dur, (0.0, -2.45, 1.7), (0.0, -2.25, 1.68), (0, -0.6, 1.5), lens=26)
+    camera(sc, "c1", 0, dur, (0.0, -2.45, 1.7), (0.0, -2.3, 1.68), (0, -0.6, 1.4), lens=15)
 
 
 def s_kane(sc, dur):
@@ -243,7 +243,7 @@ def s_kane(sc, dur):
     sala_fiesta(F(dur))
     ka.place((0.2, -0.4, 0), 0.25, 1)
     ka.expresion(1, "neutral")
-    poses = [((-1.6, 0.0), (0.05, -0.1)), ((-1.6, 0.0), (-1.6, 0.0)), ((0.05, 1.5), (0.05, -1.5)), ((-3.0, 0.2), (0.05, -0.1))]
+    poses = [((-1.6, 0.0), (0.05, -0.1)), ((-1.6, 0.0), (-1.6, 0.0)), ((0.05, 1.5), (0.05, -1.5)), ((-0.2, 2.6), (0.05, -0.1))]
     for i, f in enumerate(range(1, F(dur), 10)):              # baile de robot: posturas rígidas a golpes
         sh = poses[i % 4]
         ka.pose(f, shoulders=sh, elbows=(-1.57 if i % 2 else 0.0, -1.57 if i % 2 else 0.0), twist=0.3 * (1 if i % 2 else -1))
@@ -258,12 +258,12 @@ def s_champions(sc, dur):
     ps = reparto(["kane", "cr7", "messi"])
     ka, cr, me = ps["kane"], ps["cr7"], ps["messi"]
     sala_fiesta(F(dur))
-    ka.place((0.55, -0.2, 0), -0.3, 1)
+    ka.place((0.7, -0.2, 0), -0.3, 1)
     ka.reposo(1)
     ka.expresion(1, "neutral")
-    ka.pose(F(0.3), shoulders=((0.05, 0.12), (-2.9, -0.2)), elbows=(-0.2, -0.3))   # levanta la mano
+    ka.pose(F(0.3), shoulders=((0.05, 0.12), (-0.3, -2.5)), elbows=(-0.2, -0.3))   # levanta la mano por fuera de la cabeza
     hablar(ka, F(0.4), F(dur - 0.6), "neutral", "sorpresa", cada=5)
-    for j, (p, x) in enumerate(((cr, -0.75), (me, -0.15))):
+    for j, (p, x) in enumerate(((cr, -0.9), (me, -0.1))):
         p.place((x, 0.0, 0), 0.35, 1)
         p.reposo(1)
         p.expresion(1, "sorpresa")
@@ -271,9 +271,9 @@ def s_champions(sc, dur):
         p.mirar(F(0.8), -0.4, 0)
         p.expresion(F(1.0 + 0.2 * j), "enfadado")
         vida(p, dur, 121 + j)
-    me.pose(F(1.6), shoulders=((-1.0, 0.1), (0.05, -0.12)), elbows=(-2.3, -0.2))   # mano a la cara
+    me.pose(F(1.6), shoulders=((0.05, 0.2), (0.05, -0.2)), elbows=(-0.3, -0.3))   # brazos caídos
     vida(ka, dur, 123)
-    camera(sc, "c1", 0, dur, (-0.05, -2.75, 1.6), (-0.05, -2.5, 1.6), (-0.05, 0, 1.35), lens=24)
+    camera(sc, "c1", 0, dur, (-0.05, -2.45, 1.6), (-0.05, -2.3, 1.6), (-0.05, 0, 1.35), lens=18)
 
 
 ESCENAS = {"kane": s_kane, "champions": s_champions, "abren": s_abren, "fiesta": s_fiesta, "jura": s_jura, "tarta": s_tarta, "tele": s_tele,

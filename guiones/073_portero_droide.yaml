@@ -1,0 +1,33 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1240
+mascot: false
+experiment: que-pasaria_3d
+title: "¿Y si CRISTIANO se enfrentara a un PORTERO DROIDE? 🤖⚽ #shorts"
+description: |
+  Un portero droide con brazos elásticos contra Cristiano. Tres tiros, tres paradas… y un cuarto. ¿Por dónde se la tirarías tú? 👇
+  Parodia animada: personajes caricaturizados e historia de ficción.
+  #fútbol #animación3d #cristiano #cr7 #quepasaria #shorts
+tags: [qué pasaría si, cristiano ronaldo, cr7, portero droide, animación 3d, penaltis, droides, parodia, fyp]
+hook: "¿Y si…?"
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Qué pasaría si Cristiano se enfrentara a un portero droide con brazos elásticos?"
+    highlight: "Cristiano droide"
+    sfx: [whoosh]
+  - anim: x_3d_cr7
+    say: "Primer tiro: trallazo a la escuadra. Parada."
+    highlight: "trallazo Parada"
+  - anim: x_3d_raso
+    say: "Segundo: raso, al palo. Parada otra vez."
+    highlight: "raso Parada"
+  - anim: x_3d_fuerte
+    say: "Tercero: le pega con todo. Parada… pero al droide le tiemblan los circuitos."
+    highlight: "todo circuitos"
+  - anim: x_3d_falta
+    say: "Cristiano se planta, piernas abiertas, respira hondo… y la clava en la otra escuadra. Gol."
+    highlight: "respira Gol"
+  - anim: x_3d_cierre
+    say: "El droide sigue echando humo. ¿Y tú, por dónde se la habrías tirado?"
+    highlight: "humo tirado"
