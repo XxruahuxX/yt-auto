@@ -1,0 +1,39 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1240
+mascot: false
+experiment: concentracion
+title: "LA CONCENTRACIÓN · Capítulo 5: El mensaje de M 📢⚽ #shorts"
+description: |
+  M por fin habla… desde un altavoz. Los droides ya han ganado a doce planetas y la Tierra es la siguiente. Y en la niebla alguien los está grabando. Mañana, capítulo 6 👀
+  Parodia animada: personajes caricaturizados e historia de ficción.
+  #fútbol #animación3d #messi #cristiano #neymar #haaland #mbappé #shorts
+tags: [la concentración, serie fútbol, animación 3d, messi, cristiano ronaldo, neymar, haaland, mbappé, lamine yamal, droides, parodia, fyp]
+hook: "La Concentración · Cap. 5"
+scenes:
+  - anim: x_3d_niebla
+    say: "A la mañana siguiente, M los cita en el campo de entrenamiento. Hay tanta niebla que no se ve ni la portería."
+    highlight: "niebla portería"
+    sfx: [whoosh]
+  - anim: x_3d_altavoz
+    say: "De un altavoz sale una voz. Les suena de algo."
+    highlight: "altavoz suena"
+  - anim: x_3d_planetas
+    say: "Los droides ya han ganado a doce planetas. La Tierra es la siguiente."
+    highlight: "doce Tierra"
+  - anim: x_3d_reglas
+    say: "Las reglas: un partido, siete contra siete, en el estadio de la ciudad."
+    highlight: "siete estadio"
+  - anim: x_3d_manias
+    say: "Cristiano se pone a calentar. Haaland pregunta si habrá bocadillos."
+    highlight: "calentar bocadillos"
+  - anim: x_3d_lamine
+    say: "Lamine pregunta si así se libra de los deberes. La voz dice que no."
+    highlight: "deberes no"
+  - anim: x_3d_ojos
+    say: "Entonces, al fondo, entre la niebla, se encienden dos ojos rojos."
+    highlight: "ojos rojos"
+  - anim: x_3d_espia
+    say: "Un droide espía los está grabando. ¿Quién lo ha enviado? Continuará."
+    highlight: "espía Continuará"
