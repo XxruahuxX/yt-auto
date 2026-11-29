@@ -161,7 +161,7 @@ def s_messi(sc, dur):
         p.expresion(1, "neutral")
     haz((0.0, 1.05, 1.85), cabeza_de("messi"), F(0.2), F(dur))
     x, y = POS["messi"]
-    rotulo("txt_messi", "ERROR\nDEMASIADO\nTRANQUILO", (x, y - 0.5, 2.4), F(0.7), size=0.085)
+    rotulo("txt_messi", "ERROR\nDEMASIADO\nTRANQUILO", (x, y - 0.5, 2.2), F(0.7), size=0.075)
     ojos_cerrados(me, F(0.5))                                   # ni se inmuta
     me.expresion(F(0.5), "feliz")
     # chispas en el droide: los ojos parpadean del fallo
