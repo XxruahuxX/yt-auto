@@ -150,8 +150,13 @@ def KANE(n="kane"):
                      ojos=(70, 95, 120), pantalon=(24, 30, 72), medias=(246, 246, 250), ribete=(24, 30, 72)).build()
 
 
+def VINI(n="vini"):
+    return Personaje(n, kit=(252, 214, 30), num="7", pelo="rizos", pelo_col=(20, 14, 10), piel=(112, 72, 48),
+                     ojos=(40, 26, 16), pantalon=(20, 60, 160), medias=(250, 250, 250), ribete=(0, 140, 70)).build()
+
+
 # estatura oficial aproximada (m): el muñeco base mide como uno de 1,80
-ALTURAS = {"cr7": 1.87, "messi": 1.70, "neymar": 1.75, "lamine": 1.80, "mbappe": 1.78, "haaland": 1.95, "kane": 1.88}
+ALTURAS = {"cr7": 1.87, "messi": 1.70, "neymar": 1.75, "lamine": 1.80, "mbappe": 1.78, "haaland": 1.95, "kane": 1.88, "vini": 1.76}
 
 
 def escala(p, clave):
@@ -161,7 +166,7 @@ def escala(p, clave):
 
 
 _FAMOSOS = {"cr7": CR7, "messi": MESSI, "neymar": NEYMAR, "lamine": LAMINE, "mbappe": MBAPPE, "haaland": HAALAND,
-           "kane": KANE}
+           "kane": KANE, "vini": VINI}
 FAMOSOS = {k: (lambda k=k, fn=fn: escala(fn(), k)) for k, fn in _FAMOSOS.items()}
 
 

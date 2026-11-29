@@ -14,7 +14,8 @@ from .cap01 import ORDEN, POS, linea, mate, ojos_cerrados, reparto
 from .cap05 import campo, espia, flotar
 from .core import all_fcurves, apoyar_pies, cube, key, mat, setup_render, srgb
 from .droides import hablar_droide
-from .vestuario import vestuario
+from .cap04 import bailar
+from .escenario import estadio
 from .video_anime import hablar
 from .video_penalti import FPS, F, camera, vida
 
@@ -22,6 +23,21 @@ DROIDE_V = (0.0, 0.9, 0.35)          # donde flota el espía en el vestuario (mi
 
 
 # ------------------------------------------------------------------ atrezo
+def vestuario():
+    """Ahora en mitad del estadio: el estadio girado 180° para que la portería y la grada llena queden
+    detrás de los jugadores (que miran a -Y, hacia cámara)."""
+    antes = set(bpy.data.objects)
+    estadio(publico=True, tmpdir=C1.OUT)
+    bpy.ops.object.empty_add(location=(0, 0, 0))
+    giro = bpy.context.active_object
+    giro.name = "giro_estadio"
+    for o in list(bpy.data.objects):
+        if o in antes or o is giro or o.parent is not None or o.type in ("CAMERA",) or o.name == "sol":
+            continue
+        o.parent = giro
+    giro.rotation_euler = (0, 0, math.pi)
+    giro.location = (0, -2.0, 0)
+
 def rotulo(nombre, texto, loc, f_in, size=0.13, col=(255, 40, 30)):
     """Texto holográfico rojo que aparece en f_in (escala 0 -> 1), mirando a cámara (-Y)."""
     bpy.ops.object.text_add(location=loc)
@@ -75,7 +91,7 @@ def cabeza_de(k):
 # ------------------------------------------------------------------ escenas
 def s_persigue(sc, dur):
     ps = reparto(["mbappe", "cr7", "haaland", "neymar"])
-    campo(F(dur))
+    vestuario()
     r, ojos, rec = espia((-6.0, 4.0, 0.3))
     n = F(dur)
     fc = F(dur * 0.62)                                        # Mbappé lo alcanza aquí
@@ -103,7 +119,7 @@ def s_persigue(sc, dur):
     mira = bpy.context.active_object
     mira.parent = mb.root
     mira.location = (0, 0, 1.0)
-    camera(sc, "c1", 0, dur * 0.6, (-7.0, -0.8, 1.5), (0.0, -0.8, 1.5), None, lens=28, follow=mira)
+    camera(sc, "c1", 0, dur * 0.6, (-7.0, 0.6, 1.4), (0.0, 0.6, 1.4), None, lens=32, follow=mira)
     camera(sc, "c2", dur * 0.6, dur, (2.9, 1.9, 1.5), (2.8, 2.1, 1.5), (2.1, 4.2, 1.1), lens=30)
 
 
@@ -253,7 +269,34 @@ def s_adios(sc, dur):
     camera(sc, "c2", tc, dur, (0.0, -2.6, 1.6), (0.0, -2.3, 1.6), (0, 2.3, 1.35), lens=24)
 
 
-ESCENAS = {"persigue": s_persigue, "vestuario": s_vestuario, "cr7": s_cr7, "messi": s_messi, "haaland": s_haaland,
+def s_vini(sc, dur):
+    ps = reparto(["lamine", "vini", "neymar"])
+    vestuario()
+    pos = {"lamine": (-0.95, 2.0), "vini": (0.95, 2.0), "neymar": (2.1, 2.2)}
+    for k, (x, y) in pos.items():
+        ps[k].place((x, y, 0), 0, 1)
+        ps[k].reposo(1)
+        ps[k].expresion(1, "neutral")
+    vi, ne = ps["vini"], ps["neymar"]
+    r, ojos = droide_vestuario()
+    flotar(r, 1, F(dur), DROIDE_V)
+    haz((0.0, 1.05, 1.85), (0.95, 2.0, 1.72), F(0.2), F(dur))
+    rotulo("txt_vini", "ERROR\nNO SE ESTÁ\nQUIETO", (0.95, 1.5, 2.3), F(0.9), size=0.075)
+    vi.expresion(F(0.3), "feliz")
+    bailar(vi, F(0.3), F(dur), cada=7, amp=0.9)
+    ne.expresion(F(dur * 0.6), "feliz")
+    bailar(ne, F(dur * 0.6), F(dur), cada=7, amp=0.9, fase=2)          # Neymar se apunta
+    s = ojos.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
+    for i, f in enumerate(range(F(0.8), F(dur), 3)):
+        s.default_value = 14.0 if i % 2 else 1.0
+        s.keyframe_insert("default_value", frame=f)
+    ps["lamine"].expresion(F(1.0), "picaro")
+    vida(ps["lamine"], dur, 335)
+    camera(sc, "c1", 0, dur, (0.7, -0.6, 1.6), (0.75, -0.35, 1.6), (1.2, 2.0, 1.5), lens=22)
+
+
+ESCENAS = {"persigue": s_persigue, "vestuario": s_vestuario, "cr7": s_cr7, "messi": s_messi, "vini": s_vini,
+           "haaland": s_haaland,
            "senal": s_senal, "adios": s_adios}
 
 
