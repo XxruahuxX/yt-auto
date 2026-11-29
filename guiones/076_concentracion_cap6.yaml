@@ -6,25 +6,28 @@ mascot: false
 experiment: concentracion
 title: "LA CONCENTRACIÓN · Capítulo 6: El espía 🤖⚽ #shorts"
 description: |
-  Atrapan al droide espía… y se pone a escanearlos. A Cristiano le sale «1 % gimnasio» y Haaland cree que es una tostadora. Pero el espía ya ha mandado su señal. Mañana, capítulo 7 👀
+  Atrapan al droide espía… y se pone a escanearlos. A Cristiano le sale «1 % gimnasio», Vinicius no para de bailar y Haaland cree que es una tostadora. Pero el espía ya ha mandado su señal. Mañana, capítulo 7 👀
   Parodia animada: personajes caricaturizados e historia de ficción.
-  #fútbol #animación3d #messi #cristiano #neymar #haaland #mbappé #shorts
-tags: [la concentración, serie fútbol, animación 3d, messi, cristiano ronaldo, neymar, haaland, mbappé, lamine yamal, droides, parodia, fyp]
+  #fútbol #animación3d #messi #cristiano #neymar #haaland #mbappé #vinicius #shorts
+tags: [la concentración, serie fútbol, animación 3d, messi, cristiano ronaldo, neymar, haaland, mbappé, lamine yamal, vinicius, droides, parodia, fyp]
 hook: "La Concentración · Cap. 6"
 scenes:
   - anim: x_3d_persigue
-    say: "Persiguen al droide espía por todo el campo. Mbappé lo alcanza en dos segundos."
+    say: "¡Pillado! Mbappé caza al droide espía en dos segundos, delante de todo el estadio."
     highlight: "espía Mbappé"
     sfx: [whoosh]
   - anim: x_3d_vestuario
-    say: "Se lo llevan al vestuario. Y el droide empieza a escanearlos, uno a uno."
-    highlight: "vestuario escanearlos"
+    say: "Lo rodean en mitad del campo. Y el droide empieza a escanearlos, uno a uno."
+    highlight: "rodean escanearlos"
   - anim: x_3d_cr7
     say: "Cristiano: noventa y nueve por ciento humano. Uno por ciento gimnasio."
     highlight: "humano gimnasio"
   - anim: x_3d_messi
     say: "Messi: error. Demasiado tranquilo para escanear."
     highlight: "error tranquilo"
+  - anim: x_3d_vini
+    say: "Vinicius: error. No se está quieto. Y Neymar se apunta al baile."
+    highlight: "Vinicius baile"
   - anim: x_3d_haaland
     say: "Haaland intenta comérselo. Cree que es una tostadora."
     highlight: "comérselo tostadora"
