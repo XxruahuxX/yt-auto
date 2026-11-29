@@ -45,7 +45,12 @@ def tts(text: str, out: Path, length_scale: float = 0.9, speed: float | None = N
         try:
             return tts_gemini.tts_one(text, out)
         except Exception as e:  # noqa: BLE001
+            if not os.environ.get("TTS_ALLOW_FALLBACK"):
+                raise RuntimeError(f"Gemini TTS falló ({e}). La voz del canal es SIEMPRE Gemini Orus: "
+                                   "no se monta con otra voz (TTS_ALLOW_FALLBACK=1 solo para pruebas).") from e
             print(f"Gemini TTS falló ({e}); uso el motor por defecto", file=sys.stderr)
+    elif not os.environ.get("TTS_ALLOW_FALLBACK"):
+        raise RuntimeError("Falta GEMINI_API_KEY: la voz del canal es SIEMPRE Gemini Orus.")
     if os.environ.get("ELEVENLABS_API_KEY"):
         return tts_elevenlabs(text, out)
     if os.environ.get("TTS_ENGINE", "kokoro") == "chatterbox" and Path(CHATTERBOX_PY).exists():
@@ -432,7 +437,7 @@ class KScene:
         if getattr(self, "pair_mode", False):
             # estilo «par»: dos palabras en minúscula, blancas con borde negro, sin colores
             i0 = cur - cur % 2
-            txt = " ".join(self.words[i0:i0 + 2]).lower()
+            txt = " ".join(w.strip(".,…:;") for w in self.words[i0:i0 + 2]).lower().strip()   # sin puntos ni comas
             f = ImageFont.truetype(BOLD, 92)
             lw = d.textlength(txt, font=f)
             if lw > W - 100:
