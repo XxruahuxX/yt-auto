@@ -24,3 +24,10 @@ Ideas en cola: gancho con pregunta vs afirmación · duración 15 s vs 25 s · t
 | 2026-11-27 | 3D vs 2D a ~24 h | 064 penalti 3D 1.279 vistas en 22 h (58/h, 1,6 % likes) vs 063 tarjetas 2D 1.041 en 12 h y 1.301 en 36 h (0,9 % likes); 067 anime 3D 1.572 en 16 h (98/h, 1,5 % likes); 059 amigo 2D 1.610 en 13 h (124/h, 0,7 %); 058 cracks 1.760 en 13 h. TikTok: borradores 3D pendientes de subir | 069 cap1, 071 cap3 | el 3D rinde igual en vistas y el doble en likes: se mantiene la serie diaria «La Concentración» a las 21:00 |
 | 2026-11-28 | serie 3D «La Concentración» cap. 1 (voz Orus) | 069 cap. 1 2.038 vistas en 13 h (157/h, 1,1 % likes): mejor arranque de la semana; 067 anime 3D 2.254 en 39 h; 058 reto cracks 2.341 en 39 h; 064 penalti 3D 1.351 en 46 h. TikTok: 8 seguidores, 334 likes | 072 cap. 4 | la serie arranca por encima de la mediana: se mantiene diaria a las 21:00 |
 | 2026-11-29 | serie 3D a 37 h | 069 cap1 4.276 vistas en 37 h (3,1× la mediana 1.371, 0,7 % likes); 070 cap2 1.412 en 22 h; 068 aura 3D (Orus) 1.143 en 13 h; 067 anime 3D 2.369 en 67 h; retos cracks 1.064-2.384. TikTok 230-360 por vídeo | 073 droide (¿Y si…? solo CR7), cap4 corregido | la serie es el mejor formato: seguir 1 capítulo diario; voz siempre Gemini Orus |
+
+## Reglas nuevas (usuario, 29-nov)
+- Desde el cap. 7: el cierre es una pregunta que sale del misterio o detalle de ese capítulo (no una fija).
+- Métrica de comentarios: comentarios por cada 1.000 vistas a las 48 h de publicar, comparando capítulos en igualdad de días.
+- Todos los Shorts más dinámicos: mucho movimiento, muchos colores, fondos entretenidos (grada llena, estadio), y de vez en cuando datos curiosos con humor.
+- Meter personajes nuevos: Vinicius (hecho en cap. 6), entrenadores.
+| 30-nov | Cap. 1: 4.475 v (61 h, 3,3× mediana), 0,22 com/1.000 · Cap. 2: 1.550 (46 h), 0 com · Cap. 3: 1.498 (13 h), 0 com · ¿Y si CR7 vs portero droide?: 1.974 (24 h), 0,5 com/1.000. Los comentarios casi nulos: desde el cap. 7 pregunta final del misterio del capítulo. |
