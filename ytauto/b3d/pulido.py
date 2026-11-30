@@ -367,7 +367,9 @@ def render(sc, muestras=28, mblur=True, shutter=0.45):
     sc.render.use_motion_blur = mblur
     sc.render.motion_blur_shutter = shutter
     try:
-        c.motion_blur_position = "CENTER"
+        # START: el obturador abre en el fotograma y mira hacia el siguiente. Como la pose anterior a un corte
+        # es CONSTANT, así ningún fotograma mezcla dos planos (con CENTER el primero tras un corte sale doble)
+        sc.render.motion_blur_position = "START"
     except (AttributeError, TypeError):
         pass
     sc.render.film_transparent = False
