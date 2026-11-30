@@ -197,7 +197,7 @@ def s_caza(sc, dur):
     contacto_previo()
     camara_seguimiento(sc, "c1", 1, f2 - 1, bpy.data.objects["del_cuerpo"], (2.0, -5.9, 1.2),
                        mira_off=(-0.35, 0.35, -0.25), lens=32, w=3.0)
-    camara_fija(sc, "c2", f2, n, (0.8, 1.9, 1.4), (0.7, 1.35, 1.35), (-0.35, -2.2, 0.98), (-0.38, -2.25, 0.98),
+    camara_fija(sc, "c2", f2, n, (0.85, 2.3, 1.5), (0.75, 1.75, 1.45), (-0.35, -2.2, 1.12), (-0.38, -2.25, 1.12),
                 lens=36)
     return d, m, g
 
@@ -249,7 +249,7 @@ def main():
     sc = bpy.context.scene
     s_caza(sc, dur)
     estadio_doble(out)
-    finalizar(sc, FPS, F(dur), rw, rh, hierba_en=((0.0, 1.5), (5, 13)),
+    finalizar(sc, FPS, F(dur), rw, rh, hierba_en=None if os.environ.get("B3D_SIN_HIERBA") else ((0.0, 1.5), (5, 13)),
               contacto=CONTACTO[-1] if CONTACTO else None)
     if os.environ.get("B3D_MUESTRAS"):
         sc.cycles.samples = int(os.environ["B3D_MUESTRAS"])

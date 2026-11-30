@@ -286,12 +286,13 @@ class Personaje:
                     if d.y < -0.35 and ring_el < 60:      # nada encima de los ojos
                         continue
                     base = c + d * (R - 0.02)
-                    tip = base + (d + Vector((0, 0.35, 0.25))).normalized() * ln * rng.uniform(0.85, 1.15)
+                    # pinchos cortos y pegados a la cabeza (antes salían muy hacia atrás)
+                    tip = base + (d + Vector((0, 0.12, 0.08))).normalized() * ln * 0.68 * rng.uniform(0.9, 1.1)
                     cone_to(f"{n}_mechon{k}", base, tip, rad, m, neck)
                     k += 1
             # tupé hacia delante
-            cone_to(n + "_tupe", c + Vector((0.03, -0.12, R - 0.04)), c + Vector((0.06, -0.36, R + 0.1)), 0.13, m, neck)
-            cone_to(n + "_tupe2", c + Vector((-0.08, -0.1, R - 0.05)), c + Vector((-0.12, -0.33, R + 0.04)), 0.1, m, neck)
+            cone_to(n + "_tupe", c + Vector((0.03, -0.12, R - 0.04)), c + Vector((0.05, -0.29, R + 0.06)), 0.12, m, neck)
+            cone_to(n + "_tupe2", c + Vector((-0.08, -0.1, R - 0.05)), c + Vector((-0.1, -0.27, R + 0.02)), 0.09, m, neck)
         elif estilo == "rizos":
             for i in range(46):
                 az = rng.uniform(0, 2 * math.pi)
@@ -335,12 +336,28 @@ class Personaje:
             sphere(f"{n}_codoesf{nm}", tuple(e0), (0.062,) * 3, self.m_skin, el)
             w0 = e0 + Vector((sx * 0.03, 0, -0.26))
             limb(f"{n}_antebrazo{nm}", e0, w0, 0.06, self.m_skin, el, r2=0.052)
-            hr = 0.13 if self.guantes else 0.09
-            sphere(f"{n}_mano{nm}", tuple(w0 + Vector((0, 0, -0.05))), (hr, hr * 0.8, hr * 1.05), hand_m, el)
-            sphere(f"{n}_pulgar{nm}", tuple(w0 + Vector((-sx * 0.02, -0.07, -0.02))), (hr * 0.38,) * 3, hand_m, el)
+            if self.guantes:            # guantes de portero: manopla grande, como antes
+                hr = 0.13
+                sphere(f"{n}_mano{nm}", tuple(w0 + Vector((0, 0, -0.05))), (hr, hr * 0.8, hr * 1.05), hand_m, el)
+                sphere(f"{n}_pulgar{nm}", tuple(w0 + Vector((-sx * 0.02, -0.07, -0.02))), (hr * 0.38,) * 3, hand_m,
+                       el)
+            else:
+                self._mano(nm, sx, w0, hand_m, el)
             sh.rotation_euler = (0, -sx * 0.12, 0)     # brazos algo separados en reposo
             el.rotation_euler = (0.15, 0, 0)
             self.sh[nm], self.el[nm] = sh, el
+
+    def _mano(self, nm, sx, w0, m, parent):
+        """Mano con palma y cuatro dedos algo curvados hacia dentro, y pulgar delante (antes era una bola)."""
+        n = self.n
+        palma = w0 + Vector((0, 0, -0.045))
+        sphere(f"{n}_mano{nm}", tuple(palma), (0.05, 0.068, 0.062), m, parent)
+        for i, (dy, ln) in enumerate(((-0.042, 0.062), (-0.014, 0.07), (0.014, 0.066), (0.04, 0.054))):
+            a = palma + Vector((sx * 0.004, dy, -0.045))
+            b = a + Vector((-sx * 0.022, dy * 0.15, -ln))         # se curvan hacia el muslo
+            limb(f"{n}_dedo{nm}{i}", a, b, 0.0175, m, parent, r2=0.015, verts=12)
+        a = palma + Vector((-sx * 0.012, -0.055, -0.005))
+        limb(f"{n}_pulgar{nm}", a, a + Vector((-sx * 0.025, -0.035, -0.04)), 0.02, m, parent, r2=0.017, verts=12)
 
     def _legs(self, pel):
         n = self.n
