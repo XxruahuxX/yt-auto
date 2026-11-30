@@ -107,6 +107,20 @@ def ondas(origen, f0, f1, col=(255, 220, 0), n="onda", dir_y=-1):
         key(t, f + 15, scale=(0.001,) * 3, location=o + Vector((0, 1.6 * dir_y, 0)))
 
 
+def seguir_x(sc, cm, p, n, dx=0.0):
+    """Cámara y objetivo siguen la x real del personaje (la carrera no es lineal)."""
+    tr = bpy.data.objects[cm.name + "_mira"]
+    xs = []
+    for f in range(1, n + 1):
+        sc.frame_set(f)
+        xs.append(p.root.matrix_world.translation.x)
+    for f, x in enumerate(xs, start=1):
+        cm.location.x = x + dx
+        cm.keyframe_insert("location", index=0, frame=f)
+        tr.location.x = x + dx * 0.3
+        tr.keyframe_insert("location", index=0, frame=f)
+
+
 def fila(ps, xs, y=1.6, yaw=0.0):
     for (k, p), x in zip(ps.items(), xs):
         p.place((x, y, 0), yaw, 1)
@@ -275,7 +289,8 @@ def s_mbappe(sc, dur):
     mira = bpy.context.active_object
     mira.parent = mb.root
     mira.location = (0, 0, 1.1)
-    camera(sc, "c1", 0, dur, (-10.0, -0.4, 1.4), (4.0, -0.4, 1.4), None, lens=26, follow=mira)
+    cm = camera(sc, "c1", 0, dur, (-10.0, -0.4, 1.4), (4.0, -0.4, 1.4), (-11.0, 3.4, 1.1), (5.0, 3.4, 1.1), lens=26)
+    seguir_x(sc, cm, mb, n, dx=1.0)
 
 
 def s_rayo(sc, dur):

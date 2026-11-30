@@ -265,6 +265,8 @@ class Personaje:
         n, c, R, m = self.n, HEAD_C, HEAD_R, self.m_hair
         rng = random.Random(hash(n) & 0xFFFF)
         estilo = self.pelo
+        if estilo == "calvo":           # sin pelo: los famosos añaden coronilla o barba aparte
+            return
         if estilo == "rapado":
             dome(n + "_casco", (0, 0.02, c.z + 0.02), (R + 0.012, R + 0.012, R + 0.02), m, neck, "top").rotation_euler = (
                 math.radians(-28), 0, 0)
