@@ -269,6 +269,7 @@ def main():
             bpy.ops.render.render(write_still=True)
     else:
         sc.render.filepath = d + "/f_"
+        sc.render.use_overwrite = False         # reanudable: salta los fotogramas ya hechos
         bpy.ops.render.render(animation=True)
 
 
