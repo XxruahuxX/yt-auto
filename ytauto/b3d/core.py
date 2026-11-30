@@ -314,9 +314,11 @@ def apoyar_pies(sc, f0, f1, suelo=0.0, tol=0.004, solo_medir=False):
             peor = max(peor, d)
             plan.append((r, f, r.evaluated_get(dg).matrix_world.translation.z, d))
     if not solo_medir:
+        from .fisica import suavizar_elevacion      # sin escalones: la raíz sube suave, no a tirones
         tocadas = {r for r, f, z, d in plan if d > 0}
-        for r, f, z, d in plan:
-            if r in tocadas:
+        for r in tocadas:
+            fil = [(f, z, d) for rr, f, z, d in plan if rr is r]
+            for (f, z, _), d in zip(fil, suavizar_elevacion([d for _, _, d in fil])):
                 r.location.z = z + d
                 r.keyframe_insert("location", index=2, frame=f)
     sc.frame_set(f0)

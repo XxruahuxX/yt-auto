@@ -12,6 +12,7 @@ from mathutils import Vector
 from . import cap01 as C1
 from .cap06 import rotulo, vestuario as estadio_lleno
 from .core import all_fcurves, apoyar_pies, key, mat, setup_render, sphere, srgb
+from .pulido import finalizar
 from .droides import droide
 from .famosos import FAMOSOS, barba
 from .personaje import Personaje
@@ -104,6 +105,20 @@ def ondas(origen, f0, f1, col=(255, 220, 0), n="onda", dir_y=-1):
         key(t, f + 1, scale=(1, 1, 1), location=o)
         key(t, f + 14, scale=(3, 3, 3), location=o + Vector((0, 1.6 * dir_y, 0)))
         key(t, f + 15, scale=(0.001,) * 3, location=o + Vector((0, 1.6 * dir_y, 0)))
+
+
+def seguir_x(sc, cm, p, n, dx=0.0):
+    """Cámara y objetivo siguen la x real del personaje (la carrera no es lineal)."""
+    tr = bpy.data.objects[cm.name + "_mira"]
+    xs = []
+    for f in range(1, n + 1):
+        sc.frame_set(f)
+        xs.append(p.root.matrix_world.translation.x)
+    for f, x in enumerate(xs, start=1):
+        cm.location.x = x + dx
+        cm.keyframe_insert("location", index=0, frame=f)
+        tr.location.x = x + dx * 0.3
+        tr.keyframe_insert("location", index=0, frame=f)
 
 
 def fila(ps, xs, y=1.6, yaw=0.0):
@@ -274,7 +289,8 @@ def s_mbappe(sc, dur):
     mira = bpy.context.active_object
     mira.parent = mb.root
     mira.location = (0, 0, 1.1)
-    camera(sc, "c1", 0, dur, (-10.0, -0.4, 1.4), (4.0, -0.4, 1.4), None, lens=26, follow=mira)
+    cm = camera(sc, "c1", 0, dur, (-10.0, -0.4, 1.4), (4.0, -0.4, 1.4), (-11.0, 3.4, 1.1), (5.0, 3.4, 1.1), lens=26)
+    seguir_x(sc, cm, mb, n, dx=1.0)
 
 
 def s_rayo(sc, dur):
@@ -359,19 +375,7 @@ def main():
     sc = bpy.context.scene
     ESCENAS[name](sc, dur)
     print("HUNDIMIENTO", name, round(apoyar_pies(sc, 1, F(dur)), 3), flush=True)
-    cuts = sorted(m.frame for m in sc.timeline_markers if m.frame > 1)
-    for o in bpy.data.objects:
-        for fc in all_fcurves(o):
-            if fc.modifiers:
-                continue
-            kps = sorted(fc.keyframe_points, key=lambda k: k.co.x)
-            for i, kp in enumerate(kps):
-                kp.interpolation = "BEZIER"
-                if i + 1 < len(kps):
-                    nf = kps[i + 1].co.x
-                    if any(kp.co.x < c and c <= nf <= c + 1 for c in cuts):
-                        kp.interpolation = "CONSTANT"
-    setup_render(sc, rw, rh, FPS, F(dur), 12)
+    finalizar(sc, FPS, F(dur), rw, rh, 12)       # interpolación, pulido «pro» y ajustes de render
     sc.cycles.light_sampling_threshold = 0.05
     d = f"{out}/x_3d_{name}"
     if only:

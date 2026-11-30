@@ -13,6 +13,7 @@ from . import cap01 as C1
 from .cap01 import ORDEN, POS, linea, mate, ojos_cerrados, reparto
 from .cap05 import campo, espia, flotar
 from .core import all_fcurves, apoyar_pies, cube, key, mat, setup_render, srgb
+from .pulido import finalizar
 from .droides import hablar_droide
 from .cap04 import bailar
 from .escenario import estadio
@@ -119,7 +120,15 @@ def s_persigue(sc, dur):
     mira = bpy.context.active_object
     mira.parent = mb.root
     mira.location = (0, 0, 1.0)
-    camera(sc, "c1", 0, dur * 0.6, (-7.0, 0.6, 1.4), (0.0, 0.6, 1.4), None, lens=32, follow=mira)
+    cm = camera(sc, "c1", 0, dur * 0.6, (-7.0, 0.6, 1.4), (0.0, 0.6, 1.4), (-9.5, 4.3, 1.1), (1.5, 4.3, 1.1), lens=32)
+    tr = bpy.data.objects["c1_mira"]
+    for f in range(1, F(dur * 0.6) + 1):                      # la cámara sigue la x real de Mbappé
+        sc.frame_set(f)
+        x = mb.root.matrix_world.translation.x
+        cm.location.x = x + 1.6
+        cm.keyframe_insert("location", index=0, frame=f)
+        tr.location.x = x + 1.3
+        tr.keyframe_insert("location", index=0, frame=f)
     camera(sc, "c2", dur * 0.6, dur, (2.9, 1.9, 1.5), (2.8, 2.1, 1.5), (2.1, 4.2, 1.1), lens=30)
 
 
@@ -313,19 +322,7 @@ def main():
           flush=True)
     if os.environ.get("SOLO_MEDIR"):
         return
-    cuts = sorted(m.frame for m in sc.timeline_markers if m.frame > 1)
-    for o in bpy.data.objects:
-        for fc in all_fcurves(o):
-            if fc.modifiers:
-                continue
-            kps = sorted(fc.keyframe_points, key=lambda k: k.co.x)
-            for i, kp in enumerate(kps):
-                kp.interpolation = "BEZIER"
-                if i + 1 < len(kps):
-                    nf = kps[i + 1].co.x
-                    if any(kp.co.x < c and c <= nf <= c + 1 for c in cuts):
-                        kp.interpolation = "CONSTANT"
-    setup_render(sc, rw, rh, FPS, F(dur), 12)
+    finalizar(sc, FPS, F(dur), rw, rh, 12)       # interpolación, pulido «pro» y ajustes de render
     sc.cycles.light_sampling_threshold = 0.05
     d = f"{out}/x_3d_{name}"
     if only:

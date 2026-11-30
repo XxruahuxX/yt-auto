@@ -265,6 +265,8 @@ class Personaje:
         n, c, R, m = self.n, HEAD_C, HEAD_R, self.m_hair
         rng = random.Random(hash(n) & 0xFFFF)
         estilo = self.pelo
+        if estilo == "calvo":           # sin pelo: los famosos añaden coronilla o barba aparte
+            return
         if estilo == "rapado":
             dome(n + "_casco", (0, 0.02, c.z + 0.02), (R + 0.012, R + 0.012, R + 0.02), m, neck, "top").rotation_euler = (
                 math.radians(-28), 0, 0)
@@ -286,12 +288,13 @@ class Personaje:
                     if d.y < -0.35 and ring_el < 60:      # nada encima de los ojos
                         continue
                     base = c + d * (R - 0.02)
-                    tip = base + (d + Vector((0, 0.35, 0.25))).normalized() * ln * rng.uniform(0.85, 1.15)
+                    # pinchos cortos y pegados a la cabeza (antes salían muy hacia atrás)
+                    tip = base + (d + Vector((0, 0.12, 0.08))).normalized() * ln * 0.68 * rng.uniform(0.9, 1.1)
                     cone_to(f"{n}_mechon{k}", base, tip, rad, m, neck)
                     k += 1
             # tupé hacia delante
-            cone_to(n + "_tupe", c + Vector((0.03, -0.12, R - 0.04)), c + Vector((0.06, -0.36, R + 0.1)), 0.13, m, neck)
-            cone_to(n + "_tupe2", c + Vector((-0.08, -0.1, R - 0.05)), c + Vector((-0.12, -0.33, R + 0.04)), 0.1, m, neck)
+            cone_to(n + "_tupe", c + Vector((0.03, -0.12, R - 0.04)), c + Vector((0.05, -0.29, R + 0.06)), 0.12, m, neck)
+            cone_to(n + "_tupe2", c + Vector((-0.08, -0.1, R - 0.05)), c + Vector((-0.1, -0.27, R + 0.02)), 0.09, m, neck)
         elif estilo == "rizos":
             for i in range(46):
                 az = rng.uniform(0, 2 * math.pi)
@@ -335,12 +338,28 @@ class Personaje:
             sphere(f"{n}_codoesf{nm}", tuple(e0), (0.062,) * 3, self.m_skin, el)
             w0 = e0 + Vector((sx * 0.03, 0, -0.26))
             limb(f"{n}_antebrazo{nm}", e0, w0, 0.06, self.m_skin, el, r2=0.052)
-            hr = 0.13 if self.guantes else 0.09
-            sphere(f"{n}_mano{nm}", tuple(w0 + Vector((0, 0, -0.05))), (hr, hr * 0.8, hr * 1.05), hand_m, el)
-            sphere(f"{n}_pulgar{nm}", tuple(w0 + Vector((-sx * 0.02, -0.07, -0.02))), (hr * 0.38,) * 3, hand_m, el)
+            if self.guantes:            # guantes de portero: manopla grande, como antes
+                hr = 0.13
+                sphere(f"{n}_mano{nm}", tuple(w0 + Vector((0, 0, -0.05))), (hr, hr * 0.8, hr * 1.05), hand_m, el)
+                sphere(f"{n}_pulgar{nm}", tuple(w0 + Vector((-sx * 0.02, -0.07, -0.02))), (hr * 0.38,) * 3, hand_m,
+                       el)
+            else:
+                self._mano(nm, sx, w0, hand_m, el)
             sh.rotation_euler = (0, -sx * 0.12, 0)     # brazos algo separados en reposo
             el.rotation_euler = (0.15, 0, 0)
             self.sh[nm], self.el[nm] = sh, el
+
+    def _mano(self, nm, sx, w0, m, parent):
+        """Mano con palma y cuatro dedos algo curvados hacia dentro, y pulgar delante (antes era una bola)."""
+        n = self.n
+        palma = w0 + Vector((0, 0, -0.045))
+        sphere(f"{n}_mano{nm}", tuple(palma), (0.05, 0.068, 0.062), m, parent)
+        for i, (dy, ln) in enumerate(((-0.042, 0.062), (-0.014, 0.07), (0.014, 0.066), (0.04, 0.054))):
+            a = palma + Vector((sx * 0.004, dy, -0.045))
+            b = a + Vector((-sx * 0.022, dy * 0.15, -ln))         # se curvan hacia el muslo
+            limb(f"{n}_dedo{nm}{i}", a, b, 0.0175, m, parent, r2=0.015, verts=12)
+        a = palma + Vector((-sx * 0.012, -0.055, -0.005))
+        limb(f"{n}_pulgar{nm}", a, a + Vector((-sx * 0.025, -0.035, -0.04)), 0.02, m, parent, r2=0.017, verts=12)
 
     def _legs(self, pel):
         n = self.n
@@ -425,22 +444,71 @@ class Personaje:
     def reposo(self, f):
         self.pose(f, shoulders=((0.05, 0.12), (0.05, -0.12)), elbows=(-0.2, -0.2))
 
-    def zancada(self, f, fase, amp=1.0):
-        """Un fotograma del ciclo de carrera (fase en radianes)."""
+    def zancada(self, f, fase, amp=1.0, inclina=0.0, bote=0.05):
+        """Un fotograma del ciclo de carrera (fase en radianes). inclina: extra de inclinación (aceleración)."""
         sL, sR = math.sin(fase), math.sin(fase + math.pi)
         kL = 0.25 + 1.1 * max(0.0, math.sin(fase + 0.7))
         kR = 0.25 + 1.1 * max(0.0, math.sin(fase + math.pi + 0.7))
         self.pose(f, hips=(0.65 * sL * amp, 0.65 * sR * amp), knees=(kL * amp, kR * amp),
                   shoulders=((-0.7 * sR * amp, 0.15), (-0.7 * sL * amp, -0.15)), elbows=(-1.3, -1.3),
-                  lean=0.15 * amp, pelvis_z=0.05 * abs(math.cos(fase)) * amp - 0.03, twist=0.12 * sL * amp)
+                  lean=0.15 * amp + inclina, pelvis_z=bote * math.cos(fase) ** 2 * amp - 0.03 * amp,      # bote suave, sin pico
+                  twist=0.12 * sL * amp)
+        # la cabeza compensa el balanceo del tronco (estabiliza la mirada, como hace una persona)
+        self.neck.rotation_mode = "XYZ"
+        key(self.neck, f, rotation_euler=(-0.5 * (0.15 * amp + inclina), 0, -0.6 * 0.12 * sL * amp))
 
-    def correr(self, f0, f1, p0, p1, yaw=0.0, pasos_s=2.6, fps=24, amp=1.0):
-        """Corre de p0 a p1 entre los fotogramas f0 y f1 (ciclo + desplazamiento)."""
+    def correr(self, f0, f1, p0, p1, yaw=0.0, pasos_s=2.6, fps=24, amp=1.0, arranque=0.0, frenada=0.0, paso=1):
+        """Corre (o camina, con amp bajo) de p0 a p1 entre los fotogramas f0 y f1.
+
+        - Clave en cada fotograma (antes cada 2) para que el ciclo no se suavice de más.
+        - La cadencia sale de la velocidad real y del largo de zancada, así los pies no patinan;
+          `pasos_s` es la cadencia nominal y se respeta dentro de ±25-30 %.
+        - arranque / frenada (s): acelera desde parado y frena hasta parar (perfil suave, sin tirones);
+          la amplitud del gesto y la inclinación siguen a la velocidad y a la aceleración."""
         p0, p1 = Vector(p0), Vector(p1)
-        for f in range(f0, f1 + 1, 2):
-            u = (f - f0) / max(1, f1 - f0)
+        n = max(1, f1 - f0)
+        T = n / fps
+        ta, tb = min(arranque, T * 0.45), min(frenada, T * 0.45)
+
+        def vel_rel(t):           # perfil de velocidad normalizado (1 = crucero)
+            v = 1.0
+            if ta > 0 and t < ta:
+                u = t / ta
+                v = u * u * (3 - 2 * u)
+            if tb > 0 and t > T - tb:
+                u = (T - t) / tb
+                v = min(v, u * u * (3 - 2 * u))
+            return v
+
+        # integra el perfil para repartir la distancia
+        ts = [i / fps for i in range(n + 1)]
+        acc = [0.0]
+        for i in range(1, n + 1):
+            acc.append(acc[-1] + 0.5 * (vel_rel(ts[i - 1]) + vel_rel(ts[i])) / fps)
+        D = (p1 - p0).length
+        vmax = D / max(acc[-1], 1e-6)
+        zancada_m = 4 * 0.55 * math.sin(0.65 * max(amp, 0.2))          # metros por ciclo completo
+        fase, prev_v = 0.0, None
+        for i in range(0, n + 1):
+            f = f0 + i
+            u = acc[i] / max(acc[-1], 1e-6)
+            v = vel_rel(ts[i]) * vmax
+            a = 0.0 if prev_v is None else (v - prev_v) * fps
+            prev_v = v
+            cad = v / max(zancada_m, 1e-3)
+            cad = min(max(cad, 0.75 * pasos_s * vel_rel(ts[i])), 1.3 * pasos_s)
+            if i:
+                fase += 2 * math.pi * cad / fps
+            self._fases = getattr(self, "_fases", {})
+            self._fases[f] = fase
+            if i % paso and i != n:
+                continue
             self.place(tuple(p0.lerp(p1, u)), yaw, f)
-            self.zancada(f, 2 * math.pi * pasos_s * (f - f0) / fps, amp)
+            k = 0.3 + 0.7 * vel_rel(ts[i]) if (ta or tb) else 1.0
+            # a más cadencia, menos bote (si no, a 3 pasos/s el tronco vibra)
+            bote = 0.05 * min(1.0, (2.2 / max(cad, 0.1)) ** 2)
+            self.zancada(f, fase, amp * k, inclina=max(-0.25, min(0.25, 0.035 * a)), bote=bote)
+        self._fase = fase
 
     def respirar(self, f0, f1, fps=24):
         for f in range(f0, f1 + 1, 8):

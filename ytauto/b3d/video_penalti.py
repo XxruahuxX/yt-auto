@@ -11,6 +11,7 @@ import bpy
 from mathutils import Vector
 
 from .core import all_fcurves, key, setup_render
+from .pulido import finalizar
 from .escenario import GH, GW, GY, balon, estadio
 from .personaje import PELVIS_Z, Personaje
 
@@ -453,21 +454,8 @@ def main():
     sc = bpy.context.scene
     ESCENAS[name](sc, dur)      # personajes y animación primero (más rápido)
     estadio(tmpdir=out)
-    cuts = sorted(m.frame for m in sc.timeline_markers if m.frame > 1)
-    for o in bpy.data.objects:
-        for fc in all_fcurves(o):
-            if fc.modifiers:
-                continue
-            kps = sorted(fc.keyframe_points, key=lambda k: k.co.x)
-            for i, kp in enumerate(kps):
-                kp.interpolation = "BEZIER"
-                # corte de plano: mantener el valor hasta el corte (nada de deslizarse en el plano anterior)
-                if i + 1 < len(kps):
-                    nf = kps[i + 1].co.x
-                    if any(kp.co.x < c and c <= nf <= c + 1 for c in cuts):
-                        kp.interpolation = "CONSTANT"
     n = F(dur)
-    setup_render(sc, rw, rh, FPS, n, 14)
+    finalizar(sc, FPS, n, rw, rh, 14)       # interpolación, pulido «pro» y ajustes de render
     d = f"{out}/x_3d_{name}"
     if only:
         for fr in only:
