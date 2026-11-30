@@ -13,6 +13,7 @@ from mathutils import Vector
 from . import cap01 as C1
 from .cap01 import reparto
 from .core import all_fcurves, apoyar_pies, cube, key, mat, pivot, setup_render, sphere, srgb
+from .pulido import finalizar
 from .droides import droide, encender_ojos, hablar_droide
 from .hotel import BED_Y, HAB10_Y, fiesta_anim, habitacion, pasillo
 from .video_anime import hablar
@@ -292,19 +293,7 @@ def main():
           flush=True)
     if os.environ.get("SOLO_MEDIR"):
         return
-    cuts = sorted(m.frame for m in sc.timeline_markers if m.frame > 1)
-    for o in bpy.data.objects:
-        for fc in all_fcurves(o):
-            if fc.modifiers:
-                continue
-            kps = sorted(fc.keyframe_points, key=lambda k: k.co.x)
-            for i, kp in enumerate(kps):
-                kp.interpolation = "BEZIER"
-                if i + 1 < len(kps):
-                    nf = kps[i + 1].co.x
-                    if any(kp.co.x < c and c <= nf <= c + 1 for c in cuts):
-                        kp.interpolation = "CONSTANT"
-    setup_render(sc, rw, rh, FPS, F(dur), 12)
+    finalizar(sc, FPS, F(dur), rw, rh, 12)       # interpolación, pulido «pro» y ajustes de render
     sc.cycles.light_sampling_threshold = 0.05
     d = f"{out}/x_3d_{name}"
     if only:

@@ -12,6 +12,7 @@ from mathutils import Vector
 from . import cap01 as C1
 from .cap01 import ojos_cerrados, reparto
 from .core import all_fcurves, cube, key, mat, setup_render, srgb
+from .pulido import finalizar
 from .famosos import ALTURAS
 from .hotel import BED_Y, HAB10_Y, MATT, bota, fiesta_anim, habitacion, pasillo, sombra
 from .video_anime import hablar
@@ -286,19 +287,7 @@ def main():
     print('HUNDIMIENTO', name, round(apoyar_pies(sc, 1, F(dur), solo_medir=bool(_os.environ.get('SOLO_MEDIR'))), 3), flush=True)
     if _os.environ.get('SOLO_MEDIR'):
         return
-    cuts = sorted(m.frame for m in sc.timeline_markers if m.frame > 1)
-    for o in bpy.data.objects:
-        for fc in all_fcurves(o):
-            if fc.modifiers or fc.data_path == "hide_render":
-                continue
-            kps = sorted(fc.keyframe_points, key=lambda k: k.co.x)
-            for i, kp in enumerate(kps):
-                kp.interpolation = "LINEAR" if o.name == "sombra" else "BEZIER"
-                if i + 1 < len(kps):
-                    nf = kps[i + 1].co.x
-                    if any(kp.co.x < c and c <= nf <= c + 1 for c in cuts):
-                        kp.interpolation = "CONSTANT"
-    setup_render(sc, rw, rh, FPS, F(dur), 12)
+    finalizar(sc, FPS, F(dur), rw, rh, 12)       # interpolación, pulido «pro» y ajustes de render
     sc.cycles.light_sampling_threshold = 0.05
     d = f"{out}/x_3d_{name}"
     if only:
