@@ -1,0 +1,34 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1240
+mascot: false
+experiment: que-pasaria_3d
+title: "¿Y si el balón fuera GIGANTE? ⚽😱 #shorts"
+description: |
+  Un balón de casi tres metros en pleno estadio. Haaland, Vinicius, Cristiano y Messi intentan jugar con él… ¿Quién lo mete? 👇
+  Dato real: un balón oficial pesa entre 410 y 450 gramos (Reglas de Juego, regla 2).
+  Parodia animada: personajes caricaturizados e historia de ficción.
+  #fútbol #animación3d #messi #cristiano #haaland #vinicius #quepasaria #shorts
+tags: [qué pasaría si, balón gigante, messi, cristiano ronaldo, haaland, vinicius, animación 3d, parodia, fyp]
+hook: "¿Y si…?"
+scenes:
+  - anim: x_3d_gancho
+    say: "¡Cae del cielo un balón de casi tres metros!"
+    highlight: "balón tres metros"
+    sfx: [whoosh]
+  - anim: x_3d_dato
+    say: "Dato real: un balón oficial pesa entre cuatrocientos diez y cuatrocientos cincuenta gramos. Este pesaría como una persona."
+    highlight: "Dato persona"
+  - anim: x_3d_haaland
+    say: "Haaland le pega con todo… y sale rebotado él."
+    highlight: "Haaland rebotado"
+  - anim: x_3d_vini
+    say: "Vinicius lo regatea… dándole la vuelta entera."
+    highlight: "Vinicius vuelta"
+  - anim: x_3d_cr7
+    say: "Cristiano se sube encima y lo celebra a su manera."
+    highlight: "encima celebra"
+  - anim: x_3d_cierre
+    say: "Entre los cuatro lo empujan a la portería… y no cabe. ¿Quién lo metería? Di un nombre."
+    highlight: "cabe nombre"
