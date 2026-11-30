@@ -120,7 +120,15 @@ def s_persigue(sc, dur):
     mira = bpy.context.active_object
     mira.parent = mb.root
     mira.location = (0, 0, 1.0)
-    camera(sc, "c1", 0, dur * 0.6, (-7.0, 0.6, 1.4), (0.0, 0.6, 1.4), None, lens=32, follow=mira)
+    cm = camera(sc, "c1", 0, dur * 0.6, (-7.0, 0.6, 1.4), (0.0, 0.6, 1.4), (-9.5, 4.3, 1.1), (1.5, 4.3, 1.1), lens=32)
+    tr = bpy.data.objects["c1_mira"]
+    for f in range(1, F(dur * 0.6) + 1):                      # la cámara sigue la x real de Mbappé
+        sc.frame_set(f)
+        x = mb.root.matrix_world.translation.x
+        cm.location.x = x + 1.6
+        cm.keyframe_insert("location", index=0, frame=f)
+        tr.location.x = x + 1.3
+        tr.keyframe_insert("location", index=0, frame=f)
     camera(sc, "c2", dur * 0.6, dur, (2.9, 1.9, 1.5), (2.8, 2.1, 1.5), (2.1, 4.2, 1.1), lens=30)
 
 
