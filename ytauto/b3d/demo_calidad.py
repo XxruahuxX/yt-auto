@@ -256,6 +256,9 @@ def main():
     if os.environ.get("B3D_RANGO"):                       # p. ej. "1-106": reparte el render entre procesos
         a, b = (int(x) for x in os.environ["B3D_RANGO"].split("-"))
         sc.frame_start, sc.frame_end = a, b
+    if os.environ.get("B3D_REANUDAR"):                    # no repite fotogramas hechos; varios procesos se reparten
+        sc.render.use_overwrite = False
+        sc.render.use_placeholder = True
     if os.environ.get("B3D_HILOS"):
         sc.render.threads_mode = "FIXED"
         sc.render.threads = int(os.environ["B3D_HILOS"])
