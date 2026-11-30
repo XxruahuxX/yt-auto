@@ -425,22 +425,71 @@ class Personaje:
     def reposo(self, f):
         self.pose(f, shoulders=((0.05, 0.12), (0.05, -0.12)), elbows=(-0.2, -0.2))
 
-    def zancada(self, f, fase, amp=1.0):
-        """Un fotograma del ciclo de carrera (fase en radianes)."""
+    def zancada(self, f, fase, amp=1.0, inclina=0.0, bote=0.05):
+        """Un fotograma del ciclo de carrera (fase en radianes). inclina: extra de inclinación (aceleración)."""
         sL, sR = math.sin(fase), math.sin(fase + math.pi)
         kL = 0.25 + 1.1 * max(0.0, math.sin(fase + 0.7))
         kR = 0.25 + 1.1 * max(0.0, math.sin(fase + math.pi + 0.7))
         self.pose(f, hips=(0.65 * sL * amp, 0.65 * sR * amp), knees=(kL * amp, kR * amp),
                   shoulders=((-0.7 * sR * amp, 0.15), (-0.7 * sL * amp, -0.15)), elbows=(-1.3, -1.3),
-                  lean=0.15 * amp, pelvis_z=0.05 * abs(math.cos(fase)) * amp - 0.03, twist=0.12 * sL * amp)
+                  lean=0.15 * amp + inclina, pelvis_z=bote * math.cos(fase) ** 2 * amp - 0.03 * amp,      # bote suave, sin pico
+                  twist=0.12 * sL * amp)
+        # la cabeza compensa el balanceo del tronco (estabiliza la mirada, como hace una persona)
+        self.neck.rotation_mode = "XYZ"
+        key(self.neck, f, rotation_euler=(-0.5 * (0.15 * amp + inclina), 0, -0.6 * 0.12 * sL * amp))
 
-    def correr(self, f0, f1, p0, p1, yaw=0.0, pasos_s=2.6, fps=24, amp=1.0):
-        """Corre de p0 a p1 entre los fotogramas f0 y f1 (ciclo + desplazamiento)."""
+    def correr(self, f0, f1, p0, p1, yaw=0.0, pasos_s=2.6, fps=24, amp=1.0, arranque=0.0, frenada=0.0, paso=1):
+        """Corre (o camina, con amp bajo) de p0 a p1 entre los fotogramas f0 y f1.
+
+        - Clave en cada fotograma (antes cada 2) para que el ciclo no se suavice de más.
+        - La cadencia sale de la velocidad real y del largo de zancada, así los pies no patinan;
+          `pasos_s` es la cadencia nominal y se respeta dentro de ±25-30 %.
+        - arranque / frenada (s): acelera desde parado y frena hasta parar (perfil suave, sin tirones);
+          la amplitud del gesto y la inclinación siguen a la velocidad y a la aceleración."""
         p0, p1 = Vector(p0), Vector(p1)
-        for f in range(f0, f1 + 1, 2):
-            u = (f - f0) / max(1, f1 - f0)
+        n = max(1, f1 - f0)
+        T = n / fps
+        ta, tb = min(arranque, T * 0.45), min(frenada, T * 0.45)
+
+        def vel_rel(t):           # perfil de velocidad normalizado (1 = crucero)
+            v = 1.0
+            if ta > 0 and t < ta:
+                u = t / ta
+                v = u * u * (3 - 2 * u)
+            if tb > 0 and t > T - tb:
+                u = (T - t) / tb
+                v = min(v, u * u * (3 - 2 * u))
+            return v
+
+        # integra el perfil para repartir la distancia
+        ts = [i / fps for i in range(n + 1)]
+        acc = [0.0]
+        for i in range(1, n + 1):
+            acc.append(acc[-1] + 0.5 * (vel_rel(ts[i - 1]) + vel_rel(ts[i])) / fps)
+        D = (p1 - p0).length
+        vmax = D / max(acc[-1], 1e-6)
+        zancada_m = 4 * 0.55 * math.sin(0.65 * max(amp, 0.2))          # metros por ciclo completo
+        fase, prev_v = 0.0, None
+        for i in range(0, n + 1):
+            f = f0 + i
+            u = acc[i] / max(acc[-1], 1e-6)
+            v = vel_rel(ts[i]) * vmax
+            a = 0.0 if prev_v is None else (v - prev_v) * fps
+            prev_v = v
+            cad = v / max(zancada_m, 1e-3)
+            cad = min(max(cad, 0.75 * pasos_s * vel_rel(ts[i])), 1.3 * pasos_s)
+            if i:
+                fase += 2 * math.pi * cad / fps
+            self._fases = getattr(self, "_fases", {})
+            self._fases[f] = fase
+            if i % paso and i != n:
+                continue
             self.place(tuple(p0.lerp(p1, u)), yaw, f)
-            self.zancada(f, 2 * math.pi * pasos_s * (f - f0) / fps, amp)
+            k = 0.3 + 0.7 * vel_rel(ts[i]) if (ta or tb) else 1.0
+            # a más cadencia, menos bote (si no, a 3 pasos/s el tronco vibra)
+            bote = 0.05 * min(1.0, (2.2 / max(cad, 0.1)) ** 2)
+            self.zancada(f, fase, amp * k, inclina=max(-0.25, min(0.25, 0.035 * a)), bote=bote)
+        self._fase = fase
 
     def respirar(self, f0, f1, fps=24):
         for f in range(f0, f1 + 1, 8):

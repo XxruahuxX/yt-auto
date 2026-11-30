@@ -9,6 +9,7 @@ import bpy
 from mathutils import Vector
 
 from .core import all_fcurves, cube, key, mat, pivot, setup_render, sphere, srgb
+from .pulido import finalizar
 from .escenario import GY, balon, estadio
 from .personaje import PELVIS_Z, Personaje
 from .video_anime import arrodillado, aura_anim
@@ -258,19 +259,7 @@ def main():
     sc = bpy.context.scene
     ESCENAS[name](sc, dur)
     estadio(tmpdir=out)
-    cuts = sorted(m.frame for m in sc.timeline_markers if m.frame > 1)
-    for o in bpy.data.objects:
-        for fc in all_fcurves(o):
-            if fc.modifiers:
-                continue
-            kps = sorted(fc.keyframe_points, key=lambda k: k.co.x)
-            for i, kp in enumerate(kps):
-                kp.interpolation = "BEZIER"
-                if i + 1 < len(kps):
-                    nf = kps[i + 1].co.x
-                    if any(kp.co.x < c and c <= nf <= c + 1 for c in cuts):
-                        kp.interpolation = "CONSTANT"
-    setup_render(sc, rw, rh, FPS, F(dur), 14)
+    finalizar(sc, FPS, F(dur), rw, rh, 14)       # interpolación, pulido «pro» y ajustes de render
     sc.cycles.transparent_max_bounces = 64
     d = f"{out}/x_3d_{name}"
     if only:

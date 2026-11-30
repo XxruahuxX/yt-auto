@@ -10,6 +10,7 @@ import bpy
 from mathutils import Vector
 
 from .core import all_fcurves, apoyar_pies, key, setup_render
+from .pulido import finalizar
 from .escenario import GY, balon, estadio
 from .famosos import FAMOSOS
 from .video_penalti import FPS, F, bola, camera, celebrar, chute, vida
@@ -206,19 +207,7 @@ def main():
     sc = bpy.context.scene
     ESCENAS[name](sc, dur)
     print("HUNDIMIENTO", name, round(apoyar_pies(sc, 1, F(dur)), 3), flush=True)
-    cuts = sorted(m.frame for m in sc.timeline_markers if m.frame > 1)
-    for o in bpy.data.objects:
-        for fc in all_fcurves(o):
-            if fc.modifiers:
-                continue
-            kps = sorted(fc.keyframe_points, key=lambda k: k.co.x)
-            for i, kp in enumerate(kps):
-                kp.interpolation = "BEZIER"
-                if i + 1 < len(kps):
-                    nf = kps[i + 1].co.x
-                    if any(kp.co.x < c and c <= nf <= c + 1 for c in cuts):
-                        kp.interpolation = "CONSTANT"
-    setup_render(sc, rw, rh, FPS, F(dur), 12)
+    finalizar(sc, FPS, F(dur), rw, rh, 12)       # interpolación, pulido «pro» y ajustes de render
     d = f"{out}/x_3d_{name}"
     if only:
         for fr in only:
