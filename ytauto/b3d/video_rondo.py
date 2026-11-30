@@ -78,8 +78,8 @@ def s_gancho(sc, dur):
     estadio_lleno()
     ps = reparto()
     ball = balon(tuple(pie(M, P)))
-    rotulo("txt_mo", "MODRIC", (M.x, M.y - 0.3, 2.3), F(0.2), size=0.26, col=(255, 255, 255))
-    rotulo("txt_pe", "PEDRI", (P.x, P.y - 0.3, 2.3), F(0.7), size=0.26, col=(255, 255, 255))
+    rotulo("txt_mo", "MODRIC", (M.x + 0.5, M.y - 0.3, 2.3), F(0.2), size=0.22, col=(255, 255, 255))
+    rotulo("txt_pe", "PEDRI", (P.x - 0.5, P.y - 0.3, 2.3), F(0.7), size=0.22, col=(255, 255, 255))
     rotulo("txt_vs", "VS", (0, 1.4, 2.6), F(1.2), size=0.45, col=(255, 210, 0))
     # los del medio se preparan: saltitos de defensa
     for k in ("ramos", "bellingham"):
@@ -91,7 +91,7 @@ def s_gancho(sc, dur):
     ps["ramos"].expresion(F(dur * 0.55), "grito")
     for i, p in enumerate(ps.values()):
         vida(p, dur, 900 + i)
-    camera(sc, "c1", 0, dur, (0.0, -3.8, 1.9), (0.0, -3.3, 1.8), (0, 1.8, 1.2), lens=18)
+    camera(sc, "c1", 0, dur, (0.0, -2.9, 1.8), (0.0, -2.5, 1.7), (0, 1.8, 1.25), lens=18)
 
 
 def s_dato(sc, dur):
@@ -106,8 +106,8 @@ def s_dato(sc, dur):
         p.pose(F(0.3), shoulders=((-1.35, -0.25), (-1.35, 0.25)), elbows=(-0.6, -0.6))
     trofeo("balon_oro", (-0.55, 0.78, 1.38), "balon")
     trofeo("golden_boy", (0.55, 0.8, 1.32), "copa")
-    rotulo("txt_bo", "BALÓN DE ORO\n2018", (-0.6, 1.0, 2.15), F(0.5), size=0.13, col=(255, 210, 0))
-    rotulo("txt_gb", "GOLDEN BOY\n2021", (0.6, 1.0, 2.15), F(dur * 0.55), size=0.13, col=(255, 210, 0))
+    rotulo("txt_bo", "BALÓN DE ORO\n2018", (-0.45, 1.0, 2.15), F(0.5), size=0.1, col=(255, 210, 0))
+    rotulo("txt_gb", "GOLDEN BOY\n2021", (0.45, 1.0, 2.15), F(dur * 0.55), size=0.1, col=(255, 210, 0))
     mo.expresion(F(0.4), "feliz")
     pe.expresion(F(dur * 0.55), "feliz")
     mo.cabeza(F(dur * 0.6), -0.5, 0, 0)                       # se miran de reojo
@@ -182,7 +182,7 @@ def s_pedri(sc, dur):
     pe.expresion(f1 + 2, "feliz")
     for i, (k, p) in enumerate(ps.items()):
         vida(p, dur, 930 + i, skip=((0, dur),) if k == "bellingham" else ())
-    camera(sc, "c1", 0, dur, (2.6, -1.1, 1.4), (2.3, -0.9, 1.45), (P.x - 0.3, P.y, 0.9), lens=24)
+    camera(sc, "c1", 0, dur, (3.4, -2.2, 1.5), (3.1, -1.9, 1.5), (P.x - 0.4, P.y, 0.9), lens=24)
 
 
 def s_ramos(sc, dur):
