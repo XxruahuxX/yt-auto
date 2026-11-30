@@ -202,13 +202,8 @@ def s_neuer(sc, dur):
     vida(ne, dur, 549)
     # cámara de travelling al lado de Neuer y, al final, plano del centro del campo con él solo
     cab = bpy.data.objects["neuer_cabeza"] if "neuer_cabeza" in bpy.data.objects else ne.root
-    c1 = camera(sc, "c1", 0, dur * 0.72, (4.0, GY + 1.0, 1.7), (4.0, hy - 6.0, 1.7), None, lens=24, follow=cab)
-    # travelling: la cámara va por delante de Neuer, en diagonal, a su misma velocidad
-    c1.animation_data_clear()
-    for f in range(1, llega + 1, 2):
-        q = Vector([next((fc.evaluate(f) for fc in all_fcurves(ne.root) if fc.data_path == "location"
-                          and fc.array_index == i), 0.0) for i in range(3)])
-        key(c1, f, location=q + Vector((2.2, 4.2 - 2.0 * f / llega, 1.5)))
+    # cámara fija en el medio campo con teleobjetivo: Neuer viene corriendo hacia ella
+    camera(sc, "c1", 0, dur * 0.72, (2.4, hy + 5.0, 1.7), (2.3, hy + 4.6, 1.7), None, lens=55, follow=cab)
     camera(sc, "c2", dur * 0.72, dur, (2.3, hy + 3.4, 1.5), (2.1, hy + 3.0, 1.5), (0.6, hy, 1.4), lens=26)
 
 
