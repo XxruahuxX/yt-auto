@@ -19,57 +19,89 @@ from .video_penalti import FPS, F, camera, celebrar, chute, vida
 
 R = 1.4                      # radio del balón gigante (2,8 m: más alto que el larguero, 2,44 m)
 PORTERIA_Y = 9.0             # en el estadio girado, la portería queda en +Y, detrás de los jugadores
-COLORES = [(0.95, 0.12, 0.1), (1.0, 0.78, 0.05), (0.1, 0.55, 0.95), (0.1, 0.75, 0.3), (0.95, 0.35, 0.75),
-           (1.0, 0.5, 0.05)]
+
+
+def _centros_gajos():
+    """Centros de los 32 paneles del balón clásico: 12 pentágonos (vértices del icosaedro) y 20 hexágonos
+    (centros de sus caras)."""
+    t = (1 + 5 ** 0.5) / 2
+    ico = [Vector(v).normalized() for v in
+           [(-1, t, 0), (1, t, 0), (-1, -t, 0), (1, -t, 0), (0, -1, t), (0, 1, t), (0, -1, -t), (0, 1, -t),
+            (t, 0, -1), (t, 0, 1), (-t, 0, -1), (-t, 0, 1)]]
+    lado = min((ico[0] - v).length for v in ico[1:])
+    caras = set()
+    for i in range(12):
+        for j in range(i + 1, 12):
+            for k in range(j + 1, 12):
+                if all(abs((ico[x] - ico[y]).length - lado) < 1e-3 for x, y in ((i, j), (j, k), (i, k))):
+                    caras.add((i, j, k))
+    hexa = [((ico[i] + ico[j] + ico[k]) / 3).normalized() for i, j, k in caras]
+    return ico, hexa
 
 
 def balon_gigante(loc):
-    """Balón de playa gigante: gajos de colores (ángulo alrededor del eje Z del objeto)."""
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=R, location=loc)
+    """Balón de fútbol gigante de cuero (paneles blancos y pentágonos negros con costuras), no de playa:
+    tiene que parecer pesado. Es sólido: nadie lo atraviesa (pulido.colisiones)."""
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=7, radius=R, location=loc)
     b = bpy.context.active_object
     b.name = "gigante"
     bpy.ops.object.shade_smooth()
+    pent, hexa = _centros_gajos()
+    centros = [(c, True) for c in pent] + [(c, False) for c in hexa]
+    col = b.data.color_attributes.new("panel", "FLOAT_COLOR", "POINT")
+    cos_ = b.data.attributes.new("costura", "FLOAT", "POINT")
+    blanco, negro = (0.86, 0.86, 0.84, 1), (0.025, 0.025, 0.03, 1)
+    for v in b.data.vertices:
+        d = v.co.normalized()
+        ds = sorted(((d - c).length, es_p) for c, es_p in centros)
+        (d1, p1), (d2, _) = ds[0], ds[1]
+        col.data[v.index].color = negro if p1 else blanco
+        cos_.data[v.index].value = min(1.0, (d2 - d1) / 0.035)            # 0 en la costura, 1 dentro del panel
     m = bpy.data.materials.new("gigante_m")
     m.use_nodes = True
     nt = m.node_tree
     bsdf = nt.nodes["Principled BSDF"]
-    bsdf.inputs["Roughness"].default_value = 0.25
-    tc = nt.nodes.new("ShaderNodeTexCoord")
-    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
-    at = nt.nodes.new("ShaderNodeMath")
-    at.operation = "ARCTAN2"
-    ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.interpolation = "CONSTANT"
-    nt.links.new(tc.outputs["Object"], sep.inputs[0])
-    nt.links.new(sep.outputs["Y"], at.inputs[0])
-    nt.links.new(sep.outputs["X"], at.inputs[1])
-    nrm = nt.nodes.new("ShaderNodeMapRange")                  # -pi..pi -> 0..1
-    nrm.inputs["From Min"].default_value = -math.pi
-    nrm.inputs["From Max"].default_value = math.pi
-    nt.links.new(at.outputs[0], nrm.inputs["Value"])
-    nt.links.new(nrm.outputs[0], ramp.inputs["Fac"])
-    els = ramp.color_ramp.elements
-    els[0].position, els[0].color = 0.0, (*COLORES[0], 1)
-    els[1].position, els[1].color = 1 / 6, (*COLORES[1], 1)
-    for i in range(2, 6):
-        e = els.new(i / 6)
-        e.color = (*COLORES[i], 1)
-    # casquete blanco arriba y abajo (|z| alto)
-    sep_z = nt.nodes.new("ShaderNodeMath")
-    sep_z.operation = "ABSOLUTE"
-    nt.links.new(sep.outputs["Z"], sep_z.inputs[0])
-    gt = nt.nodes.new("ShaderNodeMath")
-    gt.operation = "GREATER_THAN"
-    gt.inputs[1].default_value = R * 0.93
-    nt.links.new(sep_z.outputs[0], gt.inputs[0])
-    mix = nt.nodes.new("ShaderNodeMix")
-    mix.data_type = "RGBA"
-    mix.inputs["B"].default_value = (0.97, 0.97, 0.97, 1)
-    nt.links.new(gt.outputs[0], mix.inputs["Factor"])
-    nt.links.new(ramp.outputs["Color"], mix.inputs["A"])
-    nt.links.new(mix.outputs["Result"], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = 0.42
+    try:
+        bsdf.inputs["Coat Weight"].default_value = 0.25
+        bsdf.inputs["Coat Roughness"].default_value = 0.3
+    except KeyError:
+        pass
+    at = nt.nodes.new("ShaderNodeAttribute")
+    at.attribute_name = "panel"
+    ac = nt.nodes.new("ShaderNodeAttribute")
+    ac.attribute_name = "costura"
+    oscuro = nt.nodes.new("ShaderNodeMix")                                  # la costura se ve más oscura
+    oscuro.data_type = "RGBA"
+    oscuro.inputs["B"].default_value = (0.12, 0.12, 0.12, 1)
+    inv = nt.nodes.new("ShaderNodeMath")
+    inv.operation = "SUBTRACT"
+    inv.inputs[0].default_value = 1.0
+    nt.links.new(ac.outputs["Fac"], inv.inputs[1])
+    nt.links.new(inv.outputs[0], oscuro.inputs["Factor"])
+    nt.links.new(at.outputs["Color"], oscuro.inputs["A"])
+    nt.links.new(oscuro.outputs["Result"], bsdf.inputs["Base Color"])
+    # relieve: costuras hundidas + grano de cuero
+    ruido = nt.nodes.new("ShaderNodeTexNoise")
+    ruido.inputs["Scale"].default_value = 260.0
+    suma = nt.nodes.new("ShaderNodeMath")
+    suma.operation = "MULTIPLY_ADD"
+    suma.inputs[2].default_value = 0.0
+    nt.links.new(ruido.outputs["Fac"], suma.inputs[0])
+    suma.inputs[1].default_value = 0.04
+    tot = nt.nodes.new("ShaderNodeMath")
+    tot.operation = "ADD"
+    nt.links.new(ac.outputs["Fac"], tot.inputs[0])
+    nt.links.new(suma.outputs[0], tot.inputs[1])
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.6
+    bump.inputs["Distance"].default_value = 0.02
+    nt.links.new(tot.outputs[0], bump.inputs["Height"])
+    nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
     b.data.materials.append(m)
     b.rotation_mode = "XYZ"
+    b["solido"] = True
+    b["encuadre"] = True
     return b
 
 
