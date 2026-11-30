@@ -1,0 +1,39 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1240
+mascot: false
+experiment: concentracion
+title: "LA CONCENTRACIÓN · Capítulo 7: Las habilidades 🛸⚽ #shorts"
+description: |
+  Los droides enseñan sus poderes: teletransporte, brazos elásticos y leer mentes. El Míster prepara a cada crack contra uno… pero un rayo de luz se lleva a Lamine. ¿Quién ha sido? 👇
+  Parodia animada: personajes caricaturizados e historia de ficción.
+  #fútbol #animación3d #messi #cristiano #mbappé #lamineyamal #vinicius #shorts
+tags: [la concentración, serie fútbol, animación 3d, messi, cristiano ronaldo, mbappé, lamine yamal, vinicius, droides, parodia, fyp]
+hook: "La Concentración · Cap. 7"
+scenes:
+  - anim: x_3d_pantalla
+    say: "¡Los droides enseñan sus poderes en pleno estadio!"
+    highlight: "droides poderes"
+    sfx: [whoosh]
+  - anim: x_3d_poderes
+    say: "Un delantero que se teletransporta. Un portero con brazos elásticos. Y un defensa que lee la mente."
+    highlight: "teletransporta elásticos mente"
+  - anim: x_3d_mister
+    say: "Llega el Míster y lo tiene claro: cada uno entrena contra un poder."
+    highlight: "Míster poder"
+  - anim: x_3d_messi
+    say: "Messi regatea sin pensar. Así no hay mente que leer."
+    highlight: "regatea mente"
+  - anim: x_3d_cr7
+    say: "Cristiano salta más alto que cualquier brazo elástico."
+    highlight: "salta elástico"
+  - anim: x_3d_mbappe
+    say: "Y Mbappé corre más rápido que un teletransporte."
+    highlight: "Mbappé teletransporte"
+  - anim: x_3d_rayo
+    say: "Pero de repente, un rayo de luz cae del cielo… y Lamine desaparece."
+    highlight: "rayo desaparece"
+  - anim: x_3d_pregunta
+    say: "¿Quién se ha llevado a Lamine? Dímelo en comentarios. Continuará."
+    highlight: "Lamine comentarios"
