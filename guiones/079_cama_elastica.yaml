@@ -1,0 +1,33 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1240
+mascot: false
+experiment: que-pasaria_3d
+title: "¿Y si el campo fuera una CAMA ELÁSTICA? 🤸⚽ #shorts"
+description: |
+  Vinicius, Haaland, Cristiano y Lamine en un campo que bota. Y un dato real: el cabezazo de Cristiano a 2,56 m contra la Sampdoria (2019). ¿Quién aguantaría más en el aire? 👇
+  Parodia animada: personajes caricaturizados e historia de ficción.
+  #fútbol #animación3d #cristiano #vinicius #haaland #lamineyamal #quepasaria #shorts
+tags: [qué pasaría si, cama elástica, cristiano ronaldo, vinicius, haaland, lamine yamal, animación 3d, parodia, dato curioso, fyp]
+hook: "¿Y si…?"
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Y si el campo de fútbol fuera una cama elástica gigante?"
+    highlight: "cama elástica"
+    sfx: [whoosh]
+  - anim: x_3d_vini
+    say: "Vinicius se pone a bailar… y cada paso lo manda tres metros para arriba."
+    highlight: "bailar arriba"
+  - anim: x_3d_haaland
+    say: "Haaland salta a rematar… y tarda tanto en bajar que le da tiempo a saludar a la grada."
+    highlight: "saludar grada"
+  - anim: x_3d_cr7
+    say: "Dato real: Cristiano ya remató a dos metros cincuenta y seis de altura contra la Sampdoria. Aquí llegaría al marcador."
+    highlight: "Dato real marcador"
+  - anim: x_3d_lamine
+    say: "Y Lamine pisa fuerte al lado de los defensas… y salen todos volando. Gol."
+    highlight: "volando Gol"
+  - anim: x_3d_cierre
+    say: "¿Quién aguantaría más tiempo en el aire? Responde con un nombre."
+    highlight: "aire nombre"
