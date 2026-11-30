@@ -12,6 +12,7 @@ from . import cap01 as C1
 from .autobus import FILAS, FONDO_Y, autobus, frenazo
 from .cap01 import LEJOS, ORDEN, POS, fuera, linea, ojos_cerrados, reparto, sentado_banco
 from .core import all_fcurves, cube, key, mat, setup_render, sphere, srgb, world
+from .pulido import finalizar
 from .vestuario import LUCES, PUERTA, abrir_puerta, vestuario
 from .video_anime import hablar
 from .video_penalti import FPS, F, camera, encoger, vida
@@ -261,19 +262,7 @@ def main():
     print('HUNDIMIENTO', name, round(apoyar_pies(sc, 1, F(dur), solo_medir=bool(_os.environ.get('SOLO_MEDIR'))), 3), flush=True)
     if _os.environ.get('SOLO_MEDIR'):
         return
-    cuts = sorted(m.frame for m in sc.timeline_markers if m.frame > 1)
-    for o in bpy.data.objects:
-        for fc in all_fcurves(o):
-            if fc.modifiers:
-                continue
-            kps = sorted(fc.keyframe_points, key=lambda k: k.co.x)
-            for i, kp in enumerate(kps):
-                kp.interpolation = "LINEAR" if o.name == "paisaje" else "BEZIER"
-                if i + 1 < len(kps):
-                    nf = kps[i + 1].co.x
-                    if any(kp.co.x < c and c <= nf <= c + 1 for c in cuts):
-                        kp.interpolation = "CONSTANT"
-    setup_render(sc, rw, rh, FPS, F(dur), 12)
+    finalizar(sc, FPS, F(dur), rw, rh, 12)       # interpolación, pulido «pro» y ajustes de render
     sc.cycles.light_sampling_threshold = 0.05
     d = f"{out}/x_3d_{name}"
     if only:
