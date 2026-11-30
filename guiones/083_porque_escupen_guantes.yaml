@@ -1,0 +1,30 @@
+format: porque
+style: karaoke
+caption: par
+caption_y: 1240
+mascot: false
+experiment: porque_3d
+title: "¿Por qué los PORTEROS escupen en los guantes? 🧤 No es manía #shorts"
+description: |
+  Muchos porteros se mojan los guantes antes de una parada. El motivo está en el látex: agarra mejor un poco húmedo que seco. Los fabricantes recomiendan humedecerlos con agua.
+  Parodia animada: personajes caricaturizados.
+  #fútbol #porteros #courtois #guantes #curiosidades #animación3d #shorts
+tags: [por qué, porteros, guantes de portero, courtois, curiosidades fútbol, látex, animación 3d, fyp]
+hook: "¿Por qué…?"
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Por qué los porteros escupen en los guantes antes de una parada?"
+    highlight: "escupen guantes"
+    sfx: [whoosh]
+  - anim: x_3d_asco
+    say: "No es para dar asco al delantero. Aunque funciona."
+    highlight: "asco funciona"
+  - anim: x_3d_seco
+    say: "Mira: Courtois con los guantes secos. El balón se le escurre."
+    highlight: "secos escurre"
+  - anim: x_3d_humedo
+    say: "Ahora, con los guantes un poco húmedos… se queda pegado."
+    highlight: "húmedos pegado"
+  - anim: x_3d_cierre
+    say: "Es por el látex: agarra mucho mejor húmedo que seco. Por eso las marcas recomiendan mojarlos. Con agua. No con babas."
+    highlight: "látex babas"
