@@ -305,36 +305,84 @@ def s_humedo(sc, dur):
     _parada(sc, dur, True, 830)
 
 
+def _frote(co, f0, f1, giro=0.48, x=-1.2, codo=-0.9):
+    """Se frota los guantes: con giro 0,48 las palmas se tocan, y suben y bajan alternándose."""
+    for i, f in enumerate(range(f0, f1, 3)):
+        d = 0.12 if i % 2 else -0.12
+        co.pose(f, knees=(0.1, 0.1), shoulders=((x + d, 0), (x - d, 0)), elbows=(codo, codo), lean=0.08)
+        key(co.sh["L"], f, rotation_euler=(x + d, 0, giro))
+        key(co.sh["R"], f, rotation_euler=(x - d, 0, -giro))
+
+
 def s_cierre(sc, dur):
     co, sa = crack("courtois"), crack("salah")
-    guardia(co, 1)
     co.place((0, KY, 0), math.pi, 1)
     co.reposo(1)
     co.expresion(1, "neutral")
-    rotulo("txt_latex", "LÁTEX", (0.0, KY + 0.3, 2.55), F(0.3), size=0.3, col=(255, 210, 0))
-    # coge la botella y se moja los guantes con agua
-    b = botella((0.3, KY + 0.35, 1.0))
-    f1 = F(dur * 0.4)
-    co.pose(f1, shoulders=((-1.2, 0.2), (-1.6, -0.1)), elbows=(-1.0, -1.3), lean=0.05)
-    key(b, 1, location=Vector((0.3, KY + 0.35, 1.0)), rotation_euler=(0, 0, 0))
-    key(b, f1 - 4, location=Vector((0.3, KY + 0.35, 1.0)), rotation_euler=(0, 0, 0))
-    key(b, f1, location=Vector((0.2, KY + 0.4, 1.45)), rotation_euler=(0, math.radians(110), 0))
-    gotas(f1 + 2, (0.12, KY + 0.4, 1.4), (-0.05, KY + 0.42, 1.15), n=14, seed=5, col=(90, 180, 255), nombre="agua")
-    gotas(f1 + 8, (0.12, KY + 0.4, 1.4), (-0.05, KY + 0.42, 1.15), n=14, seed=6, col=(90, 180, 255), nombre="agua2")
-    key(b, F(dur * 0.62), location=Vector((0.2, KY + 0.4, 1.45)), rotation_euler=(0, math.radians(110), 0))
-    key(b, F(dur * 0.66), location=Vector((0.6, KY + 0.6, 0.11)), rotation_euler=(0, math.radians(90), 0.4))
-    frotar(co, F(dur * 0.62), F(dur * 0.8))
-    # «Con agua. No con babas»: pulgar arriba y Salah se limpia la cara al fondo
-    co.pose(F(dur * 0.84), shoulders=((0.05, 0.12), (-1.3, -0.3)), elbows=(-0.2, -1.4))
-    co.expresion(F(dur * 0.84), "picaro")
-    sa.place((1.05, KY + 1.0, 0), math.pi + 0.5, 1)
+    rotulo("txt_latex", "LÁTEX", (0.55, KY + 0.5, 2.8), F(0.3), size=0.3, col=(255, 210, 0))   # centrado en el plano
+    # la botella va en su mano derecha (hija del antebrazo): con el brazo caído apunta adelante y,
+    # al levantar el brazo, hacia arriba
+    der = [q for q in _puntos(sc, co, 1, solo_manos=True) if q.x < 0]
+    cR = sum(der, Vector()) / len(der)
+    b = botella(tuple(cR + Vector((0, 0.17, 0))))
+    b.rotation_euler = (-math.pi / 2, 0, 0)
+    sc.frame_set(1)
+    con = b.constraints.new("CHILD_OF")
+    con.target = co.el["R"]
+    con.inverse_matrix = co.el["R"].matrix_world.inverted()
+    co.reposo(F(0.9))
+    # levanta la botella sobre el guante izquierdo y lo moja (tres chorritos)
+    fa = F(1.8)
+    r = F(3.0)                                          # la suelta con el brazo aún quieto
+    for f in (fa, r + 2):
+        co.pose(f, knees=(0.1, 0.1), shoulders=((-1.1, 0), (-1.45, 0)), elbows=(-0.7, 0.0), lean=0.05)
+        key(co.sh["L"], f, rotation_euler=(-1.1, 0, 0.12))
+        key(co.sh["R"], f, rotation_euler=(-1.45, 0, -0.32))
+    co.expresion(fa, "picaro")
+    co.cabeza(fa, 0.15, 0.25, 0)                         # mira cómo se moja el guante
+    co.mirar(fa, 0.15, -0.3)
+    tope = Vector((0, 0, max(v[2] for v in b.bound_box)))
+    for k, f in enumerate(range(fa + 2, F(2.8), 6)):
+        sc.frame_set(f)
+        boca = b.matrix_world @ tope
+        izq = [q for q in _puntos(sc, co, f, solo_manos=True) if q.x > 0]
+        cL = sum(izq, Vector()) / len(izq)
+        gotas(f, tuple(boca), tuple(cL + Vector((0, 0, 0.12))), n=10, seed=20 + k, col=(90, 180, 255),
+              nombre=f"agua{k}")
+    # la suelta: cae al césped y se queda tumbada
+    sc.frame_set(r)
+    dg = bpy.context.evaluated_depsgraph_get()
+    loc, rot, _ = b.evaluated_get(dg).matrix_world.decompose()
+    e = rot.to_euler("XYZ")
+    key(b, r - 1, location=b.location.copy(), rotation_euler=b.rotation_euler.copy())
+    con.influence = 1.0
+    con.keyframe_insert("influence", frame=r - 1)
+    con.influence = 0.0
+    con.keyframe_insert("influence", frame=r)
+    n = int(math.ceil(math.sqrt(2 * (loc.z - 0.04) / 9.81) * FPS))   # caída libre hasta tocar el césped
+    fin = Vector((-math.pi / 2, 0, 0.7))
+    for k in range(n + 1):
+        t = k / FPS
+        q = loc + Vector((-0.03 * k, 0.012 * k, 0))
+        q.z = max(0.04, loc.z - 4.905 * t * t)
+        u = k / n
+        key(b, r + k, location=q, rotation_euler=(e.x + (fin.x - e.x) * u, e.y * (1 - u), e.z + (fin.z - e.z) * u))
+    key(b, r + n + 3, location=q + Vector((-0.04, 0.02, 0)), rotation_euler=tuple(fin))   # rueda un poco y para
+    co.cabeza(r + 2, 0, 0.0, 0)
+    co.mirar(r + 2, 0, 0)
+    # se frota los guantes (las palmas se tocan) y pulgar arriba: «Con agua. No con babas»
+    _frote(co, F(3.5), F(5.3))
+    co.expresion(F(3.5), "feliz")
+    co.pose(F(5.7), shoulders=((0.05, 0.12), (-1.3, -0.3)), elbows=(-0.2, -1.4))
+    co.expresion(F(5.7), "picaro")
+    sa.place((1.15, KY + 0.2, 0), math.pi + 0.35, 1)          # al lado del portero, entero en el plano
     sa.reposo(1)
     sa.expresion(1, "triste")
     for i, f in enumerate(range(F(dur * 0.7), F(dur), 6)):
         sa.pose(f, shoulders=((0.05, 0.12), (-1.7, -0.2 - 0.25 * (i % 2))), elbows=(-0.2, -1.9))
     vida(co, dur, 840)
     vida(sa, dur, 841)
-    camera(sc, "c1", 0, dur, (0.55, KY + 3.0, 1.6), (0.45, KY + 2.6, 1.6), (0.25, KY + 0.6, 1.55), lens=28)
+    camera(sc, "c1", 0, dur, (0.7, KY + 3.0, 1.6), (0.65, KY + 2.8, 1.6), (0.55, KY + 0.4, 1.45), lens=23)
 
 
 ESCENAS = {"gancho": s_gancho, "asco": s_asco, "seco": s_seco, "humedo": s_humedo, "cierre": s_cierre}
