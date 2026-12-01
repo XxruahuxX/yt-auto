@@ -617,8 +617,9 @@ def render(script_path: str | Path, out_path: str | Path) -> float:
                     sfx += [(t + k, "tick") for k in range(1, int(dur))]
                 elif name == "countdown":
                     sfx += [(t + 0.15 + k * speech / 3, "tick") for k in range(3)]
-                else:
-                    sfx.append((t + 0.15, name))
+                else:                                   # «nombre@segundos» fija el instante dentro de la escena
+                    nm, _, off = name.partition("@")
+                    sfx.append((t + (float(off) if off else 0.15), nm))
             ks = KScene(sc, speech, dur) if karaoke else Scene(sc, default_label, speech, dur)
             if karaoke:
                 ks.word_mode = spec.get("caption") in ("palabra", "par")
