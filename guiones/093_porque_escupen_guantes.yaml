@@ -11,6 +11,7 @@ description: |
   #fútbol #porteros #courtois #guantes #curiosidades #animación3d #shorts
 tags: [por qué, porteros, guantes de portero, courtois, curiosidades fútbol, látex, animación 3d, fyp]
 hook: "¿Por qué…?"
+hook_escenas: 2
 scenes:
   - anim: x_3d_gancho
     say: "¿Por qué los porteros escupen en los guantes antes de una parada?"

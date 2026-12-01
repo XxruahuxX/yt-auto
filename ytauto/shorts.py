@@ -525,14 +525,20 @@ def _hook_layout(hook: str, font):
     return f, lines
 
 
-def _hook_bar(img: Image.Image, hook: str, t: float, font) -> None:
-    """Pregunta gancho fija arriba durante todo el vídeo."""
+def _hook_bar(img: Image.Image, hook: str, t: float, font, t_fin: float | None = None) -> None:
+    """Pregunta gancho fija arriba durante todo el vídeo (o hasta t_fin: entonces sube y se va en 0,3 s,
+    para no tapar los rótulos 3D que van arriba del plano)."""
     d = ImageDraw.Draw(img)
     font, lines = _hook_layout(hook, font)
     lh = font.size * 1.2
     h = lh * len(lines) + 50
     k = _ease_out_back(t / 0.4)
     y0 = -h + (200 + h) * k
+    if t_fin is not None and t > t_fin:
+        s = min(1.0, (t - t_fin) / 0.3)
+        if s >= 1.0:
+            return
+        y0 = 200 - (200 + h) * s * s
     d.rounded_rectangle([70, y0, W - 70, y0 + h], 34, fill=WHITE)
     for j, l in enumerate(lines):
         lw = d.textlength(l, font=font)
@@ -686,7 +692,9 @@ def render(script_path: str | Path, out_path: str | Path) -> float:
                 img = img.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((W, H), Image.BICUBIC)
                 scene.draw_caption(img, local)
             elif karaoke and spec.get("hook"):
-                _hook_bar(img, spec["hook"], now, hookf)
+                n_hook = spec.get("hook_escenas")          # solo durante las N primeras escenas
+                t_fin = scenes[n_hook][0] if n_hook and n_hook < len(scenes) else None
+                _hook_bar(img, spec["hook"], now, hookf, t_fin)
             if punches:
                 lp = max([p for p in punches if p <= now] or [-9])
                 a = now - lp
