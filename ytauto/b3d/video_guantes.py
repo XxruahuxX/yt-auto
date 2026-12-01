@@ -163,12 +163,12 @@ def _parada(sc, dur, pega, seed):
 
 
 def s_seco(sc, dur):
-    rotulo("txt_seco", "SECOS", (0.0, KY + 0.2, 2.42), F(0.2), size=0.4, col=(255, 210, 0))
+    rotulo("txt_seco", "SECOS", (0.0, KY + 0.3, 2.6), F(0.2), size=0.3, col=(255, 210, 0))
     _parada(sc, dur, False, 820)
 
 
 def s_humedo(sc, dur):
-    rotulo("txt_hum", "MOJADOS", (0.0, KY + 0.2, 2.42), F(0.2), size=0.36, col=(80, 200, 255))
+    rotulo("txt_hum", "MOJADOS", (0.0, KY + 0.3, 2.6), F(0.2), size=0.26, col=(80, 200, 255))
     _parada(sc, dur, True, 830)
 
 
@@ -178,7 +178,7 @@ def s_cierre(sc, dur):
     co.place((0, KY, 0), math.pi, 1)
     co.reposo(1)
     co.expresion(1, "neutral")
-    rotulo("txt_latex", "LÁTEX", (-0.45, KY + 0.3, 2.2), F(0.3), size=0.3, col=(255, 210, 0))
+    rotulo("txt_latex", "LÁTEX", (0.0, KY + 0.3, 2.55), F(0.3), size=0.3, col=(255, 210, 0))
     # coge la botella y se moja los guantes con agua
     b = botella((0.3, KY + 0.35, 1.0))
     f1 = F(dur * 0.4)
