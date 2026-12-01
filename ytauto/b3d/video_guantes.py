@@ -82,11 +82,6 @@ def tiro(ball, f0, a, b, t, arco=0.25):
     return f0 + n
 
 
-def blocar(p, f):
-    """Brazos al frente, manos juntas a la altura del pecho."""
-    p.pose(f, knees=(0.25, 0.25), shoulders=((-1.35, -0.15), (-1.35, 0.15)), elbows=(-0.5, -0.5), lean=0.15)
-
-
 # ------------------------------------------------------------------ escenas
 def s_gancho(sc, dur):
     co = crack("courtois")
@@ -124,7 +119,155 @@ def s_asco(sc, dur):
     camera(sc, "c1", 0, dur, (0.9, KY + 4.2, 1.6), (0.7, KY + 3.7, 1.6), (0.1, KY + 0.6, 1.5), lens=28)
 
 
-def _parada(sc, dur, pega, seed):
+def _puntos(sc, co, f, solo_manos=False):
+    """Vértices (en el mundo) del portero en el fotograma f: guantes y pulgares, o todo el cuerpo."""
+    sc.frame_set(f)
+    dg = bpy.context.evaluated_depsgraph_get()
+    pts = []
+    for o in bpy.data.objects:
+        if o.type != "MESH" or not o.name.startswith(co.n + "_"):
+            continue
+        if solo_manos and "_mano" not in o.name and "_pulgar" not in o.name:
+            continue
+        oe = o.evaluated_get(dg)
+        vs = oe.data.vertices
+        pts += [oe.matrix_world @ v.co for v in list(vs)[:: max(1, len(vs) // 300)]]
+    return pts
+
+
+def _catmull(cps, f):
+    """Posición en el fotograma f de una curva Catmull-Rom que pasa por cps = [(fotograma, Vector), ...]."""
+    for i in range(len(cps) - 1):
+        (f1, p1), (f2, p2) = cps[i], cps[i + 1]
+        if f1 <= f <= f2:
+            p0 = cps[i - 1][1] if i > 0 else p1 + (p1 - p2)
+            p3 = cps[i + 2][1] if i + 2 < len(cps) else p2 + (p2 - p1)
+            t = (f - f1) / (f2 - f1)
+            return 0.5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t
+                          + (3 * p1 - p0 - 3 * p2 + p3) * t ** 3)
+    return cps[-1][1]
+
+
+def _manos(co, f, x, giro, codo, **kw):
+    """Brazos al frente; giro (rad) junta las manos: con 0,27 queda entre las palmas el ancho del balón."""
+    co.pose(f, shoulders=((x, 0), (x, 0)), elbows=(codo, codo), **kw)
+    key(co.sh["L"], f, rotation_euler=(x, 0, giro))
+    key(co.sh["R"], f, rotation_euler=(x, 0, -giro))
+
+
+def _contacto(sc, co, f):
+    """Centro del balón justo entre los dos guantes en el fotograma f (tocando las dos palmas)."""
+    g = _puntos(sc, co, f, solo_manos=True)
+    izq = [q for q in g if q.x > 0]
+    der = [q for q in g if q.x <= 0]
+    b0 = (sum(izq, Vector()) / len(izq) + sum(der, Vector()) / len(der)) / 2
+    b0.z += 0.02
+    return b0
+
+
+def _atrapa(sc, co, sa, ball, fk, dur):
+    """Guantes húmedos: el balón entra entre las palmas y se queda clavado, sin girar; salpica un poco de agua,
+    se lo lleva al pecho (el balón va pegado a los guantes) y sonríe."""
+    L = fk + int(0.45 * FPS)
+    _manos(co, L - 5, -1.3, 0.27, -0.55, knees=(0.25, 0.25), lean=0.15)
+    _manos(co, L + 2, -1.3, 0.27, -0.55, knees=(0.25, 0.25), lean=0.15)
+    _manos(co, L + 10, -1.1, 0.29, -1.0, knees=(0.15, 0.15), lean=0.05)     # se lo lleva al pecho
+    _manos(co, F(dur), -1.1, 0.29, -1.0, knees=(0.15, 0.15), lean=0.05)
+    co.expresion(L - 6, "enfadado")
+    co.expresion(L, "enfadado")                         # concentrado hasta que lo atrapa
+    co.expresion(L + 4, "feliz")
+    co.expresion(L + 16, "picaro")
+    co.cabeza(L + 2, 0, 0.0, 0)
+    co.cabeza(L + 9, 0, 0.3, 0)                         # mira el balón en sus manos
+    co.cabeza(L + 18, -0.2, -0.05, 0)                   # y luego a cámara, orgulloso
+    co.mirar(L + 9, 0, -0.3)
+    co.mirar(L + 18, -0.2, 0.0)
+    sa.expresion(L + 8, "triste")
+    b0 = _contacto(sc, co, L + 1)
+    tiro(ball, fk, (0, 0, 0.11), tuple(b0), 0.45, arco=0.2)
+    for f in range(L + 1, F(dur) + 1):
+        bola(ball, f, tuple(b0), (-25.0, 0, 0))         # quieto respecto a las manos: no gira
+    # pegado a los guantes: hijo del antebrazo derecho desde el contacto
+    sc.frame_set(L)
+    con = ball.constraints.new("CHILD_OF")
+    con.target = co.el["R"]
+    con.inverse_matrix = co.el["R"].matrix_world.inverted()
+    con.influence = 0.0
+    con.keyframe_insert("influence", frame=L - 1)
+    con.influence = 1.0
+    con.keyframe_insert("influence", frame=L)
+    key(ball, L - 1, scale=(1, 1, 1))
+    key(ball, L + 1, scale=(0.9, 1.05, 1.05))           # se aplasta un poco al clavarse
+    key(ball, L + 4, scale=(1, 1, 1))
+    gotas(L, tuple(b0 + Vector((0.12, 0.05, 0.05))), tuple(b0 + Vector((0.42, 0.2, 0.18))), n=9, seed=7,
+          col=(170, 215, 255), nombre="salpica_i")
+    gotas(L, tuple(b0 + Vector((-0.12, 0.05, 0.05))), tuple(b0 + Vector((-0.42, 0.2, 0.18))), n=9, seed=8,
+          col=(170, 215, 255), nombre="salpica_d")
+    return L
+
+
+def _escurre(sc, co, sa, ball, fk, dur):
+    """Guantes secos: el balón entra entre las palmas, gira sin agarre, al apretar sale disparado hacia arriba
+    (las manos aplauden en el vacío), pasa junto a su cabeza y cae dentro de la portería."""
+    L = fk + int(0.45 * FPS)                           # llegada a las manos (como tiro(..., 0.45))
+    _manos(co, L - 5, -1.3, 0.27, -0.55, knees=(0.25, 0.25), lean=0.15)
+    _manos(co, L + 3, -1.3, 0.27, -0.55, knees=(0.25, 0.25), lean=0.15)
+    # aprieta: las palmas se juntan donde estaba el balón (aplauden en el vacío)
+    _manos(co, L + 7, -1.38, 0.41, -0.62, knees=(0.25, 0.25), lean=0.13)
+    # intenta atraparlo en el aire, tarde; se gira a verlo entrar y acaba mirándose los guantes
+    co.pose(L + 13, knees=(0.15, 0.15), shoulders=((-2.3, 0.25), (-2.0, -0.05)), elbows=(-0.35, -0.45), lean=-0.05)
+    co.pose(L + 21, knees=(0.2, 0.2), shoulders=((-0.5, 0.25), (-0.4, -0.2)), elbows=(-0.4, -0.4), lean=0.1)
+    co.pose(L + 30, knees=(0.15, 0.15), shoulders=((-0.75, 0.12), (-0.75, -0.12)), elbows=(-1.55, -1.55), lean=0.2)
+    co.expresion(L - 6, "enfadado")
+    co.expresion(L + 4, "sorpresa")
+    co.expresion(L + 8, "dolor")
+    co.expresion(L + 24, "triste")
+    co.cabeza(L + 2, 0, 0.0, 0)
+    co.cabeza(L + 11, 0.35, -0.45, 0)                 # cabeza: pitch < 0 mira arriba
+    co.cabeza(L + 20, 1.1, 0.1, 0)
+    co.cabeza(L + 25, 1.1, 0.1, 0)
+    co.cabeza(L + 31, 0.0, 0.35, 0)                   # se mira los guantes
+    co.mirar(L + 2, 0, 0)
+    co.mirar(L + 11, 0.3, 0.4)
+    co.mirar(L + 20, 0.5, 0.0)
+    co.mirar(L + 31, 0.0, -0.3)
+    sa.expresion(L + 22, "feliz")
+    # punto de contacto: centrado entre los dos guantes, a su altura y profundidad
+    g = _puntos(sc, co, L + 1, solo_manos=True)
+    izq = [q for q in g if q.x > 0]
+    der = [q for q in g if q.x <= 0]
+    ci = sum(izq, Vector()) / len(izq)
+    cd = sum(der, Vector()) / len(der)
+    b0 = (ci + cd) / 2
+    b0.z += 0.02
+    rb = 0.11
+    cps = [(L, b0), (L + 3, b0 + Vector((0.0, 0.01, 0.03))), (L + 5, b0 + Vector((0.05, 0.02, 0.15))),
+           (L + 8, b0 + Vector((0.35, 0.02, 0.42))), (L + 12, Vector((0.75, KY + 0.3, 2.15))),
+           (L + 17, Vector((1.1, KY - 0.4, 1.7))), (L + 22, Vector((1.35, GY - 0.9, rb))),
+           (L + 27, Vector((1.38, GY - 1.05, 0.24))), (L + 31, Vector((1.4, GY - 1.12, rb))),
+           (L + 36, Vector((1.4, GY - 1.15, rb)))]
+    tiro(ball, fk, (0, 0, 0.11), tuple(b0), 0.45, arco=0.2)
+    rot = Vector((-25.0, 0.0, 0.0))
+    for f in range(L + 1, F(dur) + 1):
+        if f <= L + 5:
+            rot += Vector((-0.55, 0.8, 0.35))           # gira sin agarre entre las palmas
+        elif f <= L + 22:
+            rot += Vector((-0.5, 0.3, 0.1))
+        elif f <= L + 34:
+            rot += Vector((-0.25 * (L + 34 - f) / 12, 0, 0))
+        q = _catmull(cps, min(f, L + 36))
+        q.z = max(q.z, rb)                              # el bote no se hunde en el césped
+        bola(ball, f, tuple(q), tuple(rot))
+    # se aplasta entre las palmas y sale estirado
+    key(ball, L - 1, scale=(1, 1, 1))
+    key(ball, L + 1, scale=(0.9, 1.05, 1.05))
+    key(ball, L + 3, scale=(0.97, 1.0, 1.02))
+    key(ball, L + 5, scale=(0.84, 1.08, 1.1))
+    key(ball, L + 7, scale=(1.0, 1.0, 1.0))
+    return L
+
+
+def _parada(sc, dur, pega, seed, tk=1.2):
     co, sa = crack("courtois"), crack("salah")
     ball = balon((0, 0, 0.11))
     bola(ball, 1, (0, 0, 0.11), (0, 0, 0))
@@ -133,42 +276,32 @@ def _parada(sc, dur, pega, seed):
     sa.place((0.7, 2.8, 0), math.radians(-10), 1)
     sa.reposo(1)
     sa.expresion(1, "enfadado")
-    tk = 0.75
     fk = F(tk)
-    carrera(sa, F(0.05), fk - 4, (0.7, 2.8, 0), pasos=2.4)
+    carrera(sa, F(tk - 0.7), fk - 4, (0.7, 2.8, 0), pasos=2.4)
     chute(sa, fk - 3, (0.15, 0.6, 0), math.radians(-10))
     sa.reposo(fk + 14)
-    manos = (0.0, KY + 0.55, 1.25 * ESC / 1.11)
-    llega = tiro(ball, fk, (0, 0, 0.11), manos, 0.45, arco=0.2)
-    blocar(co, llega - 4)
+    guardia(co, fk - 2)
     if pega:
-        bola(ball, llega + 4, (0.0, KY + 0.35, 1.18))
-        bola(ball, F(dur), (0.0, KY + 0.33, 1.2))
-        co.pose(llega + 6, shoulders=((-1.0, -0.2), (-1.0, 0.2)), elbows=(-1.6, -1.6), lean=0.1)
-        co.expresion(llega + 4, "feliz")
-        sa.expresion(llega + 6, "triste")
+        _atrapa(sc, co, sa, ball, fk, dur)
     else:
-        # se le escurre: rebota hacia arriba, le pasa por encima y entra
-        tiro(ball, llega, manos, (0.1, KY + 0.1, 2.2), 0.2, arco=0.1)
-        tiro(ball, llega + int(0.2 * FPS), (0.1, KY + 0.1, 2.2), (0.15, GY - 1.2, 0.3), 0.45, arco=0.5)
-        co.expresion(llega + 2, "sorpresa")
-        co.cabeza(llega + 8, 0, 0.6, 0)
-        co.mirar(llega + 8, 0, 0.4)
-        sa.expresion(llega + 14, "feliz")
+        _escurre(sc, co, sa, ball, fk, dur)
     vida(co, dur, seed, skip=((0, dur),))
     vida(sa, dur, seed + 1)
     tc = tk + 0.25
     camera(sc, "c1", 0, tc, (1.4, 5.6, 1.9), (1.2, 4.8, 1.8), (0.0, GY + 2.0, 1.1), lens=26)
-    camera(sc, "c2", tc, dur, (1.3, KY + 2.6, 1.5), (1.1, KY + 2.3, 1.55), (0.0, KY + 0.3, 1.4), lens=30)
+    # desde su derecha: el balón sale hacia su izquierda y nunca pasa por delante de la cara en pantalla
+    camera(sc, "c2", tc, dur, (-1.3, KY + 2.6, 1.5), (-1.1, KY + 2.3, 1.55), (0.3, KY + 0.1, 1.5), lens=28)
 
 
 def s_seco(sc, dur):
-    rotulo("txt_seco", "SECOS", (0.0, KY + 0.3, 2.6), F(0.2), size=0.3, col=(255, 210, 0))
+    t = rotulo("txt_seco", "SECOS", (0.0, KY + 0.45, 2.72), F(0.2), size=0.3, col=(255, 210, 0))
+    t.rotation_euler.z = math.pi + 0.25                 # algo girado hacia la cámara del fallo
     _parada(sc, dur, False, 820)
 
 
 def s_humedo(sc, dur):
-    rotulo("txt_hum", "MOJADOS", (0.0, KY + 0.3, 2.6), F(0.2), size=0.26, col=(80, 200, 255))
+    t = rotulo("txt_hum", "MOJADOS", (0.0, KY + 0.45, 2.72), F(0.2), size=0.26, col=(80, 200, 255))
+    t.rotation_euler.z = math.pi + 0.25
     _parada(sc, dur, True, 830)
 
 
