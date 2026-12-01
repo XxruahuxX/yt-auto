@@ -237,7 +237,7 @@ def s_gancho(sc, dur):
     # plano 1: Modric, chulito, mira a cámara
     c1 = MO + Vector((-0.35, -2.05, 1.35))
     camera(sc, "c1", 0, 0.9, tuple(c1), tuple(c1 + Vector((0.03, 0.12, 0.02))), (MO.x, MO.y, 1.15), lens=26)
-    rotulo_a("txt_mo", "MODRIC", (MO.x, MO.y - 0.1, 2.4), F(0.1), c1, 0.2, BLANCO)
+    rotulo_a("txt_mo", "MODRIC", (MO.x, MO.y - 0.1, 2.31), F(0.1), c1, 0.2, BLANCO)
     mo.expresion(F(0.15), "picaro")
     mira(mo, 1, MO, ym, c1)
     mira(mo, F(0.25), MO, ym, c1, pitch=-0.12)
