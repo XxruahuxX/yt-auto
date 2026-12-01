@@ -510,27 +510,39 @@ def s_robo(sc, dur):
         p.expresion(f0, "feliz")
         brazos_arriba(p, f0 + 2, 2.4 + rng.uniform(-0.2, 0.2))
         vida(p, dur, 1400 + i)
-    # el ladrón (delante, en -90°) arrastra el balón con la suela
+    # el ladrón (delante, en -90°, mirando a Cristiano) entra, pisa el balón y se lo lleva hacia atrás
     q1 = c + Vector((0, -1.08, 0))
     fr = F(1.62)
-    ladron.place(tuple(q1), 0.0, fr - 4)
-    ladron.place(tuple(q1 + Vector((0, 0.1, 0))), 0.0, fr)
-    ladron.pose(fr - 4, shoulders=((0.1, 0.4), (0.1, -0.4)), elbows=(-0.6, -0.6))
+    yl = math.pi                                            # mira a +Y, a Cristiano
+    ladron.place(tuple(q1), yl, fr - 6)
+    ladron.place((0.0, 1.17, 0), yl, fr)
+    ladron.pose(fr - 6, shoulders=((0.1, 0.4), (0.1, -0.4)), elbows=(-0.6, -0.6))
     ladron.pose(fr, hips=(0.1, -0.75), knees=(0.15, 0.35), shoulders=((0.1, 0.45), (0.1, -0.45)), elbows=(-0.6, -0.6),
-                lean=-0.1)
-    ladron.pose(fr + 6, hips=(0.1, -0.25), knees=(0.15, 0.6), shoulders=((0.1, 0.45), (0.1, -0.45)), elbows=(-0.6, -0.6))
-    ladron.place(tuple(q1), 0.0, fr + 8)
+                lean=-0.12)
+    ladron.pose(fr + 6, hips=(0.1, -0.25), knees=(0.15, 0.6), shoulders=((0.1, 0.45), (0.1, -0.45)), elbows=(-0.6, -0.6),
+                lean=-0.15)
+    ladron.place((0.0, 0.85, 0), yl, fr + 8)
     ladron.reposo(fr + 10)
-    brazos_arriba(ladron, fr + 14)
+    ladron.place((0.0, 0.85, 0), 0.0, fr + 16)              # se gira a cámara y lo celebra
+    brazos_arriba(ladron, fr + 16)
     ladron.expresion(fr, "picaro")
-    ladron.expresion(fr + 10, "feliz")
+    ladron.expresion(fr + 12, "feliz")
     vida(ladron, dur, 1450, skip=((0, dur),))
     key(b, 1, location=Vector((0.0, 1.6, RB)))
-    rodar(b, fr + 2, fr + 9, recta((0.0, 1.6, 0), (0.0, 1.33, 0), 7 / FPS, ta=0.0, tb=0.2))
-    cr.expresion(fr + 4, "dolor")
-    cr.cabeza(fr + 2, 0.0, -0.4, 0)
-    manos_cabeza(cr, fr + 10)
-    camera(sc, "c1", 0, dur, (0.0, -1.2, 6.5), (0.0, -0.9, 6.0), (0.0, 1.6, 0.1), (0.0, 1.65, 0.2), lens=26)
+    rodar(b, fr + 1, fr + 9, recta((0.0, 1.6, 0), (0.0, 1.35, 0), 8 / FPS, ta=0.0, tb=0.25))
+    # Cristiano: mira el balón, reclama con los brazos abiertos y mira arriba, a cámara (pitch + = abajo; − = arriba)
+    cr.cabeza(fr + 2, 0.0, 0.3, 0)
+    cr.mirar(1, 0.0, 0.0)
+    cr.mirar(fr, 0.0, 0.0)
+    cr.mirar(fr + 3, 0.0, 0.35)
+    cr.expresion(fr + 5, "grito")
+    # brazos hacia delante (medido: 6 cm de holgura con los niños del corro)
+    cr.pose(fr + 6, shoulders=((-0.85, 1.1), (-0.85, -1.1)), elbows=(-0.5, -0.5), lean=-0.05)
+    cr.cabeza(fr + 10, 0.0, -0.5, 0)
+    cr.mirar(fr + 11, 0.0, -0.45)
+    cr.expresion(F(2.15), "enfadado")
+    cr.pose(F(2.2), shoulders=((-0.9, 1.2), (-0.9, -1.2)), elbows=(-0.35, -0.35), lean=-0.08)
+    camera(sc, "c1", 0, dur, (0.0, 0.0, 7.2), (0.0, 0.25, 6.6), (0.0, 1.55, 0.0), (0.0, 1.6, 0.1), lens=26)
 
 
 def s_gol(sc, dur):
