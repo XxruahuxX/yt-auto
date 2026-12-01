@@ -1,0 +1,39 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1240
+mascot: false
+experiment: que-pasaria_3d
+title: "¿Y si el balón fuera de HIERRO? ⚽🔩 #shorts"
+description: |
+  ¿Y si el balón fuera de hierro macizo? Dato real: un balón oficial pesa entre 410 y 450 gramos (Reglas de Juego, regla 2). Uno de hierro del mismo tamaño pesaría unos 44 kg. ¿Quién marcaría con él? 👇
+  Parodia animada: personajes caricaturizados e historia de ficción.
+  #fútbol #animación3d #messi #cristiano #haaland #vinicius #quepasaria #shorts
+tags: [qué pasaría si, balón de hierro, messi, cristiano ronaldo, haaland, vinicius, animación 3d, parodia, fyp]
+hook: "¿Y si…?"
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Y si el balón fuera de hierro?"
+    highlight: "balón hierro"
+    sfx: ["fall@0", "boom@0.75", "clang@0.75"]
+  - anim: x_3d_dato
+    say: "Dato real: un balón pesa menos de medio kilo. Uno de hierro macizo, cuarenta y cuatro kilos."
+    highlight: "medio cuarenta"
+    sfx: ["clang@3.2"]
+  - anim: x_3d_levanta
+    say: "Ni Haaland lo levanta."
+    highlight: "Haaland levanta"
+  - anim: x_3d_cabeza
+    say: "Llega un centro… y nadie se atreve a rematar de cabeza."
+    highlight: "nadie cabeza"
+    sfx: ["boom@1.54"]
+  - anim: x_3d_cr7
+    say: "Cristiano chuta con todo… el balón avanza un palmo, y él acaba a la pata coja."
+    highlight: "todo palmo coja"
+    sfx: ["clang@1.25"]
+  - anim: x_3d_messi
+    say: "Messi lo conduce igual… pero a dos por hora."
+    highlight: "igual hora"
+  - anim: x_3d_cierre
+    say: "¿Quién marcaría con este balón? Di un nombre."
+    highlight: "marcaría nombre"
