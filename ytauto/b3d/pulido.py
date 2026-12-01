@@ -348,6 +348,8 @@ def render(sc, muestras=28, mblur=True, shutter=0.45):
     c = sc.cycles
     muestras = int(os.environ.get("B3D_MUESTRAS", muestras))    # B3D_MUESTRAS=6: vistas previas rápidas para revisar
     c.samples = muestras
+    sc.render.use_overwrite = not os.environ.get("B3D_REANUDAR")   # B3D_REANUDAR=1: salta los frames ya guardados
+    sc.render.use_placeholder = False
     c.use_adaptive_sampling = True
     c.adaptive_threshold = 0.03
     c.adaptive_min_samples = min(8, muestras)
