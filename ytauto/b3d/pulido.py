@@ -431,8 +431,226 @@ def _compositor(sc, vineta=0.2):
         return False
 
 
+
+# ------------------------------------------------------------------ encuadre automático
+ENCUADRE = os.environ.get("B3D_ENCUADRE", "1") != "0"
+
+
+def _sujetos():
+    """Puntos que deben verse: pies y coronilla de cada personaje y la caja de los balones / objetos marcados
+    con ["encuadre"] = True."""
+    pts = []
+    for n in _personajes():
+        r, cu = bpy.data.objects.get(n), bpy.data.objects.get(n + "_cuello")
+        if r is None or cu is None:
+            continue
+        k = r.matrix_world.to_scale().z
+        pie, cab = r.matrix_world.translation, cu.matrix_world.translation
+        r0 = 0.38 * k                                   # ancho de hombros / brazos alrededor del eje
+        pts.append([q + Vector((dx, dy, 0)) for q in (pie, cab + Vector((0, 0, 0.62 * k)))
+                    for dx, dy in ((r0, 0), (-r0, 0), (0, r0), (0, -r0))])
+    for o in bpy.data.objects:
+        if o.type != "MESH" or not (o.get("encuadre") or "balon" in o.name.lower() or o.name == "gigante"):
+            continue
+        pts.append([o.matrix_world @ Vector(c) for c in o.bound_box])
+    return pts
+
+
+def _plano_activo(sc, f):
+    cam = sc.camera
+    for m in sorted(sc.timeline_markers, key=lambda m: m.frame):
+        if m.frame <= f and m.camera is not None:
+            cam = m.camera
+    return cam
+
+
+def _gauss(xs, sigma):
+    if sigma <= 0 or len(xs) < 3:
+        return list(xs)
+    r = int(3 * sigma)
+    w = [math.exp(-0.5 * (i / sigma) ** 2) for i in range(-r, r + 1)]
+    out = []
+    for i in range(len(xs)):
+        a = b = 0.0
+        for j, wj in zip(range(i - r, i + r + 1), w):
+            if 0 <= j < len(xs):
+                a += xs[j] * wj
+                b += wj
+        out.append(a / b)
+    return out
+
+
+def encuadre(sc, fps, n, alto=0.5, margen=0.08, zmax=2.2, zmin_util=1.08, suave=0.6):
+    """Acerca cada plano a la acción como haría un operador: por fotograma calcula la caja que ocupan los
+    personajes (y el balón) en pantalla y recorta con zoom + desplazamiento de óptica para que ocupen
+    ~`alto` de la altura, sin sacar a nadie del cuadro. Suaviza dentro de cada plano (sin retraso) y nunca
+    abre más que la cámara original. B3D_ENCUADRE=0 lo desactiva."""
+    from bpy_extras.object_utils import world_to_camera_view
+    rw, rh = sc.render.resolution_x, sc.render.resolution_y
+    fx, fy = rw / max(rw, rh), rh / max(rw, rh)
+    datos = []                                    # (f, cam, lens0, z, cx, cy)
+    for f in range(1, n + 1):
+        sc.frame_set(f)
+        cam = _plano_activo(sc, f)
+        if cam is None or cam.type != "CAMERA":
+            datos.append((f, None, 0, 1, 0.5, 0.5))
+            continue
+        lens0 = cam.data.lens
+        xs, ys = [], []
+        for grupo in _sujetos():
+            pp = [world_to_camera_view(sc, cam, q) for q in grupo]
+            if not any(p.z > 0 and -0.05 < p.x < 1.05 and -0.05 < p.y < 1.05 for p in pp):
+                continue                          # ese sujeto no sale en este plano
+            for p in pp:
+                if p.z > 0:
+                    xs.append(min(1, max(0, p.x)))
+                    ys.append(min(1, max(0, p.y)))
+        if not xs:
+            datos.append((f, cam, lens0, 1, 0.5, 0.5))
+            continue
+        x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+        z = min(zmax, alto / max(1e-3, y1 - y0), (1 - 2 * margen) / max(1e-3, x1 - x0))
+        datos.append((f, cam, lens0, max(1.0, z), (x0 + x1) / 2, (y0 + y1) / 2))
+    tramos, ini = [], 0                           # tramos: fotogramas seguidos con la misma cámara
+    for i in range(1, len(datos) + 1):
+        if i == len(datos) or datos[i][1] is not datos[ini][1]:
+            tramos.append((ini, i))
+            ini = i
+    tocadas = set()
+    for a, b in tramos:
+        cam = datos[a][1]
+        if cam is None:
+            continue
+        sig = suave * fps
+        zs = _gauss([d[3] for d in datos[a:b]], sig)
+        if max(zs) < zmin_util:
+            continue
+        zs = [min(z, min(zs) * 1.35) for z in zs]          # el zoom respira poco dentro de un plano
+        cxs = _gauss([d[4] for d in datos[a:b]], sig)
+        cys = _gauss([d[5] for d in datos[a:b]], sig)
+        for (f, _, lens0, _, _, _), z, cx, cy in zip(datos[a:b], zs, cxs, cys):
+            h = 0.5 / z                                    # medio lado del recorte en coords. originales
+            cx = min(1 - h, max(h, cx))
+            cy = min(1 - h, max(h, cy))
+            cam.data.lens = lens0 * z
+            cam.data.shift_x = (cx - 0.5) * z * fx
+            cam.data.shift_y = (cy - 0.5) * z * fy
+            for prop in ("lens", "shift_x", "shift_y"):
+                cam.data.keyframe_insert(prop, frame=f)
+        tocadas.add(cam)
+    for cam in tocadas:
+        for fc in all_fcurves(cam.data):
+            for kp in fc.keyframe_points:
+                kp.interpolation = "LINEAR"
+    sc.frame_set(1)
+    return sorted(c.name for c in tocadas)
+
+
+def hierba_auto(n, lado=11.0):
+    """Zona de hierba real centrada donde se mueven los personajes durante el clip."""
+    if bpy.data.materials.get("cesped") is None:
+        return None
+    sc = bpy.context.scene
+    ps = []
+    for f in range(1, n + 1, max(1, n // 12)):
+        sc.frame_set(f)
+        for nm in _personajes():
+            r = bpy.data.objects.get(nm)
+            if r is not None:
+                ps.append(r.matrix_world.translation.copy())
+    sc.frame_set(1)
+    if not ps:
+        return None
+    xs, ys = [p.x for p in ps], [p.y for p in ps]
+    cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+    tx, ty = min(20.0, max(lado, max(xs) - min(xs) + 6)), min(20.0, max(lado, max(ys) - min(ys) + 6))
+    return hierba((cx, cy), (tx, ty))
+
+
+
+# ------------------------------------------------------------------ colisiones
+def _solidos():
+    """Esferas rígidas que nadie puede atravesar: balones y objetos marcados con ["solido"] = True."""
+    return [o for o in bpy.data.objects if o.type == "MESH" and (o.get("solido") or o.name == "gigante"
+                                                                 or o.name.lower().startswith("balon"))]
+
+
+def colisiones(sc, n, holgura=0.01, sigma=1.5):
+    """Ningún personaje atraviesa un balón u objeto sólido: en cada fotograma mide cuánto se mete el cuerpo
+    (vértices de todas sus mallas) en la esfera y empuja al personaje hacia fuera lo justo para que quede
+    tocando la superficie. El empuje se suaviza (envolvente + gauss) para que no dé tirones.
+    Devuelve {personaje: penetración máxima corregida (m)}."""
+    sol = _solidos()
+    if not sol:
+        return {}
+    pers = []
+    for nm in _personajes():
+        root = bpy.data.objects.get(nm)
+        if root is None:
+            continue
+        mallas = [o for o in bpy.data.objects if o.type == "MESH" and _raiz_de(o) is root]
+        vs = {o: [Vector(v.co) for v in list(o.data.vertices)[:: max(1, len(o.data.vertices) // 40)]] for o in mallas}
+        pers.append((root, mallas, vs))
+    emp = {r.name: [Vector((0, 0, 0)) for _ in range(n + 1)] for r, _, _ in pers}
+    base = {r.name: [None] * (n + 1) for r, _, _ in pers}
+    peor = {}
+    for f in range(1, n + 1):
+        sc.frame_set(f)
+        dg = bpy.context.evaluated_depsgraph_get()
+        esferas = []
+        for s in sol:
+            se = s.evaluated_get(dg)
+            c = se.matrix_world @ (sum((Vector(b) for b in se.bound_box), Vector()) / 8)
+            r = min(se.dimensions) / 2
+            esferas.append((c, r))
+        for root, mallas, vs in pers:
+            base[root.name][f] = root.matrix_world.translation.copy()
+            tot = Vector((0, 0, 0))
+            for c, r in esferas:
+                best, dirc = 0.0, None
+                for o in mallas:
+                    mw = o.evaluated_get(dg).matrix_world
+                    for v in vs[o]:
+                        p = mw @ v
+                        d = (p - c).length
+                        if d < r + holgura and r + holgura - d > best:
+                            best, dirc = r + holgura - d, (p - c)
+                if dirc is not None:
+                    u = dirc.normalized() if dirc.length > 1e-6 else Vector((0, -1, 0))
+                    tot += u * best
+            emp[root.name][f] = tot
+            if tot.length > peor.get(root.name, 0):
+                peor[root.name] = tot.length
+    for root, _, _ in pers:
+        e = emp[root.name]
+        if max(v.length for v in e[1:]) < 0.005:
+            continue
+        # envolvente (cada fotograma toma el mayor empuje de sus vecinos) y suavizado por componentes
+        r = int(2 * sigma) + 1
+        env = []
+        for f in range(1, n + 1):
+            vec = max((e[g] for g in range(max(1, f - r), min(n, f + r) + 1)), key=lambda q: q.length)
+            env.append(vec)
+        sm = [Vector((x, y, z)) for x, y, z in zip(*[_gauss([v[i] for v in env], sigma) for i in range(3)])]
+        for f, d in zip(range(1, n + 1), sm):             # clave en todos los fotogramas: el resto no cambia
+            b0 = base[root.name][f]
+            q = b0 + d
+            q.z = max(q.z, min(b0.z, 0.0))                  # nunca lo hunde en el suelo
+            root.location = q
+            root.keyframe_insert("location", frame=f)
+    sc.frame_set(1)
+    return peor
+
+
+def _raiz_de(o):
+    while o.parent:
+        o = o.parent
+    return o
+
+
 # ------------------------------------------------------------------ todo junto
-def finalizar(sc, fps, n, rw, rh, muestras_antiguas=14, pro=None, hierba_en=None, contacto=None):
+def finalizar(sc, fps, n, rw, rh, muestras_antiguas=14, pro=None, hierba_en=None, contacto=None,
+              encuadre_auto=True):
     """Sustituye el bloque «interpolación + setup_render» de los main() de cada escena.
     contacto: función opcional que ajusta apoyos con el suelo; se llama con la animación ya definitiva
     (después del follow-through), para que lo que se mide sea lo que se renderiza."""
@@ -446,12 +664,22 @@ def finalizar(sc, fps, n, rw, rh, muestras_antiguas=14, pro=None, hierba_en=None
         contacto()
         interpolar(sc)
     if pro:
+        for it in range(3):                     # cada pasada corrige lo que la anterior dejó (suavizado, giros)
+            pen = colisiones(sc, n)
+            print(f"colisiones pasada {it + 1} (m):", {k: round(v, 3) for k, v in pen.items()}, flush=True)
+            if max(pen.values(), default=0) < 0.012:
+                break
+    if pro:
         micro()
         camaras(sc, fps, n)
         luces()
         materiales()
         if hierba_en is not None:
             hierba(*hierba_en)
+        elif not os.environ.get("B3D_SIN_HIERBA"):
+            hierba_auto(n)
     setup_render(sc, rw, rh, fps, n, muestras_antiguas)
     if pro:
+        if ENCUADRE and encuadre_auto:          # después de fijar la resolución: el recorte depende del formato
+            print("encuadre:", encuadre(sc, fps, n), flush=True)
         render(sc)
