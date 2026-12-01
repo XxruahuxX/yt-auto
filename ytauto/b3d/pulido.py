@@ -346,10 +346,11 @@ def hierba(centro=(0, 0), tam=(10, 10), densidad=2600, alto=0.045, semilla=1):
 # ------------------------------------------------------------------ render
 def render(sc, muestras=28, mblur=True, shutter=0.45):
     c = sc.cycles
+    muestras = int(os.environ.get("B3D_MUESTRAS", muestras))    # B3D_MUESTRAS=6: vistas previas rápidas para revisar
     c.samples = muestras
     c.use_adaptive_sampling = True
     c.adaptive_threshold = 0.03
-    c.adaptive_min_samples = 8
+    c.adaptive_min_samples = min(8, muestras)
     c.use_denoising = True
     try:
         c.denoiser = "OPENIMAGEDENOISE"
