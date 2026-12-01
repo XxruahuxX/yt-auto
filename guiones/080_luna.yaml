@@ -1,0 +1,33 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1240
+mascot: false
+experiment: que-pasaria_3d
+title: "¿Y si los cracks jugaran en la LUNA? 🌕⚽ #shorts"
+description: |
+  Cristiano, Messi, Vinicius y Haaland juegan un partido en la Luna. Dato real: allí la gravedad es unas seis veces menor que en la Tierra (1,62 frente a 9,81 m/s²). ¿Quién ganaría? 👇
+  Parodia animada: personajes caricaturizados e historia de ficción.
+  #fútbol #animación3d #messi #cristiano #haaland #vinicius #quepasaria #shorts
+tags: [qué pasaría si, luna, gravedad, messi, cristiano ronaldo, haaland, vinicius, animación 3d, parodia, fyp]
+hook: "¿Y si…?"
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Y si los cracks jugaran un partido en la Luna?"
+    highlight: "partido Luna"
+    sfx: [whoosh]
+  - anim: x_3d_dato
+    say: "Dato real: en la Luna pesas seis veces menos. Haaland salta… y tarda en volver."
+    highlight: "seis veces Haaland"
+  - anim: x_3d_cr7
+    say: "Cristiano chuta con todo… y el balón ya no vuelve a bajar."
+    highlight: "chuta bajar"
+  - anim: x_3d_messi
+    say: "Messi regatea a saltitos. A cámara lenta… pero los regatea igual."
+    highlight: "saltitos igual"
+  - anim: x_3d_vini
+    say: "Y Vinicius lo celebra bailando… flotando."
+    highlight: "bailando flotando"
+  - anim: x_3d_cierre
+    say: "¿Quién ganaría en la Luna? Di un nombre."
+    highlight: "Luna nombre"
