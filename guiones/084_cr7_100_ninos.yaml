@@ -1,0 +1,42 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1240
+mascot: false
+experiment: que-pasaria_3d
+title: "¿Y si Cristiano jugara solo contra 100 NIÑOS? ⚽😱 #shorts"
+description: |
+  Cristiano solo contra cien niños. ¿Quién ganaría? 👇
+  Y tú eliges el próximo «¿Y si…?»: suelo de lava, Júpiter o Haaland gigante. Vota en los comentarios.
+  Parodia animada: personajes caricaturizados e historia de ficción.
+  #fútbol #animación3d #cristiano #cr7 #quepasaria #shorts
+tags: [qué pasaría si, cristiano ronaldo, cr7, 100 niños, 1 contra 100, animación 3d, parodia, fyp]
+hook: "¿Y si Cristiano jugara contra 100 niños?"
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Y si Cristiano jugara solo contra cien niños?"
+    highlight: "solo cien"
+    sfx: [whoosh]
+  - anim: x_3d_salida
+    say: "Saca de centro… y los cien salen a por él."
+    highlight: "cien él"
+  - anim: x_3d_regate
+    say: "Cristiano regatea a uno, a dos, a tres… y quedan noventa y siete."
+    highlight: "uno noventa"
+  - anim: x_3d_porteria
+    say: "Chuta con todo… pero la portería está llena de niños."
+    highlight: "todo llena"
+    sfx: ["hit@1.0"]
+  - anim: x_3d_robo
+    say: "Le rodean… y entre todos le quitan el balón."
+    highlight: "rodean todos"
+  - anim: x_3d_gol
+    say: "El más bajito marca a puerta vacía. Cristiano no tiene portero."
+    highlight: "bajito portero"
+  - anim: x_3d_cierre
+    say: "¿Quién gana? ¿Cristiano o los cien niños? Di quién."
+    highlight: "gana quién"
+  - anim: x_3d_vota
+    say: "¿Y el próximo? Suelo de lava, Júpiter o Haaland gigante. Vota en los comentarios."
+    highlight: "próximo vota"
+    sfx: ["pop@1.25", "pop@1.75", "pop@2.55"]
