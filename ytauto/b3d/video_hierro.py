@@ -263,7 +263,7 @@ def s_levanta(sc, dur):
                 lean=1.1 - e, pelvis_z=-0.4 + e)
     ha.expresion(F(dur * 0.55), "dolor")
     vida(ha, dur, 815, skip=((0, dur),))
-    camera(sc, "c1", 0, dur, (1.5, -1.0, 0.5), (1.38, -0.88, 0.5), (0.0, 0.45, 0.42), (0.0, 0.45, 0.4), lens=24)
+    camera(sc, "c1", 0, dur, (1.75, -1.25, 0.6), (1.62, -1.12, 0.58), (-0.12, 0.3, 0.45), (-0.12, 0.3, 0.43), lens=24)
 
 
 def s_cabeza(sc, dur):
