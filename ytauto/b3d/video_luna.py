@@ -191,7 +191,7 @@ def s_dato(sc, dur):
     ha.pose(f0 + 20, knees=(0.6, 0.2), hips=(-0.5, 0.1), shoulders=((0.1, 1.2), (0.1, -1.2)), elbows=(-0.3, -0.3))
     ha.expresion(f0 + 4, "sorpresa")
     ha.expresion(f0 + 30, "feliz")
-    rotulo("txt_dato", "DATO REAL\nPESAS 6 VECES\nMENOS", (-1.3, 0.2, 3.0), F(0.9), size=0.15, col=(255, 210, 0))
+    rotulo("txt_dato", "DATO REAL\nPESAS 6 VECES\nMENOS", (-1.0, 0.2, 3.0), F(0.9), size=0.15, col=(255, 210, 0))
     vida(ha, dur, 610)
     camera(sc, "c1", 0, dur, (0.6, -4.2, 1.2), (0.6, -4.6, 2.6), (0.3, 0.5, 1.4), (0.3, 0.5, 3.6), lens=20)
 
@@ -295,7 +295,7 @@ def main():
     sc = bpy.context.scene
     ESCENAS[name](sc, dur)
     print("HUNDIMIENTO", name, round(apoyar_pies(sc, 1, F(dur)), 3), flush=True)
-    finalizar(sc, FPS, F(dur), rw, rh, 12)
+    finalizar(sc, FPS, F(dur), rw, rh, 12, encuadre_auto=(name != "dato"))      # el rótulo del dato no se recorta
     d = f"{out}/x_3d_{name}"
     if only:
         for fr in only:
