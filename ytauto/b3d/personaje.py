@@ -81,6 +81,7 @@ EXPRESIONES = {
     "triste": ("triste", 0.0, -0.45, -22, -0.3, 58, 0.0),
     "picaro": ("picaro", 0.0, 0.1, -25, 0.0, 40, 0.06),
     "grito": ("grito", -0.025, 0.5, -40, 0.25, 40, 0.0),
+    "dolor": ("sorpresa", 0.035, -0.42, -20, -0.28, 55, 0.0),     # «¡uy!»: boca en O, cejas arriba y juntas, ojos apretados
 }
 
 

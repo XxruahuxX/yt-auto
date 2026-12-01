@@ -110,6 +110,17 @@ def hit() -> np.ndarray:
     return (body * 0.55 + click) * 0.7
 
 
+def clang() -> np.ndarray:
+    """Golpe metálico (balón de hierro): parciales inarmónicos que se apagan + golpe grave."""
+    n = int(0.9 * SR)
+    t = np.arange(n) / SR
+    parts = ((410, 1.0, 5.0), (1093, 0.6, 7.0), (2010, 0.35, 9.0), (3170, 0.2, 12.0))
+    ring = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-d * t) for f, a, d in parts)
+    thump = np.sin(2 * np.pi * np.cumsum(60 + 90 * np.exp(-25 * t)) / SR) * np.exp(-14 * t)
+    return (ring * 0.2 + thump * 0.5) * np.clip(t / 0.001, 0, 1)
+
+
+
 def _bp(x: np.ndarray, lo: int, hi: int) -> np.ndarray:
     """Paso banda barato: resta de dos medias móviles (lo, hi en muestras)."""
     a = np.convolve(x, np.ones(lo) / lo, mode="same")
@@ -248,7 +259,7 @@ def _peak(fn, level):
 sniff, paper, shutter, typewriter = _peak(sniff, 0.45), _peak(paper, 0.35), _peak(shutter, 0.5), _peak(typewriter, 0.35)
 cuffs, stinger, riser, bark = _peak(cuffs, 0.45), _peak(stinger, 0.85), _peak(riser, 0.45), _peak(bark, 0.55)
 
-SFX = {"hit": hit, "whoosh": whoosh, "pop": pop, "tick": tick, "ding": ding, "boom": boom, "fall": fall,
+SFX = {"hit": hit, "clang": clang, "whoosh": whoosh, "pop": pop, "tick": tick, "ding": ding, "boom": boom, "fall": fall,
        "sniff": sniff, "bark": bark, "paper": paper, "shutter": shutter, "typewriter": typewriter,
        "cuffs": cuffs, "stinger": stinger, "riser": riser, "chime": chime, "thump": thump}
 
