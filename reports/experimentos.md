@@ -31,3 +31,4 @@ Ideas en cola: gancho con pregunta vs afirmación · duración 15 s vs 25 s · t
 - Todos los Shorts más dinámicos: mucho movimiento, muchos colores, fondos entretenidos (grada llena, estadio), y de vez en cuando datos curiosos con humor.
 - Meter personajes nuevos: Vinicius (hecho en cap. 6), entrenadores.
 | 30-nov | Cap. 1: 4.475 v (61 h, 3,3× mediana), 0,22 com/1.000 · Cap. 2: 1.550 (46 h), 0 com · Cap. 3: 1.498 (13 h), 0 com · ¿Y si CR7 vs portero droide?: 1.974 (24 h), 0,5 com/1.000. Los comentarios casi nulos: desde el cap. 7 pregunta final del misterio del capítulo. |
+| 1-dic | ¿Y si… HIELO?: 4.475 v en 22 h (3,3× mediana), 0,7 com/1.000 → mejor arranque del canal; droide 3.343 (48 h), 0,3 com/1.000 · Cap. 3: 1.714 (37 h), 24 com → 14 com/1.000 (la pregunta de las habitaciones funcionó) · Cap. 4: 1.175 (13 h), 0 com. Repetir «¿Y si…?» en escenarios extremos (Luna). |

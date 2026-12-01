@@ -219,7 +219,7 @@
     "title": "\u00bfY si los cracks jugaran en un campo de HIELO? \ud83e\uddca\u26bd #shorts"
   },
   "guiones/076_concentracion_cap6.yaml": {
-    "id": "Wu0ewVdojuU",
+    "id": "uA6eFxh1Ct4",
     "publish_at": "2026-12-02T20:00:00Z",
     "title": "LA CONCENTRACI\u00d3N \u00b7 Cap\u00edtulo 6: El esp\u00eda \ud83e\udd16\u26bd #shorts"
   },
@@ -233,6 +233,7 @@
     "publish_at": "2026-12-03T20:00:00Z",
     "title": "LA CONCENTRACI\u00d3N \u00b7 Cap\u00edtulo 7: Las habilidades \ud83d\udef8\u26bd #shorts"
   },
+<<<<<<< HEAD
   "guiones/079_cama_elastica.yaml": {
     "id": "KZEvzdYKVlg",
     "publish_at": "2026-12-02T13:00:00Z",
@@ -242,5 +243,11 @@
     "id": "GspEDn6KCQQ",
     "publish_at": "2026-12-03T13:00:00Z",
     "title": "6 DATOS de LaLiga que parecen FALSOS \ud83e\udd2f\u26bd #shorts"
+=======
+  "guiones/080_luna.yaml": {
+    "id": "_O6rdJElahs",
+    "publish_at": "2026-12-03T13:00:00Z",
+    "title": "\u00bfY si los cracks jugaran en la LUNA? \ud83c\udf15\u26bd #shorts"
+>>>>>>> origin/main
   }
 }
