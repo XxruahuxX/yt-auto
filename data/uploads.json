@@ -233,7 +233,11 @@
     "publish_at": "2026-12-03T20:00:00Z",
     "title": "LA CONCENTRACI\u00d3N \u00b7 Cap\u00edtulo 7: Las habilidades \ud83d\udef8\u26bd #shorts"
   },
-<<<<<<< HEAD
+  "guiones/080_luna.yaml": {
+    "id": "_O6rdJElahs",
+    "publish_at": "2026-12-03T13:00:00Z",
+    "title": "\u00bfY si los cracks jugaran en la LUNA? \ud83c\udf15\u26bd #shorts"
+  },
   "guiones/079_cama_elastica.yaml": {
     "id": "KZEvzdYKVlg",
     "publish_at": "2026-12-02T13:00:00Z",
@@ -241,13 +245,7 @@
   },
   "guiones/080_datos_laliga.yaml": {
     "id": "GspEDn6KCQQ",
-    "publish_at": "2026-12-03T13:00:00Z",
+    "publish_at": "2026-12-05T13:00:00Z",
     "title": "6 DATOS de LaLiga que parecen FALSOS \ud83e\udd2f\u26bd #shorts"
-=======
-  "guiones/080_luna.yaml": {
-    "id": "_O6rdJElahs",
-    "publish_at": "2026-12-03T13:00:00Z",
-    "title": "\u00bfY si los cracks jugaran en la LUNA? \ud83c\udf15\u26bd #shorts"
->>>>>>> origin/main
   }
 }
