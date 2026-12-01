@@ -1,0 +1,39 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1240
+mascot: false
+experiment: concentracion
+title: "LA CONCENTRACIÓN · Capítulo 8: El rescate 🛸⚽ #shorts"
+description: |
+  Siguen el rayo hasta la nave de los droides y encuentran a Lamine… dando clase de mates. Neymar monta una fiesta para escapar, pero la nave despega con ellos dentro. ¿Adónde se los llevan? 👇
+  Parodia animada: personajes caricaturizados e historia de ficción.
+  #fútbol #animación3d #messi #cristiano #neymar #lamineyamal #mbappé #vinicius #shorts
+tags: [la concentración, serie fútbol, animación 3d, messi, cristiano ronaldo, neymar, lamine yamal, mbappé, vinicius, droides, parodia, fyp]
+hook: "La Concentración · Cap. 8"
+scenes:
+  - anim: x_3d_rayo
+    say: "¡Siguen el rayo de luz… y encuentran una nave gigante!"
+    highlight: "rayo nave"
+    sfx: [whoosh]
+  - anim: x_3d_clase
+    say: "Dentro está Lamine. Sano y salvo… dando clase de mates a los droides."
+    highlight: "Lamine mates"
+  - anim: x_3d_dividir
+    say: "Saben teletransportarse… pero no saben dividir."
+    highlight: "teletransportarse dividir"
+  - anim: x_3d_guardias
+    say: "Para salir hay que pasar a los guardias."
+    highlight: "salir guardias"
+  - anim: x_3d_fiesta
+    say: "Neymar monta una fiesta… y los guardias se ponen a bailar."
+    highlight: "fiesta bailar"
+  - anim: x_3d_piloto
+    say: "Pero el droide piloto los ve: ¡cojones, que se escapan!"
+    highlight: "piloto escapan"
+  - anim: x_3d_despega
+    say: "Y la nave despega… con ellos dentro."
+    highlight: "despega dentro"
+  - anim: x_3d_pregunta
+    say: "¿Adónde se los llevan? Dímelo en comentarios. Continuará."
+    highlight: "llevan comentarios"
