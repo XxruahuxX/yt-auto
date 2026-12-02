@@ -594,7 +594,8 @@ def s_cierre(sc, dur):
     pe.expresion(fp, "grito")
     pe.pose(F(dur), shoulders=((-2.6, 0.35), (0.05, -0.12)), elbows=(-0.1, -0.2))
     c2 = Vector((0.0, -1.3, 1.6))
-    rotulo_a("txt_q", "¿QUIÉN GANA?", (0.0, 1.0, 2.75), F(1.85), c2, 0.24, AMARILLO)
+    # 0,21: con 0,24 el «?» tocaba el borde derecho al acercarse la cámara
+    rotulo_a("txt_q", "¿QUIÉN GANA?", (0.0, 1.0, 2.75), F(1.85), c2, 0.21, AMARILLO)
     camera(sc, "c2", tc, dur, tuple(c2), (0.0, -1.15, 1.6), (0.0, 1.4, 1.45), lens=25)
     for i, p in enumerate(ps.values()):
         vida(p, dur, 950 + i)
