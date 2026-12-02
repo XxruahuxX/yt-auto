@@ -213,8 +213,8 @@ def s_gancho(sc, dur):
     mira = bpy.data.objects["c1_mira"]
     for f in range(1, n + 1):                                     # la cámara acompaña al robot (con paralaje)
         u = (f - 1) / max(1, n - 1)
-        key(cm, f, location=Vector((0.55 * xr(f), -1.7 + 0.2 * u, 1.9 - 0.05 * u)))
-        key(mira, f, location=Vector((0.85 * xr(f) + 0.2, 1.4, 0.38)))
+        key(cm, f, location=Vector((0.55 * xr(f), -2.15 + 0.2 * u, 2.0 - 0.05 * u)))
+        key(mira, f, location=Vector((0.85 * xr(f) + 0.2, 1.4, 0.75)))
 
 
 def s_dato(sc, dur):
@@ -263,8 +263,9 @@ def s_sin(sc, dur):
     cr.reposo(1)
     cr.expresion(1, "feliz")
     cr.correr(F(0.05), fs - 2, tuple(a), (0.5, 1.3, 0), yaw=yaw, pasos_s=2.6)
-    cr.pose(fs, hips=(-0.4, -0.4), knees=(0.9, 0.9), shoulders=((0.3, 0.3), (0.3, -0.3)), elbows=(-0.5, -0.5),
-            lean=0.25, pelvis_z=-0.12)
+    # sin tobillo, la bota gira con la espinilla: espinilla vertical (rodilla = −cadera) para no clavar la puntera
+    cr.pose(fs, hips=(-0.4, -0.4), knees=(0.4, 0.4), shoulders=((0.3, 0.3), (0.3, -0.3)), elbows=(-0.5, -0.5),
+            lean=0.25, pelvis_z=-0.024)
     for f in range(fs, fl + 1):                                  # salto de celebración con media vuelta
         u = (f - fs) / (fl - fs)
         q = Vector((0.5, 1.3, 0)).lerp(b, u)
@@ -272,17 +273,21 @@ def s_sin(sc, dur):
         cr.place(tuple(q), yaw * (1 - u), f)                    # gira en el aire y cae de cara a cámara
     cr.pose(fp, hips=(0.1, 0.1), knees=(0.3, 0.3), shoulders=((-0.2, 1.3), (-0.2, -1.3)), elbows=(-0.2, -0.2),
             lean=-0.15)
-    cr.pose(fl, hips=(-0.7, -0.7), knees=(1.4, 1.4), shoulders=((-0.5, 0.9), (-0.5, -0.9)), elbows=(-0.6, -0.6),
-            lean=0.35, pelvis_z=-0.24)
+    cr.pose(fl, hips=(-0.7, -0.7), knees=(0.7, 0.7), shoulders=((-0.5, 0.9), (-0.5, -0.9)), elbows=(-0.6, -0.6),
+            lean=0.35, pelvis_z=-0.071)                          # botas justo en el suelo: ni flota ni se hunde
     cr.expresion(fl, "dolor")
     cr.mirar(fl, 0, -0.3)
     for i, f in enumerate(range(fl + 6, F(dur), 5)):              # sacude las piernas: el golpe ha dolido
         cr.place((b.x, b.y, 0), 0.0, f)
-        cr.pose(f, hips=((-0.5, 0.0) if i % 2 else (0.0, -0.5)), knees=((0.9, 0.2) if i % 2 else (0.2, 0.9)),
+        cr.pose(f, hips=((-0.5, 0.0) if i % 2 else (0.0, -0.5)), knees=((0.9, 0.05) if i % 2 else (0.05, 0.9)),
                 shoulders=((-0.3, 0.8), (-0.3, -0.8)), elbows=(-0.7, -0.7), lean=0.1)
     vida(cr, dur, 890, skip=((0, dur),))
-    cm = camera(sc, "c1", 0, dur, (0.65, -1.5, 0.9), (0.5, -1.3, 0.95), (0.25, 1.2, 0.3), (0.1, 1.2, 0.75),
+    cm = camera(sc, "c1", 0, dur, (0.75, -1.8, 0.95), (0.55, -1.55, 1.0), (0.3, 1.2, 0.75), (0.1, 1.2, 1.1),
                 lens=20)
+    mira = bpy.data.objects["c1_mira"]                            # la cámara sube con el salto: la cabeza no se sale
+    key(mira, fs - 4, location=Vector((0.4, 1.25, 0.9)))
+    key(mira, fp, location=Vector((0.3, 1.22, 1.4)))
+    key(mira, fl + 4, location=Vector((0.12, 1.2, 1.05)))
     sacudida(cm, fl, 0.035, 7)
 
 
@@ -297,14 +302,16 @@ def s_vini(sc, dur):
     vi.reposo(1)
     vi.expresion(1, "feliz")
     vi.correr(1, fd, a, b, yaw=0.0, pasos_s=3.0)
-    rod = dict(hips=(0.0, 0.0), knees=(1.5, 1.5), shoulders=((-0.3, 1.3), (-0.3, -1.3)), elbows=(-0.2, -0.2))
-    vi.pose(fd + 2, lean=-0.25, pelvis_z=-0.25, **rod)
+    # de rodillas: pose buscada para que las rodillas toquen el césped y las botas queden por encima
+    rod = dict(hips=(0.3, 0.3), knees=(2.1, 2.1), shoulders=((-0.3, 1.3), (-0.3, -1.3)), elbows=(-0.2, -0.2))
+    vi.pose(fd + 1, lean=-0.1, pelvis_z=-0.1, **rod)              # se deja caer de rodillas (pies atrás, en el aire)
+    vi.pose(fd + 3, lean=-0.25, pelvis_z=-0.26, **rod)
     vi.place((b[0], b[1] - 0.12, 0), 0.0, fs)
     vi.place((b[0], b[1] - 0.13, 0), 0.0, F(dur))
-    vi.pose(fs, lean=0.3, pelvis_z=-0.25, **rod)                  # el frenazo le lanza hacia delante
-    vi.pose(fs + 4, lean=-0.05, pelvis_z=-0.25, **rod)
+    vi.pose(fs, lean=0.3, pelvis_z=-0.26, **rod)                  # el frenazo le lanza hacia delante
+    vi.pose(fs + 4, lean=-0.05, pelvis_z=-0.26, **rod)
     vi.expresion(fs, "dolor")
-    vi.pose(fs + 10, lean=0.15, pelvis_z=-0.25, hips=(0.0, 0.0), knees=(1.5, 1.5),
+    vi.pose(fs + 10, lean=0.15, pelvis_z=-0.26, hips=(0.3, 0.3), knees=(2.1, 2.1),
             shoulders=((-0.6, 0.5), (-0.6, -0.5)), elbows=(-1.3, -1.3))
     vi.mirar(fs + 10, 0, -0.45)
     vida(vi, dur, 900, skip=((0, dur),))
@@ -350,13 +357,13 @@ def s_ley(sc, dur):
     key(sg, fi, scale=(0.001,) * 3)
     key(sg, fi + 4, scale=(1.2,) * 3)
     key(sg, fi + 7, scale=(1,) * 3)
-    cartel = cube("cartel", (0, 1.0, 1.87), (0.62, 0.012, 0.25), rojo)
-    t = rotulo("txt_ley", "PROHIBIDAS\nDESDE 2031", (0, 0.978, 1.87), fi + 6, size=0.17, col=(255, 255, 255))
+    cartel = cube("cartel", (0, 1.0, 1.87), (0.55, 0.012, 0.22), rojo)
+    t = rotulo("txt_ley", "PROHIBIDAS\nDESDE 2031", (0, 0.978, 1.87), fi + 6, size=0.15, col=(255, 255, 255))
     t.data.materials[0] = mat("txt_ley_blanco", srgb(255, 255, 255), 0.3, emit=3.0)
     key(cartel, 1, scale=(0.0001,) * 3)
     key(cartel, fi + 5, scale=(0.0001,) * 3)
-    key(cartel, fi + 10, scale=(0.71, 0.012, 0.29))
-    key(cartel, fi + 13, scale=(0.62, 0.012, 0.25))
+    key(cartel, fi + 10, scale=(0.63, 0.012, 0.25))
+    key(cartel, fi + 13, scale=(0.55, 0.012, 0.22))
     # llueven corcho y cocos (lejos de las cabezas)
     rng = random.Random(5)
     fc = F(dur * 0.62)
