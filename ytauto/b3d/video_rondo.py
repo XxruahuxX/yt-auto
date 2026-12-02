@@ -237,7 +237,7 @@ def s_gancho(sc, dur):
     # plano 1: Modric, chulito, mira a cámara
     c1 = MO + Vector((-0.35, -2.05, 1.35))
     camera(sc, "c1", 0, 0.9, tuple(c1), tuple(c1 + Vector((0.03, 0.12, 0.02))), (MO.x, MO.y, 1.15), lens=26)
-    rotulo_a("txt_mo", "MODRIC", (MO.x, MO.y - 0.1, 2.31), F(0.1), c1, 0.2, BLANCO)
+    t_mo = rotulo_a("txt_mo", "MODRIC", (MO.x, MO.y - 0.1, 2.31), F(0.1), c1, 0.2, BLANCO)
     mo.expresion(F(0.15), "picaro")
     mira(mo, 1, MO, ym, c1)
     mira(mo, F(0.25), MO, ym, c1, pitch=-0.12)
@@ -245,7 +245,7 @@ def s_gancho(sc, dur):
     # plano 2: Pedri sonríe
     c2 = PE + Vector((0.35, -2.05, 1.35))
     camera(sc, "c2", 0.9, 1.5, tuple(c2), tuple(c2 + Vector((-0.03, 0.1, 0.02))), (PE.x, PE.y, 1.28), lens=26)
-    rotulo_a("txt_pe", "PEDRI", (PE.x, PE.y - 0.1, 2.52), F(0.95), c2, 0.2, BLANCO)
+    t_pe = rotulo_a("txt_pe", "PEDRI", (PE.x, PE.y - 0.1, 2.52), F(0.95), c2, 0.2, BLANCO)
     pe.expresion(1, "neutral")
     pe.expresion(F(0.95), "feliz")
     mira(pe, 1, PE, yp, c2)
@@ -253,9 +253,17 @@ def s_gancho(sc, dur):
     # plano 3: el rondo de frente («VS»); plano 4: más cerca, Ramos y Bellingham entran corriendo al medio
     c3a = Vector((0.0, -2.2, 1.6))
     camera(sc, "c3", 1.5, 2.3, tuple(c3a), (0.0, -2.0, 1.6), (0.0, 1.9, 1.15), lens=21)
-    rotulo_a("txt_vs", "VS", (0.0, 1.6, 2.6), F(1.55), c3a, 0.42, AMARILLO)
+    t_vs = rotulo_a("txt_vs", "VS", (0.0, 1.6, 2.6), F(1.55), c3a, 0.42, AMARILLO)
     c3b = Vector((0.0, -0.85, 1.45))
     camera(sc, "c4", 2.3, dur, tuple(c3b), (0.0, -0.78, 1.45), (0.0, 2.6, 1.35), lens=26)
+    # en el plano 4 fuera los nombres (del MODRIC solo se veía la «M» en el borde) y el VS más alto (la luz
+    # del techo tocaba la «S»); el corte de plano esconde el cambio
+    fc4 = F(2.3)
+    for t in (t_mo, t_pe):
+        key(t, fc4 - 1, scale=(1, 1, 1))
+        key(t, fc4, scale=(0, 0, 0))
+    key(t_vs, fc4 - 1, location=(0.0, 1.6, 2.6))
+    key(t_vs, fc4, location=(0.0, 1.6, 2.68))
     for i, (p, base, rival) in enumerate(((ra, RA, MO), (be, BE, PE))):
         atras = base + Vector((0, 1.35, 0))
         lejos(p, 1, F(1.5) - 1)
