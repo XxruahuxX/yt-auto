@@ -1,0 +1,32 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1240
+mascot: false
+experiment: que-pasaria_3d
+title: "¿Y si quitamos las BOLITAS NEGRAS del césped artificial? ⚫⚽ #shorts"
+description: |
+  ¿Qué pasa si quitas las bolitas negras del césped artificial? Dato real: son caucho de neumáticos reciclados. Un campo de fútbol 11 lleva unas 100 toneladas, más de 22.000 neumáticos (SIGNUS). Mantienen de pie la fibra de plástico y amortiguan los golpes. La UE prohíbe venderlas desde el 17 de octubre de 2031 (Reglamento UE 2023/2055). ¿Cuántas te has llevado a casa en las botas? 👇
+  Parodia animada: personajes caricaturizados e historia de ficción.
+  #fútbol #animación3d #messi #cristiano #haaland #vinicius #cespedartificial #shorts
+tags: [césped artificial, bolitas negras, caucho, qué pasaría si, messi, cristiano ronaldo, haaland, vinicius, animación 3d, parodia]
+hook: "¿Y si…?"
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Y si quitamos las bolitas negras del césped artificial?"
+    highlight: "bolitas negras"
+  - anim: x_3d_dato
+    say: "Dato real: son neumáticos triturados. Un campo lleva unas cien toneladas, más de veintidós mil neumáticos."
+    highlight: "neumáticos cien veintidós"
+  - anim: x_3d_sin
+    say: "Sin ellas, la hierba de plástico se tumba… y el campo queda duro."
+    highlight: "tumba duro"
+  - anim: x_3d_vini
+    say: "Vinicius lo celebra de rodillas… mala idea."
+    highlight: "rodillas mala"
+  - anim: x_3d_ley
+    say: "Y ojo: desde 2031, Europa prohíbe venderlas. Llegan el corcho y el coco."
+    highlight: "2031 corcho coco"
+  - anim: x_3d_cierre
+    say: "¿Cuántas bolitas te has llevado a casa en las botas? Dímelo en comentarios."
+    highlight: "bolitas botas"

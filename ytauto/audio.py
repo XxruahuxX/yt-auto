@@ -110,7 +110,17 @@ def hit() -> np.ndarray:
     return (body * 0.55 + click) * 0.7
 
 
-SFX = {"hit": hit, "whoosh": whoosh, "pop": pop, "tick": tick, "ding": ding, "boom": boom, "fall": fall}
+def clang() -> np.ndarray:
+    """Golpe metálico (balón de hierro): parciales inarmónicos que se apagan + golpe grave."""
+    n = int(0.9 * SR)
+    t = np.arange(n) / SR
+    parts = ((410, 1.0, 5.0), (1093, 0.6, 7.0), (2010, 0.35, 9.0), (3170, 0.2, 12.0))
+    ring = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-d * t) for f, a, d in parts)
+    thump = np.sin(2 * np.pi * np.cumsum(60 + 90 * np.exp(-25 * t)) / SR) * np.exp(-14 * t)
+    return (ring * 0.2 + thump * 0.5) * np.clip(t / 0.001, 0, 1)
+
+
+SFX = {"hit": hit, "clang": clang, "whoosh": whoosh, "pop": pop, "tick": tick, "ding": ding, "boom": boom, "fall": fall}
 
 
 def read_wav(path: Path) -> np.ndarray:
