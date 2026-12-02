@@ -282,12 +282,12 @@ def s_sin(sc, dur):
         cr.pose(f, hips=((-0.5, 0.0) if i % 2 else (0.0, -0.5)), knees=((0.9, 0.05) if i % 2 else (0.05, 0.9)),
                 shoulders=((-0.3, 0.8), (-0.3, -0.8)), elbows=(-0.7, -0.7), lean=0.1)
     vida(cr, dur, 890, skip=((0, dur),))
-    cm = camera(sc, "c1", 0, dur, (0.75, -1.8, 0.95), (0.55, -1.55, 1.0), (0.3, 1.2, 0.6), (0.1, 1.2, 0.95),
+    cm = camera(sc, "c1", 0, dur, (0.75, -1.8, 0.95), (0.55, -1.55, 1.0), (0.3, 1.2, 0.75), (0.1, 1.2, 1.1),
                 lens=20)
     mira = bpy.data.objects["c1_mira"]                            # la cámara sube con el salto: la cabeza no se sale
-    key(mira, fs - 4, location=Vector((0.4, 1.25, 0.8)))
-    key(mira, fp, location=Vector((0.3, 1.22, 1.25)))
-    key(mira, fl + 4, location=Vector((0.12, 1.2, 0.9)))
+    key(mira, fs - 4, location=Vector((0.4, 1.25, 0.9)))
+    key(mira, fp, location=Vector((0.3, 1.22, 1.4)))
+    key(mira, fl + 4, location=Vector((0.12, 1.2, 1.05)))
     sacudida(cm, fl, 0.035, 7)
 
 
