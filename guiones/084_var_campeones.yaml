@@ -1,0 +1,38 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1240
+mascot: false
+experiment: var-revisa_3d
+title: "El VAR revisa a los CAMPEONES de la Champions 📺🏆 #shorts"
+description: |
+  El VAR-droide revisa a los campeones de la Champions, uno a uno. Datos reales: Cristiano tiene 5 Champions y 140 goles en la competición (récord). Messi ganó 4, pero no jugó la final de 2006 (lesionado). Ramos marcó en el 92:48 de la final de Lisboa 2014. Modric ganó 6. Ancelotti, 5 como entrenador (récord). El PSG ganó su primera en 2025, en su primera temporada sin Mbappé. ¿A quién anularías tú? 👇
+  Parodia animada: personajes caricaturizados e historia de ficción.
+  #fútbol #animación3d #champions #var #cristiano #messi #modric #ramos #mbappe #shorts
+tags: [champions league, VAR, cristiano ronaldo, messi, modric, sergio ramos, ancelotti, mbappé, animación 3d, parodia]
+hook: "El VAR revisa"
+scenes:
+  - anim: x_3d_gancho
+    say: "El VAR va a revisar a todos los campeones de la Champions. Uno a uno."
+    highlight: "VAR campeones"
+  - anim: x_3d_cr7
+    say: "Cristiano. Cinco Champions y ciento cuarenta goles. Revisado… válido. Siuuu."
+    highlight: "Cinco ciento cuarenta válido"
+  - anim: x_3d_messi
+    say: "Messi. Cuatro Champions. Pero la final de dos mil seis no la jugó: estaba lesionado. Válido… con asterisco."
+    highlight: "Cuatro lesionado asterisco"
+  - anim: x_3d_ramos
+    say: "Ramos. Final de Lisboa, minuto noventa y dos cuarenta y ocho. El VAR mira el reloj… válido."
+    highlight: "noventa y dos cuarenta y ocho válido"
+  - anim: x_3d_modric
+    say: "Modric. Seis Champions. El VAR tiene que revisar seis veces… y se le calienta el monitor."
+    highlight: "Seis seis monitor"
+  - anim: x_3d_ancelotti
+    say: "Ancelotti. Cinco como entrenador, récord. Ni levanta la ceja. Válido."
+    highlight: "Cinco récord ceja"
+  - anim: x_3d_mbappe
+    say: "Mbappé… no sale en la lista. El PSG ganó su primera Champions… en la primera temporada sin él."
+    highlight: "no lista sin él"
+  - anim: x_3d_cierre
+    say: "¿A qué campeón anularías tú? Dímelo en comentarios."
+    highlight: "anularías comentarios"
