@@ -240,16 +240,25 @@ def s_piloto(sc, dur):
 
 
 def s_despega(sc, dur):
+    """La nave despega desde encima del campo, por encima del techo de la grada (z 8,2: no lo atraviesa), vista de
+    lejos y desde abajo para que se lea el platillo con su anillo de luces; la cámara la sigue al subir."""
     estadio_lleno()
-    nv = nave()
+    P0 = Vector((0.0, 12.0, 10.5))
+    nv = nave(P0)
+    bm = bpy.data.materials["nave_metal"].node_tree.nodes["Principled BSDF"]   # metal claro: no refleja el césped
+    bm.inputs["Metallic"].default_value = 0.0
+    bm.inputs["Roughness"].default_value = 0.45
+    bm.inputs["Base Color"].default_value = (*srgb(200, 205, 218), 1)
+    for o in bpy.data.objects:                                          # el anillo de luces asoma por debajo
+        if o.name.startswith("nave_luz"):
+            o.scale = tuple(2.0 * v for v in o.scale)
     n = F(dur)
     for f in range(1, n + 1, 2):
         u = (f - 1) / max(1, n - 1)
-        z = NAVE.z + 22 * u ** 2.2
-        key(nv, f, location=Vector((NAVE.x + 0.15 * math.sin(f * 0.9) * (1 - u), NAVE.y, z)),
+        key(nv, f, location=Vector((P0.x + 0.15 * math.sin(f * 0.9) * (1 - u), P0.y + 2.0 * u, P0.z + 20 * u ** 2.0)),
             rotation_euler=(0, 0, 0.25 * f / FPS))
-    destello(NAVE + Vector((0, 0, -1.5)), F(dur * 0.15), col=(160, 240, 255), tam=4.0, n="dd")
-    camera(sc, "c1", 0, dur, (0.0, 6.0, 1.4), (0.0, 5.5, 1.2), (0.0, 19.0, 8.5), (0.0, 19.0, 20.0), lens=20)
+    destello(P0 + Vector((0, 0, -1.6)), F(dur * 0.15), col=(160, 240, 255), tam=4.0, n="dd")
+    camera(sc, "c1", 0, dur, (0.0, -9.0, 1.6), (0.0, -8.4, 1.5), (0.0, 12.0, 9.8), (0.0, 14.0, 26.0), lens=20)
 
 
 def s_pregunta(sc, dur):
