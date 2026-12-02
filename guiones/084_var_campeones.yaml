@@ -3,36 +3,44 @@ style: karaoke
 caption: par
 caption_y: 1240
 mascot: false
-experiment: var-revisa_3d
-title: "El VAR revisa a los CAMPEONES de la Champions 📺🏆 #shorts"
+experiment: var-juicio_3d
+title: "El VAR JUZGA a los campeones de Europa ⚖️📺 #shorts"
 description: |
-  El VAR-droide revisa a los campeones de la Champions, uno a uno. Datos reales: Cristiano tiene 5 Champions y 140 goles en la competición (récord). Messi ganó 4, pero no jugó la final de 2006 (lesionado). Ramos marcó en el 92:48 de la final de Lisboa 2014. Modric ganó 6. Ancelotti, 5 como entrenador (récord). El PSG ganó su primera en 2025, en su primera temporada sin Mbappé. ¿A quién anularías tú? 👇
+  El VAR-droide abre juicio a los campeones de la Champions, caso a caso, con jugadas polémicas reales:
+  Barça 2006 (expulsión de Lehmann en el minuto 18 y gol de Giuly anulado por el silbato), Barça 2009 (Stamford Bridge, penaltis reclamados por el Chelsea y gol de Iniesta en el 93), Madrid 2016 (gol de Ramos en fuera de juego en la final), Madrid 2017 (dos goles de Cristiano en fuera de juego ante el Bayern), Liverpool 2019 (penalti en el minuto 2, ya con VAR) y Madrid 2024 (bandera antes de tiempo en el gol de De Ligt).
+  Los veredictos son de broma. ¿Cuál anularías tú? 👇
   Parodia animada: personajes caricaturizados e historia de ficción.
-  #fútbol #animación3d #champions #var #cristiano #messi #modric #ramos #mbappe #shorts
-tags: [champions league, VAR, cristiano ronaldo, messi, modric, sergio ramos, ancelotti, mbappé, animación 3d, parodia]
-hook: "El VAR revisa"
+  #fútbol #animación3d #champions #var #realmadrid #barcelona #ramos #cristiano #messi #shorts
+tags: [champions league, VAR, polémicas, real madrid, barcelona, liverpool, sergio ramos, cristiano ronaldo, animación 3d, parodia]
+hook: "El VAR juzga"
 scenes:
   - anim: x_3d_gancho
-    say: "El VAR va a revisar a todos los campeones de la Champions. Uno a uno."
-    highlight: "VAR campeones"
-  - anim: x_3d_cr7
-    say: "Cristiano. Cinco Champions y ciento cuarenta goles. Revisado… válido. Siuuu."
-    highlight: "Cinco ciento cuarenta válido"
-  - anim: x_3d_messi
-    say: "Messi. Cuatro Champions. Pero la final de dos mil seis no la jugó: estaba lesionado. Válido… con asterisco."
-    highlight: "Cuatro lesionado asterisco"
-  - anim: x_3d_ramos
-    say: "Ramos. Final de Lisboa, minuto noventa y dos cuarenta y ocho. El VAR mira el reloj… válido."
-    highlight: "noventa y dos cuarenta y ocho válido"
-  - anim: x_3d_modric
-    say: "Modric. Seis Champions. El VAR tiene que revisar seis veces… y se le calienta el monitor."
-    highlight: "Seis seis monitor"
-  - anim: x_3d_ancelotti
-    say: "Ancelotti. Cinco como entrenador, récord. Ni levanta la ceja. Válido."
-    highlight: "Cinco récord ceja"
-  - anim: x_3d_mbappe
-    say: "Mbappé… no sale en la lista. El PSG ganó su primera Champions… en la primera temporada sin él."
-    highlight: "no lista sin él"
+    say: "Se abre la sesión. Hoy el VAR juzga a los campeones de Europa. Caso por caso."
+    highlight: "VAR juzga campeones"
+  - anim: x_3d_caso1
+    say: "Caso uno: Barça, dos mil seis. Minuto dieciocho, expulsan a Lehmann… y anulan el gol de Giuly por pitar antes. Anulada."
+    highlight: "Lehmann Giuly pitar"
+  - anim: x_3d_caso2
+    say: "Caso dos: Barça, dos mil nueve. Stamford Bridge. El Chelsea pide cuatro penaltis. Ninguno. Iniesta marca en el noventa y tres. Anulada."
+    highlight: "cuatro penaltis noventa y tres"
+  - anim: x_3d_caso3
+    say: "Caso tres: Madrid, final de dos mil dieciséis. Ramos marca… en fuera de juego. Anulada."
+    highlight: "fuera de juego Anulada"
+  - anim: x_3d_caso4
+    say: "Caso cuatro: Madrid, dos mil diecisiete. Cristiano le hace dos al Bayern en fuera de juego. Por partida doble… anulada."
+    highlight: "dos partida doble anulada"
+  - anim: x_3d_caso5
+    say: "Caso cinco: Liverpool, dos mil diecinueve. Penalti al minuto dos. Pero esta vez ya había VAR. Confirmada."
+    highlight: "minuto dos VAR Confirmada"
+  - anim: x_3d_caso6
+    say: "Caso seis: Madrid, dos mil veinticuatro. El linier levanta la bandera antes del gol del Bayern. Anulada."
+    highlight: "bandera antes Anulada"
+  - anim: x_3d_apelacion
+    say: "Ramos pide apelar. El VAR revisa el recurso… denegado."
+    highlight: "apelar denegado"
+  - anim: x_3d_tabla
+    say: "Resultado: el Barça pierde dos, el Madrid pierde tres… y sigue primero en la tabla."
+    highlight: "dos tres primero"
   - anim: x_3d_cierre
-    say: "¿A qué campeón anularías tú? Dímelo en comentarios."
+    say: "¿Qué Champions anularías tú? Te leo en comentarios."
     highlight: "anularías comentarios"
