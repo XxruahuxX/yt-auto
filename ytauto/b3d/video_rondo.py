@@ -300,7 +300,10 @@ def s_dato(sc, dur):
     trofeo(sc, "trofeo_gb", pe, 1, "copa")
     cam = Vector((0.0, -1.3, 1.6))
     rotulo_a("txt_bo", "BALÓN DE ORO\n2018", (0.42, xm.y, 2.42), F(1.25), cam, 0.1, AMARILLO)
-    rotulo_a("txt_gb", "GOLDEN BOY\n2021", (-0.42, xp.y, 2.4), F(3.3), cam, 0.1, AMARILLO)
+    # delante de la cabeza de Pedri (su pelo tapaba el «2021» y más arriba lo borra la luz del techo):
+    # misma posición y tamaño en pantalla que a y = 1,2, pero a y = 0,7 y sin sombra
+    gb = rotulo_a("txt_gb", "GOLDEN BOY\n2021", (-0.334, 0.7, 2.237), F(3.3), cam, 0.08, AMARILLO)
+    gb.visible_shadow = False
     mo.expresion(1, "neutral")
     pe.expresion(1, "neutral")
     mo.expresion(F(1.25), "feliz")
