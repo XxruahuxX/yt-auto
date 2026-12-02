@@ -387,6 +387,12 @@ def s_adios(sc, dur):
     hb = bpy.data.materials["haz_nave_m"].node_tree.nodes["Principled BSDF"]
     hb.inputs["Emission Strength"].default_value = 1.6
     hb.inputs["Alpha"].default_value = 0.1
+    fc1 = F(2.25)                                                         # en el primer plano el haz casi no vela la imagen
+    for f, a, e in ((1, 0.035, 0.7), (fc1 - 1, 0.035, 0.7), (fc1, 0.1, 1.6)):
+        hb.inputs["Alpha"].default_value = a
+        hb.inputs["Alpha"].keyframe_insert("default_value", frame=f)
+        hb.inputs["Emission Strength"].default_value = e
+        hb.inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
     fD = F(2.75)                                                          # la nave se va
     key(hz, 1, scale=(1, 1, 1))
     key(hz, F(2.3), scale=(1, 1, 1))
@@ -417,7 +423,8 @@ def s_adios(sc, dur):
             p.place((x, y, 0.15 if kk % 2 == 0 else 0.0), 0.0, f)
         p.expresion(F(1.2) + j, "grito")
         vida(p, dur, 1070 + j, skip=((0, dur),))
-    camera(sc, "c1", 0, dur, (0.0, -3.2, 1.15), (0.0, -2.9, 1.25), (0.0, 3.6, 2.4), (0.0, 3.6, 3.0), lens=18)
+    camera(sc, "c1", 0, 2.25, (0.0, 2.3, 1.95), (0.0, 2.5, 1.95), (0.0, 4.2, 1.7), lens=22)        # el capitán, de cerca
+    camera(sc, "c2", 2.25, dur, (0.0, -3.2, 1.15), (0.0, -2.9, 1.25), (0.0, 3.6, 2.4), (0.0, 3.6, 3.0), lens=18)
 
 
 def tres_naves(f0, sep=7, n=200, aparecen=True, dz=0.0):
@@ -472,7 +479,7 @@ def s_pregunta(sc, dur):
     ps = {k: crack(k) for k in ks}
     m, piezas, mano, piv = m_droide()
     estadio_noche()
-    tres_naves(1, n=n, aparecen=False)
+    tres_naves(1, n=n, aparecen=False, dz=-3.5)
     for j, (k, p) in enumerate(ps.items()):
         x = (-2.2, -1.48, -0.78, 0.78, 1.48, 2.2)[j]
         p.place((x, 3.7, 0), 0.0, 1)
