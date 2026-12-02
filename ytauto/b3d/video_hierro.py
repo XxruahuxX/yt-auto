@@ -21,8 +21,9 @@ from .video_balon import _centros_gajos
 from .escenario import balon
 from .video_penalti import FPS, F, camera, chute, vida
 
-RB = 0.11
+RB = 0.17            # más grande que el real (0,11): al lado de los cracks caricaturizados se lee como un balón normal
 PORTERIA_Y = 9.0
+PL = RB + 0.06       # media plataforma de la báscula
 
 
 def balon_hierro(loc):
@@ -96,7 +97,7 @@ def balon_hierro(loc):
     b.data.materials.append(m)
     tor = mat("tornillo", srgb(70, 70, 76), 0.35)
     for i, c in enumerate(pent):                                        # un tornillo en cada pentágono
-        t = sphere(f"tornillo{i}", tuple(Vector(loc) + c * RB), (0.016, 0.016, 0.008), tor)
+        t = sphere(f"tornillo{i}", tuple(Vector(loc) + c * RB), (0.025, 0.025, 0.012), tor)
         t.rotation_mode = "QUATERNION"
         t.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(c)
         t.parent = b
@@ -129,7 +130,7 @@ def polvo(loc, f, n=10, nombre="polvo", seed=1):
             key(s, f + k, scale=tam, location=q, rotation_euler=(k * 0.5, k * 0.3, 0))
         key(s, f + 16, scale=(0.0001,) * 3)
     # marca en el césped
-    bpy.ops.mesh.primitive_circle_add(radius=0.22, fill_type="NGON", location=(loc[0], loc[1], 0.006))
+    bpy.ops.mesh.primitive_circle_add(radius=2 * RB, fill_type="NGON", location=(loc[0], loc[1], 0.006))
     c = bpy.context.active_object
     c.data.materials.append(mat(nombre + "_marca", srgb(50, 38, 26), 0.95))
     key(c, 1, scale=(0.001,) * 3)
@@ -193,10 +194,11 @@ def bascula(n, x, y):
     """Báscula de plataforma con pantalla en un poste. Devuelve la plataforma (se aplasta con el hierro)."""
     blanco = mat(n + "_m", srgb(232, 234, 240), 0.3, coat=0.5)
     gris = mat(n + "_g", srgb(80, 84, 92), 0.4)
-    pl = cube(n + "_plataforma", (x, y, 0.035), (0.21, 0.21, 0.035), blanco)
-    limb(n + "_poste", (x, y + 0.19, 0.06), (x, y + 0.19, 0.82), 0.022, gris, None, verts=16)
-    cube(n + "_pantalla", (x, y + 0.19, 0.88), (0.15, 0.035, 0.08), gris)
-    cube(n + "_lcd", (x, y + 0.153, 0.88), (0.12, 0.003, 0.055), mat(n + "_lcd_m", srgb(120, 255, 160), 0.3, emit=3.0))
+    pl = cube(n + "_plataforma", (x, y, 0.035), (PL, PL, 0.035), blanco)
+    yp = y + RB + 0.1                                                   # el poste no toca el balón
+    limb(n + "_poste", (x, yp, 0.06), (x, yp, 0.82), 0.022, gris, None, verts=16)
+    cube(n + "_pantalla", (x, yp, 0.88), (0.15, 0.035, 0.08), gris)
+    cube(n + "_lcd", (x, yp - 0.037, 0.88), (0.12, 0.003, 0.055), mat(n + "_lcd_m", srgb(120, 255, 160), 0.3, emit=3.0))
     return pl
 
 
@@ -208,7 +210,7 @@ def s_dato(sc, dur):
     izq, der = bascula("bas_izq", -0.55, yb), bascula("bas_der", 0.55, yb)
     top = 0.07
     # balón normal: cae y bota
-    bn = balon((-0.55, yb, 2.6))
+    bn = balon((-0.55, yb, 2.6), r=RB)                         # los dos del mismo tamaño
     bn.name = "balon_normal"
     f1 = F(1.2)
     for f in range(1, f1 + 1):
@@ -227,11 +229,11 @@ def s_dato(sc, dur):
         u = f / f2
         key(bh, f, location=Vector((0.55, yb, top + RB + (2.6 - top - RB) * (1 - u * u))))
     key(bh, f2 + 2, location=Vector((0.55, yb, 0.7 * top + RB)))
-    key(der, f2, scale=(0.21, 0.21, 0.035), location=Vector((0.55, yb, 0.035)))
-    key(der, f2 + 2, scale=(0.21, 0.21, 0.035 * 0.7), location=Vector((0.55, yb, 0.035 * 0.7)))
+    key(der, f2, scale=(PL, PL, 0.035), location=Vector((0.55, yb, 0.035)))
+    key(der, f2 + 2, scale=(PL, PL, 0.035 * 0.7), location=Vector((0.55, yb, 0.035 * 0.7)))
     rotulo("txt_dato", "DATO REAL", (0.0, 1.0, 2.45), F(0.2), size=0.17, col=(255, 210, 0))
-    tg = rotulo("txt_g", "450 g", (-0.55, yb - 0.2, 0.56), F(1.7), size=0.22, col=(255, 255, 255))   # delante del poste
-    tk = rotulo("txt_kg", "44 kg", (0.55, yb - 0.2, 0.56), f2 + 3, size=0.26, col=(255, 60, 40))
+    tg = rotulo("txt_g", "450 g", (-0.55, yb - 0.2, 0.62), F(1.7), size=0.22, col=(255, 255, 255))   # delante del poste
+    tk = rotulo("txt_kg", "44 kg", (0.55, yb - 0.2, 0.62), f2 + 3, size=0.26, col=(255, 60, 40))
     tg.data.materials[0] = mat("txt_g_b", srgb(255, 255, 255), 0.3, emit=2.5)        # sin quemar: se lee nítido
     tk.data.materials[0] = mat("txt_kg_r", srgb(255, 35, 25), 0.3, emit=2.5)
     ha.place((0.0, 1.6, 0), 0.0, 1)
@@ -259,8 +261,8 @@ def s_levanta(sc, dur):
     ha.mirar(1, -0.45, 0.35)                                     # mira a cámara con cara de esfuerzo
     for i, f in enumerate(range(1, F(dur) + 1, 2)):              # tiembla del esfuerzo, sin despegarlo
         e = 0.012 if i % 2 else 0.0
-        ha.pose(f, hips=(-1.6, -1.6), knees=(1.6, 1.6), shoulders=((-0.75, -0.72), (-0.75, 0.72)), elbows=(-0.3, -0.3),
-                lean=1.1 - e, pelvis_z=-0.4 + e)
+        ha.pose(f, hips=(-1.6, -1.6), knees=(1.6, 1.6), shoulders=((-0.75, -0.5), (-0.75, 0.5)), elbows=(-0.3, -0.3),
+                lean=1.0 - e, pelvis_z=-0.35 + e)
     ha.expresion(F(dur * 0.55), "dolor")
     vida(ha, dur, 815, skip=((0, dur),))
     camera(sc, "c1", 0, dur, (1.75, -1.25, 0.6), (1.62, -1.12, 0.58), (-0.12, 0.3, 0.45), (-0.12, 0.3, 0.43), lens=24)
@@ -316,7 +318,7 @@ def s_cr7(sc, dur):
     by = 0.8
     b = balon_hierro((0.0, by, RB))
     st = (0.2, 2.7, 0)
-    pk = (0.12, by + 0.45, 0)
+    pk = (0.12, by + 0.45 + (RB - 0.11), 0)
     cr.place(st, 0.0, 1)
     cr.reposo(1)
     cr.expresion(1, "enfadado")
@@ -343,7 +345,7 @@ def s_cr7(sc, dur):
 def s_messi(sc, dur):
     me = crack("messi")
     estadio_lleno()
-    b = balon_hierro((0.0, -0.42, RB))
+    b = balon_hierro((0.0, -0.48, RB))
     n = F(dur)
     a, c = Vector((0.0, 0.0, 0)), Vector((0.0, -1.2, 0))           # avanza hacia cámara, muy despacio
     for f in range(1, n + 1, 2):
@@ -351,7 +353,7 @@ def s_messi(sc, dur):
         q = a.lerp(c, u)
         me.place(tuple(q), 0.0, f)
         me.zancada(f, 2 * math.pi * 0.9 * f / FPS, 0.5)
-        key(b, f, location=Vector((q.x, q.y - 0.42, RB)), rotation_euler=(u * 1.2 / RB, 0, 0))
+        key(b, f, location=Vector((q.x, q.y - 0.48, RB)), rotation_euler=(u * 1.2 / RB, 0, 0))
     me.pose(1, lean=0.35, shoulders=((0.3, 0.6), (0.3, -0.6)), elbows=(-0.4, -0.4))
     me.expresion(1, "enfadado")
     me.expresion(F(dur * 0.7), "picaro")
