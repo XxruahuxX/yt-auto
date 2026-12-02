@@ -1,0 +1,41 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1240
+mascot: false
+experiment: concentracion
+title: "LA CONCENTRACIÓN · Capítulo 9: La final 🏟️⚽ #shorts"
+description: |
+  La nave aterriza en mitad del estadio y la final contra los droides empieza ya. Teletransporte, brazos elásticos y un defensa que lee la mente: 0-2 al descanso. Kane da el discurso… y en el túnel aparece el conductor del autobús. ¿Por qué se escondía M? 👇
+  Parodia animada: personajes caricaturizados e historia de ficción.
+  #fútbol #animación3d #messi #cristiano #neymar #lamineyamal #mbappé #haaland #kane #shorts
+tags: [la concentración, serie fútbol, animación 3d, messi, cristiano ronaldo, neymar, lamine yamal, mbappé, haaland, harry kane, droides, parodia, fyp]
+hook: "La Concentración · Cap. 9"
+scenes:
+  - anim: x_3d_aterriza
+    say: "¡La nave aterriza en mitad del estadio… y la final es ya!"
+    highlight: "estadio final"
+  - anim: x_3d_gradas
+    say: "Las gradas, llenas de droides."
+    highlight: "droides"
+  - anim: x_3d_teleporte
+    say: "Su delantero se teletransporta… y primer gol."
+    highlight: "teletransporta gol"
+  - anim: x_3d_brazos
+    say: "Cristiano chuta con todo, pero el portero tiene brazos elásticos."
+    highlight: "todo elásticos"
+  - anim: x_3d_mente
+    say: "Su defensa le lee la mente a Neymar… y solo encuentra fiesta. Segundo gol."
+    highlight: "mente fiesta gol"
+  - anim: x_3d_descanso
+    say: "Cero a dos al descanso. Cada uno juega a lo suyo."
+    highlight: "cero dos suyo"
+  - anim: x_3d_kane
+    say: "Entonces habla Kane… y por primera vez todos le entienden: jugad juntos."
+    highlight: "Kane juntos"
+  - anim: x_3d_tunel
+    say: "En el túnel aparece el conductor del autobús. Se quita la gorra… y dice: soy M."
+    highlight: "conductor gorra M"
+  - anim: x_3d_pregunta
+    say: "¿Por qué se escondía M en el autobús? Dímelo en comentarios. Continuará."
+    highlight: "escondía autobús"
