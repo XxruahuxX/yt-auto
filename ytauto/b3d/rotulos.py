@@ -114,3 +114,31 @@ if __name__ == "__main__":
     # python -m ytauto.b3d.rotulos ENTRADA.png SALIDA.png "línea de *arriba*" "¡GRANDE!" [color]
     sobre(sys.argv[1], sys.argv[2], arriba=sys.argv[3], grande=sys.argv[4],
           color=sys.argv[5] if len(sys.argv) > 5 else "amarillo")
+
+
+def rotular_dir(d, entradas, fps=24, w=1080, h=1920, alto_grande=0.7):
+    """Escala cada fotograma f_*.png de `d` a w×h y le pone rótulos grandes que entran con un «pop».
+
+    entradas: [(texto, color, t0, t1 | None)] en segundos de la escena. Cada rótulo crece, se pasa un poco
+    y asienta (0,25 s); si tiene t1, se encoge y desaparece en 0,12 s a partir de t1."""
+    import math
+    sprites = []
+    for txt, col, t0, t1 in entradas:
+        lay = capa(w, h, grande=txt, color=col, alto_grande=alto_grande)
+        bb = lay.getbbox()
+        sprites.append((lay.crop(bb), (bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2, t0, t1))
+    fs = sorted(f for f in os.listdir(d) if f.startswith("f_") and f.endswith(".png"))
+    for i, fn in enumerate(fs):
+        t = i / fps
+        im = Image.open(os.path.join(d, fn)).convert("RGBA").resize((w, h), Image.LANCZOS)
+        for spr, cx, cy, t0, t1 in sprites:
+            if t < t0 or (t1 is not None and t >= t1 + 0.12):
+                continue
+            u = min(1.0, (t - t0) / 0.25)
+            s = 0.4 + 0.6 * u + 0.25 * math.sin(math.pi * u) * (1 - u)
+            if t1 is not None and t > t1:
+                s *= max(0.05, 1 - (t - t1) / 0.12)
+            sp = spr if abs(s - 1) < 0.01 else spr.resize((max(1, int(spr.width * s)), max(1, int(spr.height * s))),
+                                                         Image.BICUBIC)
+            im.alpha_composite(sp, (int(cx - sp.width / 2), int(cy - sp.height / 2)))
+        im.convert("RGB").save(os.path.join(d, fn))

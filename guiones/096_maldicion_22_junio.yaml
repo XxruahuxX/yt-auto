@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: escalera_3d
+title: "España y la MALDICIÓN del 22 de JUNIO 📅😱 #shorts"
+description: |
+  Tres veces cayó España en cuartos por penaltis… y las tres, un 22 de junio. Hasta que llegó 2008. 👇
+  Datos reales: 22-6-1986 Bélgica 1-1 España (5-4 en penaltis, Mundial de México) · 22-6-1996 España 0-0 Inglaterra (2-4 en penaltis, Eurocopa, Wembley) · 22-6-2002 España 0-0 Corea del Sur (3-5 en penaltis, Mundial) · 22-6-2008 España 0-0 Italia (4-2 en penaltis, Eurocopa, Viena): Casillas paró a De Rossi y a Di Natale y Cesc marcó el último. Después: Eurocopa 2008, Mundial 2010 y Eurocopa 2012.
+  Parodia animada: personajes caricaturizados.
+  #fútbol #selecciónespañola #eurocopa #mundial #casillas #animación3d #shorts
+tags: [selección española, maldición 22 de junio, maldición de los cuartos, españa italia 2008, casillas, cesc, penaltis, eurocopa 2008, mundial 2010, animación 3d, parodia, fyp]
+scenes:
+  - anim: x_3d_gancho
+    say: "Tres veces cayó España en cuartos por penaltis… y las tres, el mismo día: ¡el 22 de junio!"
+    highlight: "cuartos penaltis 22 junio"
+    sfx: ["whoosh@0"]
+  - anim: x_3d_y1986
+    pause: 0.3
+    say: "1986, Mundial de México. Cuartos contra Bélgica: penaltis… y fuera."
+    highlight: "1986 Bélgica fuera"
+  - anim: x_3d_y1996
+    pause: 0.3
+    say: "1996, Eurocopa en Wembley. Inglaterra, penaltis… fuera."
+    highlight: "1996 Inglaterra fuera"
+  - anim: x_3d_y2002
+    pause: 0.3
+    say: "2002, Mundial de Corea. Corea del Sur, penaltis… ¡y fuera otra vez!"
+    highlight: "2002 Corea otra vez"
+  - anim: x_3d_y2008
+    pause: 0.3
+    say: "Eurocopa 2008, cuartos contra Italia. ¿La fecha? 22 de junio. Penaltis…"
+    highlight: "2008 Italia 22 junio"
+  - anim: x_3d_rompe
+    pause: 0.4
+    say: "Casillas para dos, Cesc marca el último… ¡y España rompe la maldición!"
+    highlight: "Casillas Cesc rompe maldición"
+  - anim: x_3d_titulos
+    pause: 0.4
+    say: "Y desde ahí, tres títulos seguidos: Eurocopa, Mundial y Eurocopa."
+    highlight: "tres títulos seguidos"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Crees en las maldiciones? Comenta sí o no."
+    highlight: "maldiciones sí no"
