@@ -79,6 +79,32 @@ def haz_nave(loc, f0=1, f1=None, alto=None):
     return h
 
 
+def haz_inclinado(arriba, suelo, r_suelo=0.9, r_arriba=0.7, bajo=0.6):
+    """Rayo de la nave en diagonal: nace dentro del platillo y acaba bajo el césped (las tapas del cono no se ven).
+    Una mancha de luz en la hierba marca dónde toca el suelo."""
+    a, g = Vector(arriba), Vector(suelo)
+    d = (a - g).normalized()
+    b = g - d * bajo
+    bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=r_suelo, radius2=r_arriba, depth=(a - b).length,
+                                    location=(a + b) / 2)
+    h = bpy.context.active_object
+    h.name = "haz_nave"
+    h.rotation_mode = "QUATERNION"
+    h.rotation_quaternion = (a - b).to_track_quat("Z", "Y")
+    m = mat("haz_nave_m", srgb(160, 240, 255), 0.3, emit=6.0)
+    m.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.25
+    h.data.materials.append(m)
+    h.visible_shadow = False
+    bpy.ops.mesh.primitive_circle_add(vertices=48, radius=1.0, fill_type="NGON", location=(g.x, g.y, 0.03))
+    c = bpy.context.active_object
+    c.name = "haz_mancha"
+    c.scale = (r_suelo, r_suelo / max(0.3, d.z), 1)
+    mm = mat("haz_mancha_m", srgb(160, 240, 255), 0.3, emit=4.0)
+    mm.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.35
+    c.data.materials.append(mm)
+    c.visible_shadow = False
+    return h
+
 def sala():
     """Interior de la nave: suelo metálico, pared circular con tiras de neón y luces de colores."""
     w = bpy.data.worlds.new("negro")
@@ -140,7 +166,9 @@ def s_rayo(sc, dur):
     # del acercamiento de cámara no se meta bajo el rótulo de arriba.
     P = Vector((0.0, 12.0, 10.3))
     nv = nave_desde_abajo(P, 0.75)
-    haz_nave(P)
+    # El rayo baja en diagonal hasta el césped, delante de la portería y detrás de donde acaban los jugadores: así no
+    # atraviesa la red, el larguero, las vallas ni la grada (un rayo vertical bajo la nave las cruzaba).
+    haz_inclinado((0.0, 12.0, 10.2), (0.0, 6.0, 0.0))
     n = F(dur)
     for f in (1, n):
         key(nv, f, rotation_euler=(0, 0, 0.25 * f / FPS))
