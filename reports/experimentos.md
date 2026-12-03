@@ -30,6 +30,7 @@ Ideas en cola: gancho con pregunta vs afirmación · duración 15 s vs 25 s · t
 - Métrica de comentarios: comentarios por cada 1.000 vistas a las 48 h de publicar, comparando capítulos en igualdad de días.
 - Todos los Shorts más dinámicos: mucho movimiento, muchos colores, fondos entretenidos (grada llena, estadio), y de vez en cuando datos curiosos con humor.
 - Meter personajes nuevos: Vinicius (hecho en cap. 6), entrenadores.
+- Horario (usuario, 2-dic): los 3 Shorts del día por la tarde, a las 14:00, 18:00 y 21:00 (hora de Madrid). Nada por la mañana.
 | 30-nov | Cap. 1: 4.475 v (61 h, 3,3× mediana), 0,22 com/1.000 · Cap. 2: 1.550 (46 h), 0 com · Cap. 3: 1.498 (13 h), 0 com · ¿Y si CR7 vs portero droide?: 1.974 (24 h), 0,5 com/1.000. Los comentarios casi nulos: desde el cap. 7 pregunta final del misterio del capítulo. |
 | 1-dic | ¿Y si… HIELO?: 4.475 v en 22 h (3,3× mediana), 0,7 com/1.000 → mejor arranque del canal; droide 3.343 (48 h), 0,3 com/1.000 · Cap. 3: 1.714 (37 h), 24 com → 14 com/1.000 (la pregunta de las habitaciones funcionó) · Cap. 4: 1.175 (13 h), 0 com. Repetir «¿Y si…?» en escenarios extremos (Luna). |
 | 2-dic | ¿Y si… HIELO?: 6.704 v a 46 h (4,9× mediana), 0,45 com/1.000 · Cap. 3: 1.994 (61 h), 12 com/1.000 · Cap. 4: 1.208 (37 h, 0,9×), 0 com · Cap. 5: 1.067 (13 h), 0 com · TikTok: mejor vídeo 3.416 v. Los «¿Y si…?» extremos siguen siendo lo que más tira (hierro y bolitas en cola); la pregunta del misterio (cap. 3) es lo que más comentarios saca. |
