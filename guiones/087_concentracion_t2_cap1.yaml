@@ -1,0 +1,41 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1240
+mascot: false
+experiment: concentracion
+title: "LA CONCENTRACIÓN · Temporada 2, Cap. 1: Las copias 🤖⚽ #shorts"
+description: |
+  El equipo A baja de las naves: copias droide de los cracks, fabricadas con el escaneo del droide espía. La de Cristiano hace mil abdominales en un segundo, la de Neymar baila mejor que él… y la de Messi salió con un error. ¿Qué busca la copia de Messi? 👇
+  Parodia animada: personajes caricaturizados e historia de ficción.
+  #fútbol #animación3d #messi #cristiano #neymar #shorts
+tags: [la concentración, temporada 2, serie fútbol, animación 3d, messi, cristiano ronaldo, neymar, droides, copias, parodia, fyp]
+hook: "La Concentración · T2 Cap. 1"
+scenes:
+  - anim: x_3d_bajan
+    say: "¡El equipo A baja de las naves… y son copias de los cracks!"
+    highlight: "copias cracks"
+  - anim: x_3d_escaneo
+    say: "Robots idénticos, fabricados con el escaneo del droide espía."
+    highlight: "idénticos escaneo"
+  - anim: x_3d_abdominales
+    say: "La copia de Cristiano hace mil abdominales… en un segundo."
+    highlight: "mil segundo"
+  - anim: x_3d_baile
+    say: "La copia de Neymar baila mejor que él. Y Neymar se pica."
+    highlight: "baila pica"
+  - anim: x_3d_mate
+    say: "Pero la copia de Messi salió con un error: solo quiere tomar mate."
+    highlight: "error mate"
+  - anim: x_3d_aviso
+    say: "M se preocupa: juegan igual que vosotros… y nunca se cansan."
+    highlight: "nunca cansan"
+  - anim: x_3d_revancha
+    say: "Y su capitán pide la revancha… en su planeta."
+    highlight: "revancha planeta"
+  - anim: x_3d_noche
+    say: "Esa noche, la copia de Messi se levanta… y se va sola al campo."
+    highlight: "sola campo"
+  - anim: x_3d_pregunta
+    say: "¿Qué busca la copia de Messi? Dímelo en comentarios. Continuará."
+    highlight: "busca comentarios"
