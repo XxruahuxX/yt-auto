@@ -1,0 +1,41 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1240
+mascot: false
+experiment: concentracion
+title: "LA CONCENTRACIÓN · Capítulo 10: La remontada 🏆⚽ #shorts"
+description: |
+  M no es humano: es un droide que se escapó de la nave porque se enamoró del fútbol de la Tierra, y se sabe el punto débil de cada droide. Paredes de Messi y Cristiano, carrera de Mbappé, regate de Neymar y gol de Haaland: ¡3-2! Pero en el cielo aparecen tres naves más. ¿Quién juega en el equipo A? 👇
+  Parodia animada: personajes caricaturizados e historia de ficción.
+  #fútbol #animación3d #messi #cristiano #neymar #mbappé #haaland #kane #shorts
+tags: [la concentración, serie fútbol, animación 3d, messi, cristiano ronaldo, neymar, mbappé, haaland, harry kane, droides, remontada, parodia, fyp]
+hook: "La Concentración · Cap. 10"
+scenes:
+  - anim: x_3d_revela
+    say: "¡M no es humano… es un droide!"
+    highlight: "droide"
+  - anim: x_3d_historia
+    say: "Se escapó de la nave porque se enamoró del fútbol de la Tierra."
+    highlight: "enamoró fútbol"
+  - anim: x_3d_pizarra
+    say: "Y se sabe el punto débil de cada droide."
+    highlight: "punto débil"
+  - anim: x_3d_paredes
+    say: "Segunda parte: paredes entre Messi y Cristiano. El que lee mentes se hace un lío. ¡Uno a dos!"
+    highlight: "paredes lío dos"
+  - anim: x_3d_carrera
+    say: "Mbappé corre más que el teletransporte. ¡Dos a dos!"
+    highlight: "corre dos"
+  - anim: x_3d_remontada
+    say: "Regate de Neymar, pase a Haaland… ¡y tres a dos!"
+    highlight: "Haaland tres"
+  - anim: x_3d_adios
+    say: "El capitán droide se larga: ¡a tomar por culo, volvemos el año que viene!"
+    highlight: "año viene"
+  - anim: x_3d_naves
+    say: "Pero aparecen tres naves más. Y M avisa: esta vez vienen con el equipo A."
+    highlight: "tres naves equipo"
+  - anim: x_3d_pregunta
+    say: "¿Quién juega en el equipo A? Dímelo en comentarios. Temporada dos, muy pronto."
+    highlight: "equipo comentarios"
