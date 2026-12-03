@@ -1,0 +1,41 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1240
+mascot: false
+experiment: concentracion
+title: "LA CONCENTRACIÓN · Temporada 2, Cap. 2: El error 🤖⚽ #shorts"
+description: |
+  Messi baja al campo de madrugada y pilla a su copia droide jugando sola. Se asusta, esconde el balón… y acaban jugando juntos hasta el amanecer. El error del escaneo no era un fallo. Pero el capitán del equipo A lo ha visto todo. ¿Qué hace el botón rojo? 👇
+  Parodia animada: personajes caricaturizados e historia de ficción.
+  #fútbol #animación3d #messi #shorts
+tags: [la concentración, temporada 2, serie fútbol, animación 3d, messi, droides, copias, parodia, fyp]
+hook: "La Concentración · T2 Cap. 2"
+scenes:
+  - anim: x_3d_pilla
+    say: "¡Messi baja de madrugada… y pilla a su copia jugando sola!"
+    highlight: "pilla sola"
+  - anim: x_3d_esconde
+    say: "La copia se asusta y esconde el balón detrás de la espalda."
+    highlight: "esconde balón"
+  - anim: x_3d_tacon
+    say: "Messi le pasa otro. Y la copia se lo devuelve… de tacón."
+    highlight: "devuelve tacón"
+  - anim: x_3d_amanecer
+    say: "Juegan juntos hasta el amanecer. Sin marcador. Solo por diversión."
+    highlight: "juntos diversión"
+  - anim: x_3d_confiesa
+    say: "El error del escaneo no era un fallo: se le pegó el amor por el balón."
+    highlight: "error amor balón"
+  - anim: x_3d_m
+    say: "M sonríe. A él le pasó exactamente lo mismo."
+    highlight: "mismo"
+  - anim: x_3d_aliado
+    say: "Ahora tienen un aliado dentro del equipo A."
+    highlight: "aliado"
+  - anim: x_3d_boton
+    say: "Pero desde la nave, el capitán lo ha visto todo… y aprieta un botón rojo."
+    highlight: "botón rojo"
+  - anim: x_3d_pregunta
+    say: "¿Qué hace el botón rojo? Dímelo en comentarios. Continuará."
+    highlight: "botón comentarios"
