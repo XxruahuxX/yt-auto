@@ -120,7 +120,31 @@ def clang() -> np.ndarray:
     return (ring * 0.2 + thump * 0.5) * np.clip(t / 0.001, 0, 1)
 
 
-SFX = {"hit": hit, "clang": clang, "whoosh": whoosh, "pop": pop, "tick": tick, "ding": ding, "boom": boom, "fall": fall}
+def splash() -> np.ndarray:
+    """Chapuzón: ruido filtrado que se abre y cae, con un golpe grave al entrar en el agua."""
+    n = int(0.8 * SR)
+    t = np.arange(n) / SR
+    noise = _rng.standard_normal(n)
+    lp = np.convolve(noise, np.ones(6) / 6, mode="same")
+    body = np.sin(2 * np.pi * np.cumsum(70 + 160 * np.exp(-20 * t)) / SR) * np.exp(-12 * t)
+    return (lp * _env(n, 0.004, 5.5) * 0.55 + body * 0.35) * 0.8
+
+
+def glup() -> np.ndarray:
+    """Burbujas «glu-glup»: cuatro gotas con el tono subiendo, cada vez más rápidas."""
+    out = np.zeros(int(0.7 * SR))
+    for k, (st, f0) in enumerate(((0.0, 380), (0.17, 460), (0.31, 540), (0.42, 300))):
+        n = int(0.11 * SR)
+        t = np.arange(n) / SR
+        f = f0 * (1 + 2.2 * t / 0.11)
+        blip = np.sin(2 * np.pi * np.cumsum(f) / SR) * _env(n, 0.003, 26)
+        p = int(st * SR)
+        out[p:p + n] += blip * (0.5 if k < 3 else 0.65)
+    return out * 0.6
+
+
+SFX = {"hit": hit, "clang": clang, "whoosh": whoosh, "pop": pop, "tick": tick, "ding": ding, "boom": boom, "fall": fall,
+       "splash": splash, "glup": glup}
 
 
 def read_wav(path: Path) -> np.ndarray:

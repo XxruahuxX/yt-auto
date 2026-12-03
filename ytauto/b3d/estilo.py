@@ -188,21 +188,20 @@ def luz(sc):
     if w and w.use_nodes:
         bg = w.node_tree.nodes.get("Background")
         if bg is not None:
-            bg.inputs[1].default_value *= 0.7      # con «Standard» el cielo se quema si no
+            bg.inputs[1].default_value *= 0.5      # con «Standard» el cielo se quema si no
     cam = sc.camera
     if cam is not None and bpy.data.objects.get("vinilo_clave") is None:
-        bpy.ops.object.light_add(type="AREA", location=(0, 0, 0))
+        # clave cálida que sigue a la cámara. Tipo sol: la misma luz en un primer plano que en un plano general
+        # (con una luz de área pegada a la cámara, los primeros planos se quemaban)
+        bpy.ops.object.light_add(type="SUN", location=(0, 0, 0))
         L = bpy.context.active_object
         L.name = "vinilo_clave"
-        L.data.shape = "DISK"
-        L.data.size = 2.5
-        L.data.energy = 260
+        L.data.energy = 1.7
+        L.data.angle = math.radians(30)     # sombra muy suave
         L.data.color = (1.0, 0.88, 0.74)
         L.visible_glossy = True             # brillo blanco grande en los ojos
-        L.parent = cam                      # sigue a la cámara: la cara siempre bien iluminada
-        L.location = (-0.9, 0.9, 0.4)       # arriba a la izquierda del objetivo, en ejes de la cámara
-        L.rotation_euler = (math.radians(-12), math.radians(-14), 0)
-        L.visible_camera = False
+        L.parent = cam
+        L.rotation_euler = (math.radians(-14), math.radians(-16), 0)   # desde arriba a la izquierda del objetivo
     # «Standard» satura mucho más que AgX (colores de juguete); bajamos un poco la exposición para no quemar
     sc.view_settings.view_transform = "Standard"
     try:
