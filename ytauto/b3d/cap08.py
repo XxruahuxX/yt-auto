@@ -53,6 +53,20 @@ def nave(loc=NAVE, escala=1.0):
     return r
 
 
+def nave_desde_abajo(loc, escala=1.0):
+    """Nave para verla de lejos y desde abajo (C8-1 y C8-7): metal claro que no refleja el césped y anillo de luces
+    más grande para que asome por debajo del platillo."""
+    nv = nave(loc, escala)
+    bm = bpy.data.materials["nave_metal"].node_tree.nodes["Principled BSDF"]
+    bm.inputs["Metallic"].default_value = 0.0
+    bm.inputs["Roughness"].default_value = 0.45
+    bm.inputs["Base Color"].default_value = (*srgb(200, 205, 218), 1)
+    for o in bpy.data.objects:
+        if o.name.startswith("nave_luz"):
+            o.scale = tuple(2.0 * v for v in o.scale)
+    return nv
+
+
 def haz_nave(loc, f0=1, f1=None, alto=None):
     alto = alto or loc[2]
     bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=2.6, radius2=1.2, depth=alto, location=(loc[0], loc[1], alto / 2))
@@ -122,9 +136,14 @@ def flotar(r, f0, f1, base, amp=0.06, fase=0.0):
 def s_rayo(sc, dur):
     ps = {k: crack(k) for k in ("messi", "cr7", "mbappe", "vini", "neymar")}
     estadio_lleno()
-    nave()
-    haz_nave(NAVE)
+    # Donde despega en la C8-7, por encima del techo de la grada (z 8,2) sin atravesarla; a 0,75 para que al final
+    # del acercamiento de cámara no se meta bajo el rótulo de arriba.
+    P = Vector((0.0, 12.0, 10.3))
+    nv = nave_desde_abajo(P, 0.75)
+    haz_nave(P)
     n = F(dur)
+    for f in (1, n):
+        key(nv, f, rotation_euler=(0, 0, 0.25 * f / FPS))
     for j, (k, p) in enumerate(ps.items()):
         x = -1.6 + 0.8 * j
         a, b = (x, -3.0 - 0.4 * (j % 2), 0), (x, 4.0 - 0.4 * (j % 2), 0)
@@ -244,14 +263,7 @@ def s_despega(sc, dur):
     lejos y desde abajo para que se lea el platillo con su anillo de luces; la cámara la sigue al subir."""
     estadio_lleno()
     P0 = Vector((0.0, 12.0, 10.5))
-    nv = nave(P0)
-    bm = bpy.data.materials["nave_metal"].node_tree.nodes["Principled BSDF"]   # metal claro: no refleja el césped
-    bm.inputs["Metallic"].default_value = 0.0
-    bm.inputs["Roughness"].default_value = 0.45
-    bm.inputs["Base Color"].default_value = (*srgb(200, 205, 218), 1)
-    for o in bpy.data.objects:                                          # el anillo de luces asoma por debajo
-        if o.name.startswith("nave_luz"):
-            o.scale = tuple(2.0 * v for v in o.scale)
+    nv = nave_desde_abajo(P0)
     n = F(dur)
     for f in range(1, n + 1, 2):
         u = (f - 1) / max(1, n - 1)
