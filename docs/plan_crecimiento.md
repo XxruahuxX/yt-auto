@@ -19,7 +19,8 @@ feb-2027 hacen falta 1.000 subs y 20 M de vistas de Shorts en 90 días (~220.000
    o historias tipo Reglamento (personaje humillado que se venga). Nada de «¿Por qué…?».
 2. **Bucle**: la última frase debe enlazar con la primera (p. ej. termina en «…y por eso»
    y empieza con la frase que lo completa). Último plano igual o casi igual al primero.
-   Sin pantalla final ni «suscríbete» al cierre: corta seco.
+   Sin pantalla final ni «suscríbete» al cierre: corta seco. En «La Concentración» se
+   mantienen el cliffhanger y la pregunta del capítulo, pero dichos en ≤3 s y cortando seco.
 3. **Compartir**: una vez por vídeo, frase de etiqueta natural («manda esto al amigo que…»,
    «etiqueta al que siempre…») a mitad o justo antes del final, no en los 3 primeros s.
 4. **Duración**: 20-35 s. Lo corto con bucle rinde más.
