@@ -8,6 +8,9 @@ Este archivo existe para AHORRAR TOKENS: lee esto en vez de explorar el repo.
 - Todo en 3D (ytauto/b3d/*, Blender vía `bpy`). Descripción con «Parodia animada: personajes caricaturizados e historia de ficción».
 - Programar solo por la tarde (14:00, 18:00 o 21:00 Madrid). Registrar en data/uploads.json.
 - Nunca commitear .env, token.json ni nada de secrets/.
+- Lee también docs/plan_crecimiento.md (si no está en main, de la rama claude/project-thread-jq3adc) y aplica sus reglas:
+  formatos, final en bucle, frase para compartir, público latino. Prevalecen sobre el reparto de formatos de la tarea
+  diaria, pero nunca sobre la voz Orus.
 
 ## Rutas
 - Secretos: /mnt/project-files/yt-auto/secrets/ (.env, token.json, gemini.env, tiktok.env).
