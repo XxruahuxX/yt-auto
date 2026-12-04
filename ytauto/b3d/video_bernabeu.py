@@ -376,7 +376,28 @@ def s_f2018(sc, dur):
                     "pierde": dict(pelo="rizos", pelo_col=(30, 22, 16), piel=(200, 150, 110))})
 
 
+def _png_marcador_bajo(i, arriba, abajo):
+    """Pantalla del cierre: el subtítulo cae sobre la franja de arriba de la pantalla, así que el texto va en la
+    mitad de abajo y arriba sólo quedan siete estrellas (una por final)."""
+    from PIL import Image, ImageDraw
+    w, h = 1020, 570
+    im = Image.new("RGB", (w, h), (12, 16, 36))
+    d = ImageDraw.Draw(im)
+    d.rectangle((8, 8, w - 8, h - 8), outline=(70, 90, 150), width=10)
+    d.text((w / 2, 125), "★ ★ ★ ★ ★ ★ ★", font=_fuente(78), fill=(255, 208, 40), anchor="mm")
+    for txt, y, size, col in ((arriba, 335, 128, (255, 208, 40)), (abajo, 470, 118, (255, 255, 255))):
+        f = _fuente(size)
+        while d.textlength(txt, font=f) > w - 70:
+            size -= 6
+            f = _fuente(size)
+        d.text((w / 2, y), txt, font=f, fill=col, anchor="mm")
+    p = os.path.join(vt.OUT, f"marcador_{i}.png")
+    im.save(p)
+    return p
+
+
 def s_cierre(sc, dur):
+    vt._png_marcador = _png_marcador_bajo      # sólo en este proceso (una escena por proceso)
     datos = [(1.65, -7.4, 1.2, "1957", "europa"), (0.55, -7.4, 1.2, "1969", "europa"),
              (-0.55, -7.4, 1.2, "1980", "europa"), (-1.65, -7.4, 1.2, "2010", "europa"),
              (1.1, -5.7, 0.7, "1964", "euro"), (0.0, -5.7, 0.7, "1982", "mundo"), (-1.1, -5.7, 0.7, "2018", "liberta")]
