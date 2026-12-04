@@ -456,6 +456,12 @@ def _sujetos():
         if o.type != "MESH" or not (o.get("encuadre") or "balon" in o.name.lower() or o.name == "gigante"):
             continue
         pts.append([o.matrix_world @ Vector(c) for c in o.bound_box])
+    for o in bpy.data.objects:                          # rótulos 3D: siempre dentro del plano mientras se ven
+        if o.type != "FONT" or o.get("encuadre") is False:
+            continue
+        if o.matrix_world.to_scale().x < 0.3:            # aún no ha aparecido (entra con escala 0 -> 1)
+            continue
+        pts.append([o.matrix_world @ Vector(c) for c in o.bound_box])
     return pts
 
 
