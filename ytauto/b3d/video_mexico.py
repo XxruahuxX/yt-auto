@@ -725,8 +725,48 @@ def s_cierre(sc, dur):
                       (F(dur), (0.0, -1.3, 2.55), (0.0, -6.0, 1.92))], lens=26)
 
 
+def s_cierre2(sc, dur):
+    """Cierre en bucle (versión corta). «México cayó en octavos» (0,53): el mexicano se pone triste en el mapa de
+    siempre; en «Manda esto» (1,83) mira a cámara y la señala; en «y pregúntale» la cámara vuelve al plano del
+    primer fotograma del gancho (mismo tablero, mismas poses y miradas), así el final enlaza con «¿Y si Texas y
+    California fueran de México?»."""
+    tablero()
+    mx = mexicano("mx")
+    us = estadounidense("us")
+    cam = (0.2, 0.3)
+    ym, yu = mirar_a(MX_SUR_P, cam), mirar_a(US_NORTE_P, cam)
+    de_pie(mx, MX_SUR_P, ym)
+    de_pie(us, US_NORTE_P, yu)
+    # el mexicano: neutral -> triste -> señala a cámara -> como en el primer fotograma del gancho
+    mx.expresion(1, "neutral")
+    mx.cabeza(1, 0.0, 0.0, 0.0)
+    triste(mx, F(0.53))
+    triste(mx, F(1.6))
+    mx.cabeza(F(1.9), 0.0, 0.05, 0.0)
+    mx.expresion(F(1.85), "picaro")
+    for f in (F(1.95), F(2.95)):                     # brazo derecho recto hacia la cámara: «¡tú!»
+        mx.pose(f, shoulders=((0.05, 0.12), (-1.85, -0.1)), elbows=(-0.2, -0.05))
+    mx.reposo(F(3.45))
+    mx.cabeza(F(3.0), 0.0, 0.05, 0.0)
+    mx.cabeza(F(3.5), 0.35, 0.1, 0.0)            # = gancho en el fotograma 1
+    vida(mx, dur - 0.6, 711)
+    # el estadounidense, al fondo: se ríe con «octavos» y vuelve a como empieza el gancho
+    us.expresion(1, "neutral")
+    us.cabeza(1, -0.3, 0.05, 0.0)
+    us.expresion(F(1.15), "feliz")
+    us.expresion(F(2.9), "feliz")
+    us.expresion(F(3.4), "neutral")
+    vida(us, dur - 0.6, 712)
+    estadio(brazos=0.45, botes=[])
+    ini = ((0.5, -0.6, 2.95), (1.62, -4.2, 1.9))      # de frente al mexicano; cabeza bajo los subtítulos
+    fin = ((0.2, 0.3, 7.3), (0.18, -4.85, 0.3))       # = _cam_mapa en el fotograma 1
+    camara(sc, "c1", [(1, *ini), (F(2.95), (0.62, -1.0, 2.8), (1.62, -4.2, 1.9)),
+                      (F(4.0), *fin), (F(dur) + 2, *fin)], lens=30)
+
+
 ESCENAS = {"gancho": s_gancho, "historia": s_historia, "sedes": s_sedes, "texas": s_texas,
-           "california": s_california, "partidos": s_partidos, "jugadores": s_jugadores, "cierre": s_cierre}
+           "california": s_california, "partidos": s_partidos, "jugadores": s_jugadores, "cierre": s_cierre,
+           "cierre2": s_cierre2}
 
 # rótulos grandes de cada escena: [(texto, color, entra, sale)]
 ROTULOS = {
@@ -748,6 +788,8 @@ ROTULOS = {
                   ("PEPI", "verde", 5.03, 5.41), ("MCKENNIE", "verde", 5.45, None)],
     "cierre": [("OCTAVOS", "rojo", 0.71, 1.31), ("¿CON ELLOS?", "verde", 1.35, 2.33),
                ("¿MÁS LEJOS?", "amarillo", 2.37, None)],
+    # versión corta en bucle: sin rótulo al final, como el primer fotograma del gancho
+    "cierre2": [("OCTAVOS", "rojo", 1.11, 1.79), ("A TU AMIGO MEXICANO", "verde", 2.33, 3.17)],
 }
 ALTO_ROTULO = 0.74                                       # más abajo que el 0,7 de serie: el mapa ocupa el centro
 
