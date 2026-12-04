@@ -1,0 +1,39 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1240
+mascot: false
+experiment: datos_3d
+title: "6 DATOS de LaLiga que parecen FALSOS 🤯⚽ #shorts"
+description: |
+  Cristiano con más goles que partidos, los 474 de Messi, el 12-1 del Athletic al Barça… ¿Cuántos sabías? 👇
+  Datos reales de LaLiga. Animación con personajes caricaturizados.
+  #fútbol #laliga #datoscuriosos #messi #cristiano #animación3d #shorts
+tags: [datos curiosos, laliga, fútbol, cristiano ronaldo, messi, real madrid, athletic, valencia, casillas, animación 3d, fyp]
+hook: "6 DATOS"
+scenes:
+  - anim: x_3d_gancho
+    say: "Seis datos de LaLiga que parecen inventados. Y son todos reales."
+    highlight: "inventados reales"
+    sfx: [whoosh]
+  - anim: x_3d_cr7
+    say: "Uno. Cristiano marcó en LaLiga más goles que partidos jugó: trescientos once goles en doscientos noventa y dos partidos."
+    highlight: "Uno goles partidos"
+  - anim: x_3d_messi
+    say: "Dos. Messi es el máximo goleador de LaLiga, con cuatrocientos setenta y cuatro. Marcando uno por semana tardarías nueve años."
+    highlight: "Dos nueve años"
+  - anim: x_3d_madrid
+    say: "Tres. El Madrid de 2012 metió ciento veintiún goles en una sola liga. Más de tres por partido."
+    highlight: "Tres ciento veintiún"
+  - anim: x_3d_goleada
+    say: "Cuatro. La mayor goleada de la historia: Athletic doce, Barça uno. Fue en 1931 y el portero todavía está buscando el balón."
+    highlight: "Cuatro doce uno"
+  - anim: x_3d_zamora
+    say: "Cinco. Casillas, uno de los mejores porteros de la historia, solo ganó un Zamora. Uno."
+    highlight: "Cinco un Zamora"
+  - anim: x_3d_valencia
+    say: "Y seis. El último campeón que no fue Madrid, Barça ni Atleti fue el Valencia… en 2004."
+    highlight: "seis Valencia 2004"
+  - anim: x_3d_cierre
+    say: "¿Cuántos sabías? Responde con un número."
+    highlight: "Cuántos número"
