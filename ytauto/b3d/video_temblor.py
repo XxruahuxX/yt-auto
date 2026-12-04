@@ -1189,7 +1189,8 @@ def main():
         rotular_dir(os.path.join(sys.argv[2], "x_3d_" + sys.argv[3]), ROTULOS[sys.argv[3]], FPS)
         return
     out, name, dur = sys.argv[1], sys.argv[2], float(sys.argv[3])
-    OUT = out
+    OUT = os.path.join(out, "tex_" + name)                 # texturas por escena: dos colas no se pisan
+    os.makedirs(OUT, exist_ok=True)
     os.makedirs(out, exist_ok=True)
     rw, rh = (int(sys.argv[4]), int(sys.argv[5])) if len(sys.argv) > 5 else (540, 960)
     only = [int(x) for x in sys.argv[6].split(",")] if len(sys.argv) > 6 else None

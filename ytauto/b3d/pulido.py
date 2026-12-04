@@ -357,8 +357,9 @@ def render(sc, muestras=28, mblur=True, shutter=0.45):
     try:
         c.denoiser = "OPENIMAGEDENOISE"
         c.denoising_input_passes = "RGB_ALBEDO_NORMAL"
-        c.denoising_prefilter = "ACCURATE"
-        c.denoising_quality = "HIGH"
+        rapido = os.environ.get("B3D_OIDN") == "rapido"          # B3D_OIDN=rapido: denoise más ligero
+        c.denoising_prefilter = "FAST" if rapido else "ACCURATE"
+        c.denoising_quality = "BALANCED" if rapido else "HIGH"
     except (TypeError, AttributeError):
         pass
     c.max_bounces, c.diffuse_bounces, c.glossy_bounces = 6, 3, 3
