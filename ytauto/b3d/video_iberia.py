@@ -665,7 +665,7 @@ def s_nations(sc, dur):
 def s_mundiales(sc, dur):
     alto = 0.8
     for k, (x, txt, t) in enumerate(((0.85, "2010", 1.35), (-0.85, "2026", 2.19))):
-        _pedestal(f"mu{k}", (x, -6.0, 0), alto, txt, (24, 30, 60), (255, 214, 80), None)
+        _pedestal(f"mu{k}", (x, -6.0, 0), alto, txt, "MUNDIAL", (24, 30, 60), (255, 214, 80), (255, 255, 255), None)
         c = copa_mundo(f"mundo{k}", (x, -6.0, alto + 0.04), 1.0)
         aparecer(c, F(t))
     confeti_desde((0, -6.2, 0), 3.5, 4.5, 160, F(2.2), F(dur) + 24, 41)
