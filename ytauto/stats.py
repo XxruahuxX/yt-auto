@@ -15,7 +15,7 @@ import yaml
 
 from .cli import load_env
 from .publish import API, _h
-from .scoring import hours_since
+from .scoring import hours_since, parse_duration
 
 UPLOADS = Path("data/uploads.json")
 HISTORY = Path("data/own_stats.jsonl")
@@ -28,7 +28,7 @@ def fetch() -> list[dict]:
     for i in range(0, len(ids), 50):
         chunk = list(ids)[i:i + 50]
         data = requests.get(f"{API}/videos", headers=_h(), timeout=30, params=dict(
-            part="snippet,statistics,status", id=",".join(chunk))).json()
+            part="snippet,statistics,status,contentDetails", id=",".join(chunk))).json()
         for v in data.get("items", []):
             script = ids[v["id"]]
             spec = yaml.safe_load(Path(script).read_text(encoding="utf-8")) if Path(script).exists() else {}
@@ -42,6 +42,7 @@ def fetch() -> list[dict]:
                 "title": v["snippet"]["title"], "privacy": v["status"]["privacyStatus"],
                 "views": views, "likes": int(st.get("likeCount", 0)),
                 "comments": int(st.get("commentCount", 0)),
+                "duration_s": parse_duration(v.get("contentDetails", {}).get("duration", "")),
                 "age_h": round(hours_since(published), 1),
                 "vph": round(views / hours_since(published), 2) if public else 0.0,
             })
@@ -80,7 +81,13 @@ def report(rows: list[dict]) -> str:
 
 if __name__ == "__main__":
     load_env()
-    text = report(fetch())
+    rows = fetch()
+    text = report(rows)
+    try:
+        from .retention import collect, section
+        text += "\n\n" + section(rows, collect(rows))
+    except Exception as e:  # sin permiso de Analytics o API caída: el informe sale igual
+        text += f"\n\n## Retención\n\nNo disponible: {e}"
     path = Path("reports") / f"own_{datetime.now().date()}.md"
     path.parent.mkdir(exist_ok=True)
     path.write_text(text, encoding="utf-8")
