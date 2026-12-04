@@ -357,8 +357,9 @@ def render(sc, muestras=28, mblur=True, shutter=0.45):
     try:
         c.denoiser = "OPENIMAGEDENOISE"
         c.denoising_input_passes = "RGB_ALBEDO_NORMAL"
-        c.denoising_prefilter = "ACCURATE"
-        c.denoising_quality = "HIGH"
+        rapido = os.environ.get("B3D_OIDN") == "rapido"          # B3D_OIDN=rapido: denoise más ligero
+        c.denoising_prefilter = "FAST" if rapido else "ACCURATE"
+        c.denoising_quality = "BALANCED" if rapido else "HIGH"
     except (TypeError, AttributeError):
         pass
     c.max_bounces, c.diffuse_bounces, c.glossy_bounces = 6, 3, 3
@@ -657,8 +658,10 @@ def finalizar(sc, fps, n, rw, rh, muestras_antiguas=14, pro=None, hierba_en=None
     """Sustituye el bloque «interpolación + setup_render» de los main() de cada escena.
     contacto: función opcional que ajusta apoyos con el suelo; se llama con la animación ya definitiva
     (después del follow-through), para que lo que se mide sea lo que se renderiza."""
+    from . import estilo
     from .core import setup_render
     pro = PRO if pro is None else pro
+    estilo.si_toca(sc, look=False)              # B3D_ESTILO=vinilo: proporciones antes de colisiones y encuadre
     interpolar(sc)
     if pro:
         overlap()
@@ -686,3 +689,4 @@ def finalizar(sc, fps, n, rw, rh, muestras_antiguas=14, pro=None, hierba_en=None
         if ENCUADRE and encuadre_auto:          # después de fijar la resolución: el recorte depende del formato
             print("encuadre:", encuadre(sc, fps, n), flush=True)
         render(sc)
+    estilo.si_toca(sc, formas=False)            # luz, materiales y color al final, con la cámara ya puesta
