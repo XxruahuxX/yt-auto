@@ -47,6 +47,7 @@ BLANCO = (248, 248, 250)
 NAVY = (24, 36, 90)
 ROJO_US = (200, 24, 44)
 AZUL_US = (40, 66, 146)                    # tierra de EE. UU. (más oscura que el mar)
+AZUL_CLARO = (122, 162, 242)               # la pieza que se levanta, resaltada
 GRIS = (206, 200, 188)
 MAR = (92, 170, 228)
 MEXUS = [VERDE, BLANCO, ROJO_MX, NAVY, VERDE, ROJO_US, BLANCO, VERDE]
@@ -369,8 +370,9 @@ def s_gancho(sc, dur):
     root, pz, ms = tablero()
     f_mx = F(1.79)
     for clave, t in (("tx", 0.35), ("ca", 0.83)):
-        levantar(pz[clave], F(t), f_mx + 2, 0.42)
-        color_a(ms[clave], f_mx, f_mx + 3, AZUL_US, VERDE)
+        levantar(pz[clave], F(t), f_mx + 2, 0.5)
+        color_a(ms[clave], F(t), F(t) + 4, AZUL_US, AZUL_CLARO)    # se ilumina al subir
+        color_a(ms[clave], f_mx, f_mx + 3, AZUL_CLARO, VERDE)
     for k, (nm, ll) in enumerate(SEDES.items()):
         sede("sede_" + nm, ll, dur, 2.59 + 0.05 * k, 1.25)
     mx = mexicano("mx")
@@ -541,8 +543,8 @@ def s_california(sc, dur):
     fiesta(mx, F(2.6), F(dur) + 4, lp, yp, 0.14)
     vida(mx, dur, 641)
     estadio(brazos=0.45, botes=[(0.65, 1.2, 0.1), (2.6, 99, 0.18)])
-    cm = camara(sc, "c1", [(1, (2.0, -3.6, 3.5), (1.95, -7.0, 0.25)),
-                           (F(2.45), (1.95, -3.8, 3.45), (1.9, -7.0, 0.25)),
+    cm = camara(sc, "c1", [(1, (1.98, -5.3, 3.6), (1.98, -7.05, 0.25)),
+                           (F(2.45), (1.95, -5.4, 3.65), (1.95, -7.05, 0.25)),
                            (F(3.3), (0.45, -0.4, 6.4), (0.4, -5.0, 0.35)),
                            (F(dur), (0.45, -0.25, 6.5), (0.4, -5.0, 0.35))], lens=30)
     temblor(cm, F(0.65) + 2, 6, 0.04, 5)
