@@ -15,31 +15,37 @@ scenes:
   - anim: x_3d_gancho
     say: "Tres veces cayó España en cuartos por penaltis… y las tres, el mismo día: ¡el 22 de junio!"
     highlight: "cuartos penaltis 22 junio"
-    sfx: ["whoosh@0"]
+    sfx: ["whoosh@0", "boom@5.0"]
   - anim: x_3d_y1986
     pause: 0.3
     say: "1986, Mundial de México. Cuartos contra Bélgica: penaltis… y fuera."
     highlight: "1986 Bélgica fuera"
+    sfx: ["boom@4.25", "fall@4.4"]
   - anim: x_3d_y1996
     pause: 0.3
     say: "1996, Eurocopa en Wembley. Inglaterra, penaltis… fuera."
     highlight: "1996 Inglaterra fuera"
+    sfx: ["boom@3.45", "fall@3.55"]
   - anim: x_3d_y2002
     pause: 0.3
     say: "2002, Mundial de Corea. Corea del Sur, penaltis… ¡y fuera otra vez!"
     highlight: "2002 Corea otra vez"
+    sfx: ["boom@3.05", "fall@3.15"]
   - anim: x_3d_y2008
     pause: 0.3
     say: "Eurocopa 2008, cuartos contra Italia. ¿La fecha? 22 de junio. Penaltis…"
     highlight: "2008 Italia 22 junio"
+    sfx: ["boom@3.43"]
   - anim: x_3d_rompe
     pause: 0.4
     say: "Casillas para dos, Cesc marca el último… ¡y España rompe la maldición!"
     highlight: "Casillas Cesc rompe maldición"
+    sfx: ["pop@0.5", "pop@1.05", "hit@1.9", "hit@2.15", "boom@3.2", "ding@3.3"]
   - anim: x_3d_titulos
     pause: 0.4
     say: "Y desde ahí, tres títulos seguidos: Eurocopa, Mundial y Eurocopa."
     highlight: "tres títulos seguidos"
+    sfx: ["pop@2.09", "pop@2.83", "pop@3.55", "ding@3.6"]
   - anim: x_3d_cierre
     pause: 0.6
     say: "¿Crees en las maldiciones? Comenta sí o no."

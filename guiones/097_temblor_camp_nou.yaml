@@ -1,0 +1,52 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: sismografo_3d
+title: "El GOL que hizo TEMBLAR el suelo de Barcelona 😱📈 #shorts"
+description: |
+  8 de marzo de 2017: el Barça remonta el 4-0 de París y un sismómetro a unos 500 metros del Camp Nou registra la celebración. 👇
+  Datos reales: ida PSG 4-0 Barça (14-2-2017). Vuelta Barça 6-1 PSG (8-3-2017): Suárez 3', Kurzawa en propia 40', Messi de penalti 50', Cavani 62', Neymar de falta 88', Neymar de penalti 90+1' y Sergi Roberto 90+5', con pase de Neymar. 96.290 espectadores. El sismómetro del ICTJA-CSIC registró cada celebración y la del sexto gol fue la mayor vibración de ese tipo que había medido.
+  Parodia animada: personajes caricaturizados.
+  #fútbol #barça #remontada #championsleague #neymar #sergiroberto #animación3d #shorts
+tags: [la remontada, barça psg 6-1, sergi roberto, neymar, terremoto camp nou, sismógrafo, champions league, animación 3d, parodia, fyp]
+scenes:
+  - anim: x_3d_gancho
+    say: "Este gol hizo temblar el suelo de Barcelona… y lo registró un sismómetro."
+    highlight: "temblar suelo sismómetro"
+    sfx: ["whoosh@0", "hit@0.42", "boom@0.72", "whoosh@2.3"]
+  - anim: x_3d_ida
+    pause: 0.25
+    say: "Champions, 2017. En la ida, el PSG le gana 4-0 al Barça en París."
+    highlight: "4-0 París"
+    sfx: ["pop@1.3", "pop@1.9", "pop@2.5", "pop@3.1"]
+  - anim: x_3d_vuelta
+    pause: 0.25
+    say: "En la vuelta, minuto 87: 3-1. Faltan tres goles y casi no queda tiempo."
+    highlight: "87 tres goles tiempo"
+    sfx: ["tick@0.3", "tick@1.3", "tick@2.3", "tick@3.3"]
+  - anim: x_3d_neymar
+    pause: 0.3
+    say: "Neymar marca de falta en el 88… y de penalti en el 91. ¡5-1!"
+    highlight: "falta penalti 5-1"
+    sfx: ["hit@0.57", "boom@1.3", "whoosh@2.15", "hit@2.62", "boom@2.85"]
+  - anim: x_3d_sergi
+    pause: 0.4
+    say: "Minuto 95, último balón: Neymar la pone… ¡y Sergi Roberto marca el sexto!"
+    highlight: "95 último sexto"
+    sfx: ["hit@2.67", "hit@3.85", "boom@4.12"]
+  - anim: x_3d_sismo
+    pause: 0.3
+    say: "A unos 500 metros, un sismómetro del CSIC notó la celebración de casi 100.000 personas."
+    highlight: "500 metros sismómetro 100.000"
+    sfx: ["pop@0.45", "pop@1.5", "whoosh@3.2", "boom@3.25"]
+  - anim: x_3d_record
+    pause: 0.4
+    say: "Fue la mayor vibración de ese tipo que había medido nunca."
+    highlight: "mayor vibración nunca"
+    sfx: ["boom@0.72"]
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Lo viste en directo? Comenta sí o no."
+    highlight: "directo sí no"
