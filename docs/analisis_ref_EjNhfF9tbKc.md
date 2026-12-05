@@ -7,7 +7,17 @@ Es el mismo tipo de animación que el «estilo base» del canal (muñecos de pla
 colores), así que lo útil es la **edición**: el ritmo, los efectos 2D encima del 3D y el sonido.
 
 Referencia A (O4RQ_E_vNwg, mismo canal, el escorpión de Higuita) solo se usa para el gancho y la estructura; resumen
-al final.
+justo debajo.
+
+## Referencia A (O4RQ_E_vNwg), en 4 líneas
+
+- **Tema**: el escorpión de Higuita en Wembley 1995 (de dónde salió la idea y quién lo inventó).
+- **Gancho**: empieza *en caliente*, con la jugada ya pasando y una frase que la describe («el balón va directo al
+  arco y…»), y enseguida «otra vez, en cámara lenta».
+- **Estructura**: jugada → repetición → origen sorprendente → «pero aquí viene lo raro» (giro) → pregunta-debate con
+  dos chapas → bucle.
+- **Por qué engancha**: en el segundo 0 ya pasa algo increíble (no hay presentación), la repetición deja verlo bien,
+  y el «pero aquí viene lo raro» renueva la atención a mitad del vídeo.
 
 ## Ritmo y estructura
 
@@ -120,16 +130,6 @@ declara por escena en un diccionario `EFECTOS`, igual que `ROTULOS`):
   basta. Queda como mejora para un vídeo con flashback largo.
 - **Cámara lenta**: alarga la escena y el vídeo ya roza los 35 s; preferible en vídeos de una sola jugada.
 - **Música**: B no la usa; el canal mantiene su base suave con ducking (la quitamos solo si se decide para todos).
-
-## Referencia A (O4RQ_E_vNwg), en 4 líneas
-
-- **Tema**: el escorpión de Higuita en Wembley 1995 (de dónde salió la idea y quién lo inventó).
-- **Gancho**: empieza *en caliente*, con la jugada ya pasando y una frase que la describe («el balón va directo al
-  arco y…»), y enseguida «otra vez, en cámara lenta».
-- **Estructura**: jugada → repetición → origen sorprendente → «pero aquí viene lo raro» (giro) → pregunta-debate con
-  dos chapas → bucle.
-- **Por qué engancha**: en el segundo 0 ya pasa algo increíble (no hay presentación), la repetición deja verlo bien,
-  y el «pero aquí viene lo raro» renueva la atención a mitad del vídeo.
 
 ## Cómo se ha aplicado en el 101
 
