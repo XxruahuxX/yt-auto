@@ -5,7 +5,7 @@ Se aplica DESPUÉS de montar la escena, sin tocar cada guion:
 
     from . import estilo
     ...                      # estadio(), Personaje(...).build(), cámaras, animación
-    estilo.aplicar(sc)       # o B3D_ESTILO=vinilo: pulido.finalizar() lo aplica solo
+    estilo.aplicar(sc)       # pulido.finalizar() ya lo aplica solo (por defecto; B3D_ESTILO=clasico lo apaga)
 
 Todo usa delta_location / delta_scale, que se suman a las claves de animación: no rompe expresiones,
 miradas ni poses ya animadas. Los rótulos 2D van aparte, en rotulos.py.
@@ -287,11 +287,13 @@ def aplicar(sc=None, formas=True, look=True):
 
 
 def activo():
-    return os.environ.get("B3D_ESTILO", "").lower() == "vinilo"
+    """Desde el 5-dic-2026 «vinilo» es el estilo por defecto de todos los vídeos nuevos (ver docs/estilo_base.md).
+    B3D_ESTILO=clasico lo apaga: solo para re-renderizar escenas de vídeos ya publicados con el aspecto antiguo."""
+    return os.environ.get("B3D_ESTILO", "vinilo").strip().lower() not in ("clasico", "clásico", "0", "no")
 
 
 def si_toca(sc=None, **kw):
-    """Aplica el estilo si B3D_ESTILO=vinilo (así un guion ya hecho lo activa sin cambiar nada más)."""
+    """Aplica el estilo salvo con B3D_ESTILO=clasico (por defecto, siempre)."""
     if activo():
         aplicar(sc, **kw)
         return True
