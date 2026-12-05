@@ -377,12 +377,33 @@ def render(sc, muestras=28, mblur=True, shutter=0.45):
     except (AttributeError, TypeError):
         pass
     sc.render.film_transparent = False
+    usar_gpu(sc)
     sc.view_settings.view_transform = "AgX"
     try:
         sc.view_settings.look = "AgX - Medium High Contrast"
     except TypeError:
         pass
     _compositor(sc)
+
+
+def usar_gpu(sc):
+    """B3D_GPU=CUDA|OPTIX|HIP|ONEAPI: renderiza con la tarjeta gráfica (p. ej. en el PC con Windows). Si no hay
+    dispositivo de ese tipo, se queda en CPU."""
+    tipo = os.environ.get("B3D_GPU")
+    if not tipo:
+        return
+    try:
+        pr = bpy.context.preferences.addons["cycles"].preferences
+        pr.compute_device_type = tipo
+        pr.get_devices()
+        devs = [d for d in pr.devices if d.type == tipo]
+        for d in pr.devices:
+            d.use = d.type == tipo
+        if devs:
+            sc.cycles.device = "GPU"
+            print("GPU:", [d.name for d in devs], flush=True)
+    except Exception as e:  # noqa: BLE001
+        print("sin GPU:", e, flush=True)
 
 
 def _compositor(sc, vineta=0.2):

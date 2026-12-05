@@ -238,7 +238,7 @@ def verificar(x: np.ndarray, texto: str) -> tuple[bool, str]:
     except ImportError:
         return True, "sin whisper"
     if _WHISPER is None:
-        _WHISPER = WhisperModel("small", compute_type="int8")
+        _WHISPER = WhisperModel("small", device="cpu", compute_type="int8")
     a = x.astype(np.float32)
     if a.dtype.kind != "f" or np.abs(a).max() > 1.5:
         a = a / 32768.0
@@ -268,6 +268,8 @@ def tts_batch(texts: list[str], outs: list[Path], style: str | None = None,
         txt = "\n\n".join(t.strip() for t in texts)
         for intento in range(4):
             x = _request(txt, style, voice)
+            CACHE.mkdir(parents=True, exist_ok=True)
+            _save(x, CACHE / "_ultima_respuesta.wav")   # por si falla lo de después: no repetir la petición
             ok, motivo = verificar(x, txt)
             if ok:
                 break

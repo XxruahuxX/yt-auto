@@ -62,7 +62,8 @@ BAND = (X(3) + 0.45, YS - 0.35, H(3))       # el rival «tapa» el paso a semis
 def _fuente(size):
     from PIL import ImageFont
     f = next((f for f in ("/usr/share/fonts/opentype/inter/Inter-Black.otf",
-                          "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf") if os.path.exists(f)), None)
+                          "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "C:/Windows/Fonts/ariblk.ttf")
+              if os.path.exists(f)), None)
     return ImageFont.truetype(f, size)
 
 

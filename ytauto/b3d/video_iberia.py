@@ -298,7 +298,7 @@ def corona(nombre, loc, s=1.0):
 
 def _inter():
     for f in ("/usr/share/fonts/opentype/inter/Inter-Black.otf",
-              "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"):
+              "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "C:/Windows/Fonts/ariblk.ttf"):
         if os.path.exists(f):
             return bpy.data.fonts.load(f, check_existing=True)
     return None

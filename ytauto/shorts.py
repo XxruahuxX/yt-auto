@@ -22,8 +22,12 @@ import yaml
 from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS = 1080, 1920, 30
-BOLD = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
-SEMI = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
+def _primera(*cands: str) -> str:
+    return next((c for c in cands if os.path.exists(c)), cands[0])
+
+
+BOLD = _primera("/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf", "C:/Windows/Fonts/ariblk.ttf")
+SEMI = _primera("/usr/share/fonts/opentype/inter/Inter-Bold.otf", "C:/Windows/Fonts/arialbd.ttf")
 GREEN_D, STRIPE, LINE = (6, 46, 28), (9, 56, 34), (40, 110, 70)
 YELLOW, WHITE = (255, 214, 10), (255, 255, 255)
 HANDLE = "@DatoCrackFutboll"
@@ -703,7 +707,7 @@ def render(script_path: str | Path, out_path: str | Path) -> float:
             # transición: barrido lateral con desenfoque de movimiento entre escenas
             if karaoke and idx != last_idx:
                 last_prev, last_idx = last_frame, idx
-            if karaoke and idx > 0 and local < 0.28 and last_prev is not None:
+            if karaoke and idx > 0 and local < 0.28 and last_prev is not None and spec.get("transition") != "none":
                 p = 1 - (1 - local / 0.28) ** 3
                 off = int(W * p)
                 comp = Image.new("RGB", (W, H))

@@ -1,0 +1,50 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+transition: none
+experiment: efectos_ref_b
+title: "AUSTRALIA 31 - 0 SAMOA AMERICANA: el partido MÁS LOCO del fútbol 🤯⚽ #shorts"
+description: |
+  El 31 a 0 existe y era para ir a un Mundial. 👇
+  Datos reales: el 11 de abril de 2001, en Coffs Harbour (Australia), Australia ganó 31-0 a Samoa Americana en la clasificación de Oceanía para el Mundial 2002: la mayor goleada de la historia en un partido internacional oficial. Al descanso iban 16-0. Archie Thompson marcó 13 goles (récord mundial en un partido internacional) y David Zdrilic, 8. Por problemas con los pasaportes, de los 20 jugadores de Samoa Americana solo pudo jugar uno, el portero Nicky Salapu; el resto eran juveniles, algunos de 15 años (media de edad: 18). Dos días antes, el 9 de abril, Australia le había ganado 22-0 a Tonga, récord que duró dos días. Aun así, Australia no fue al Mundial 2002: perdió la repesca contra Uruguay (1-0 en Melbourne y 3-0 en Montevideo). Samoa Americana ganó su primer partido oficial en 2011 (2-1 a Tonga), con Salapu en la portería.
+  Fuentes: FIFA (inside.fifa.com, «31-0, la intrahistoria de un récord inverosímil»), Wikipedia («Australia 31–0 American Samoa», «Tonga 0–22 Australia», «2002 FIFA World Cup qualification (OFC–CONMEBOL play-off)»), Guinness World Records.
+  Parodia animada: personajes caricaturizados.
+  #fútbol #australia #samoaamericana #récord #goleada #mundial #uruguay #archiethompson #animación3d #shorts
+tags: [australia, samoa americana, 31-0, mayor goleada de la historia, archie thompson, récord mundial, tonga, uruguay, mundial 2002, animación 3d, fyp]
+scenes:
+- anim: x_3d_gancho
+  say: 31 a 0. Y no es un videojuego, es un partido de verdad.
+  highlight: '31 0 videojuego verdad'
+  sfx: [hit@0.25, whoosh@0.32, boom@0.59, pop@0.65, pop@0.8, pop@0.95, fall@2.05, pop@3.13]
+- anim: x_3d_rebobina
+  pause: 0.05
+  say: 'Abril de 2001: Australia contra Samoa Americana, para ir al Mundial.'
+  highlight: Australia Samoa Mundial
+  sfx: [rebobinar@0, rebobinar@0.6, whoosh@1.15, pop@1.49, pop@2.33, ding@3.97]
+- anim: x_3d_porque
+  pause: 0.05
+  say: ¿Por qué tanto? Por un lío de pasaportes, de su equipo solo pudo jugar el portero. El resto, chavales de hasta 15 años.
+  highlight: pasaportes portero 15
+  sfx: [hit@0.12, pop@0.2, pop@0.35, pop@1.0, pop@1.12, pop@1.25, pop@1.37, pop@2.0, pop@2.3, pop@2.6, pop@2.9, ding@3.63, pop@5.07, pop@5.15, pop@5.24, ding@5.65]
+- anim: x_3d_thompson
+  pause: 0.05
+  say: 'Al descanso ya iban 16. Y Archie Thompson metió 13 él solo: récord del mundo.'
+  highlight: 16 13 récord
+  sfx: [tick@0.25, tick@0.31, tick@0.37, tick@0.43, tick@0.49, tick@0.55, tick@0.61, tick@0.67, tick@0.73, tick@0.79, tick@0.85, tick@0.91, tick@0.97, tick@1.03, tick@1.09, tick@1.15, silbato@1.2, pop@2.31, tick@3.21, tick@3.265, tick@3.32, tick@3.375, tick@3.43, tick@3.485, tick@3.54, tick@3.595, tick@3.65, tick@3.705, tick@3.76, tick@3.815, tick@3.87, boom@4.65]
+- anim: x_3d_tonga
+  pause: 0.05
+  say: Lo más loco es que dos días antes le habían metido 22 a Tonga. Ese récord duró dos días.
+  highlight: 22 Tonga dos
+  sfx: [rebobinar@0.8, whoosh@2.5, boom@2.61, crac@4.13, boom@4.13]
+- anim: x_3d_giro
+  pause: 0.05
+  say: 'Pero aquí viene lo raro: con 31 goles, Australia ni fue al Mundial. La eliminó Uruguay.'
+  highlight: raro Mundial Uruguay
+  sfx: [pop@0.69, pop@1.45, ding@1.6, fall@2.91, pop@4.31, crac@4.85, boom@4.85]
+- anim: x_3d_cierre
+  pause: 0.05
+  say: 'Manda esto a tu amigo que dice que su equipo es malo, y recuérdale el marcador:'
+  highlight: amigo malo marcador
+  sfx: [pop@0.25, pop@0.63, pop@1.89, whoosh@2.21]
