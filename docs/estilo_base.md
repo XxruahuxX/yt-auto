@@ -3,6 +3,25 @@
 Decisión del usuario (5-dic): toda la producción nueva pasa al estilo de los vídeos 096-099
 («estilo Sanson17»): Shorts diarios, «¿Y si…?», sueltos y «La Concentración».
 
+**Actualización (5-dic, 14:15): solo se suben vídeos con el formato del 099**
+«¿Y si ESPAÑA y PORTUGAL fueran UN SOLO PAÍS?»: 7.359 vistas en 17 h (426/h), récord del canal.
+Plantilla: guiones/099_espana_portugal.yaml + ytauto/b3d/video_iberia.py
+(también 100, México con Texas y California: guiones/100_* + video_mexico.py).
+
+### Formato 099 (plantilla única)
+1. Gancho «¿Y si [país A] y [país B] fueran un solo país / [región] fuera de [país]?» + «daría miedo».
+2. Mapa 3D: se quita la frontera o la región se levanta y cambia de color.
+3. 3-4 escenas de títulos sumados con fichas/copas en vitrinas («A tiene 4, B 1: juntas 5»),
+   comparadas con el siguiente rival.
+4. Una escena con los cracks de los dos países juntos (caricatura vinilo).
+5. Cierre: pregunta para comentar («¿Quién sería el capitán?») o frase para el amigo, en bucle
+   con el primer plano. 25-35 s, 8 escenas, efectos pop/whoosh/ding en cada cifra.
+6. Ideas siguientes: Argentina + Uruguay, Colombia + Venezuela, Brasil + Portugal,
+   Inglaterra + Escocia (Reino Unido), Alemania del Este + Oeste, Chile + Perú, México + Centroamérica.
+   Solo datos reales comprobados.
+
+Los otros formatos de abajo quedan como referencia; no se producen mientras la regla siga.
+
 ## Por qué: datos (YouTube API, 5-dic 10:30 UTC)
 
 Vistas a ~20 h de publicar (para comparar en igualdad de horas):
