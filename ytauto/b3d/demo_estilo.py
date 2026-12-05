@@ -1,7 +1,7 @@
 """Plano de prueba del estilo visual: dos jugadores en primer plano delante de la grada del fondo.
 
 Uso: B3D_ESTILO=vinilo python -m ytauto.b3d.demo_estilo SALIDA.png [ancho alto muestras]
-Sin B3D_ESTILO sale el estilo de siempre (sirve para la hoja antes/después)."""
+Con B3D_ESTILO=clasico sale el estilo antiguo (sirve para la hoja antes/después)."""
 from __future__ import annotations
 
 import math
@@ -47,8 +47,8 @@ def main():
     cam.data.lens = 32
     cam.rotation_euler = (Vector((0.05, GY + 1.6, 1.95)) - cam.location).to_track_quat("-Z", "Y").to_euler()
     sc.camera = cam
-    if os.environ.get("B3D_ESTILO"):
-        from . import estilo
+    from . import estilo
+    if estilo.activo():
         estilo.aplicar(sc)
         estilo.confeti((0.0, GY + 2.4, 0.0), radio=2.2, alto=3.2, n=180, f0=-30, f1=40)
     sc.frame_set(1)

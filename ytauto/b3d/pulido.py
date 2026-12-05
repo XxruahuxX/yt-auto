@@ -661,7 +661,7 @@ def finalizar(sc, fps, n, rw, rh, muestras_antiguas=14, pro=None, hierba_en=None
     from . import estilo
     from .core import setup_render
     pro = PRO if pro is None else pro
-    estilo.si_toca(sc, look=False)              # B3D_ESTILO=vinilo: proporciones antes de colisiones y encuadre
+    estilo.si_toca(sc, look=False)              # vinilo por defecto: proporciones antes de colisiones y encuadre
     interpolar(sc)
     if pro:
         overlap()
