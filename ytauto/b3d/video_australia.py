@@ -274,10 +274,23 @@ def s_rebobina(sc, dur):
                       (F(dur), (0.0, -1.75, 1.9), (0.0, -7.0, 1.2))], lens=26)
 
 
+# «porque» se volvió a narrar («El resto, chavales: tres tenían solo 15 años.», 8,17 s en vez de 6,52 s):
+# los tiempos de la escena se escriben en la escala antigua y rp() los lleva a las palabras de la frase nueva.
+_RP = [(0.0, 0.0), (1.0, 1.0), (3.63, 4.35), (5.07, 5.63), (5.65, 6.99), (6.52, 8.37)]
+
+
+def rp(t):
+    for (a0, b0), (a1, b1) in zip(_RP, _RP[1:]):
+        if t <= a1:
+            return b0 + (t - a0) * (b1 - b0) / (a1 - a0)
+    return t - _RP[-1][0] + _RP[-1][1]
+
+
 def s_porque(sc, dur):
     """«¿Por qué tanto?» (congelado). Cinco samoanos en fila con el portero en medio; a cada uno le sale un pasaporte
     (1,0-1,5) y desaparecen uno a uno (2,0-2,9). Queda el portero (3,63). En «chavales» (5,07) salen tres más bajitos y
     en «15» (5,65) un 15 dorado encima de uno."""
+    Fp = lambda t: F(rp(t))  # noqa: E731  (tiempos del montaje original, reajustados a la frase nueva)
     xs = (-1.3, -0.65, 0.0, 0.65, 1.3)
     gk = portero_asa()
     fila = []
@@ -295,19 +308,19 @@ def s_porque(sc, dur):
     for k, (p, l) in enumerate(fuera):
         pas = placa(f"pasaporte{k}", "PASAPORTE", 0.5, 0.34, (l.x, l.y + 0.45, 2.55), fondo=(22, 36, 96),
                     tinta=(255, 214, 80))
-        aparecer(pas, F(1.0) + 3 * k)
-        f_out = F(2.0 + 0.3 * k)
+        aparecer(pas, Fp(1.0) + 3 * k)
+        f_out = Fp(2.0 + 0.3 * k)
         p.expresion(f_out - 4, "triste")
         desaparecer(p.root, f_out, p.root.scale[0])
         desaparecer(pas, f_out)
-        vida(p, 2.5, 140 + k)
-    gk.expresion(F(1.9), "neutral")
-    gk.cabeza(F(2.0), 0.4, 0.0, 0.0)
-    gk.cabeza(F(2.9), -0.4, 0.0, 0.0)
-    gk.cabeza(F(3.5), 0.0, 0.05, 0.0)
-    vi.yo(gk, F(3.63))
-    gk.expresion(F(3.63), "sorpresa")
-    gk.reposo(F(4.5))
+        vida(p, rp(2.5), 140 + k)
+    gk.expresion(Fp(1.9), "neutral")
+    gk.cabeza(Fp(2.0), 0.4, 0.0, 0.0)
+    gk.cabeza(Fp(2.9), -0.4, 0.0, 0.0)
+    gk.cabeza(Fp(3.5), 0.0, 0.05, 0.0)
+    vi.yo(gk, Fp(3.63))
+    gk.expresion(Fp(3.63), "sorpresa")
+    gk.reposo(Fp(4.5))
     vida(gk, dur, 150, skip=[(0, 1.0)])
     chicos = []
     for k, x in enumerate((-0.85, 0.75, 1.4)):
@@ -315,17 +328,17 @@ def s_porque(sc, dur):
                     piel=((180, 124, 90), (168, 112, 80), (186, 130, 96))[k])
         l = Vector((x, -6.4, 0))
         de_pie(p, l, mirar_a(l, (x * 0.3, -2.0)))
-        aparecer(p.root, F(5.07) + 2 * k, 0.72)
+        aparecer(p.root, Fp(5.07) + 2 * k, 0.72)
         p.expresion(1, "sorpresa")
-        temblar(p, F(5.2), F(dur) + 2, l, mirar_a(l, (x * 0.3, -2.0)), 0.015, 160 + k)
-        vida(p, dur, 170 + k, skip=[(0, 5.0)])
+        temblar(p, Fp(5.2), F(dur) + 2, l, mirar_a(l, (x * 0.3, -2.0)), 0.015, 160 + k)
+        vida(p, dur, 170 + k, skip=[(0, rp(5.0))])
         chicos.append((p, l))
     # antes de su entrada, fuera de cámara (aparecer ya los deja a escala 0)
     q = numero("n15", "15", (0.75, -6.2, 1.95), 0.5, oro_m())
-    aparecer(q, F(5.65))
+    aparecer(q, Fp(5.65))
     estadio(brazos=0.3)
-    camara(sc, "c1", [(1, (0.0, -1.5, 2.1), (0.0, -6.6, 1.4)), (F(3.4), (0.0, -1.8, 2.05), (0.0, -6.6, 1.4)),
-                      (F(4.2), (0.0, -3.0, 1.75), (0.0, -6.6, 1.15)), (F(dur), (0.1, -2.6, 1.8), (0.1, -6.5, 1.2))],
+    camara(sc, "c1", [(1, (0.0, -1.5, 2.1), (0.0, -6.6, 1.4)), (Fp(3.4), (0.0, -1.8, 2.05), (0.0, -6.6, 1.4)),
+                      (Fp(4.2), (0.0, -3.0, 1.75), (0.0, -6.6, 1.15)), (F(dur), (0.1, -2.6, 1.8), (0.1, -6.5, 1.2))],
            lens=26)
 
 
@@ -453,7 +466,7 @@ ESCENAS = {"gancho": s_gancho, "rebobina": s_rebobina, "porque": s_porque, "thom
 ROTULOS = {
     "gancho": [("¡DE VERDAD!", "blanco", 3.13, None)],
     "rebobina": [("¡AL MUNDIAL!", "amarillo", 3.97, None)],
-    "porque": [("PASAPORTES", "rojo", 1.57, 3.45), ("SOLO EL PORTERO", "blanco", 3.63, 4.95)],
+    "porque": [("PASAPORTES", "rojo", 1.85, 4.1), ("SOLO EL PORTERO", "blanco", 4.35, 5.55), ("TRES CON 15 AÑOS", "amarillo", 6.27, None)],
     "thompson": [("16-0 AL DESCANSO", "blanco", 1.15, 2.25), ("RÉCORD MUNDIAL", "amarillo", 4.65, None)],
     "tonga": [("22-0 A TONGA", "rojo", 2.61, 3.33), ("¡DURÓ 2 DÍAS!", "amarillo", 4.13, None)],
     "giro": [("SIN MUNDIAL", "rojo", 2.91, 4.25), ("URUGUAY", "blanco", 4.85, None)],
@@ -474,8 +487,8 @@ EFECTOS = {
                  ("onda", dict(t0=3.97, x=540, y=700)), ("destello", dict(t0=3.97, dur=0.14, fuerza=0.6))],
     "porque": [("congelar", dict(t0=0.1, t1=0.97)),
                ("letras", dict(t0=0.15, t1=0.97, texto="¿POR QUÉ?", color="amarillo", alto=0.6)),
-               ("etiqueta", dict(t0=3.63, t1=4.95, texto="EL PORTERO", x=540, y=560, fondo=(44, 46, 56))),
-               ("golpe", dict(t0=5.65, zoom=0.07))],
+               ("etiqueta", dict(t0=4.35, t1=5.55, texto="EL PORTERO", x=540, y=560, fondo=(44, 46, 56))),
+               ("golpe", dict(t0=6.99, zoom=0.07))],
     "thompson": [("cortinilla", dict(t0=0.0, colores=AUS_C)), ("golpe", dict(t0=1.15, zoom=0.06)),
                  ("etiqueta", dict(t0=2.31, t1=4.6, texto="THOMPSON", x=480, y=560, fondo=VERDE_AU)),
                  ("letras", dict(t0=3.21, t1=4.55, texto="¡13 GOLES!", color="amarillo", alto=0.72)),

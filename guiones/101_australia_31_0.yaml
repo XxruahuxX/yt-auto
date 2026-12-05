@@ -8,7 +8,7 @@ experiment: efectos_ref_b
 title: "AUSTRALIA 31 - 0 SAMOA AMERICANA: el partido MÁS LOCO del fútbol 🤯⚽ #shorts"
 description: |
   El 31 a 0 existe y era para ir a un Mundial. 👇
-  Datos reales: el 11 de abril de 2001, en Coffs Harbour (Australia), Australia ganó 31-0 a Samoa Americana en la clasificación de Oceanía para el Mundial 2002: la mayor goleada de la historia en un partido internacional oficial. Al descanso iban 16-0. Archie Thompson marcó 13 goles (récord mundial en un partido internacional) y David Zdrilic, 8. Por problemas con los pasaportes, de los 20 jugadores de Samoa Americana solo pudo jugar uno, el portero Nicky Salapu; el resto eran juveniles, algunos de 15 años (media de edad: 18). Dos días antes, el 9 de abril, Australia le había ganado 22-0 a Tonga, récord que duró dos días. Aun así, Australia no fue al Mundial 2002: perdió la repesca contra Uruguay (1-0 en Melbourne y 3-0 en Montevideo). Samoa Americana ganó su primer partido oficial en 2011 (2-1 a Tonga), con Salapu en la portería.
+  Datos reales: el 11 de abril de 2001, en Coffs Harbour (Australia), Australia ganó 31-0 a Samoa Americana en la clasificación de Oceanía para el Mundial 2002: la mayor goleada de la historia en un partido internacional oficial. Al descanso iban 16-0. Archie Thompson marcó 13 goles (récord mundial en un partido internacional) y David Zdrilic, 8. Por problemas con los pasaportes, de los 20 jugadores de Samoa Americana solo pudo jugar uno, el portero Nicky Salapu; el resto eran juveniles (media de edad: 18; tres tenían solo 15 años). Dos días antes, el 9 de abril, Australia le había ganado 22-0 a Tonga, récord que duró dos días. Aun así, Australia no fue al Mundial 2002: perdió la repesca contra Uruguay (1-0 en Melbourne y 3-0 en Montevideo). Samoa Americana ganó su primer partido oficial en 2011 (2-1 a Tonga), con Salapu en la portería.
   Fuentes: FIFA (inside.fifa.com, «31-0, la intrahistoria de un récord inverosímil»), Wikipedia («Australia 31–0 American Samoa», «Tonga 0–22 Australia», «2002 FIFA World Cup qualification (OFC–CONMEBOL play-off)»), Guinness World Records.
   Parodia animada: personajes caricaturizados.
   #fútbol #australia #samoaamericana #récord #goleada #mundial #uruguay #archiethompson #animación3d #shorts
@@ -25,9 +25,9 @@ scenes:
   sfx: [rebobinar@0, rebobinar@0.6, whoosh@1.15, pop@1.49, pop@2.33, ding@3.97]
 - anim: x_3d_porque
   pause: 0.05
-  say: ¿Por qué tanto? Por un lío de pasaportes, de su equipo solo pudo jugar el portero. El resto, chavales de hasta 15 años.
-  highlight: pasaportes portero 15
-  sfx: [hit@0.12, pop@0.2, pop@0.35, pop@1.0, pop@1.12, pop@1.25, pop@1.37, pop@2.0, pop@2.3, pop@2.6, pop@2.9, ding@3.63, pop@5.07, pop@5.15, pop@5.24, ding@5.65]
+  say: '¿Por qué tanto? Por un lío de pasaportes, de su equipo solo pudo jugar el portero. El resto, chavales: tres tenían solo 15 años.'
+  highlight: pasaportes portero tres 15
+  sfx: [hit@0.12, pop@0.2, pop@0.35, pop@1.0, pop@1.12, pop@1.25, pop@1.37, pop@2.27, pop@2.65, pop@3.03, pop@3.41, ding@4.35, pop@5.63, pop@5.71, pop@5.8, ding@6.99]
 - anim: x_3d_thompson
   pause: 0.05
   say: 'Al descanso ya iban 16. Y Archie Thompson metió 13 él solo: récord del mundo.'
