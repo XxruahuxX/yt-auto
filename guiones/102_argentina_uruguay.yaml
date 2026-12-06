@@ -1,0 +1,45 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: mapa_fichas_3d
+title: "¿Y si ARGENTINA y URUGUAY fueran UN SOLO PAÍS? 🇦🇷🇺🇾 #shorts"
+description: |
+  Juntamos las selecciones de Argentina y Uruguay y sumamos sus títulos. 👇
+  Datos reales: Mundiales Argentina 3 (1978, 1986, 2022) + Uruguay 2 (1930, 1950) = 5, los mismos que Brasil, el que más tiene. Copas América: Argentina 16 (la última, 2024) + Uruguay 15 = 31; Brasil tiene 9. Messi tiene 39 años y Fede Valverde, 28.
+  Parodia animada: personajes caricaturizados.
+  #fútbol #argentina #uruguay #mundial #copaamérica #messi #valverde #animación3d #shorts
+tags: [argentina, uruguay, río de la plata, mundial, copa américa, messi, fede valverde, brasil, animación 3d, fyp]
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Y si Argentina y Uruguay fueran un solo país? Su selección daría miedo."
+    highlight: "Argentina Uruguay miedo"
+  - anim: x_3d_mapa
+    pause: 0.3
+    say: "Quitamos la frontera: un país, una selección."
+    highlight: "frontera una selección"
+  - anim: x_3d_mundiales
+    pause: 0.3
+    say: "Mundiales: Argentina tiene tres y Uruguay, dos. Juntas, cinco."
+    highlight: "tres dos cinco"
+  - anim: x_3d_brasil
+    pause: 0.3
+    say: "Igual que Brasil, el que más tiene."
+    highlight: "Brasil más"
+  - anim: x_3d_copas
+    pause: 0.3
+    say: "Copas América: dieciséis y quince. Juntas, treinta y una."
+    highlight: "dieciséis quince treinta"
+  - anim: x_3d_contra
+    pause: 0.3
+    say: "Brasil, la siguiente, se queda en nueve."
+    highlight: "Brasil nueve"
+  - anim: x_3d_equipo
+    pause: 0.3
+    say: "En el campo: Messi, con 39 años, y Valverde, con 28."
+    highlight: "Messi 39 Valverde 28"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Quién sería el capitán? Comenta."
+    highlight: "capitán Comenta"
