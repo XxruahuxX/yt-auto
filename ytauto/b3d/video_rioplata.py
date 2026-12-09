@@ -615,7 +615,7 @@ def main():
         sys.exit(0 if comprobar() else 1)
     if sys.argv[1] == "--rotulos":
         from .rotulos import rotular_dir
-        rotular_dir(os.path.join(sys.argv[2], "x_3d_" + sys.argv[3]), ROTULOS[sys.argv[3]], FPS)
+        rotular_dir(os.path.join(sys.argv[2], "x_3d_" + sys.argv[3]), ROTULOS[sys.argv[3]], 24)
         return
     out, name, dur = sys.argv[1], sys.argv[2], float(sys.argv[3])
     _set_out(os.path.join(out, "tex_" + name))       # texturas por escena

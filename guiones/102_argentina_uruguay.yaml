@@ -15,31 +15,39 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Y si Argentina y Uruguay fueran un solo país? Su selección daría miedo."
     highlight: "Argentina Uruguay miedo"
+    sfx: ["whoosh@0", "pop@0.15", "pop@1.01", "pop@1.97", "whoosh@2.65", "boom@3.53"]
   - anim: x_3d_mapa
     pause: 0.3
     say: "Quitamos la frontera: un país, una selección."
     highlight: "frontera una selección"
+    sfx: ["whoosh@0.65", "ding@1.29", "pop@2.09"]
   - anim: x_3d_mundiales
     pause: 0.3
     say: "Mundiales: Argentina tiene tres y Uruguay, dos. Juntas, cinco."
     highlight: "tres dos cinco"
+    sfx: ["pop@1.51", "pop@1.62", "pop@1.73", "pop@2.31", "pop@2.42", "whoosh@2.6", "ding@3.35"]
   - anim: x_3d_brasil
     pause: 0.3
     say: "Igual que Brasil, el que más tiene."
     highlight: "Brasil más"
+    sfx: ["whoosh@0.45", "pop@0.9"]
   - anim: x_3d_copas
     pause: 0.3
     say: "Copas América: dieciséis y quince. Juntas, treinta y una."
     highlight: "dieciséis quince treinta"
+    sfx: ["whoosh@0.75", "whoosh@1.87", "whoosh@2.43", "boom@2.81"]
   - anim: x_3d_contra
     pause: 0.3
     say: "Brasil, la siguiente, se queda en nueve."
     highlight: "Brasil nueve"
+    sfx: ["whoosh@0.4", "pop@1.75", "fall@1.85"]
   - anim: x_3d_equipo
     pause: 0.3
     say: "En el campo: Messi, con 39 años, y Valverde, con 28."
     highlight: "Messi 39 Valverde 28"
+    sfx: ["pop@1.41", "pop@3.03"]
   - anim: x_3d_cierre
     pause: 0.6
     say: "¿Quién sería el capitán? Comenta."
     highlight: "capitán Comenta"
+    sfx: ["pop@0.69"]
