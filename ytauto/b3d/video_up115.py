@@ -49,7 +49,7 @@ CFG = dict(
         mapa=("mapa", dict(hunde=0.6, oro=1.17, bandera=1.89)),
         historia=("dato", dict(texto=[("1819", 1.33, 0.6)], abrazo=2.63)),
         mundiales=("bloques", dict(a=dict(cifra=("7", 1.57), alegre=1.6), b=dict(cero=2.61, triste=2.65), bote=1.6)),
-        james=("estrella", dict(quien="james", sale=3.39, texto=("2014", 1.41), corona=3.69, fiesta=3.7)),
+        james=("estrella", dict(quien="james", sale=0.4, texto=("2014", 1.41), corona=3.69, fiesta=3.7)),
         diaz=("estrella", dict(quien="a", sale=0.91, balon=True, fiesta=1.05)),
         rondon=("estrella", dict(quien="b", sale=0.27, texto=("Nº1", 0.91), corona=True, fiesta=0.95, lado=-1)),
         cierre=("cierre", dict(brazalete=0.63, yo_a=1.17, yo_b=1.35)),

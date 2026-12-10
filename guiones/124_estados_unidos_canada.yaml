@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: mapa_fichas_3d
+title: "¿Y si ESTADOS UNIDOS y CANADÁ fueran UN SOLO PAÍS? 🇺🇸🇨🇦 #shorts"
+description: |
+  Juntamos las selecciones de Estados Unidos y Canadá. 👇
+  Datos reales: los dos organizaron el Mundial 2026 junto a México. Estados Unidos fue tercero en el primer Mundial (Uruguay 1930). En 2026 Canadá ganó su primer partido de eliminatoria en un Mundial (contra Sudáfrica). El último Mundial (2026) lo ganó España.
+  Fuentes: FIFA, ESPN, Fox Sports, Wikipedia.
+  Parodia animada: personajes caricaturizados.
+  #fútbol #estadosunidos #canadá #mundial2026 #pulisic #alphonsodavies #animación3d #shorts
+tags: [estados unidos, canadá, mundial 2026, pulisic, alphonso davies, animación 3d, fyp]
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Y si Estados Unidos y Canadá fueran un solo país? Su selección daría miedo."
+    highlight: "Estados Unidos Canadá miedo"
+  - anim: x_3d_mapa
+    pause: 0.3
+    say: "Quitamos la frontera: un país, una selección."
+    highlight: "frontera una selección"
+  - anim: x_3d_historia
+    pause: 0.3
+    say: "Y en 2026 ya organizaron juntos un Mundial, con México."
+    highlight: "2026 juntos Mundial"
+  - anim: x_3d_mundiales
+    pause: 0.3
+    say: "Estados Unidos fue tercero en el primer Mundial de la historia, en 1930."
+    highlight: "tercero 1930"
+  - anim: x_3d_canada
+    pause: 0.3
+    say: "Y Canadá, en 2026, ganó por fin una eliminatoria en un Mundial."
+    highlight: "Canadá eliminatoria"
+  - anim: x_3d_pulisic
+    pause: 0.3
+    say: "Arriba tendrían a Pulisic..."
+    highlight: "Pulisic"
+  - anim: x_3d_davies
+    pause: 0.3
+    say: "...y por la banda, Alphonso Davies."
+    highlight: "Alphonso Davies"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Quién sería el capitán? Comenta."
+    highlight: "capitán Comenta"

@@ -367,7 +367,7 @@ def s_bloques(cfg, sc, dur, t):
             aparecer(c, F(tt), c.scale[0])
         if "cifra" in d:
             tx, tt = d["cifra"]
-            n = numero("cifra_" + lado, tx, (x, -6.1, 0.95), 0.55, oro_m())
+            n = numero("cifra_" + lado, tx, (x, -6.1, 0.95), 0.8, oro_m())
             aparecer(n, F(tt))
         if "nota" in d:
             tx, tt = d["nota"]

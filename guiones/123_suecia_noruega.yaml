@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: mapa_fichas_3d
+title: "¿Y si SUECIA y NORUEGA fueran UN SOLO PAÍS? 🇸🇪🇳🇴 #shorts"
+description: |
+  Juntamos las selecciones de Suecia y Noruega. 👇
+  Datos reales: entre 1814 y 1905 Suecia y Noruega estuvieron unidas bajo el mismo rey. Suecia jugó la final del Mundial de 1958, en su casa (perdió 5-2 contra Brasil). Noruega volvió a un Mundial en 2026, 28 años después de Francia 1998. El último Mundial (2026) lo ganó España.
+  Fuentes: FIFA, Wikipedia («Unión entre Suecia y Noruega»).
+  Parodia animada: personajes caricaturizados.
+  #fútbol #suecia #noruega #mundial #haaland #isak #animación3d #shorts
+tags: [suecia, noruega, escandinavia, mundial, haaland, isak, animación 3d, fyp]
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Y si Suecia y Noruega fueran un solo país? Su selección daría miedo."
+    highlight: "Suecia Noruega miedo"
+  - anim: x_3d_mapa
+    pause: 0.3
+    say: "Quitamos la frontera: un país, una selección."
+    highlight: "frontera una selección"
+  - anim: x_3d_historia
+    pause: 0.3
+    say: "Y ya lo fueron: entre 1814 y 1905 compartieron el mismo rey."
+    highlight: "1814 1905 rey"
+  - anim: x_3d_mundiales
+    pause: 0.3
+    say: "Suecia jugó la final del Mundial de 1958, en su casa."
+    highlight: "final 1958"
+  - anim: x_3d_noruega
+    pause: 0.3
+    say: "Y Noruega volvió a un Mundial en 2026, veintiocho años después."
+    highlight: "2026 veintiocho"
+  - anim: x_3d_haaland
+    pause: 0.3
+    say: "Arriba tendrían a Haaland..."
+    highlight: "Haaland"
+  - anim: x_3d_isak
+    pause: 0.3
+    say: "...y a su lado, Isak."
+    highlight: "Isak"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Quién sería el capitán? Comenta."
+    highlight: "capitán Comenta"

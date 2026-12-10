@@ -1,0 +1,42 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: mapa_fichas_3d
+title: "¿Y si IRLANDA e IRLANDA DEL NORTE fueran UN SOLO PAÍS? 🇮🇪 #shorts"
+description: |
+  Juntamos las selecciones de las dos Irlandas. 👇
+  Datos reales: hasta la partición de 1921 toda la isla jugaba con una sola selección, Irlanda. Mundiales: Irlanda del Norte 3 (1958, 1982 y 1986; cuartos en 1958) e Irlanda 3 (1990, 1994 y 2002; cuartos en 1990). Ninguna se clasificó para 2026 (las dos cayeron en las semifinales de la repesca). George Best, de Irlanda del Norte, ganó el Balón de Oro de 1968; Roy Keane fue capitán de Irlanda. El último Mundial (2026) lo ganó España.
+  Fuentes: FIFA, Irish FA, RTÉ, Wikipedia.
+  Parodia animada: personajes caricaturizados.
+  #fútbol #irlanda #irlandadelnorte #mundial #georgebest #roykeane #animación3d #shorts
+tags: [irlanda, irlanda del norte, mundial, george best, roy keane, animación 3d, fyp]
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Y si Irlanda e Irlanda del Norte fueran un solo país? Su selección daría miedo."
+    highlight: "Irlanda Norte miedo"
+  - anim: x_3d_mapa
+    pause: 0.3
+    say: "Quitamos la frontera: una isla, una selección."
+    highlight: "isla una selección"
+  - anim: x_3d_historia
+    pause: 0.3
+    say: "Y así jugaban antes: hasta 1921, toda la isla tenía una sola selección."
+    highlight: "1921 una sola"
+  - anim: x_3d_mundiales
+    pause: 0.3
+    say: "Mundiales: tres cada una. Y las dos llegaron a cuartos de final."
+    highlight: "tres cuartos"
+  - anim: x_3d_best
+    pause: 0.3
+    say: "Tendrían a una leyenda: George Best, Balón de Oro en 1968..."
+    highlight: "George Best Balón de Oro"
+  - anim: x_3d_keane
+    pause: 0.3
+    say: "...y en el medio, Roy Keane."
+    highlight: "Roy Keane"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Quién sería el capitán? Comenta."
+    highlight: "capitán Comenta"
