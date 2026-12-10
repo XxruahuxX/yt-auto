@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: carrera_columnas_3d
+title: "¿Qué SELECCIÓN ha jugado MÁS MUNDIALES? 🏆 #shorts"
+description: |
+  Contamos cuántos Mundiales ha jugado cada selección (1930-2026). 👇
+  Datos: se han jugado 23 Mundiales. Brasil los ha jugado todos (23); Alemania 21 (no fue en 1930 ni en 1950); Argentina 19; Italia y México 18. Italia se ha quedado fuera de los tres últimos (2018, 2022 y 2026).
+  Fuentes: FIFA, Wikipedia («National team appearances in the FIFA World Cup»).
+  Parodia animada: personajes caricaturizados.
+  #fútbol #mundial #brasil #alemania #italia #datos #animación3d #shorts
+tags: [mundiales, participaciones, brasil, alemania, argentina, italia, méxico, récord, animación 3d, fyp]
+scenes:
+  - anim: x_3d_gancho
+    say: "Solo una selección ha jugado todos los Mundiales de la historia."
+    highlight: "todos Mundiales"
+  - anim: x_3d_mexico
+    pause: 0.3
+    say: "México e Italia, dieciocho."
+    highlight: "dieciocho"
+  - anim: x_3d_italia
+    pause: 0.3
+    say: "Pero Italia se ha perdido los tres últimos."
+    highlight: "tres últimos"
+  - anim: x_3d_argentina
+    pause: 0.3
+    say: "Argentina, diecinueve."
+    highlight: "diecinueve"
+  - anim: x_3d_alemania
+    pause: 0.3
+    say: "Alemania, veintiuno: solo faltó en 1930 y en 1950."
+    highlight: "veintiuno"
+  - anim: x_3d_brasil
+    pause: 0.3
+    say: "Y Brasil... veintitrés de veintitrés. Todos."
+    highlight: "veintitrés Todos"
+  - anim: x_3d_record
+    pause: 0.3
+    say: "Nunca se ha quedado fuera de un Mundial."
+    highlight: "Nunca fuera"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Cuántos ha jugado la tuya? Comenta."
+    highlight: "tuya Comenta"
