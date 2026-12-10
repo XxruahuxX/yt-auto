@@ -1,0 +1,42 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: mapa_fichas_3d
+title: "¿Y si CHILE y PERÚ fueran UN SOLO PAÍS? 🇨🇱🇵🇪 #shorts"
+description: |
+  Juntamos las selecciones de Chile y Perú. 👇
+  Datos reales: Copas América: Chile 2 (2015 y 2016) y Perú 2 (1939 y 1975). En Mundiales, el mejor puesto es el tercero de Chile en 1962. Ninguno de los dos se clasificó para el Mundial 2026 (lo ganó España). Alexis Sánchez es el máximo goleador de la historia de Chile y Paolo Guerrero, el de Perú.
+  Fuentes: CONMEBOL, FIFA, Wikipedia.
+  Parodia animada: personajes caricaturizados.
+  #fútbol #chile #perú #copaamérica #alexis #guerrero #animación3d #shorts
+tags: [chile, perú, copa américa, mundial, alexis sánchez, paolo guerrero, animación 3d, fyp]
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Y si Chile y Perú fueran un solo país? Su selección daría miedo."
+    highlight: "Chile Perú miedo"
+  - anim: x_3d_mapa
+    pause: 0.3
+    say: "Quitamos la frontera: un país, una selección."
+    highlight: "frontera una selección"
+  - anim: x_3d_copas
+    pause: 0.3
+    say: "Copas América: Chile tiene dos y Perú, otras dos. Juntos, cuatro."
+    highlight: "dos dos cuatro"
+  - anim: x_3d_mundial
+    pause: 0.3
+    say: "Y en el Mundial de 1962, Chile quedó tercero."
+    highlight: "1962 tercero"
+  - anim: x_3d_alexis
+    pause: 0.3
+    say: "Arriba tendrían a Alexis Sánchez, el máximo goleador de la historia de Chile..."
+    highlight: "Alexis máximo goleador"
+  - anim: x_3d_guerrero
+    pause: 0.3
+    say: "...y a Paolo Guerrero, el de Perú."
+    highlight: "Guerrero Perú"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Quién sería el capitán? Comenta."
+    highlight: "capitán Comenta"

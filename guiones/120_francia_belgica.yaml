@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: mapa_fichas_3d
+title: "¿Y si FRANCIA y BÉLGICA fueran UN SOLO PAÍS? 🇫🇷🇧🇪 #shorts"
+description: |
+  Juntamos las selecciones de Francia y Bélgica. 👇
+  Datos reales: entre 1795 y 1815 el territorio de la actual Bélgica fue parte de Francia. Mundiales: Francia 2 (1998 y 2018) y Bélgica 0 (tercera en 2018). En la semifinal de 2018 ganó Francia 1-0. Bélgica es el rival con el que más veces ha jugado Francia (más de 70 partidos desde 1904). El último Mundial (2026) lo ganó España.
+  Fuentes: FIFA, UEFA, RSSSF, Wikipedia.
+  Parodia animada: personajes caricaturizados.
+  #fútbol #francia #bélgica #mundial #mbappé #debruyne #animación3d #shorts
+tags: [francia, bélgica, mundial, mbappé, de bruyne, semifinal 2018, animación 3d, fyp]
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Y si Francia y Bélgica fueran un solo país? Su selección daría miedo."
+    highlight: "Francia Bélgica miedo"
+  - anim: x_3d_mapa
+    pause: 0.3
+    say: "Quitamos la frontera: un país, una selección."
+    highlight: "frontera una selección"
+  - anim: x_3d_historia
+    pause: 0.3
+    say: "Y no sería la primera vez: entre 1795 y 1815, Bélgica fue parte de Francia."
+    highlight: "1795 1815 Francia"
+  - anim: x_3d_rival
+    pause: 0.3
+    say: "Además, Bélgica es el rival con el que más veces ha jugado Francia: más de setenta partidos."
+    highlight: "más veces setenta"
+  - anim: x_3d_mundiales
+    pause: 0.3
+    say: "Mundiales: Francia tiene dos. Bélgica, ninguno."
+    highlight: "dos ninguno"
+  - anim: x_3d_mbappe
+    pause: 0.3
+    say: "Arriba tendrían a Mbappé..."
+    highlight: "Mbappé"
+  - anim: x_3d_debruyne
+    pause: 0.3
+    say: "...y detrás, a De Bruyne."
+    highlight: "De Bruyne"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Quién sería el capitán? Comenta."
+    highlight: "capitán Comenta"

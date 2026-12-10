@@ -1,0 +1,42 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: mapa_fichas_3d
+title: "¿Y si MÉXICO y CENTROAMÉRICA fueran UN SOLO PAÍS? 🇲🇽 #shorts"
+description: |
+  Juntamos México con Guatemala, Belice, Honduras, El Salvador, Nicaragua, Costa Rica y Panamá. 👇
+  Datos reales: entre 1822 y 1823 Centroamérica (de Guatemala a Costa Rica) formó parte del Imperio mexicano. México ha jugado 18 Mundiales (contando el de 2026, como anfitrión) y Costa Rica llegó a cuartos de final en 2014. Keylor Navas ganó tres Champions League con el Real Madrid (2016, 2017 y 2018). El último Mundial (2026) lo ganó España.
+  Fuentes: FIFA, UEFA, Wikipedia («Primer Imperio mexicano»).
+  Parodia animada: personajes caricaturizados.
+  #fútbol #méxico #costarica #centroamérica #keylornavas #raúljiménez #animación3d #shorts
+tags: [méxico, centroamérica, costa rica, honduras, panamá, guatemala, keylor navas, raúl jiménez, animación 3d, fyp]
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Y si México y Centroamérica fueran un solo país? Su selección daría miedo."
+    highlight: "México Centroamérica miedo"
+  - anim: x_3d_mapa
+    pause: 0.3
+    say: "Quitamos las fronteras: un país, una selección."
+    highlight: "fronteras una selección"
+  - anim: x_3d_historia
+    pause: 0.3
+    say: "Y en 1822 ya lo fueron: el Imperio mexicano llegaba hasta Costa Rica."
+    highlight: "1822 Costa Rica"
+  - anim: x_3d_mundiales
+    pause: 0.3
+    say: "Mundiales: México ha jugado dieciocho, y Costa Rica llegó a cuartos en 2014."
+    highlight: "dieciocho cuartos 2014"
+  - anim: x_3d_keylor
+    pause: 0.3
+    say: "En la portería, Keylor Navas: tres Champions con el Real Madrid."
+    highlight: "Keylor tres Champions"
+  - anim: x_3d_raul
+    pause: 0.3
+    say: "Y arriba, Raúl Jiménez."
+    highlight: "Raúl Jiménez"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Quién sería el capitán? Comenta."
+    highlight: "capitán Comenta"

@@ -1,0 +1,42 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: mapa_fichas_3d
+title: "¿Y si ALEMANIA del ESTE y del OESTE fueran UN SOLO PAÍS? 🇩🇪 #shorts"
+description: |
+  Juntamos las dos Alemanias. 👇
+  Datos reales: la RFA (Oeste) y la RDA (Este) solo se enfrentaron una vez: Mundial 1974, 22 de junio, Hamburgo, y ganó el Este 1-0 con gol de Jürgen Sparwasser. Aun así, el Oeste ganó aquel Mundial (su segundo título, tras 1954). En 1990 el Oeste ganó su tercer Mundial y ese mismo año las dos Alemanias se unieron (3 de octubre). La Alemania unida ganó el cuarto en 2014. El último Mundial (2026) lo ganó España.
+  Fuentes: FIFA, DFB, Wikipedia («East Germany v West Germany (1974 FIFA World Cup)»).
+  Parodia animada: personajes caricaturizados.
+  #fútbol #alemania #mundial1974 #sparwasser #beckenbauer #animación3d #shorts
+tags: [alemania, alemania del este, alemania del oeste, rda, rfa, mundial 1974, sparwasser, beckenbauer, animación 3d, fyp]
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Y si Alemania del Este y del Oeste fueran un solo país? Su selección daría miedo."
+    highlight: "Este Oeste miedo"
+  - anim: x_3d_mapa
+    pause: 0.3
+    say: "Quitamos el muro: un país, una selección."
+    highlight: "muro una selección"
+  - anim: x_3d_partido
+    pause: 0.3
+    say: "Solo jugaron una vez, en el Mundial de 1974... y ganó el Este, uno a cero."
+    highlight: "1974 Este uno cero"
+  - anim: x_3d_oeste
+    pause: 0.3
+    say: "Pero el Oeste acabó ganando ese Mundial."
+    highlight: "Oeste ganando"
+  - anim: x_3d_union
+    pause: 0.3
+    say: "En 1990 ganó otro... y ese mismo año, las dos Alemanias se unieron."
+    highlight: "1990 se unieron"
+  - anim: x_3d_cuarta
+    pause: 0.3
+    say: "Ya juntas, ganaron el cuarto en 2014."
+    highlight: "cuarto 2014"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Cuál era mejor, la del Este o la del Oeste? Comenta."
+    highlight: "Este Oeste Comenta"

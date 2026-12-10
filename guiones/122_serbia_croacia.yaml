@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: mapa_fichas_3d
+title: "¿Y si SERBIA y CROACIA fueran UN SOLO PAÍS? 🇷🇸🇭🇷 #shorts"
+description: |
+  Juntamos las selecciones de Serbia y Croacia. 👇
+  Datos reales: hasta 1991 las dos formaban parte de Yugoslavia, que fue semifinalista del Mundial en 1930 y 1962. Croacia, ya independiente, fue subcampeona en 2018 y tercera en 1998 y 2022. Luka Modrić ganó el Balón de Oro de 2018 y Aleksandar Mitrović es el máximo goleador de la historia de Serbia. El último Mundial (2026) lo ganó España.
+  Fuentes: FIFA, Wikipedia.
+  Parodia animada: personajes caricaturizados.
+  #fútbol #serbia #croacia #yugoslavia #modric #mitrovic #animación3d #shorts
+tags: [serbia, croacia, yugoslavia, mundial, modric, mitrovic, animación 3d, fyp]
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Y si Serbia y Croacia fueran un solo país? Su selección daría miedo."
+    highlight: "Serbia Croacia miedo"
+  - anim: x_3d_mapa
+    pause: 0.3
+    say: "Quitamos la frontera: un país, una selección."
+    highlight: "frontera una selección"
+  - anim: x_3d_historia
+    pause: 0.3
+    say: "Y lo fueron: hasta 1991, las dos eran Yugoslavia."
+    highlight: "1991 Yugoslavia"
+  - anim: x_3d_yugo
+    pause: 0.3
+    say: "Yugoslavia llegó dos veces a semifinales de un Mundial."
+    highlight: "dos semifinales"
+  - anim: x_3d_croacia
+    pause: 0.3
+    say: "Y Croacia, sola, jugó la final de 2018 y fue tercera en 1998 y en 2022."
+    highlight: "final 2018 tercera"
+  - anim: x_3d_modric
+    pause: 0.3
+    say: "En el medio, Modrić, Balón de Oro..."
+    highlight: "Modrić Balón de Oro"
+  - anim: x_3d_mitrovic
+    pause: 0.3
+    say: "...y arriba, Mitrović, el máximo goleador de la historia de Serbia."
+    highlight: "Mitrović máximo goleador"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Quién sería el capitán? Comenta."
+    highlight: "capitán Comenta"
