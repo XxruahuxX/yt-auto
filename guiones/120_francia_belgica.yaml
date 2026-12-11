@@ -13,9 +13,9 @@ description: |
   #fútbol #francia #bélgica #mundial #mbappé #debruyne #animación3d #shorts
 tags: [francia, bélgica, mundial, mbappé, de bruyne, semifinal 2018, animación 3d, fyp]
 scenes:
-  - anim: x_3d_gancho
-    say: "¿Y si Francia y Bélgica fueran un solo país? Su selección daría miedo."
-    highlight: "Francia Bélgica miedo"
+  - anim: x_3d_golpe
+    say: "Mbappé y De Bruyne, en el mismo equipo."
+    highlight: "Mbappé De Bruyne"
   - anim: x_3d_mapa
     pause: 0.3
     say: "Quitamos la frontera: un país, una selección."

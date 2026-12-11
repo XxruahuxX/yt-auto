@@ -20,6 +20,15 @@ Plantilla: guiones/099_espana_portugal.yaml + ytauto/b3d/video_iberia.py
    Inglaterra + Escocia (Reino Unido), Alemania del Este + Oeste, Chile + Perú, México + Centroamérica.
    Solo datos reales comprobados.
 
+### Regla del gancho (11-dic, petición del usuario): enganchar desde el fotograma 0
+Desde el 118: nada de presentar la pregunta en frío. La primera escena (tipo `golpe` en video_unpais.py) arranca ya
+con lo más llamativo: las dos estrellas juntas celebrando, confeti, dato en oro gigante y cámara que entra de golpe
+y tiembla desde el primer fotograma. La primera frase de voz es muy corta (6-8 palabras) con el dato o la imagen más
+fuerte («Alemania contra Alemania... y ganó la pequeña»); la pregunta «¿A + B?» va como rótulo encima, no dicha
+antes. Vale también para los vídeos sueltos (127 Maradona: la jugada congelada en el aire desde el fotograma 0).
+Si la voz Orus del gancho ya estaba hecha, se regenera solo esa frase (las de 118-126 salieron en una sola petición:
+guiones/_lote_golpes.yaml).
+
 Los otros formatos de abajo quedan como referencia; no se producen mientras la regla siga.
 
 ## Por qué: datos (YouTube API, 5-dic 10:30 UTC)

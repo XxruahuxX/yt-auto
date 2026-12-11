@@ -13,9 +13,9 @@ description: |
   #fútbol #serbia #croacia #yugoslavia #modric #mitrovic #animación3d #shorts
 tags: [serbia, croacia, yugoslavia, mundial, modric, mitrovic, animación 3d, fyp]
 scenes:
-  - anim: x_3d_gancho
-    say: "¿Y si Serbia y Croacia fueran un solo país? Su selección daría miedo."
-    highlight: "Serbia Croacia miedo"
+  - anim: x_3d_golpe
+    say: "Esta selección tendría al Balón de Oro Modrić."
+    highlight: "Balón de Oro Modrić"
   - anim: x_3d_mapa
     pause: 0.3
     say: "Quitamos la frontera: un país, una selección."

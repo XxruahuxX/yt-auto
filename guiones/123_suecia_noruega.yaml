@@ -13,9 +13,9 @@ description: |
   #fútbol #suecia #noruega #mundial #haaland #isak #animación3d #shorts
 tags: [suecia, noruega, escandinavia, mundial, haaland, isak, animación 3d, fyp]
 scenes:
-  - anim: x_3d_gancho
-    say: "¿Y si Suecia y Noruega fueran un solo país? Su selección daría miedo."
-    highlight: "Suecia Noruega miedo"
+  - anim: x_3d_golpe
+    say: "Haaland e Isak, en el mismo ataque."
+    highlight: "Haaland Isak"
   - anim: x_3d_mapa
     pause: 0.3
     say: "Quitamos la frontera: un país, una selección."

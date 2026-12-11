@@ -13,9 +13,9 @@ description: |
   #fútbol #paísesbajos #holanda #bélgica #vandijk #lukaku #animación3d #shorts
 tags: [países bajos, holanda, bélgica, mundial, van dijk, lukaku, animación 3d, fyp]
 scenes:
-  - anim: x_3d_gancho
-    say: "¿Y si Países Bajos y Bélgica fueran un solo país? Su selección daría miedo."
-    highlight: "Países Bajos Bélgica miedo"
+  - anim: x_3d_golpe
+    say: "Van Dijk y Lukaku, en la misma selección."
+    highlight: "Van Dijk Lukaku"
   - anim: x_3d_mapa
     pause: 0.3
     say: "Quitamos la frontera: un país, una selección."

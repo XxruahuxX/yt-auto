@@ -468,8 +468,36 @@ def s_marcador(cfg, sc, dur, t):
                       (F(dur), (0.0, -3.5, 2.4), (0.0, -9.0, 2.5))], lens=30)
 
 
+def s_golpe(cfg, sc, dur, t):
+    """Gancho desde el fotograma 0 (regla del 11-dic): las dos estrellas ya juntas celebrando, confeti y dato en oro
+    gigante desde el primer fotograma, cámara que entra de golpe y tiembla. t: texto=(texto, alto), fiesta (segundo
+    del segundo estallido, opcional)."""
+    pa, pb = crack(cfg, "a"), crack(cfg, "b")
+    la, lb = Vector((0.8, -6.0, 0)), Vector((-0.8, -6.0, 0))
+    ya, yb = mirar_a(la, (0.3, 0.0)), mirar_a(lb, (-0.3, 0.0))
+    for p, l, y, s in ((pa, la, ya, 3051), (pb, lb, yb, 3052)):
+        de_pie(p, l, y)
+        p.expresion(1, "grito")
+        fiesta(p, 1, F(dur) + 4, l, y, 0.18)
+        vida(p, dur, s)
+    tx, alto = t.get("texto", ("", 0.6))
+    if tx:
+        n = numero("golpe", tx, (0.0, -6.4, 3.3), alto, oro_m())
+        key(n, 1, scale=(1.6, 1.6, 1.6))
+        key(n, 5, scale=(0.92, 0.92, 0.92))
+        key(n, 8, scale=(1, 1, 1))
+    confeti_desde((0, -6.2, 0), 2.8, 4.5, 160, 1, F(dur) + 24, 377)
+    if t.get("fiesta"):
+        confeti_desde((0, -6.2, 0), 2.8, 4.5, 120, F(t["fiesta"]), F(dur) + 24, 388)
+    estadio(cfg, brazos=0.6, botes=[(0.0, 99, 0.2)])
+    cm = camara(sc, "c1", [(1, (0.0, 1.2, 2.6), (0.0, -6.0, 2.0)),
+                           (7, (0.0, -2.2, 2.1), (0.0, -6.0, 2.1)),
+                           (F(dur), (0.0, -2.7, 2.05), (0.0, -6.0, 2.15))], lens=28)
+    temblor(cm, 7, 8, 0.06, 3)
+
+
 TIPOS = {"gancho": s_gancho, "mapa": s_mapa, "dato": s_dato, "bloques": s_bloques, "estrella": s_estrella,
-         "cierre": s_cierre, "marcador": s_marcador}
+         "cierre": s_cierre, "marcador": s_marcador, "golpe": s_golpe}
 
 
 def main(cfg):

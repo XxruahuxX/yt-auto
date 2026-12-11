@@ -22,7 +22,7 @@ CFG = dict(
              (13.0, 67.0), (12.5, 66.0), (11.3, 64.8), (10.0, 64.0), (8.0, 63.0), (5.0, 62.0), (5.0, 60.5),
              (5.3, 59.0), (6.0, 58.1), (7.0, 58.0), (8.5, 58.3), (9.6, 59.0), (10.5, 59.3), (10.6, 59.9),
              (11.0, 59.2)],
-    centro_a=(15.5, 61.5), centro_b=(9.0, 61.6), bandera_en=(24.0, 58.0),
+    centro_a=(15.5, 61.5), centro_b=(9.0, 61.6), bandera_en=(9.0, 56.0),
     col_a=AZUL_S, col_b=ROJO_N, kit_a=KIT_SWE, kit_b=KIT_NOR,
     bandera=([AZUL_S, AMA_S, AZUL_S], [ROJO_N, BLANCO, AZUL_N, BLANCO, ROJO_N]),
     hinchas=[AMA_S, AZUL_S, ROJO_N, BLANCO, AZUL_N, AMA_S],
@@ -37,6 +37,7 @@ CFG = dict(
     ),
     extras_gancho=(("10", "raya", (200, 160, 100), (244, 206, 180)), ("8", "raya", (170, 120, 70), (246, 212, 188))),
     escenas=dict(
+        golpe=("golpe", dict(texto=('', 0.6))),
         gancho=("gancho", dict(a=0.39, b=0.95, q=1.71, corte=2.65, miedo=3.95)),
         mapa=("mapa", dict(hunde=0.53, oro=1.13, bandera=1.93)),
         historia=("dato", dict(texto=[("1814", 1.05, 0.55), ("1905", 2.29, 0.55)], abrazo=3.03,
@@ -48,6 +49,7 @@ CFG = dict(
         cierre=("cierre", dict(brazalete=0.59, yo_a=1.15, yo_b=1.33)),
     ),
     rotulos={
+        "golpe": [('HAALAND + ISAK', 'amarillo', 0.0, 1.0), ('¿SUECIA + NORUEGA?', 'blanco', 1.03, None)],
         "gancho": [("¿SUECIA + NORUEGA?", "amarillo", 0.39, 2.6), ("DARÍA MIEDO", "rojo", 3.9, None)],
         "mapa": [("SIN FRONTERA", "blanco", 0.53, 1.1), ("UN PAÍS", "amarillo", 1.13, 1.9),
                  ("UNA SELECCIÓN", "amarillo", 1.93, None)],

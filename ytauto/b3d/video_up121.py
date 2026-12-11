@@ -41,6 +41,7 @@ CFG = dict(
     extras={"vandijk": [_barba], "lukaku": [_barba]},
     extras_gancho=(("10", "raya", (200, 160, 100), (244, 206, 180)), ("7", "raya", (200, 120, 60), (246, 210, 186))),
     escenas=dict(
+        golpe=("golpe", dict(texto=('', 0.6))),
         gancho=("gancho", dict(a=0.41, b=1.33, q=2.09, corte=3.2, miedo=4.29)),
         mapa=("mapa", dict(hunde=0.53, oro=1.15, bandera=1.93)),
         historia=("dato", dict(texto=[("1815", 1.09, 0.55), ("1830", 2.13, 0.55)], abrazo=3.21,
@@ -53,6 +54,7 @@ CFG = dict(
         cierre=("cierre", dict(brazalete=0.87, yo_a=1.41, yo_b=1.6)),
     ),
     rotulos={
+        "golpe": [('VAN DIJK + LUKAKU', 'amarillo', 0.0, 1.2), ('¿P. BAJOS + BÉLGICA?', 'blanco', 1.25, None)],
         "gancho": [("¿PAÍSES BAJOS + BÉLGICA?", "amarillo", 0.41, 3.15), ("DARÍA MIEDO", "rojo", 4.25, None)],
         "mapa": [("SIN FRONTERA", "blanco", 0.53, 1.13), ("UN PAÍS", "amarillo", 1.15, 1.9),
                  ("UNA SELECCIÓN", "amarillo", 1.93, None)],

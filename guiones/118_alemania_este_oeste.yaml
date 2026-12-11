@@ -13,9 +13,9 @@ description: |
   #fútbol #alemania #mundial1974 #sparwasser #beckenbauer #animación3d #shorts
 tags: [alemania, alemania del este, alemania del oeste, rda, rfa, mundial 1974, sparwasser, beckenbauer, animación 3d, fyp]
 scenes:
-  - anim: x_3d_gancho
-    say: "¿Y si Alemania del Este y del Oeste fueran un solo país? Su selección daría miedo."
-    highlight: "Este Oeste miedo"
+  - anim: x_3d_golpe
+    say: "Alemania contra Alemania... y ganó la pequeña."
+    highlight: "Alemania pequeña"
   - anim: x_3d_mapa
     pause: 0.3
     say: "Quitamos el muro: un país, una selección."

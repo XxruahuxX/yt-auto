@@ -13,9 +13,9 @@ description: |
   #fútbol #estadosunidos #canadá #mundial2026 #pulisic #alphonsodavies #animación3d #shorts
 tags: [estados unidos, canadá, mundial 2026, pulisic, alphonso davies, animación 3d, fyp]
 scenes:
-  - anim: x_3d_gancho
-    say: "¿Y si Estados Unidos y Canadá fueran un solo país? Su selección daría miedo."
-    highlight: "Estados Unidos Canadá miedo"
+  - anim: x_3d_golpe
+    say: "Esta selección ya organizó un Mundial."
+    highlight: "organizó Mundial"
   - anim: x_3d_mapa
     pause: 0.3
     say: "Quitamos la frontera: un país, una selección."

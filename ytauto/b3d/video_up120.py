@@ -35,6 +35,7 @@ CFG = dict(
     ),
     extras_gancho=(("10", "rizos", (20, 14, 10), (130, 86, 58)), ("10", "rapado", (24, 18, 14), (150, 100, 70))),
     escenas=dict(
+        golpe=("golpe", dict(texto=('', 0.6))),
         gancho=("gancho", dict(a=0.39, b=0.87, q=1.77, corte=2.75, miedo=3.77)),
         mapa=("mapa", dict(hunde=0.53, oro=1.15, bandera=1.93)),
         historia=("dato", dict(texto=[("1795", 1.57, 0.55), ("1815", 3.27, 0.55)], abrazo=4.51,
@@ -47,6 +48,7 @@ CFG = dict(
         cierre=("cierre", dict(brazalete=0.87, yo_a=1.41, yo_b=1.6)),
     ),
     rotulos={
+        "golpe": [('MBAPPÉ + DE BRUYNE', 'amarillo', 0.0, 1.1), ('¿FRANCIA + BÉLGICA?', 'blanco', 1.13, None)],
         "gancho": [("¿FRANCIA + BÉLGICA?", "amarillo", 0.39, 2.7), ("DARÍA MIEDO", "rojo", 3.75, None)],
         "mapa": [("SIN FRONTERA", "blanco", 0.53, 1.13), ("UN PAÍS", "amarillo", 1.15, 1.9),
                  ("UNA SELECCIÓN", "amarillo", 1.93, None)],

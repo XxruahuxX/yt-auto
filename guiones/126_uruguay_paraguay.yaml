@@ -13,9 +13,9 @@ description: |
   #fútbol #uruguay #paraguay #copaamérica #valverde #almirón #animación3d #shorts
 tags: [uruguay, paraguay, copa américa, mundial, valverde, animación 3d, fyp]
 scenes:
-  - anim: x_3d_gancho
-    say: "¿Y si Uruguay y Paraguay fueran un solo país? Su selección daría miedo."
-    highlight: "Uruguay Paraguay miedo"
+  - anim: x_3d_golpe
+    say: "Diecisiete Copas América. Más que Argentina."
+    highlight: "Diecisiete Argentina"
   - anim: x_3d_mapa
     pause: 0.3
     say: "Quitamos la frontera: un país, una selección."

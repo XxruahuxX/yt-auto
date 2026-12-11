@@ -49,6 +49,7 @@ CFG = dict(
     extras={"raul": [_barba], "keylor": [_barba]},
     extras_gancho=(("10", "raya", (20, 14, 10), (196, 146, 106)), ("7", "rizos", (20, 14, 10), (150, 100, 70))),
     escenas=dict(
+        golpe=("golpe", dict(texto=('18', 0.8))),
         gancho=("gancho", dict(a=0.37, b=0.83, q=1.65, corte=2.45, miedo=3.39)),
         mapa=("mapa", dict(hunde=0.53, oro=1.19, bandera=1.95)),
         historia=("dato", dict(texto=[("1822", 0.31, 0.6)], abrazo=1.43, piel_a=(196, 146, 106),
@@ -60,6 +61,7 @@ CFG = dict(
         cierre=("cierre", dict(brazalete=0.61, yo_a=1.15, yo_b=1.33)),
     ),
     rotulos={
+        "golpe": [('18 MUNDIALES', 'amarillo', 0.0, 1.5), ('¿MÉXICO + CENTROAMÉRICA?', 'blanco', 1.55, None)],
         "gancho": [("¿MÉXICO + CENTROAMÉRICA?", "amarillo", 0.37, 2.4), ("DARÍA MIEDO", "rojo", 3.35, None)],
         "mapa": [("SIN FRONTERAS", "blanco", 0.53, 1.15), ("UN PAÍS", "amarillo", 1.19, 1.9),
                  ("UNA SELECCIÓN", "amarillo", 1.95, None)],

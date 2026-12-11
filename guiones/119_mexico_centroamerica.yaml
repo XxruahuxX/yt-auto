@@ -13,9 +13,9 @@ description: |
   #fútbol #méxico #costarica #centroamérica #keylornavas #raúljiménez #animación3d #shorts
 tags: [méxico, centroamérica, costa rica, honduras, panamá, guatemala, keylor navas, raúl jiménez, animación 3d, fyp]
 scenes:
-  - anim: x_3d_gancho
-    say: "¿Y si México y Centroamérica fueran un solo país? Su selección daría miedo."
-    highlight: "México Centroamérica miedo"
+  - anim: x_3d_golpe
+    say: "Dieciocho Mundiales... y Keylor Navas en la portería."
+    highlight: "Dieciocho Keylor"
   - anim: x_3d_mapa
     pause: 0.3
     say: "Quitamos las fronteras: un país, una selección."

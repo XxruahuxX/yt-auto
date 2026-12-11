@@ -44,6 +44,7 @@ CFG = dict(
     extras={"mitrovic": [_barba]},
     extras_gancho=(("10", "raya", (40, 30, 20), (236, 196, 164)), ("7", "raya", (60, 40, 26), (240, 200, 170))),
     escenas=dict(
+        golpe=("golpe", dict(texto=('', 0.6))),
         gancho=("gancho", dict(a=0.39, b=1.01, q=1.85, corte=2.75, miedo=4.09)),
         mapa=("mapa", dict(hunde=0.53, oro=1.15, bandera=1.93)),
         historia=("dato", dict(texto=[("1991", 1.11, 0.6)], abrazo=2.67, piel_a=(236, 196, 164),
@@ -56,6 +57,7 @@ CFG = dict(
         cierre=("cierre", dict(brazalete=0.87, yo_a=1.41, yo_b=1.6)),
     ),
     rotulos={
+        "golpe": [('BALÓN DE ORO', 'amarillo', 0.0, 1.25), ('¿SERBIA + CROACIA?', 'blanco', 1.3, None)],
         "gancho": [("¿SERBIA + CROACIA?", "amarillo", 0.39, 2.7), ("DARÍA MIEDO", "rojo", 4.05, None)],
         "mapa": [("SIN FRONTERA", "blanco", 0.53, 1.13), ("UN PAÍS", "amarillo", 1.15, 1.9),
                  ("UNA SELECCIÓN", "amarillo", 1.93, None)],

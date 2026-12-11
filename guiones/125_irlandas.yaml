@@ -13,9 +13,9 @@ description: |
   #fútbol #irlanda #irlandadelnorte #mundial #georgebest #roykeane #animación3d #shorts
 tags: [irlanda, irlanda del norte, mundial, george best, roy keane, animación 3d, fyp]
 scenes:
-  - anim: x_3d_gancho
-    say: "¿Y si Irlanda e Irlanda del Norte fueran un solo país? Su selección daría miedo."
-    highlight: "Irlanda Norte miedo"
+  - anim: x_3d_golpe
+    say: "George Best y Roy Keane, en el mismo equipo."
+    highlight: "Best Keane"
   - anim: x_3d_mapa
     pause: 0.3
     say: "Quitamos la frontera: una isla, una selección."
