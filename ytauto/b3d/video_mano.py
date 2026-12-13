@@ -111,8 +111,8 @@ def salto_portero(p, f):
 
 
 # puntos de la jugada (el portero sale unos pasos)
-PG = None if bpy is None else BASE + Vector((0.0, 1.0, 0))          # dónde salta el portero
-PD = None if bpy is None else BASE + Vector((-0.15, 1.55, 0))       # dónde salta Maradona (delante del portero)
+PG = None if bpy is None else BASE + Vector((0.0, 0.7, 0))          # dónde salta el portero
+PD = None if bpy is None else BASE + Vector((-0.25, 1.75, 0))       # dónde salta Maradona (delante del portero)
 Z_SALTO = 0.55
 
 
@@ -135,9 +135,28 @@ def mano_pos(p, sc, f):
     return o.matrix_world.translation.copy()
 
 
+def planos(sc, tomas, temblores=()):
+    """Montaje con cortes secos (regla del 13-dic: más cambios de cámara). tomas = [(lente, [(f, pos, mira), ...])];
+    cada toma empieza en el fotograma siguiente a la última clave de la anterior (marcador de corte)."""
+    claves, lentes = [], []
+    for k, (lente, cl) in enumerate(tomas):
+        if k:
+            sc.timeline_markers.new(f"corte{cl[0][0]}", frame=cl[0][0])
+        claves += cl
+        lentes += [(cl[0][0], lente), (cl[-1][0], lente)]
+    cm = camara(sc, "c1", claves, lens=tomas[0][0])
+    for f, v in lentes:
+        cm.data.lens = v
+        cm.data.keyframe_insert("lens", frame=f)
+    for f, n, a in temblores:
+        temblor(cm, f, n, a, f % 7 + 1)
+    return cm
+
+
 # ------------------------------------------------------------------ escenas (tiempos: Whisper + 0,15)
 def s_gancho(sc, dur):
-    """Fotograma 0: Maradona y el portero en el aire, el puño en el balón; la cámara gira y en «mano» el balón entra."""
+    """Fotograma 0: los dos en el aire; plano general, corte a primer plano de la mano con el balón en «con la
+    mano» y corte a detrás de la portería cuando entra."""
     d, g = jugada_congelada(1)
     for f in (F(1.8), F(dur) + 2):
         d.place(tuple(PD + Vector((0, 0, Z_SALTO + 0.03 * (f > F(1.8))))), YAW + math.pi, f)
@@ -158,12 +177,14 @@ def s_gancho(sc, dur):
     vida(g, dur, 4002)
     estadio(brazos=0.6, botes=[(1.85, 99, 0.2)])
     c = (PD + PG) / 2 + Vector((0, 0, 1.6))
-    claves = []
-    for t, ang, r, z in ((0.0, -1.25, 4.0, 2.3), (1.0, -1.4, 3.7, 2.25), (1.85, -1.5, 3.6, 2.2), (dur, -1.6, 4.2, 2.3)):
-        claves.append((F(t), (c.x + r * math.sin(ang), c.y + r * math.cos(ang), z), tuple(c)))
-    cm = camara(sc, "c1", claves, lens=28)
-    temblor(cm, 2, 6, 0.06, 4)
-    temblor(cm, F(1.9), 8, 0.06, 5)
+    lado = lambda ang, r, z: (c.x + r * math.sin(ang), c.y + r * math.cos(ang), z)
+    f1, f2 = F(1.15), F(1.85)
+    planos(sc, [
+        (28, [(1, lado(-1.25, 4.0, 2.3), tuple(c)), (f1, lado(-1.5, 3.6, 2.2), tuple(c))]),
+        (48, [(f1 + 1, tuple(tope + Vector((-1.0, 0.55, 0.15))), tuple(tope)),
+              (f2, tuple(tope + Vector((-0.85, 0.45, 0.1))), tuple(tope))]),
+        (30, [(f2 + 1, (1.3, GY - 2.3, 1.2), (0.0, -9.3, 1.5)), (F(dur), (1.0, GY - 2.0, 1.3), (0.0, -9.3, 1.4))]),
+    ], temblores=[(2, 6, 0.06), (f1 + 1, 6, 0.04), (F(2.15), 8, 0.07)])
 
 
 def s_azteca(sc, dur):
@@ -186,9 +207,10 @@ def s_azteca(sc, dur):
         jarras(p, F(t) + 6)
         vida(p, dur, s)
     estadio(brazos=0.35)
-    camara(sc, "c1", [(1, (0.0, 1.5, 3.4), (0.0, -9.5, 2.0)),
-                      (F(2.2), (0.0, 0.0, 3.0), (0.0, -9.5, 2.2)),
-                      (F(dur), (0.0, -1.5, 2.6), (0.0, -8.0, 1.5))], lens=28)
+    a = F(1.3)
+    planos(sc, [(28, [(1, (0.0, 1.5, 3.4), (0.0, -9.5, 2.0)), (a, (0.0, 0.6, 3.2), (0.0, -9.5, 2.1))]),
+                (34, [(a + 1, (-3.5, -3.0, 0.7), (0.0, -10.5, 2.6)), (F(2.3), (-3.0, -3.6, 0.8), (0.0, -10.0, 2.4))]),
+                (28, [(F(2.3) + 1, (0.0, -2.0, 1.9), (0.0, -7.0, 1.3)), (F(dur), (0.0, -2.6, 1.8), (0.0, -7.0, 1.3))])])
 
 
 def s_salto(sc, dur):
@@ -225,9 +247,15 @@ def s_salto(sc, dur):
     tope = PD + Vector((0.0, -0.25, 2.55))
     balon_bombeado(b, 1, F(dur) + 2, tope + Vector((5.0, 6.0, 1.5)), tope + Vector((0, 0.3, 0.2)), 2.2)
     estadio(brazos=0.45, botes=[(1.73, 99, 0.12)])
-    camara(sc, "c1", [(1, (-4.2, -3.0, 1.8), (0.0, -8.0, 1.3)),
-                      (F(1.7), (-3.8, -5.0, 1.7), (0.0, -8.7, 1.5)),
-                      (F(dur), (-3.4, -6.4, 1.8), (0.0, -8.8, 1.9))], lens=28)
+    a, bb, cc = F(1.25), F(2.2), F(2.75)
+    planos(sc, [
+        (26, [(1, (-3.2, -1.0, 5.6), (0.0, -8.0, 0.8)), (a, (-2.8, -2.2, 5.0), (0.0, -8.3, 0.9))]),        # picado
+        (28, [(a + 1, (-3.8, -2.0, 0.6), tuple(PD + Vector((-0.3, 2.2, 1.0)))),                            # contrapicado
+              (bb, (-3.6, -4.2, 0.7), tuple(PD + Vector((0, 0, 1.3))))]),
+        (34, [(bb + 1, (-2.6, -7.0, 2.6), tuple(PD + Vector((0.1, -0.3, 1.7)))),                           # los dos, de lado
+              (cc, (-2.4, -7.4, 2.5), tuple(PD + Vector((0.1, -0.3, 1.8))))]),
+        (32, [(cc + 1, (-2.2, -9.0, 0.5), (-0.1, -9.3, 1.9)), (F(dur), (-1.9, -9.0, 0.6), (-0.1, -9.3, 2.1))]),
+    ], temblores=[(F(1.73), 5, 0.04)])
 
 
 def s_mano(sc, dur):
@@ -266,11 +294,13 @@ def s_mano(sc, dur):
     vida(a, dur, 4303)
     vida(g, dur, 4302)
     estadio(brazos=0.6, botes=[(0.95, 99, 0.22)])
-    cm = camara(sc, "c1", [(1, (-4.6, -7.4, 1.9), (0.0, -9.0, 1.9)),
-                           (F(0.95), (-4.4, -6.8, 1.8), (0.0, -9.6, 1.4)),
-                           (F(1.6), (-2.6, -3.0, 2.2), (0.8, -7.8, 1.2)),
-                           (F(dur), (-2.2, -1.8, 2.3), (1.3, -7.0, 1.1))], lens=28)
-    temblor(cm, F(0.95), 8, 0.05, 7)
+    a, bb = F(0.9), F(1.6)
+    planos(sc, [
+        (50, [(1, tuple(tope + Vector((-0.85, 0.5, 0.25))), tuple(tope)),                                  # detalle mano
+              (a, tuple(tope + Vector((-0.7, 0.42, 0.18))), tuple(tope + Vector((0, -0.1, 0)))) ]),
+        (30, [(a + 1, (1.3, GY - 2.3, 1.2), (0.0, -9.3, 1.3)), (bb, (1.1, GY - 2.1, 1.25), (0.0, -9.2, 1.2))]),
+        (28, [(bb + 1, (-2.6, -3.0, 2.2), (1.0, -7.8, 1.2)), (F(dur), (-2.2, -1.8, 2.3), (1.3, -7.0, 1.1))]),
+    ], temblores=[(F(0.62), 5, 0.05), (F(0.95), 8, 0.07)])
 
 
 def s_dios(sc, dur):
@@ -294,8 +324,9 @@ def s_dios(sc, dur):
     confeti_desde((0, -6.0, 0), 2.4, 4.0, 100, f_m, F(dur) + 24, 4401)
     vida(d, dur, 4401)
     estadio(brazos=0.55, botes=[(1.29, 99, 0.15)])
-    camara(sc, "c1", [(1, (0.0, -2.6, 1.0), (0.0, -6.0, 1.8)),
-                      (F(dur), (0.0, -2.1, 0.9), (0.0, -6.0, 2.3))], lens=26)
+    planos(sc, [(30, [(1, (0.0, -2.4, 1.5), (0.0, -6.0, 1.6)), (f_m, (0.0, -2.6, 1.45), (0.0, -6.0, 1.7))]),
+                (24, [(f_m + 1, (-0.6, -3.6, 0.35), (0.2, -6.0, 2.4)), (F(dur), (-0.5, -3.3, 0.3), (0.2, -6.0, 2.6))])],
+           temblores=[(f_m + 1, 5, 0.04)])
 
 
 RUTA = [(0.0, 12.0), (1.3, 8.3), (-1.1, 4.4), (1.0, 0.6), (-0.9, -3.4), (0.4, -7.0)]
@@ -332,18 +363,28 @@ def s_siglo(sc, dur):
     key(b, F(dur) + 2, location=gol + Vector((0, -0.2, -0.5)))
     vt.red_sacude(F(3.95))
     celebrar(d, F(4.0), F(dur) + 2, pts[-1], pts[-1] + Vector((1.6, 0.8, 0)), YAW + math.pi - 0.5)
-    for k, (x, yv) in enumerate(DEFENSAS):
+    # defensas: cada uno a un lado del tramo que recorre Maradona (nunca encima de la ruta); se lanza al pasar,
+    # se queda a ~0,8 m (sin atravesarlo) y cae al suelo
+    for k in range(len(pts) - 1):
+        a_, b_ = pts[k], pts[k + 1]
+        m_ = (a_ + b_) / 2
+        dv = (b_ - a_).normalized()
+        nv = Vector((-dv.y, dv.x, 0)) * (1 if k % 2 else -1)
+        le = m_ + nv * 1.6
+        ye = mirar_a(le, tuple(a_)[:2])
         e = ingles(f"ing{k}", num=str(2 + k * 2), pelo=("raya", "rapado")[k % 2],
                    pelo_col=((150, 100, 50), (60, 40, 26), (200, 160, 100))[k % 3])
-        le = Vector((x, yv, 0))
-        ye = mirar_a(le, (x, yv + 5))
         e.place(tuple(le), ye, 1)
         vt.guardia(e, 1)
-        fp = int(f0 + (k + 0.65) * seg)
-        e.pose(fp, hips=(-0.6, 0.2), knees=(0.2, 0.7), lean=0.25)                # se tira al suelo, tarde
-        key(e.root, fp + 6, location=le + Vector((0.3 * (-1) ** k, 0, -0.05)),
-            rotation_euler=(0.5, 0, ye + 0.8 * (-1) ** k))
-        e.expresion(fp, "sorpresa")
+        fp = int(f0 + (k + 0.5) * seg)
+        key(e.root, fp - 5, location=le, rotation_euler=(0, 0, ye))
+        lj = m_ + nv * 1.05
+        yl = mirar_a(lj, tuple(m_)[:2])
+        key(e.root, fp, location=lj, rotation_euler=(0.25, 0, yl))
+        e.pose(fp, hips=(-0.7, 0.3), knees=(0.2, 0.8), shoulders=((-0.8, 0.4), (-0.8, -0.4)), lean=0.3)
+        key(e.root, fp + 7, location=lj + nv * 0.15 + Vector((0, 0, -0.05)), rotation_euler=(1.25, 0, yl))
+        e.pose(fp + 7, hips=(0.2, 0.2), knees=(0.3, 0.3), shoulders=((-1.2, 0.6), (-1.2, -0.6)))
+        e.expresion(fp - 3, "sorpresa")
         vida(e, dur, 4500 + k)
     g = portero()
     g.place(tuple(BASE), YAW, 1)
@@ -352,13 +393,24 @@ def s_siglo(sc, dur):
     key(g.root, f1 + 6, location=BASE + Vector((0.6, 1.6, 0.25)), rotation_euler=(0, 1.3, YAW))
     g.expresion(f1, "sorpresa")
     estadio(brazos=0.55, botes=[(3.95, 99, 0.22)])
-    claves = [(1, (4.5, 15.0, 4.0), (0.0, 11.0, 0.6))]
-    for i, (x, yv) in enumerate(RUTA[1:], 1):
-        f = int(f0 + i * seg)
-        claves.append((f, (x + 4.2, yv + 3.2, 3.6), (x * 0.5, yv - 1.5, 0.6)))
-    claves.append((F(dur), (3.0, -2.5, 3.0), (-0.6, -9.5, 0.9)))
-    cm = camara(sc, "c1", claves, lens=26)
-    temblor(cm, F(3.95), 8, 0.05, 9)
+    def pos(f):
+        u = min(max((f - f0) / seg, 0.0), len(pts) - 1.001)
+        i_ = int(u)
+        return pts[i_].lerp(pts[i_ + 1], u - i_)
+    a, bb, cc = F(1.6), F(2.85), f1 - 1
+    t1 = [(1, (4.5, 15.0, 4.0), (0.0, 11.0, 0.6))]
+    for f in range(f0 + 6, a, 8):
+        q = pos(f)
+        t1.append((f, tuple(q + Vector((4.2, 3.2, 3.6))), tuple(q + Vector((-0.4, -1.5, 0.6)))))
+    t1.append((a, tuple(pos(a) + Vector((4.2, 3.2, 3.4))), tuple(pos(a) + Vector((-0.4, -1.5, 0.6)))))
+    t2 = [(f, tuple(pos(f) + Vector((0.3, -3.6, 0.45))), tuple(pos(f) + Vector((0, 0, 1.0))))
+          for f in range(a + 1, bb, 6)] + [(bb, tuple(pos(bb) + Vector((0.3, -3.6, 0.45))),
+                                            tuple(pos(bb) + Vector((0, 0, 1.0))))]
+    t3 = [(f, tuple(pos(f) + Vector((-2.6, 0.6, 1.1))), tuple(pos(f) + Vector((0, -0.4, 0.8))))
+          for f in range(bb + 1, cc, 5)] + [(cc, tuple(pos(cc) + Vector((-2.6, 0.6, 1.1))),
+                                             tuple(pos(cc) + Vector((0, -0.4, 0.8))))]
+    t4 = [(cc + 1, (0.2, GY - 2.6, 1.2), (0.0, -8.0, 0.9)), (F(dur), (0.0, GY - 2.3, 1.3), (0.2, -7.8, 1.0))]
+    planos(sc, [(26, t1), (30, t2), (34, t3), (30, t4)], temblores=[(F(3.95), 8, 0.06)])
 
 
 def s_campeon(sc, dur):
@@ -380,9 +432,9 @@ def s_campeon(sc, dur):
     confeti_desde((0, -6.5, 0), 3.0, 4.5, 160, f_c, F(dur) + 24, 4601)
     vida(d, dur, 4601)
     estadio(brazos=0.6, botes=[(1.95, 99, 0.22)])
-    camara(sc, "c1", [(1, (0.0, 0.5, 3.0), (0.0, -10.0, 2.6)),
-                      (f_c - 2, (0.0, -2.2, 2.0), (0.0, -6.5, 1.8)),
-                      (F(dur), (0.0, -3.0, 1.9), (0.0, -6.5, 2.0))], lens=28)
+    planos(sc, [(28, [(1, (0.0, 0.5, 3.0), (0.0, -10.0, 2.6)), (f_c - 1, (0.0, -0.6, 2.7), (0.0, -10.0, 2.4))]),
+                (26, [(f_c, (0.8, -3.4, 0.5), (0.0, -6.5, 2.2)), (F(dur), (0.5, -3.0, 0.45), (0.0, -6.5, 2.4))])],
+           temblores=[(f_c, 6, 0.05)])
 
 
 def s_cierre(sc, dur):
@@ -406,8 +458,8 @@ def s_cierre(sc, dur):
     h.expresion(F(1.4), "feliz")
     vida(h, dur, 4701)
     estadio(brazos=0.45, botes=[(0.0, 99, 0.1)])
-    camara(sc, "c1", [(1, (0.0, -2.4, 1.6), (0.0, -6.0, 1.6)),
-                      (F(dur), (0.0, -2.7, 1.6), (0.0, -6.0, 1.62))], lens=30)
+    planos(sc, [(30, [(1, (0.0, -2.4, 1.6), (0.0, -6.0, 1.6)), (F(0.62), (0.0, -2.5, 1.6), (0.0, -6.0, 1.6))]),
+                (44, [(F(0.62) + 1, (0.3, -2.9, 1.7), (0.0, -6.0, 1.85)), (F(dur), (0.2, -3.1, 1.7), (0.0, -6.0, 1.85))])])
 
 
 ESCENAS = {"gancho": s_gancho, "azteca": s_azteca, "salto": s_salto, "mano": s_mano, "dios": s_dios,

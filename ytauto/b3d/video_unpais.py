@@ -500,6 +500,67 @@ TIPOS = {"gancho": s_gancho, "mapa": s_mapa, "dato": s_dato, "bloques": s_bloque
          "cierre": s_cierre, "marcador": s_marcador, "golpe": s_golpe}
 
 
+def _tiempos(t):
+    """Todos los segundos que aparecen en el dict de la escena (eventos)."""
+    out = []
+    if isinstance(t, bool):
+        return out
+    if isinstance(t, (int, float)):
+        return [float(t)]
+    if isinstance(t, dict):
+        for v in t.values():
+            out += _tiempos(v)
+    elif isinstance(t, (list, tuple)):
+        for v in t:
+            if not isinstance(v, str):
+                out += _tiempos(v)
+    return out
+
+
+PLANOS = [(None, 1.0), ((0.0, 0.0, 0.0), 1.55), ((1.3, 0.4, -0.5), 1.15), ((0.0, 0.3, -0.85), 1.05),
+          ((-1.3, 0.4, -0.4), 1.25)]
+
+
+def cortes_auto(sc, tipo, dur, t):
+    """Regla del 13-dic (más dinamismo): corte de plano en cada evento de la escena y, si no, cada ~1,3 s, rotando
+    entre plano base, plano corto (lente ×1,55), lateral, contrapicado y el otro lateral. La cámara sigue mirando
+    a su objetivo, así que el corte cambia de ángulo sin perder la acción. En el mapa solo se cierra la lente."""
+    cm = sc.camera
+    if cm is None or tipo in ("golpe", "gancho"):
+        return
+    ev = sorted(x for x in _tiempos(t) if 0.55 < x < dur - 0.45)
+    cortes = []
+    for x in ev + [dur]:
+        ult = cortes[-1] if cortes else 0.0
+        while x - ult > 1.75:
+            ult += 1.3
+            cortes.append(ult)
+        if x < dur and x - (cortes[-1] if cortes else 0.0) >= 0.9:
+            cortes.append(x)
+    if not cortes:
+        return
+    off = bpy.data.objects.new("c1_off", None)
+    sc.collection.objects.link(off)
+    cm.parent = off
+    l0 = cm.data.lens
+    for k, x in enumerate([0.0] + cortes):
+        f = 1 if k == 0 else F(x)
+        if k:
+            sc.timeline_markers.new(f"corte{f}", frame=f)
+        tipo_pl = PLANOS[k % len(PLANOS)] if tipo != "mapa" else (None, 1.0 + 0.3 * (k % 2))
+        d, z = tipo_pl
+        off.location = d or (0, 0, 0)
+        off.keyframe_insert("location", frame=f)
+        cm.data.lens = l0 * z
+        cm.data.keyframe_insert("lens", frame=f)
+    from .core import all_fcurves
+    for o in (off, cm.data):
+        for fc in all_fcurves(o):
+            for kp in fc.keyframe_points:
+                kp.interpolation = "CONSTANT"
+
+
+
 def main(cfg):
     if sys.argv[1] == "--comprobar":
         sys.exit(0 if comprobar(cfg) else 1)
@@ -517,6 +578,7 @@ def main(cfg):
     sc = bpy.context.scene
     tipo, t = cfg["escenas"][name]
     TIPOS[tipo](cfg, sc, dur, t)
+    cortes_auto(sc, tipo, dur, t)
     finalizar(sc, FPS, F(dur), rw, rh, 12, encuadre_auto=False)
     d = f"{out}/x_3d_{name}"
     if only:

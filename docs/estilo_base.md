@@ -90,3 +90,19 @@ Vistas a ~20 h de publicar (para comparar en igualdad de horas):
 
 - Cada vídeo nuevo a 20 h y a 48 h frente a la mediana del canal (~1.400 a 20 h, 1.371 a 48 h).
 - Si 3 vídeos seguidos del estilo quedan por debajo de la mediana, revisar el estilo con el usuario.
+
+### Regla de cámara y físicas (13-dic-2026): más dinamismo, nadie se atraviesa
+
+Petición del dueño al ver el vídeo de Maradona («atraviesa a todos los jugadores… que enfoque a la mano… más
+cambios de cámara, más dinamismo. En todos los vídeos en general»). Se aplica al 127 y del 122 en adelante:
+
+- **Sin atravesarse.** Ningún personaje pasa a través de otro. En regates, los rivales se colocan a un lado de la
+  ruta, se lanzan al pasar y caen sin llegar a tocar el cuerpo del que corre (≥ 0,8 m). En saltos, los cuerpos
+  no se solapan (Maradona delante del portero, con hueco).
+- **Primer plano en la acción clave** (la mano en el balón, el remate, la cifra): corte seco a un plano detalle
+  con lente larga (45-50 mm) y vuelta al general cuando entra el gol.
+- **Cambio de plano cada ~1-1,5 s**: general, picado, contrapicado, lateral, detalle. Cortes secos (marcador
+  `corte<f>`), no barridos lentos. Sacudida de cámara en los impactos (gol, red, choque).
+- En la plantilla `video_unpais.py` lo hace `cortes_auto()`: corta en cada evento de la escena (segundos del
+  dict) y, si no hay, cada ~1,3 s, rotando plano base / corto / lateral / contrapicado. El gancho («golpe») ya
+  tiene su propia cámara. En los vídeos sueltos (p. ej. `video_mano.py`), `planos()` monta las tomas a mano.
