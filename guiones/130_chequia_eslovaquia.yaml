@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: mapa_fichas_3d
+title: "¿Y si CHEQUIA y ESLOVAQUIA fueran UN SOLO PAÍS? 🇨🇿🇸🇰 #shorts"
+description: |
+  Juntamos las selecciones de Chequia y Eslovaquia. 👇
+  Datos reales: hasta el 31 de diciembre de 1992 fueron un solo país, Checoslovaquia. Checoslovaquia jugó dos finales del Mundial (perdió en 1934 contra Italia y en 1962 contra Brasil) y ganó la Eurocopa de 1976, con el famoso penalti de Panenka. Chequia volvió al Mundial en 2026, veinte años después. El último Mundial (2026) lo ganó España.
+  Fuentes: FIFA, UEFA, Wikipedia.
+  Parodia animada: personajes caricaturizados.
+  #fútbol #chequia #eslovaquia #checoslovaquia #panenka #mundial #animación3d #shorts
+tags: [chequia, eslovaquia, checoslovaquia, panenka, eurocopa 1976, mundial, schick, lobotka, animación 3d, fyp]
+scenes:
+  - anim: x_3d_golpe
+    say: "Este país jugó dos finales del Mundial."
+    highlight: "dos finales"
+  - anim: x_3d_mapa
+    pause: 0.3
+    say: "Quitamos la frontera: un país, una selección."
+    highlight: "frontera una selección"
+  - anim: x_3d_historia
+    pause: 0.3
+    say: "Y ya lo fueron: Checoslovaquia, hasta 1993."
+    highlight: "Checoslovaquia 1993"
+  - anim: x_3d_finales
+    pause: 0.3
+    say: "Perdió la final de 1934 contra Italia, y la de 1962 contra Brasil."
+    highlight: "1934 1962"
+  - anim: x_3d_euro
+    pause: 0.3
+    say: "Pero en 1976 ganó la Eurocopa, con el penalti a lo Panenka."
+    highlight: "1976 Panenka"
+  - anim: x_3d_schick
+    pause: 0.3
+    say: "Arriba tendrían a Schick..."
+    highlight: "Schick"
+  - anim: x_3d_lobotka
+    pause: 0.3
+    say: "...y en el medio, Lobotka."
+    highlight: "Lobotka"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Quién sería el capitán? Comenta."
+    highlight: "capitán Comenta"

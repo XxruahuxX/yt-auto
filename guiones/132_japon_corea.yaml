@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: mapa_fichas_3d
+title: "¿Y si JAPÓN y COREA DEL SUR fueran UN SOLO PAÍS? 🇯🇵🇰🇷 #shorts"
+description: |
+  Juntamos las selecciones de Japón y Corea del Sur. 👇
+  Datos reales: Japón y Corea del Sur organizaron juntos el Mundial de 2002, el primero con dos anfitriones; Corea llegó a semifinales y acabó cuarta. Japón ha jugado ocho Mundiales seguidos (de 1998 a 2026). Son Heung-min es el jugador con más partidos de la historia de Corea del Sur. El último Mundial (2026) lo ganó España.
+  Fuentes: FIFA, AFC, Wikipedia.
+  Parodia animada: personajes caricaturizados.
+  #fútbol #japón #corea #son #kubo #mundial2002 #animación3d #shorts
+tags: [japón, corea del sur, son heung-min, kubo, mundial 2002, mundial, animación 3d, fyp]
+scenes:
+  - anim: x_3d_golpe
+    say: "Son y Kubo, en el mismo equipo."
+    highlight: "Son Kubo"
+  - anim: x_3d_mapa
+    pause: 0.3
+    say: "Quitamos el mar: un país, una selección."
+    highlight: "mar una selección"
+  - anim: x_3d_historia
+    pause: 0.3
+    say: "Y ya organizaron juntos un Mundial: el de 2002."
+    highlight: "juntos 2002"
+  - anim: x_3d_corea
+    pause: 0.3
+    say: "En ese Mundial, Corea llegó a semifinales."
+    highlight: "semifinales"
+  - anim: x_3d_japon
+    pause: 0.3
+    say: "Y Japón lleva ocho Mundiales seguidos."
+    highlight: "ocho seguidos"
+  - anim: x_3d_son
+    pause: 0.3
+    say: "Arriba tendrían a Son..."
+    highlight: "Son"
+  - anim: x_3d_kubo
+    pause: 0.3
+    say: "...y a su lado, Kubo."
+    highlight: "Kubo"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Quién sería el capitán? Comenta."
+    highlight: "capitán Comenta"
