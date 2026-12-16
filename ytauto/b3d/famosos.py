@@ -435,6 +435,14 @@ def ZIDANE(n="zidane"):
     return p
 
 
+def INIESTA(n="iniesta"):
+    """Muy pálido, entradas y coronilla (pelo castaño claro solo en los lados), roja de España con el 6."""
+    p = _p(n, kit=(190, 18, 32), num="6", pelo="calvo", pelo_col=(120, 86, 56), piel=(246, 214, 192), ojos=(70, 50, 30),
+           pantalon=(20, 30, 80), medias=(20, 30, 80), ribete=(250, 196, 0))
+    coronilla(p, (120, 86, 56))
+    return p
+
+
 def LEWANDOWSKI(n="lewandowski"):
     return _p(n, kit=(245, 245, 248), num="9", pelo="raya", pelo_col=(60, 42, 28), piel=(244, 206, 178),
               ojos=(80, 100, 120), pantalon=(220, 30, 50), medias=(245, 245, 248), ribete=(220, 30, 50))
