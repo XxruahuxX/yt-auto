@@ -7,15 +7,15 @@ experiment: mapa_fichas_3d
 title: "¿Y si PERÚ y BOLIVIA fueran UN SOLO PAÍS? 🇵🇪🇧🇴 #shorts"
 description: |
   Juntamos las selecciones de Perú y Bolivia. 👇
-  Datos reales: entre 1836 y 1839 Perú y Bolivia formaron un solo estado, la Confederación Perú-Boliviana, con Andrés de Santa Cruz al frente. Copas América: Perú 2 (1939 y 1975) y Bolivia 1 (1963, en casa). Leyendas: Teófilo Cubillas (Perú) y Marco «el Diablo» Etcheverry (Bolivia). El último Mundial (2026) lo ganó España.
+  Datos reales: entre 1836 y 1839 Perú y Bolivia formaron un solo estado, la Confederación Perú-Boliviana, con Andrés de Santa Cruz al frente. Copas América: Perú 2 (1939 y 1975) y Bolivia 1 (1963, en casa). Leyendas: Teófilo Cubillas y Paolo Guerrero, máximo goleador de Perú; Marco «el Diablo» Etcheverry y Marcelo Martins, máximo goleador de Bolivia. El último Mundial (2026) lo ganó España.
   Fuentes: CONMEBOL, FIFA, Wikipedia.
   Parodia animada: personajes caricaturizados.
-  #fútbol #perú #bolivia #copaamérica #cubillas #etcheverry #animación3d #shorts
-tags: [perú, bolivia, confederación perú-boliviana, copa américa, cubillas, etcheverry, animación 3d, fyp]
+  #fútbol #perú #bolivia #copaamérica #cubillas #guerrero #etcheverry #marcelomartins #animación3d #shorts
+tags: [perú, bolivia, confederación perú-boliviana, copa américa, cubillas, paolo guerrero, etcheverry, marcelo martins, animación 3d, fyp]
 scenes:
   - anim: x_3d_golpe
-    say: "Este país ganaría tres Copas América."
-    highlight: "tres Copas"
+    say: "Cubillas, Guerrero, Etcheverry y Marcelo Martins... en el mismo equipo."
+    highlight: "Cubillas Guerrero Etcheverry Martins"
   - anim: x_3d_mapa
     pause: 0.3
     say: "Quitamos la frontera: un país, una selección."
@@ -28,14 +28,14 @@ scenes:
     pause: 0.3
     say: "Copas América: Perú tiene dos. Bolivia, una, la de 1963, en su casa."
     highlight: "dos una 1963"
-  - anim: x_3d_cubillas
+  - anim: x_3d_peruanos
     pause: 0.3
-    say: "Arriba tendrían a una leyenda: Cubillas..."
-    highlight: "Cubillas"
-  - anim: x_3d_diablo
+    say: "Por Perú: la leyenda Cubillas y Paolo Guerrero, su máximo goleador."
+    highlight: "Cubillas Guerrero"
+  - anim: x_3d_bolivianos
     pause: 0.3
-    say: "...y a su lado, el Diablo Etcheverry."
-    highlight: "Diablo Etcheverry"
+    say: "Por Bolivia: el Diablo Etcheverry y Marcelo Martins, su máximo goleador."
+    highlight: "Etcheverry Martins"
   - anim: x_3d_cierre
     pause: 0.6
     say: "¿Quién sería el capitán? Comenta."
