@@ -1,6 +1,6 @@
 """137 «¿Y si Inglaterra y Gales jugaran como una sola selección?» (plantilla video_unpais.py): dos figuras por país.
 
-Datos (comprobados el 16-dic-2026): ya son el mismo país (Reino Unido) con selecciones distintas; Inglaterra campeona
+Datos (comprobados el 16-dic-2026; Bellingham en vez de Beckham, a petición del dueño): ya son el mismo país (Reino Unido) con selecciones distintas; Inglaterra campeona
 del mundo en 1966; Gales semifinalista de la Eurocopa 2016; Kane, máximo goleador de Inglaterra; Bale (retirado en
 2023), máximo goleador de Gales; Ramsey se retiró en abril de 2026, así que el actual es Brennan Johnson. Contornos
 simplificados a mano. Caricaturas. Guion y voz: guiones/137_inglaterra_gales.yaml."""
@@ -32,11 +32,10 @@ CFG = dict(
     hinchas=[BLANCO, ROJO_I, ROJO_G, VERDE_G, MARINO, BLANCO],
     asientos=((24, 30, 72), (232, 232, 236), (200, 16, 46)),
     estrella_a="kane", estrella_b="bale",
-    cuatro=["beckham", "kane", "bale", "johnson"],
+    cuatro=["bellingham", "kane", "bale", "johnson"],
     cracks=dict(
         kane=("KANE", 1.88),
-        beckham=dict(kit=BLANCO, num="7", pelo="raya", pelo_col=(214, 184, 120), piel=(244, 208, 180), ojos=(70, 100, 140),
-                     pantalon=MARINO, medias=BLANCO, ribete=MARINO, alto=1.80),
+        bellingham=("BELLINGHAM", 1.86),
         bale=dict(kit=ROJO_G, num="11", pelo="raya", pelo_col=(44, 30, 20), piel=(240, 204, 176), ojos=(70, 100, 130),
                   pantalon=ROJO_G, medias=ROJO_G, ribete=VERDE_G, alto=1.85),
         johnson=dict(kit=ROJO_G, num="9", pelo="rapado", pelo_col=(22, 16, 12), piel=(150, 100, 70), ojos=(40, 26, 16),
@@ -45,25 +44,25 @@ CFG = dict(
     extras={"bale": [lambda p: __import__("ytauto.b3d.famosos", fromlist=["x"]).coleta_larga(p, (44, 30, 20))]},
     extras_gancho=(("9", "raya", (140, 100, 62), (250, 206, 178)), ("11", "raya", (44, 30, 20), (240, 204, 176))),
     escenas=dict(
-        golpe=("golpe", dict(texto=("", 0.6), fiesta=2.0)),
+        golpe=("golpe", dict(texto=("", 0.6), fiesta=2.1)),
         mapa=("mapa", dict(hunde=0.57, oro=1.23, bandera=2.09)),
         historia=("dato", dict(texto=[("UK", 1.61, 0.6)], abrazo=0.87)),
         mundiales=("bloques", dict(a=dict(copas=[1.53], alegre=1.55),
                                    b=dict(cifra=("1/2", 3.69), nota=("2016", 4.89), alegre=3.7), bote=1.53)),
-        ingleses=("pareja", dict(quienes=("kane", "beckham"), sale=(None, 2.51), texto=("Nº1", 1.47))),
+        ingleses=("pareja", dict(quienes=("kane", "bellingham"), sale=(None, 2.59), texto=("Nº1", 1.59))),
         galeses=("pareja", dict(quienes=("bale", "johnson"), sale=(None, 1.81), fiesta=1.85, lado=-1)),
         cierre=("cierre4", dict(brazalete=0.61, yo=1.21)),
     ),
     rotulos={
-        "golpe": [("KANE + BECKHAM", "blanco", 0.0, 1.25), ("BALE + JOHNSON", "rojo", 1.29, 2.52),
-                  ("¿EL MISMO EQUIPO?", "amarillo", 2.55, None)],
+        "golpe": [("KANE + BELLINGHAM", "blanco", 0.0, 1.48), ("BALE + JOHNSON", "rojo", 1.51, 3.1),
+                  ("¿EL MISMO EQUIPO?", "amarillo", 3.17, None)],
         "mapa": [("SIN FRONTERA", "blanco", 0.5, 1.2), ("UN PAÍS", "amarillo", 1.23, 2.05),
                  ("UNA SELECCIÓN", "amarillo", 2.09, None)],
         "historia": [("YA SON UN PAÍS", "blanco", 0.4, 1.58), ("REINO UNIDO", "amarillo", 1.61, 2.6),
                      ("PERO JUEGAN SEPARADOS", "blanco", 2.63, None)],
         "mundiales": [("INGLATERRA: MUNDIAL 1966", "blanco", 0.85, 2.85), ("GALES: SEMIS EURO 2016", "rojo", 2.91, None)],
-        "ingleses": [("KANE", "blanco", 0.89, 1.44), ("MÁXIMO GOLEADOR", "amarillo", 1.47, 2.48),
-                     ("BECKHAM", "blanco", 2.51, None)],
+        "ingleses": [("KANE", "blanco", 1.09, 1.56), ("MÁXIMO GOLEADOR", "amarillo", 1.59, 2.56),
+                     ("BELLINGHAM", "blanco", 2.59, None)],
         "galeses": [("BALE", "rojo", 0.89, 1.78), ("BRENNAN JOHNSON", "rojo", 1.81, None)],
         "cierre": [("¿CAPITÁN?", "amarillo", 0.55, 1.18), ("COMENTA", "blanco", 1.21, None)],
     },
