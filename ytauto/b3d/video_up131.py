@@ -41,7 +41,7 @@ CFG = dict(
         finales=("dato", dict(texto=[("1938", 2.17, 0.55), ("1954", 3.51, 0.55)], antiguo=True)),
         austria=("dato", dict(texto=[("3º", 0.89, 0.7)], antiguo=True)),
         szobo=("estrella", dict(quien="b", sale=1.05, balon=True, fiesta=1.1, lado=-1)),
-        alaba=("estrella", dict(quien="a", sale=0.95, corona=True, fiesta=1.0)),
+        alaba=("estrella", dict(quien="a", sale=0.95, corona=1.0, fiesta=1.0)),
         cierre=("cierre", dict(brazalete=0.6, yo_a=1.37, yo_b=1.55)),
     ),
     rotulos={
