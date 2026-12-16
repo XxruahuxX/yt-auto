@@ -34,7 +34,7 @@ CFG = dict(
     extras_gancho=(("10", "rizos", (48, 32, 20), (196, 140, 100)), ("10", "raya", (92, 58, 32), (238, 192, 158))),
     escenas=dict(
         golpe=("golpe", dict(texto=("", 0.6), fiesta=2.1)),
-        mapa=("mapa", dict(hunde=0.63, oro=1.35, bandera=2.09)),
+        mapa=("mapa", dict(hunde=0.57, oro=1.23, bandera=2.09)),
         mundiales=("bloques", dict(a=dict(copas=[0.61, 0.64, 0.67, 0.7, 0.73], alegre=0.65),
                                    b=dict(copas=[1.91, 1.94, 1.97], alegre=1.95), bote=0.61)),
         copas=("bloques", dict(a=dict(cifra=("9", 2.71), alegre=2.72), b=dict(cifra=("16", 1.57), alegre=1.6),
@@ -46,7 +46,7 @@ CFG = dict(
     rotulos={
         "golpe": [("NEYMAR + VINI", "amarillo", 0.0, 1.38), ("MESSI + MARADONA", "blanco", 1.41, 2.78),
                   ("¿EL MISMO EQUIPO?", "amarillo", 2.81, None)],
-        "mapa": [("SIN FRONTERA", "blanco", 0.6, 1.33), ("UN PAÍS", "amarillo", 1.35, 2.05),
+        "mapa": [("SIN FRONTERA", "blanco", 0.5, 1.2), ("UN PAÍS", "amarillo", 1.23, 2.05),
                  ("UNA SELECCIÓN", "amarillo", 2.09, None)],
         "mundiales": [("BRASIL: 5", "verde", 0.61, 1.5), ("ARGENTINA: 3", "blanco", 1.55, 2.55),
                       ("8 MUNDIALES", "amarillo", 2.59, 3.75), ("MÁS QUE NADIE", "amarillo", 3.79, None)],

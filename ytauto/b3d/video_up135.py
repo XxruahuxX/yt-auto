@@ -39,7 +39,7 @@ CFG = dict(
     extras_gancho=(("19", "rizos", (16, 12, 10), (132, 84, 54)), ("10", "rapado", (28, 20, 16), (118, 76, 50))),
     escenas=dict(
         golpe=("golpe", dict(texto=("", 0.6), fiesta=2.2)),
-        mapa=("mapa", dict(hunde=0.53, oro=1.35, bandera=2.07)),
+        mapa=("mapa", dict(hunde=0.57, oro=1.23, bandera=2.09)),
         mundiales=("bloques", dict(a=dict(copas=[1.27, 1.3], alegre=1.28), b=dict(copas=[2.25, 2.28], alegre=2.26),
                                    bote=1.27)),
         euros=("bloques", dict(a=dict(cifra=("4", 1.15), alegre=1.16), b=dict(cifra=("2", 1.97), alegre=1.98),
@@ -47,13 +47,13 @@ CFG = dict(
         record=("estrella", dict(quien="mbappe", sale=None, texto=("22", 2.99), corona=3.0, fiesta=3.0, lado=-1)),
         espanoles=("pareja", dict(quienes=("lamine", "iniesta"), sale=(None, 1.37), texto=("2010", 2.51))),
         franceses=("pareja", dict(quienes=("mbappe", "zidane"), sale=(None, 1.35), fiesta=1.4, lado=-1)),
-        cierre=("cierre4", dict(brazalete=0.57, yo=1.19)),
+        cierre=("cierre4", dict(brazalete=0.61, yo=1.21)),
     ),
     rotulos={
         "golpe": [("LAMINE + INIESTA", "amarillo", 0.0, 1.98), ("MBAPPÉ + ZIDANE", "blanco", 2.01, 3.4),
                   ("¿EL MISMO EQUIPO?", "amarillo", 3.43, None)],
-        "mapa": [("SIN FRONTERA", "blanco", 0.5, 1.33), ("UN PAÍS", "amarillo", 1.35, 2.04),
-                 ("UNA SELECCIÓN", "amarillo", 2.07, None)],
+        "mapa": [("SIN FRONTERA", "blanco", 0.5, 1.2), ("UN PAÍS", "amarillo", 1.23, 2.05),
+                 ("UNA SELECCIÓN", "amarillo", 2.09, None)],
         "mundiales": [("ESPAÑA: 2", "rojo", 0.75, 1.75), ("FRANCIA: 2", "blanco", 1.77, 2.7),
                       ("4 MUNDIALES", "amarillo", 2.73, None)],
         "euros": [("ESPAÑA: 4", "rojo", 0.89, 1.65), ("FRANCIA: 2", "blanco", 1.67, 2.3),
@@ -63,7 +63,7 @@ CFG = dict(
         "espanoles": [("LAMINE YAMAL", "amarillo", 0.73, 1.34), ("INIESTA", "rojo", 1.37, 2.48),
                       ("EL GOL DE 2010", "amarillo", 2.51, None)],
         "franceses": [("MBAPPÉ", "blanco", 0.87, 1.32), ("ZIDANE", "blanco", 1.35, None)],
-        "cierre": [("¿CAPITÁN?", "amarillo", 0.5, 1.15), ("COMENTA", "blanco", 1.19, None)],
+        "cierre": [("¿CAPITÁN?", "amarillo", 0.55, 1.18), ("COMENTA", "blanco", 1.21, None)],
     },
 )
 

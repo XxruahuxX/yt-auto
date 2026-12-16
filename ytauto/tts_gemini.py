@@ -278,6 +278,8 @@ def tts_batch(texts: list[str], outs: list[Path], style: str | None = None,
             raise RuntimeError("Gemini TTS: tras 4 intentos el audio no coincide con el texto")
         CACHE.mkdir(parents=True, exist_ok=True)
         for part, k in zip(split(x, texts), keys):
+            if k.exists():          # no pisar una frase ya cacheada: otros vídeos ya se renderizaron con ella
+                continue
             tmp = k.with_suffix(".tmp.wav")
             _save(part, tmp)
             tmp.replace(k)
