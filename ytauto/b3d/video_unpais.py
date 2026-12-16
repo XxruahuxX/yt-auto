@@ -507,8 +507,8 @@ def s_pareja(cfg, sc, dur, t):
     confeti_desde((0, -6.2, 0), 2.5, 4.0, 120, F(ff), F(dur) + 24, 331)
     estadio(cfg, brazos=0.5, botes=[(ff, 99, 0.18)])
     sg = t.get("lado", 1)
-    camara(sc, "c1", [(1, (0.5 * sg, -2.6, 1.8), (0.0, -6.0, 1.6)),
-                      (F(dur), (-0.2 * sg, -2.2, 1.95), (0.0, -6.0, 1.75))], lens=28)
+    camara(sc, "c1", [(1, (0.5 * sg, -3.0, 1.8), (0.0, -6.0, 1.45)),
+                      (F(dur), (-0.2 * sg, -2.75, 1.95), (0.0, -6.0, 1.55))], lens=28)
 
 
 def s_cierre4(cfg, sc, dur, t):
@@ -626,6 +626,8 @@ def cortes_auto(sc, tipo, dur, t):
             sc.timeline_markers.new(f"corte{f}", frame=f)
         tipo_pl = PLANOS[k % len(PLANOS)] if tipo != "mapa" else (None, 1.0 + 0.3 * (k % 2))
         d, z = tipo_pl
+        if tipo in ("pareja", "cierre4"):                 # varias figuras: que no se corten por los lados
+            z = min(z, 1.12)
         off.location = d or (0, 0, 0)
         off.keyframe_insert("location", frame=f)
         cm.data.lens = l0 * z

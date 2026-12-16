@@ -7,15 +7,15 @@ experiment: mapa_fichas_3d
 title: "¿Y si JAPÓN y COREA DEL SUR fueran UN SOLO PAÍS? 🇯🇵🇰🇷 #shorts"
 description: |
   Juntamos las selecciones de Japón y Corea del Sur. 👇
-  Datos reales: Japón y Corea del Sur organizaron juntos el Mundial de 2002, el primero con dos anfitriones; Corea llegó a semifinales y acabó cuarta. Japón ha jugado ocho Mundiales seguidos (de 1998 a 2026). Son Heung-min es el jugador con más partidos de la historia de Corea del Sur. El último Mundial (2026) lo ganó España.
+  Datos reales: Japón y Corea del Sur organizaron juntos el Mundial de 2002, el primero con dos anfitriones; Corea llegó a semifinales y acabó cuarta. Japón ha jugado ocho Mundiales seguidos (de 1998 a 2026). Son Heung-min es el jugador con más partidos de la historia de Corea del Sur; con él, Park Ji-sung (semifinalista en 2002), Hidetoshi Nakata y Takefusa Kubo. El último Mundial (2026) lo ganó España.
   Fuentes: FIFA, AFC, Wikipedia.
   Parodia animada: personajes caricaturizados.
-  #fútbol #japón #corea #son #kubo #mundial2002 #animación3d #shorts
-tags: [japón, corea del sur, son heung-min, kubo, mundial 2002, mundial, animación 3d, fyp]
+  #fútbol #japón #corea #son #parkjisung #nakata #kubo #mundial2002 #animación3d #shorts
+tags: [japón, corea del sur, son heung-min, park ji-sung, nakata, kubo, mundial 2002, mundial, animación 3d, fyp]
 scenes:
   - anim: x_3d_golpe
-    say: "Son y Kubo, en el mismo equipo."
-    highlight: "Son Kubo"
+    say: "Son, Park Ji-sung, Nakata y Kubo... en el mismo equipo."
+    highlight: "Son Park Nakata Kubo"
   - anim: x_3d_mapa
     pause: 0.3
     say: "Quitamos el mar: un país, una selección."
@@ -32,14 +32,14 @@ scenes:
     pause: 0.3
     say: "Y Japón lleva ocho Mundiales seguidos."
     highlight: "ocho seguidos"
-  - anim: x_3d_son
+  - anim: x_3d_coreanos
     pause: 0.3
-    say: "Arriba tendrían a Son..."
-    highlight: "Son"
-  - anim: x_3d_kubo
+    say: "Por Corea: Son y la leyenda Park Ji-sung."
+    highlight: "Son Park Ji-sung"
+  - anim: x_3d_japoneses
     pause: 0.3
-    say: "...y a su lado, Kubo."
-    highlight: "Kubo"
+    say: "Por Japón: Nakata y Kubo."
+    highlight: "Nakata Kubo"
   - anim: x_3d_cierre
     pause: 0.6
     say: "¿Quién sería el capitán? Comenta."

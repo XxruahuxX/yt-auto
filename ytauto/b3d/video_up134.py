@@ -39,8 +39,8 @@ CFG = dict(
                                    b=dict(copas=[1.91, 1.94, 1.97], alegre=1.95), bote=0.61)),
         copas=("bloques", dict(a=dict(cifra=("9", 2.71), alegre=2.72), b=dict(cifra=("16", 1.57), alegre=1.6),
                                bote=1.57)),
-        brasil=("pareja", dict(quienes=("ney", "vini"), sale=(0.79, 2.41), texto=("Nº1", 1.63))),
-        argentina=("pareja", dict(quienes=("messi", "diego"), sale=(1.15, 1.89), fiesta=1.95, lado=-1)),
+        brasil=("pareja", dict(quienes=("ney", "vini"), sale=(None, 2.41), texto=("Nº1", 1.63))),
+        argentina=("pareja", dict(quienes=("messi", "diego"), sale=(None, 1.89), fiesta=1.95, lado=-1)),
         cierre=("cierre4", dict(brazalete=2.91, yo=3.51)),
     ),
     rotulos={
