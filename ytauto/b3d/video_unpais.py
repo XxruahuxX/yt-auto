@@ -457,6 +457,78 @@ def s_cierre(cfg, sc, dur, t):
                       (F(dur), (0.0, -1.8, 2.0), (0.0, -6.0, 1.72))], lens=30)
 
 
+def fila4(cfg, dur, cara, salto, sale=None):
+    """Las cuatro figuras de cfg["cuatro"] en fila (las dos de A a la izquierda en cámara), separadas para que no
+    se toquen ni se atraviesen al celebrar. sale: {nombre: segundo} para las que aparecen de un salto."""
+    out = []
+    for i, nom in enumerate(cfg["cuatro"]):
+        x = (1.5 - i) * 0.92
+        p = crack(cfg, nom)
+        l = Vector((x, -6.0 - 0.25 * (i in (1, 2)), 0))
+        y = mirar_a(l, (0.35 * x, 0.0))
+        de_pie(p, l, y)
+        f0 = 1
+        if sale and sale.get(nom):
+            f0 = F(sale[nom])
+            oculto(p.root, f0)
+            p.place(tuple(l), y, f0)
+            aparecer(p.root, f0, p.root.scale[0])
+        p.expresion(1, cara)
+        if salto:
+            fiesta(p, f0, F(dur) + 4, l, y, salto)
+        vida(p, dur, 3061 + i)
+        out.append((p, l))
+    return out
+
+
+def s_pareja(cfg, sc, dur, t):
+    """Las dos figuras de un país juntas. t: quienes=(n1, n2), sale=(s1, s2), texto=(texto, segundo), fiesta."""
+    n1, n2 = t["quienes"]
+    s1, s2 = t.get("sale", (None, None))
+    ff = t.get("fiesta", max(s1 or 0, s2 or 0) + 0.3)
+    for nom, x, ss, sd in ((n1, 0.72, s1, 3071), (n2, -0.72, s2, 3072)):
+        p = crack(cfg, nom)
+        l = Vector((x, -6.0, 0))
+        y = mirar_a(l, (0.3 * x, 0.0))
+        de_pie(p, l, y)
+        if ss:
+            oculto(p.root, F(ss))
+            p.place(tuple(l), y, F(ss))
+            aparecer(p.root, F(ss), p.root.scale[0])
+        p.expresion(1, "picaro")
+        jarras(p, F((ss or 0) + 0.3))
+        p.expresion(F(ff), "grito")
+        fiesta(p, F(ff) + 1, F(dur) + 4, l, y, 0.15)
+        vida(p, dur, sd)
+    tx, tt = t.get("texto") or ("", None)
+    if tx:
+        n = numero("texto", tx, (0.0, -6.5, 3.25), t.get("alto", 0.5), oro_m())
+        aparecer(n, F(tt))
+    confeti_desde((0, -6.2, 0), 2.5, 4.0, 120, F(ff), F(dur) + 24, 331)
+    estadio(cfg, brazos=0.5, botes=[(ff, 99, 0.18)])
+    sg = t.get("lado", 1)
+    camara(sc, "c1", [(1, (0.5 * sg, -2.6, 1.8), (0.0, -6.0, 1.6)),
+                      (F(dur), (-0.2 * sg, -2.2, 1.95), (0.0, -6.0, 1.75))], lens=28)
+
+
+def s_cierre4(cfg, sc, dur, t):
+    """Cierre con las cuatro figuras y el brazalete encima. t: brazalete, yo (segundo en que levantan la mano)."""
+    gente = fila4(cfg, dur, "feliz", 0.0)
+    br = brazalete("brazalete", (0.0, -5.35, 2.5), 1.5)
+    aparecer(br, F(t["brazalete"]), 1.5)
+    for f in range(1, F(dur) + 2, 4):
+        key(br, f, location=(0.0, -5.35, 2.5 + 0.05 * math.sin(f / 6)), rotation_euler=(0, 0, 0.35 * math.sin(f / 7)))
+    for i, (p, l) in enumerate(gente):
+        p.mirar(F(t["brazalete"]) + 2, 0.0, 0.35)
+        p.expresion(F(t["brazalete"]) + 4, "sorpresa", 0.6)
+        f = F(t["yo"]) + 3 * i
+        yo(p, f, "R" if i < 2 else "L")
+        p.expresion(f + 2, "picaro")
+    estadio(cfg, brazos=0.4, botes=[(0.0, 99, 0.1)])
+    camara(sc, "c1", [(1, (0.0, 0.0, 2.1), (0.0, -6.0, 1.8)),
+                      (F(dur), (0.0, -0.5, 2.1), (0.0, -6.0, 1.85))], lens=28)
+
+
 def s_marcador(cfg, sc, dur, t):
     """t: rotulo, resultado, texto=(texto, segundo)."""
     marcador((0.0, -9.0, 0), 0.0, [(0.0, t["rotulo"], t["resultado"])], w=3.4, h=1.9, alto=1.2)
@@ -472,14 +544,17 @@ def s_golpe(cfg, sc, dur, t):
     """Gancho desde el fotograma 0 (regla del 11-dic): las dos estrellas ya juntas celebrando, confeti y dato en oro
     gigante desde el primer fotograma, cámara que entra de golpe y tiembla. t: texto=(texto, alto), fiesta (segundo
     del segundo estallido, opcional)."""
-    pa, pb = crack(cfg, "a"), crack(cfg, "b")
-    la, lb = Vector((0.8, -6.0, 0)), Vector((-0.8, -6.0, 0))
-    ya, yb = mirar_a(la, (0.3, 0.0)), mirar_a(lb, (-0.3, 0.0))
-    for p, l, y, s in ((pa, la, ya, 3051), (pb, lb, yb, 3052)):
-        de_pie(p, l, y)
-        p.expresion(1, "grito")
-        fiesta(p, 1, F(dur) + 4, l, y, 0.18)
-        vida(p, dur, s)
+    if cfg.get("cuatro"):
+        fila4(cfg, dur, "grito", 0.18)
+    else:
+        pa, pb = crack(cfg, "a"), crack(cfg, "b")
+        la, lb = Vector((0.8, -6.0, 0)), Vector((-0.8, -6.0, 0))
+        ya, yb = mirar_a(la, (0.3, 0.0)), mirar_a(lb, (-0.3, 0.0))
+        for p, l, y, s in ((pa, la, ya, 3051), (pb, lb, yb, 3052)):
+            de_pie(p, l, y)
+            p.expresion(1, "grito")
+            fiesta(p, 1, F(dur) + 4, l, y, 0.18)
+            vida(p, dur, s)
     tx, alto = t.get("texto", ("", 0.6))
     if tx:
         n = numero("golpe", tx, (0.0, -6.4, 3.3), alto, oro_m())
@@ -490,14 +565,16 @@ def s_golpe(cfg, sc, dur, t):
     if t.get("fiesta"):
         confeti_desde((0, -6.2, 0), 2.8, 4.5, 120, F(t["fiesta"]), F(dur) + 24, 388)
     estadio(cfg, brazos=0.6, botes=[(0.0, 99, 0.2)])
-    cm = camara(sc, "c1", [(1, (0.0, 1.2, 2.6), (0.0, -6.0, 2.0)),
-                           (7, (0.0, -2.2, 2.1), (0.0, -6.0, 2.1)),
-                           (F(dur), (0.0, -2.7, 2.05), (0.0, -6.0, 2.15))], lens=28)
+    d = 1.6 if cfg.get("cuatro") else 0.0              # con cuatro, más atrás para que quepan
+    cm = camara(sc, "c1", [(1, (0.0, (1.2 if not d else 0.2) + d, 2.6 if not d else 2.3), (0.0, -6.0, 2.0)),
+                           (7, (0.0, -2.2 + d, 2.1), (0.0, -6.0, 1.9 if d else 2.1)),
+                           (F(dur), (0.0, -2.7 + d, 2.05), (0.0, -6.0, 1.95 if d else 2.15))], lens=28)
     temblor(cm, 7, 8, 0.06, 3)
 
 
 TIPOS = {"gancho": s_gancho, "mapa": s_mapa, "dato": s_dato, "bloques": s_bloques, "estrella": s_estrella,
-         "cierre": s_cierre, "marcador": s_marcador, "golpe": s_golpe}
+         "cierre": s_cierre, "marcador": s_marcador, "golpe": s_golpe, "pareja": s_pareja,
+         "cierre4": s_cierre4}
 
 
 def _tiempos(t):

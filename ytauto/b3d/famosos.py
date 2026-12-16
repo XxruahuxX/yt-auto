@@ -113,6 +113,14 @@ def NEYMAR(n="ney"):
     return p
 
 
+def MARADONA(n="diego"):
+    """Rizos negros abundantes, albiceleste con el 10, bajito (1,65 en _alto)."""
+    p = Personaje(n, kit=(245, 245, 250), num="10", pelo="rizos", pelo_col=(16, 12, 10), piel=(214, 164, 124),
+                  ojos=(40, 26, 16), pantalon=(22, 22, 30), medias=(245, 245, 250), ribete=(120, 185, 235)).build()
+    rayas(p, (245, 245, 250), (120, 185, 235), n=15)
+    return p
+
+
 def LAMINE(n="lamine"):
     return Personaje(n, kit=(190, 18, 32), num="19", pelo="rizos", pelo_col=(16, 12, 10), piel=(132, 84, 54),
                      ojos=(45, 28, 18), pantalon=(20, 30, 80), medias=(20, 30, 80), ribete=(250, 196, 0)).build()

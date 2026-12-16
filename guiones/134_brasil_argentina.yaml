@@ -1,0 +1,42 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: mapa_fichas_3d
+title: "¿Y si BRASIL y ARGENTINA fueran UN SOLO PAÍS? 🇧🇷🇦🇷 #shorts"
+description: |
+  Juntamos a los eternos rivales: Brasil y Argentina en la misma selección. 👇
+  Datos reales: Mundiales, Brasil 5 (1958, 1962, 1970, 1994 y 2002) y Argentina 3 (1978, 1986 y 2022): 8 entre los dos, más que ningún país. Copas América: Argentina 16 y Brasil 9. Juntos jugarían Neymar (máximo goleador de la historia de Brasil) y Vinícius con Messi y Maradona, las dos grandes leyendas argentinas. El último Mundial (2026) lo ganó España, 1-0 a Argentina en la final.
+  Fuentes: FIFA, CONMEBOL, Wikipedia.
+  Parodia animada: personajes caricaturizados.
+  #fútbol #brasil #argentina #mundial #neymar #vinicius #messi #maradona #animación3d #shorts
+tags: [brasil, argentina, mundial, copa américa, neymar, vinicius, messi, maradona, animación 3d, fyp]
+scenes:
+  - anim: x_3d_golpe
+    say: "Neymar, Vinícius, Messi y Maradona... en el mismo equipo."
+    highlight: "Neymar Vinícius Messi Maradona"
+  - anim: x_3d_mapa
+    pause: 0.3
+    say: "Quitamos la frontera: un país, una selección."
+    highlight: "frontera una selección"
+  - anim: x_3d_mundiales
+    pause: 0.3
+    say: "Brasil tiene cinco Mundiales. Argentina, tres. Juntos, ocho: más que nadie."
+    highlight: "cinco tres ocho"
+  - anim: x_3d_copas
+    pause: 0.3
+    say: "Y en Copas América: Argentina dieciséis y Brasil nueve."
+    highlight: "dieciséis nueve"
+  - anim: x_3d_brasil
+    pause: 0.3
+    say: "Por Brasil: Neymar, su máximo goleador, y Vinícius."
+    highlight: "Neymar Vinícius"
+  - anim: x_3d_argentina
+    pause: 0.3
+    say: "Por Argentina: Messi... y Maradona."
+    highlight: "Messi Maradona"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "Los eternos rivales, juntos. ¿Quién sería el capitán? Comenta."
+    highlight: "rivales capitán Comenta"

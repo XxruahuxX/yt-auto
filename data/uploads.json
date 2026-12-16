@@ -318,12 +318,6 @@
     "publish_at": "2026-12-14T20:00:00Z",
     "title": "¿Y si ALEMANIA del ESTE y del OESTE fueran UN SOLO PAÍS? 🇩🇪 #shorts"
   },
-  "guiones/118_alemania_este_oeste.yaml (MAL, cortado)": {
-    "id": "AaN5XiNnAtU",
-    "publish_at": null,
-    "title": "¿Y si ALEMANIA del ESTE y del OESTE fueran UN SOLO PAÍS? 🇩🇪 #shorts",
-    "nota": "MAL (cortado a 19 s): desprogramado, queda privado; se sube de nuevo"
-  },
   "guiones/127_mano_de_dios.yaml": {
     "id": "b5sDNImH4XQ",
     "publish_at": "2026-12-14T17:00:00Z",
@@ -378,5 +372,11 @@
     "id": "nw9ERWZanTM",
     "publish_at": "2026-12-19T20:00:00Z",
     "title": "¿Y si URUGUAY y PARAGUAY fueran UN SOLO PAÍS? 🇺🇾🇵🇾 #shorts"
+  },
+  "guiones/118_alemania_este_oeste.yaml (cortado, público)": {
+    "id": "AaN5XiNnAtU",
+    "publish_at": "2026-12-12T12:22:37Z",
+    "title": "¿Y si ALEMANIA del ESTE y del OESTE fueran UN SOLO PAÍS? 🇩🇪 #shorts",
+    "nota": "versión cortada (19 s), PÚBLICA desde el 12-dic; el dueño decidió dejarla pública (16-dic)"
   }
 }
