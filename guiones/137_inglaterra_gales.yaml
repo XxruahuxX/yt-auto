@@ -1,0 +1,42 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: mapa_fichas_3d
+title: "¿Y si INGLATERRA y GALES jugaran como UNA SOLA SELECCIÓN? 🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁷󠁬󠁳󠁿 #shorts"
+description: |
+  Juntamos las selecciones de Inglaterra y Gales: Kane, Beckham, Bale y Brennan Johnson en el mismo equipo. 👇
+  Datos reales: Inglaterra y Gales ya forman parte del mismo país, el Reino Unido, pero cada una tiene su selección. Inglaterra ganó el Mundial de 1966 y Gales llegó a semifinales de la Eurocopa 2016. Kane es el máximo goleador de la historia de Inglaterra y Bale, el de Gales.
+  Fuentes: FIFA, UEFA, Wikipedia.
+  Parodia animada: personajes caricaturizados.
+  #fútbol #inglaterra #gales #kane #beckham #bale #animación3d #shorts
+tags: [inglaterra, gales, reino unido, mundial 1966, kane, beckham, bale, brennan johnson, animación 3d, fyp]
+scenes:
+  - anim: x_3d_golpe
+    say: "Kane, Beckham, Bale y Brennan Johnson... en el mismo equipo."
+    highlight: "Kane Beckham Bale Johnson"
+  - anim: x_3d_mapa
+    pause: 0.3
+    say: "Quitamos la frontera: un país, una selección."
+    highlight: "frontera una selección"
+  - anim: x_3d_historia
+    pause: 0.3
+    say: "Y ya son el mismo país, el Reino Unido... pero cada uno juega por su cuenta."
+    highlight: "Reino Unido su cuenta"
+  - anim: x_3d_mundiales
+    pause: 0.3
+    say: "Inglaterra ganó el Mundial de 1966. Gales llegó a semifinales en la Eurocopa de 2016."
+    highlight: "1966 semifinales 2016"
+  - anim: x_3d_ingleses
+    pause: 0.3
+    say: "Por Inglaterra: Kane, su máximo goleador, y Beckham."
+    highlight: "Kane Beckham"
+  - anim: x_3d_galeses
+    pause: 0.3
+    say: "Por Gales: la leyenda Bale y Brennan Johnson."
+    highlight: "Bale Brennan Johnson"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Quién sería el capitán? Comenta."
+    highlight: "capitán Comenta"
