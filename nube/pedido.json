@@ -1,0 +1,48 @@
+{
+ "guion": "guiones/099_espana_portugal.yaml",
+ "modulo": "video_iberia",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_gancho",
+   "dur": 4.182,
+   "n": 101
+  },
+  {
+   "anim": "x_3d_mapa",
+   "dur": 3.282,
+   "n": 80
+  },
+  {
+   "anim": "x_3d_euros",
+   "dur": 4.142,
+   "n": 100
+  },
+  {
+   "anim": "x_3d_alemania",
+   "dur": 3.385,
+   "n": 82
+  },
+  {
+   "anim": "x_3d_nations",
+   "dur": 3.558,
+   "n": 86
+  },
+  {
+   "anim": "x_3d_mundiales",
+   "dur": 3.333,
+   "n": 81
+  },
+  {
+   "anim": "x_3d_equipo",
+   "dur": 3.92,
+   "n": 95
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 2.759,
+   "n": 67
+  }
+ ]
+}
