@@ -19,6 +19,7 @@ jobs:
     outputs:
       matriz: ${{ steps.p.outputs.matriz }}
       num: ${{ steps.p.outputs.num }}
+      origen: ${{ steps.p.outputs.origen }}
     steps:
       - uses: actions/checkout@v4
       - run: pip install --break-system-packages PyYAML
@@ -27,7 +28,7 @@ jobs:
 
   render:
     needs: plan
-    if: needs.plan.outputs.num != ''
+    if: needs.plan.outputs.num != '' && needs.plan.outputs.origen == ''
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     strategy:
@@ -56,10 +57,13 @@ jobs:
 
   montar:
     needs: [plan, render]
+    # con `origen`, los fotogramas salen de una ejecución anterior y solo se repite el montaje
+    if: ${{ !cancelled() && needs.plan.outputs.num != '' && (needs.render.result == 'success' || needs.plan.outputs.origen != '') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -67,12 +71,14 @@ jobs:
           python-version: "3.13"
       - run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq fonts-inter fonts-noto-color-emoji ffmpeg
-          pip install -q pillow PyYAML requests numpy
+          sudo apt-get install -y -qq fonts-inter fonts-noto-color-emoji ffmpeg libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
+          pip install -q bpy==5.3.1 pillow PyYAML requests numpy   # algunos módulos 3D importan bpy también para los rótulos
       - uses: actions/download-artifact@v4
         with:
           path: partes
           pattern: f-*
+          run-id: ${{ needs.plan.outputs.origen || github.run_id }}
+          github-token: ${{ github.token }}
       - name: Montar con la voz Orus del pedido
         run: |
           mkdir -p render

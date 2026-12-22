@@ -25,7 +25,7 @@ from pathlib import Path
 import yaml
 
 FPS = 24
-MAQUINAS = 18                   # GitHub deja 20 a la vez en el plan gratuito; se dejan 2 libres
+MAQUINAS = 18                   # partes en que se divide; en la prueba del 22-dic GitHub dio 8 máquinas a la vez
 ANCHO, ALTO = 720, 1280         # en el PC se hacía a 540x960
 PEDIDO = Path("nube/pedido.json")
 VOCES = Path("nube/voces")
@@ -81,7 +81,8 @@ def _git(*a: str, cwd: str | Path = RAIZ) -> str:
     return subprocess.run(["git", *a], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
 
 
-def preparar(guion: str, modulo: str, destino: Path, ancho: int = ANCHO, alto: int = ALTO) -> dict:
+def preparar(guion: str, modulo: str, destino: Path, ancho: int = ANCHO, alto: int = ALTO,
+             fotogramas_de: str = "") -> dict:
     """Escribe el pedido y las voces dentro de `destino` (una copia del repositorio)."""
     from . import tts_gemini
     spec = yaml.safe_load((RAIZ / guion).read_text(encoding="utf-8"))
@@ -98,6 +99,8 @@ def preparar(guion: str, modulo: str, destino: Path, ancho: int = ANCHO, alto: i
         voces.append(voz)
     pedido = dict(guion=Path(guion).as_posix(), modulo=modulo, ancho=ancho, alto=alto, escenas=escenas,
                   pedido_en=datetime.now(timezone.utc).isoformat(timespec="seconds"))    # repetir un pedido lo relanza
+    if fotogramas_de:
+        pedido["fotogramas_de"] = str(int(fotogramas_de))
     (destino / VOCES).mkdir(parents=True, exist_ok=True)
     for v in voces:
         shutil.copyfile(v, destino / VOCES / v.name)
@@ -105,8 +108,9 @@ def preparar(guion: str, modulo: str, destino: Path, ancho: int = ANCHO, alto: i
     return pedido
 
 
-def pedir(guion: str, modulo: str) -> str:
-    """Sube la rama render/<nº> con el último commit, el pedido y las voces. No toca la rama de trabajo."""
+def pedir(guion: str, modulo: str, fotogramas_de: str = "") -> str:
+    """Sube la rama render/<nº> con el último commit, el pedido y las voces. No toca la rama de trabajo.
+    fotogramas_de: número de una ejecución anterior; reutiliza sus fotogramas y solo repite el montaje."""
     if _git("status", "--porcelain", "--", "ytauto", guion):
         raise RuntimeError("Hay cambios sin guardar en ytauto/ o en el guion: haz commit antes de pedir el render.")
     rama = f"render/{numero(guion)}"
@@ -114,7 +118,7 @@ def pedir(guion: str, modulo: str) -> str:
         copia = Path(tmp) / "copia"
         _git("worktree", "add", "--detach", str(copia), "HEAD")
         try:
-            p = preparar(guion, modulo, copia)
+            p = preparar(guion, modulo, copia, fotogramas_de=fotogramas_de)
             _git("add", "-f", "nube", cwd=copia)
             _git("commit", "-m", f"Render en la nube: {Path(guion).stem}", cwd=copia)
             _git("push", "--force", "origin", f"HEAD:refs/heads/{rama}", cwd=copia)
@@ -156,6 +160,7 @@ def plan() -> None:
     p = _pedido()
     print("matriz=" + json.dumps({"include": trozos(p["escenas"])}))
     print("num=" + numero(p["guion"]))
+    print("origen=" + str(p.get("fotogramas_de", "")))
 
 
 def trozo(escena: str, dur: str, desde: str, hasta: str, out: str = "render") -> None:

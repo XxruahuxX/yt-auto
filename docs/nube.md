@@ -15,4 +15,7 @@ GitHub Actions hace los fotogramas y el montaje. El repositorio es público, as�
 - En GitHub no hay claves de YouTube ni de Gemini. La nube no publica nada.
 - El vídeo queda en una publicación en borrador, que solo ven los colaboradores. Los fotogramas sueltos se guardan
   1 día y, al ser público el repositorio, cualquiera con cuenta de GitHub puede descargarlos. Los audios se ven en la rama.
+- Tarda: 1 h 43 min de fotogramas en la prueba con el 099 (692 fotogramas, 8 máquinas a la vez).
+- Si solo falla el montaje, no hace falta renderizar otra vez: `python -m ytauto.nube pedir <guion> <módulo> <nº de
+  ejecución>` reutiliza los fotogramas de esa ejecución (se guardan 1 día).
 - Volver a hacer `pedir` con el mismo número cancela el render anterior y empieza otro.
