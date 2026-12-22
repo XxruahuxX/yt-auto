@@ -45,7 +45,7 @@ CFG = dict(
         mundiales=("bloques", dict(a=dict(copas=[1.59 + 0.03 * i for i in range(8)], alegre=1.62),
                                    b=dict(cero=2.97, triste=2.99, nota=("2016", 4.55)), bote=1.59)),
         pareja=("pareja2", dict(quienes=("messi", "ney"), sale=(None, 1.53), fiesta=2.55)),
-        cristiano=("estrella", dict(quien="b", sale=0.87, texto=("Nº1", 1.93), corona=True, fiesta=1.93, lado=-1)),
+        cristiano=("estrella", dict(quien="b", sale=None, corona=1.93, fiesta=1.93, lado=-1)),   # en plano desde el fotograma 1; sin «Nº1» (se cruzaba con el subtítulo): ya lo dice el rótulo
         cierre=("cierre4", dict(brazalete=0.61, yo=1.21)),
     ),
     rotulos={
@@ -57,7 +57,7 @@ CFG = dict(
                       ("EURO 2016", "amarillo", 3.89, None)],
         "pareja": [("MESSI", "blanco", 0.81, 1.5), ("NEYMAR", "amarillo", 1.53, 2.5),
                    ("¡YA JUGARON JUNTOS!", "amarillo", 2.55, None)],
-        "cristiano": [("CRISTIANO", "rojo", 0.87, 1.9), ("MÁXIMO GOLEADOR", "amarillo", 1.93, None)],
+        "cristiano": [("CRISTIANO", "rojo", 0.6, 1.9), ("MÁXIMO GOLEADOR", "amarillo", 1.93, None)],
         "cierre": [("¿CAPITÁN?", "amarillo", 0.61, 1.18), ("COMENTA", "blanco", 1.21, None)],
     },
 )
