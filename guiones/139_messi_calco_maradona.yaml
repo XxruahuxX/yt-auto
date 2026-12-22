@@ -1,0 +1,38 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: calco_3d
+title: "Messi marcó el MISMO gol que Maradona 😱⚽ #shorts"
+description: |
+  21 años después, Messi copió el «gol del siglo» de Maradona... casi al milímetro. 👇
+  Datos: Maradona lo marcó el 22 de junio de 1986, en los cuartos de final del Mundial de México, Argentina 2-1 Inglaterra: salió desde su campo, regateó a medio equipo inglés y al portero. Messi lo calcó el 18 de abril de 2007, con 19 años, en la ida de las semifinales de la Copa del Rey: Barcelona 5-2 Getafe. Y el 9 de junio de 2007, contra el Espanyol (2-2), también marcó con la mano, como Diego.
+  Fuentes: FIFA, FC Barcelona, Sky Sports, Wikipedia.
+  Parodia animada: personajes caricaturizados; sin escudos ni logos.
+  #fútbol #messi #maradona #goldelsiglo #barcelona #getafe #animación3d #shorts
+tags: [messi, maradona, gol del siglo, getafe, mundial 1986, copa del rey, mano de dios, animación 3d, fyp]
+scenes:
+  - anim: x_3d_gancho
+    say: "Messi marcó el mismo gol que Maradona... veintiún años después."
+    highlight: "mismo gol veintiún años"
+  - anim: x_3d_maradona
+    pause: 0.3
+    say: "México 86, contra Inglaterra: Maradona sale desde su campo, regatea a medio equipo y al portero... ¡golazo!"
+    highlight: "86 Maradona medio equipo golazo"
+  - anim: x_3d_messi
+    pause: 0.3
+    say: "Abril de 2007, Copa del Rey contra el Getafe: Messi, con diecinueve años, hace lo mismo."
+    highlight: "2007 Getafe diecinueve mismo"
+  - anim: x_3d_calco
+    pause: 0.3
+    say: "Misma salida, mismos regates, mismo final. Un calco."
+    highlight: "Misma mismos mismo calco"
+  - anim: x_3d_mano
+    pause: 0.3
+    say: "Y ese mismo año, contra el Espanyol... también marcó con la mano."
+    highlight: "Espanyol mano"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Cuál fue mejor? Comenta."
+    highlight: "mejor Comenta"

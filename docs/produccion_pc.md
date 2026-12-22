@@ -35,3 +35,14 @@ Desde el 7-dic-2026 los vídeos se hacen en el PC del usuario (no en la nube). T
 ## Ideas siguientes (formato 099)
 Colombia + Venezuela, Inglaterra + Escocia, Brasil + Portugal, Chile + Perú, Alemania del Este + Oeste,
 México + Centroamérica. Hechos: 099 España + Portugal, 100 México + Texas/California, 102 Argentina + Uruguay. También en el mismo formato: 103 carrera de goles oficiales (video_goles.py) y 104 escorpión de Higuita (video_escorpion.py).
+
+## Arranque automático del render (desde el 22-dic-2026, aprobado por el dueño)
+
+- Tarea del Programador de tareas: **«DatoCrack render»** (usuario hugor, sin admin, sin contraseña guardada,
+  prioridad baja 7). Disparadores: al iniciar sesión y al volver de suspensión (evento 1 de
+  Power-Troubleshooter), los dos con 2 minutos de retraso. Si ya está corriendo, no abre otra instancia.
+- Acción: `bash /c/Users/hugor/yt-auto-media/arranque_render.sh`. Si ya hay un `cola6.sh` vivo no hace nada; si
+  `cola.lock` quedó huérfano lo quita; luego lanza `cola6.sh` (los vídeos de `cola_lista.txt`). Solo renderiza:
+  no sube ni publica nada. Registro en `yt-auto-media/arranque.log`; definición en `yt-auto-media/tarea_render.xml`.
+- Quitarla: `Unregister-ScheduledTask -TaskName 'DatoCrack render' -Confirm:$false` (o desactivarla:
+  `Disable-ScheduledTask -TaskName 'DatoCrack render'`).
