@@ -123,16 +123,16 @@ def carrera(quien, cual, dx, f0, f1, fnet, dur, u0=0.0, sem=0):
         m_ = (a_ + b_) / 2
         dv = (b_ - a_).normalized()
         nv = Vector((-dv.y, dv.x, 0)) * (1 if k % 2 else -1)
-        le = m_ + nv * 1.5
+        le = m_ + nv * 2.4
         ye = mirar_a(le, tuple(a_)[:2])
         e = rival(f"riv{sem}_{k}", cual, k)
         fp = int(fstart + (k + 0.5) * seg)
-        lj = m_ + nv * 1.0
+        lj = m_ + nv * 1.7                                 # se tira y cae de espaldas, lejos del crack (medido)
         yl = mirar_a(lj, tuple(m_)[:2])
         caido = fp + 7 < 1
         if caido:                                       # ya regateado antes del fotograma 1: en el suelo
             e.place(tuple(lj + nv * 0.15), yl, 1)
-            key(e.root, 1, location=lj + nv * 0.15 + Vector((0, 0, -0.05)), rotation_euler=(1.25, 0, yl))
+            key(e.root, 1, location=lj + nv * 0.15 + Vector((0, 0, -0.05)), rotation_euler=(-1.25, 0, yl))
             e.pose(1, hips=(0.2, 0.2), knees=(0.3, 0.3), shoulders=((-1.2, 0.6), (-1.2, -0.6)))
         else:
             e.place(tuple(le), ye, 1)
@@ -140,7 +140,7 @@ def carrera(quien, cual, dx, f0, f1, fnet, dur, u0=0.0, sem=0):
             key(e.root, max(1, fp - 5), location=le, rotation_euler=(0, 0, ye))
             key(e.root, max(2, fp), location=lj, rotation_euler=(0.25, 0, yl))
             e.pose(max(2, fp), hips=(-0.7, 0.3), knees=(0.2, 0.8), shoulders=((-0.8, 0.4), (-0.8, -0.4)), lean=0.3)
-            key(e.root, max(3, fp + 7), location=lj + nv * 0.15 + Vector((0, 0, -0.05)), rotation_euler=(1.25, 0, yl))
+            key(e.root, max(3, fp + 7), location=lj + nv * 0.15 + Vector((0, 0, -0.05)), rotation_euler=(-1.25, 0, yl))
             e.pose(max(3, fp + 7), hips=(0.2, 0.2), knees=(0.3, 0.3), shoulders=((-1.2, 0.6), (-1.2, -0.6)))
             e.expresion(max(1, fp - 3), "sorpresa")
         vida(e, dur, 5500 + 10 * sem + k)
@@ -157,15 +157,15 @@ def carrera(quien, cual, dx, f0, f1, fnet, dur, u0=0.0, sem=0):
 
 
 def _tomas_carrera(pos, f0, a, bb, cc, dur, lens=(26, 30, 34, 30)):
-    """Cuatro planos (general en diagonal, frontal bajo, lateral cerca y detrás de la portería)."""
-    t1 = [(1, tuple(pos(1) + Vector((3.2, 2.4, 5.6))), tuple(pos(1) + Vector((-0.4, -1.5, 0.6))))]
+    """Cuatro planos (general en diagonal, frontal alto, detrás del crack y detrás de la portería)."""
+    t1 = [(1, tuple(pos(1) + Vector((2.4, 1.8, 6.4))), tuple(pos(1) + Vector((-0.4, -1.5, 0.6))))]
     for f in range(max(2, f0), a, 8):
-        t1.append((f, tuple(pos(f) + Vector((3.2, 2.4, 5.6))), tuple(pos(f) + Vector((-0.4, -1.5, 0.6)))))
-    t1.append((a, tuple(pos(a) + Vector((3.2, 2.4, 5.4))), tuple(pos(a) + Vector((-0.4, -1.5, 0.6)))))
-    t2 = [(f, tuple(pos(f) + Vector((0.6, -4.2, 1.5))), tuple(pos(f) + Vector((0, 0, 0.9)))) for f in range(a + 1, bb, 6)]
-    t2.append((bb, tuple(pos(bb) + Vector((0.6, -4.2, 1.5))), tuple(pos(bb) + Vector((0, 0, 0.9)))))
-    t3 = [(f, tuple(pos(f) + Vector((-2.6, 0.6, 1.1))), tuple(pos(f) + Vector((0, -0.4, 0.8)))) for f in range(bb + 1, cc, 5)]
-    t3.append((cc, tuple(pos(cc) + Vector((-2.6, 0.6, 1.1))), tuple(pos(cc) + Vector((0, -0.4, 0.8)))))
+        t1.append((f, tuple(pos(f) + Vector((2.4, 1.8, 6.4))), tuple(pos(f) + Vector((-0.4, -1.5, 0.6)))))
+    t1.append((a, tuple(pos(a) + Vector((2.4, 1.8, 6.2))), tuple(pos(a) + Vector((-0.4, -1.5, 0.6)))))
+    t2 = [(f, tuple(pos(f) + Vector((0.0, -3.9, 4.3))), tuple(pos(f) + Vector((0, 0, 0.5)))) for f in range(a + 1, bb, 6)]
+    t2.append((bb, tuple(pos(bb) + Vector((0.0, -3.9, 4.3))), tuple(pos(bb) + Vector((0, 0, 0.5)))))
+    t3 = [(f, tuple(pos(f) + Vector((0.0, 2.8, 2.7))), tuple(pos(f) + Vector((0, -1.2, 0.6)))) for f in range(bb + 1, cc, 5)]
+    t3.append((cc, tuple(pos(cc) + Vector((0.0, 2.8, 2.7))), tuple(pos(cc) + Vector((0, -1.2, 0.6)))))
     t4 = [(cc + 1, (0.2, GY - 2.6, 1.2), (0.0, -8.0, 0.9)), (F(dur), (0.0, GY - 2.3, 1.3), (0.2, -7.8, 1.0))]
     return [(lens[0], t1), (lens[1], t2), (lens[2], t3), (lens[3], t4)]
 
