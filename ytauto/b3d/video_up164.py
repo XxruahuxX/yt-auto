@@ -47,7 +47,7 @@ CFG = dict(
     rotulos={
         "golpe": [("CRISTIANO + FIGO", "rojo", 0.0, 1.5), ("MBAPPÉ + ZIDANE", "blanco", 1.55, 2.9),
                   ("¿EL MISMO EQUIPO?", "amarillo", 2.95, None)],
-        "mapa": [("SIN ESPAÑA EN MEDIO", "blanco", 0.5, 1.55), ("UN PAÍS", "amarillo", 1.6, 2.35),
+        "mapa": [("¡ES BROMA! SOLO EN EL MAPA", "blanco", 0.5, 1.55), ("UN PAÍS", "amarillo", 1.6, 2.35),
                  ("UNA SELECCIÓN", "amarillo", 2.4, None)],
         "mundiales": [("FRANCIA: 2", "blanco", 0.8, 2.5), ("PORTUGAL: 0", "rojo", 2.55, 3.85),
                       ("EURO 2016", "amarillo", 3.9, None)],

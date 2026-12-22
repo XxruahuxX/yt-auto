@@ -20,8 +20,8 @@ scenes:
     highlight: "Cristiano Figo Mbappé Zidane"
   - anim: x_3d_mapa
     pause: 0.3
-    say: "Quitamos España de en medio: un país, una selección."
-    highlight: "España país selección"
+    say: "En el mapa, quitamos España de en medio... es broma. Un país, una selección."
+    highlight: "mapa broma país selección"
   - anim: x_3d_mundiales
     pause: 0.3
     say: "Francia pone dos Mundiales. Portugal, ninguno... pero tiene una Eurocopa."
