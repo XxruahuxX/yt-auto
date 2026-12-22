@@ -120,7 +120,63 @@ def clang() -> np.ndarray:
     return (ring * 0.2 + thump * 0.5) * np.clip(t / 0.001, 0, 1)
 
 
-SFX = {"hit": hit, "clang": clang, "whoosh": whoosh, "pop": pop, "tick": tick, "ding": ding, "boom": boom, "fall": fall}
+def splash() -> np.ndarray:
+    """Chapuzón: ruido filtrado que se abre y cae, con un golpe grave al entrar en el agua."""
+    n = int(0.8 * SR)
+    t = np.arange(n) / SR
+    noise = _rng.standard_normal(n)
+    lp = np.convolve(noise, np.ones(6) / 6, mode="same")
+    body = np.sin(2 * np.pi * np.cumsum(70 + 160 * np.exp(-20 * t)) / SR) * np.exp(-12 * t)
+    return (lp * _env(n, 0.004, 5.5) * 0.55 + body * 0.35) * 0.8
+
+
+def glup() -> np.ndarray:
+    """Burbujas «glu-glup»: cuatro gotas con el tono subiendo, cada vez más rápidas."""
+    out = np.zeros(int(0.7 * SR))
+    for k, (st, f0) in enumerate(((0.0, 380), (0.17, 460), (0.31, 540), (0.42, 300))):
+        n = int(0.11 * SR)
+        t = np.arange(n) / SR
+        f = f0 * (1 + 2.2 * t / 0.11)
+        blip = np.sin(2 * np.pi * np.cumsum(f) / SR) * _env(n, 0.003, 26)
+        p = int(st * SR)
+        out[p:p + n] += blip * (0.5 if k < 3 else 0.65)
+    return out * 0.6
+
+
+def rebobinar() -> np.ndarray:
+    """Cinta rebobinando: chirrido que sube de tono a saltos, con siseo, 0,6 s."""
+    n = int(0.6 * SR)
+    t = np.arange(n) / SR
+    f = 500 + 2600 * (t / 0.6) ** 1.5 + 180 * np.sin(2 * np.pi * 23 * t)
+    x = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.12 + 0.08 * _rng.standard_normal(n)
+    x = np.convolve(x, np.ones(5) / 5, mode="same")
+    return x * np.clip(t / 0.03, 0, 1) * np.clip((0.6 - t) / 0.08, 0, 1) * 0.8
+
+
+def silbato() -> np.ndarray:
+    """Silbato de árbitro: tono agudo con trino (bola dentro), 0,5 s."""
+    n = int(0.5 * SR)
+    t = np.arange(n) / SR
+    f = 2900 + 120 * np.sign(np.sin(2 * np.pi * 34 * t))
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.15 * _rng.standard_normal(n)
+    return x * np.clip(t / 0.02, 0, 1) * np.clip((0.5 - t) / 0.06, 0, 1) * 0.22
+
+
+def crac() -> np.ndarray:
+    """Cristal que se raja: chasquidos secos muy juntos + golpe grave."""
+    n = int(0.5 * SR)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    for k, st in enumerate((0.0, 0.018, 0.04, 0.07, 0.11)):
+        p = int(st * SR)
+        m = int(0.03 * SR)
+        x[p:p + m] += _rng.standard_normal(m) * _env(m, 0.0003, 160) * (1 - 0.15 * k)
+    thump = np.sin(2 * np.pi * np.cumsum(70 + 120 * np.exp(-30 * t)) / SR) * np.exp(-16 * t)
+    return (x * 0.55 + thump * 0.45) * 0.55
+
+
+SFX = {"rebobinar": rebobinar, "silbato": silbato, "crac": crac, "hit": hit, "clang": clang, "whoosh": whoosh, "pop": pop, "tick": tick, "ding": ding, "boom": boom, "fall": fall,
+       "splash": splash, "glup": glup}
 
 
 def read_wav(path: Path) -> np.ndarray:

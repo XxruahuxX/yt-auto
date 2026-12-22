@@ -85,6 +85,10 @@ EXPRESIONES = {
 }
 
 
+# personajes construidos en esta escena (estilo.aplicar() los retoca después de montar la escena)
+REGISTRO: list = []
+
+
 def _font():
     import os
     for f in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
@@ -134,6 +138,7 @@ class Personaje:
         self._hair(neck)
         self._arms(torso)
         self._legs(pel)
+        REGISTRO.append(self)
         return self
 
     def _body(self, torso):

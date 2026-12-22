@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: bloques_mundiales_3d
+title: "¿Y si SUDAMÉRICA y EUROPA jugaran una FINAL? 😱🏆 #shorts"
+description: |
+  Sumamos los Mundiales de cada continente. 👇
+  Datos (9-dic-2026): Sudamérica 10 (Brasil 5, Argentina 3, Uruguay 2). Europa 13 (Alemania 4, Italia 4, Francia 2, España 2 con el de 2026, Inglaterra 1). España ganó el Mundial 2026 al vencer 1-0 a Argentina en la prórroga de la final. Brasil sigue siendo el país con más títulos (5).
+  Fuentes: FIFA, NPR (final del Mundial 2026), Britannica.
+  Parodia animada: personajes caricaturizados.
+  #fútbol #mundial #sudamérica #europa #brasil #españa #animación3d #shorts
+tags: [sudamérica, europa, mundiales, brasil, alemania, italia, argentina, españa, final, animación 3d, fyp]
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Y si Sudamérica y Europa jugaran una final? Contamos sus Mundiales."
+    highlight: "Sudamérica Europa final Mundiales"
+  - anim: x_3d_sudamerica
+    pause: 0.3
+    say: "Sudamérica: Brasil cinco, Argentina tres y Uruguay dos. Diez."
+    highlight: "cinco tres dos Diez"
+  - anim: x_3d_europa
+    pause: 0.3
+    say: "Europa: Alemania e Italia cuatro, Francia y España dos, e Inglaterra uno."
+    highlight: "cuatro dos uno"
+  - anim: x_3d_total
+    pause: 0.3
+    say: "Trece en total."
+    highlight: "Trece"
+  - anim: x_3d_espana
+    pause: 0.3
+    say: "Y el último Mundial lo ganó España, en 2026."
+    highlight: "España 2026"
+  - anim: x_3d_marcador
+    pause: 0.3
+    say: "Europa gana trece a diez."
+    highlight: "trece diez"
+  - anim: x_3d_brasil
+    pause: 0.3
+    say: "Aunque el país con más títulos sigue siendo Brasil."
+    highlight: "más títulos Brasil"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Quién ganaría esa final? Comenta."
+    highlight: "ganaría Comenta"
