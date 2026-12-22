@@ -3,7 +3,7 @@ cruza el Atlántico y encaja frente a Argentina. Messi y Lamine Yamal.
 
 Datos (comprobados el 22-dic-2026): Mundiales Argentina 3 (1978, 1986, 2022) y España 2 (2010, 2026); juntos 5,
 como Brasil; final del Mundial 2026 (19-jul, MetLife): España 1-0 Argentina en la prórroga, gol de Ferran Torres;
-Messi dejó la selección el 31-ago-2026 con 125 goles; Messi y Lamine Yamal salieron de La Masia. Caricaturas
+Messi anunció su retirada de la selección el 31-ago-2026 y se despidió el 6-oct ante Benín: 126 goles; Messi y Lamine Yamal salieron de La Masia. Caricaturas
 (parodia), sin escudos ni logos. Guion y voz: guiones/154_argentina_espana.yaml."""
 from .video_rioplata import ARGENTINA as _AR
 from .video_up135 import FRONTERA as _PIRINEOS, RESTO_A as _ES_RESTO
