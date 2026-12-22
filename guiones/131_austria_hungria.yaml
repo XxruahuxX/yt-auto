@@ -1,0 +1,47 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+sigueme: "y no te pierdas la próxima pareja"
+experiment: mapa_fichas_3d
+title: "¿Y si AUSTRIA y HUNGRÍA fueran UN SOLO PAÍS? 🇦🇹🇭🇺 #shorts"
+description: |
+  Juntamos las selecciones de Austria y Hungría. 👇
+  Datos reales: Austria y Hungría formaron el Imperio austrohúngaro hasta 1918. Hungría jugó dos finales del Mundial (1938 y 1954, con Puskás) y Austria fue tercera en el Mundial de 1954. Austria jugó el Mundial 2026 con Alaba de capitán; Hans Krankl es una leyenda austriaca (Bota de Oro europea en 1978). El último Mundial (2026) lo ganó España.
+  Fuentes: FIFA, UEFA, Wikipedia.
+  Parodia animada: personajes caricaturizados.
+  #fútbol #austria #hungría #austrohungría #puskas #szoboszlai #alaba #animación3d #shorts
+tags: [austria, hungría, imperio austrohúngaro, puskás, szoboszlai, alaba, mundial 1954, animación 3d, fyp]
+scenes:
+  - anim: x_3d_golpe
+    say: "Alaba, Krankl, Szoboszlai y Puskás... en el mismo equipo."
+    highlight: "Szoboszlai Alaba"
+  - anim: x_3d_mapa
+    pause: 0.3
+    say: "Quitamos la frontera: un país, una selección."
+    highlight: "frontera una selección"
+  - anim: x_3d_historia
+    pause: 0.3
+    say: "Y ya lo fueron: el Imperio austrohúngaro, hasta 1918."
+    highlight: "austrohúngaro 1918"
+  - anim: x_3d_finales
+    pause: 0.3
+    say: "Hungría jugó dos finales del Mundial: en 1938, y en 1954 con Puskás."
+    highlight: "1938 1954 Puskás"
+  - anim: x_3d_austria
+    pause: 0.3
+    say: "Y Austria quedó tercera en ese mismo Mundial de 1954."
+    highlight: "tercera 1954"
+  - anim: x_3d_austriacos
+    pause: 0.3
+    say: "Por Austria: Alaba y la leyenda Krankl."
+    highlight: "Alaba Krankl"
+  - anim: x_3d_hungaros
+    pause: 0.3
+    say: "Por Hungría: Szoboszlai y el gran Puskás."
+    highlight: "Szoboszlai Puskás"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Os gustaría esta selección? Comenta."
+    highlight: "Comenta"

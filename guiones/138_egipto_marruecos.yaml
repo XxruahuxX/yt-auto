@@ -1,0 +1,43 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+sigueme: "y no te pierdas la próxima pareja"
+experiment: mapa_fichas_3d
+title: "¿Y si EGIPTO y MARRUECOS fueran UN SOLO PAÍS? 🇪🇬🇲🇦 #shorts"
+description: |
+  Juntamos las selecciones de Egipto y Marruecos: Salah, Aboutrika, Hakimi y Bono en el mismo equipo. 👇
+  Datos reales: Egipto tiene 7 Copas de África, más que ninguna otra selección. Marruecos fue cuarta en el Mundial 2022, la primera selección africana en llegar a semifinales. Salah es el máximo goleador de Egipto en Mundiales y Mohamed Aboutrika, su gran leyenda.
+  Fuentes: FIFA, CAF, Wikipedia.
+  Parodia animada: personajes caricaturizados. Mapa de broma: los dos países no son vecinos.
+  #fútbol #egipto #marruecos #salah #aboutrika #hakimi #bono #animación3d #shorts
+tags: [egipto, marruecos, copa de áfrica, mundial 2022, salah, aboutrika, hakimi, bono, animación 3d, fyp]
+scenes:
+  - anim: x_3d_golpe
+    say: "Salah, Aboutrika, Hakimi y Bono... en el mismo equipo."
+    highlight: "Salah Aboutrika Hakimi Bono"
+  - anim: x_3d_mapa
+    pause: 0.3
+    say: "Juntamos el norte de África: un país, una selección."
+    highlight: "norte de África una selección"
+  - anim: x_3d_copas
+    pause: 0.3
+    say: "Egipto tiene siete Copas de África: más que nadie."
+    highlight: "siete más que nadie"
+  - anim: x_3d_mundial
+    pause: 0.3
+    say: "Y Marruecos fue cuarta en el Mundial de 2022: la primera africana en semifinales."
+    highlight: "cuarta 2022 semifinales"
+  - anim: x_3d_egipcios
+    pause: 0.3
+    say: "Por Egipto: Salah y la leyenda Aboutrika."
+    highlight: "Salah Aboutrika"
+  - anim: x_3d_marroquies
+    pause: 0.3
+    say: "Por Marruecos: Hakimi y Bono."
+    highlight: "Hakimi Bono"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Quién sería el capitán? Comenta."
+    highlight: "capitán Comenta"

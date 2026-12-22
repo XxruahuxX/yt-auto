@@ -1,0 +1,94 @@
+name: Render en la nube
+
+# Se lanza al subir un nube/pedido.json nuevo (python -m ytauto.nube pedir). No usa ninguna clave.
+on:
+  push:
+    paths: ["nube/pedido.json"]
+
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matriz: ${{ steps.p.outputs.matriz }}
+      num: ${{ steps.p.outputs.num }}
+      origen: ${{ steps.p.outputs.origen }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --break-system-packages PyYAML
+      - id: p
+        run: python3 -m ytauto.nube plan >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: plan
+    if: needs.plan.outputs.num != '' && needs.plan.outputs.origen == ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: true
+      matrix: ${{ fromJSON(needs.plan.outputs.matriz) }}
+    name: ${{ matrix.escena }} ${{ matrix.desde }}-${{ matrix.hasta }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Blender y fuentes
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-inter libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
+          test -f /usr/share/fonts/opentype/inter/Inter-Black.otf
+          pip install -q bpy==5.3.1 pillow PyYAML requests
+      - name: Renderizar
+        run: python -m ytauto.nube trozo ${{ matrix.escena }} ${{ matrix.dur }} ${{ matrix.desde }} ${{ matrix.hasta }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f-${{ matrix.escena }}-${{ matrix.desde }}
+          path: render/x_3d_*
+          retention-days: 1
+          compression-level: 0
+
+  montar:
+    needs: [plan, render]
+    # con `origen`, los fotogramas salen de una ejecución anterior y solo se repite el montaje
+    if: ${{ !cancelled() && needs.plan.outputs.num != '' && (needs.render.result == 'success' || needs.plan.outputs.origen != '') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-inter fonts-noto-color-emoji ffmpeg libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
+          pip install -q bpy==5.3.1 pillow PyYAML requests numpy   # algunos módulos 3D importan bpy también para los rótulos
+      - uses: actions/download-artifact@v4
+        with:
+          path: partes
+          pattern: f-*
+          run-id: ${{ needs.plan.outputs.origen || github.run_id }}
+          github-token: ${{ github.token }}
+      - name: Montar con la voz Orus del pedido
+        run: |
+          mkdir -p render
+          for d in partes/*/; do cp -r "$d". render/; done
+          python -m ytauto.nube montar render "salida/${{ needs.plan.outputs.num }}.mp4"
+          ffprobe -v error -show_entries format=duration,size -of default=nw=1 salida/*.mp4
+      - name: Guardar como borrador (no es público)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: render-${{ needs.plan.outputs.num }}
+        run: |
+          gh release delete "$TAG" --yes 2>/dev/null || true
+          gh release create "$TAG" salida/*.mp4 --draft --target "$GITHUB_SHA" --title "$TAG" --notes "Render en la nube. Sin publicar en YouTube."

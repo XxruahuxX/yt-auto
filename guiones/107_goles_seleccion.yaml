@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: carrera_goles_3d
+title: "¿Quién ha marcado MÁS GOLES con su SELECCIÓN? 😱⚽ #shorts"
+description: |
+  Carrera de goles con la selección: ¿quién es el máximo goleador internacional de la historia? 👇
+  Datos (9-dic-2026): Cristiano Ronaldo 146 con Portugal (récord mundial), Lionel Messi más de 120 con Argentina (125 o 126 según la fuente; se retiró de la selección en 2026), Ali Daei 108 con Irán y Sunil Chhetri 95 con la India.
+  Fuentes: Wikipedia («List of men's footballers with 50 or more international goals»), UEFA, ESPN.
+  Parodia animada: personajes caricaturizados.
+  #fútbol #cristiano #messi #alidaei #chhetri #goles #selección #animación3d #shorts
+tags: [cristiano ronaldo, messi, ali daei, sunil chhetri, goles selección, máximo goleador, récord, animación 3d, fyp]
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Quién ha marcado más goles con su selección? El número uno no tiene rival."
+    highlight: "más goles selección rival"
+  - anim: x_3d_carrera
+    pause: 0.3
+    say: "Empieza la carrera de goles con la selección."
+    highlight: "carrera selección"
+  - anim: x_3d_chhetri
+    pause: 0.3
+    say: "Sunil Chhetri, de la India, se queda en noventa y cinco."
+    highlight: "Chhetri India noventa y cinco"
+  - anim: x_3d_daei
+    pause: 0.3
+    say: "Ali Daei, de Irán, llega a ciento ocho."
+    highlight: "Daei Irán ciento ocho"
+  - anim: x_3d_messi
+    pause: 0.3
+    say: "Messi lo supera: más de ciento veinte con Argentina."
+    highlight: "Messi ciento veinte"
+  - anim: x_3d_cristiano
+    pause: 0.3
+    say: "Y Cristiano, con Portugal, llega a ciento cuarenta y seis."
+    highlight: "Cristiano ciento cuarenta y seis"
+  - anim: x_3d_record
+    pause: 0.3
+    say: "Nadie en la historia ha marcado tantos con su selección."
+    highlight: "Nadie tantos"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Alguien lo superará algún día? Comenta."
+    highlight: "superará Comenta"

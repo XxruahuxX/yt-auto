@@ -113,6 +113,14 @@ def NEYMAR(n="ney"):
     return p
 
 
+def MARADONA(n="diego"):
+    """Rizos negros abundantes, albiceleste con el 10, bajito (1,65 en _alto)."""
+    p = Personaje(n, kit=(245, 245, 250), num="10", pelo="rizos", pelo_col=(16, 12, 10), piel=(214, 164, 124),
+                  ojos=(40, 26, 16), pantalon=(22, 22, 30), medias=(245, 245, 250), ribete=(120, 185, 235)).build()
+    rayas(p, (245, 245, 250), (120, 185, 235), n=15)
+    return p
+
+
 def LAMINE(n="lamine"):
     return Personaje(n, kit=(190, 18, 32), num="19", pelo="rizos", pelo_col=(16, 12, 10), piel=(132, 84, 54),
                      ojos=(45, 28, 18), pantalon=(20, 30, 80), medias=(20, 30, 80), ribete=(250, 196, 0)).build()
@@ -424,6 +432,14 @@ def ZIDANE(n="zidane"):
     p = _p(n, kit=(22, 36, 92), num="10", pelo="calvo", pelo_col=(60, 46, 34), piel=(226, 182, 146), ojos=(60, 44, 28),
            pantalon=(245, 245, 250), medias=(200, 20, 40), ribete=(200, 20, 40))
     coronilla(p, (60, 46, 34))
+    return p
+
+
+def INIESTA(n="iniesta"):
+    """Muy pálido, entradas y coronilla (pelo castaño claro solo en los lados), roja de España con el 6."""
+    p = _p(n, kit=(190, 18, 32), num="6", pelo="calvo", pelo_col=(120, 86, 56), piel=(246, 214, 192), ojos=(70, 50, 30),
+           pantalon=(20, 30, 80), medias=(20, 30, 80), ribete=(250, 196, 0))
+    coronilla(p, (120, 86, 56))
     return p
 
 
