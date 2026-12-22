@@ -711,3 +711,7 @@ def finalizar(sc, fps, n, rw, rh, muestras_antiguas=14, pro=None, hierba_en=None
             print("encuadre:", encuadre(sc, fps, n), flush=True)
         render(sc)
     estilo.si_toca(sc, formas=False)            # luz, materiales y color al final, con la cámara ya puesta
+    trozo = os.environ.get("B3D_TROZO")         # B3D_TROZO=41-80: solo esos fotogramas (render repartido en la nube)
+    if trozo:
+        a, b = (int(x) for x in trozo.split("-"))
+        sc.frame_start, sc.frame_end = max(1, a), min(n, b)
