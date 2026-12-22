@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: datos_3d
+sigueme: "Sígueme, humano"
+title: "MESSI y CRISTIANO contra un PORTERO ROBOT 🤖🧤 #shorts"
+description: |
+  ¿Quién le marca a un portero robot? 👇
+  Datos: Messi se enfrentó al RoboKeeper en un programa de la televisión japonesa en 2013: falló los dos primeros y marcó el tercero. Cristiano chutó en 2025 contra el robot del ingeniero Mark Rober, que alcanza 66 km/h y tiene 0,25 segundos para reaccionar; tras varias paradas, marcó buscando su punto débil, una esquina. Son dos robots distintos.
+  Fuentes: Neoteo, CNN Chile, Deadspin, VnExpress.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #cristianoronaldo #robot #penalti #animación3d #shorts
+tags: [messi, cristiano ronaldo, portero robot, robokeeper, penaltis, robot, animación 3d, fyp]
+# Referencia: «EL ÚNICO FUTBOLISTA que logró MARCARLE a un PORTERO ROBOT» (MNReQMmJ_3s), 8,2 M de vistas y 73.600 comentarios.
+scenes:
+  # Imagen: robot enorme con ojos rojos llena la portería; Messi y Cristiano, pequeños, de espaldas delante de él
+  - anim: x_3d_gancho
+    say: "Messi y Cristiano... contra un portero robot. ¿Quién le marca?"
+    highlight: "Messi Cristiano robot marca"
+  # Imagen: dos disparos y dos paradas; Messi con las manos en la cabeza
+  - anim: x_3d_messi
+    say: "Messi falló el primero. Y el segundo."
+    highlight: "Messi primero segundo"
+  # Imagen: el tercero entra por abajo; el robot echa humo
+  - anim: x_3d_messi_gol
+    say: "Al tercero... ¡gol!"
+    highlight: "tercero gol"
+  # Imagen: el segundo robot, más grande, corre por un raíl de lado a lado; Cristiano traga saliva
+  - anim: x_3d_cristiano
+    say: "A Cristiano le tocó uno que se mueve a sesenta y seis kilómetros por hora."
+    highlight: "Cristiano sesenta y seis kilómetros"
+  # Imagen: tres disparos seguidos y tres paradas
+  - anim: x_3d_paradas
+    say: "Le paró uno, y otro, y otro."
+    highlight: "uno otro"
+  # Imagen: Cristiano se agacha, ve que el raíl está torcido en una esquina y chuta allí
+  - anim: x_3d_esquina
+    say: "Hasta que descubrió que fallaba en una esquina... y la clavó ahí."
+    highlight: "fallaba esquina clavó"
+  # Imagen: el robot se enciende otra vez y señala a la cámara; mismo encuadre que el gancho
+  - anim: x_3d_cierre
+    pause: 0.4
+    say: "¿Qué crack quieres que chute ahora?"
+    highlight: "crack chute"
