@@ -1,0 +1,39 @@
+{
+ "guion": "guiones/154_argentina_espana.yaml",
+ "modulo": "video_up154",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_golpe",
+   "dur": 2.634,
+   "n": 64
+  },
+  {
+   "anim": "x_3d_mapa",
+   "dur": 3.242,
+   "n": 79
+  },
+  {
+   "anim": "x_3d_mundiales",
+   "dur": 5.918,
+   "n": 143
+  },
+  {
+   "anim": "x_3d_final",
+   "dur": 5.264,
+   "n": 127
+  },
+  {
+   "anim": "x_3d_pareja",
+   "dur": 2.174,
+   "n": 53
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 2.564,
+   "n": 63
+  }
+ ],
+ "pedido_en": "2026-12-22T22:18:46+00:00"
+}
