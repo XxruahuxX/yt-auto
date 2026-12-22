@@ -478,6 +478,12 @@ def _sujetos():
         if o.type != "MESH" or not (o.get("encuadre") or "balon" in o.name.lower() or o.name == "gigante"):
             continue
         pts.append([o.matrix_world @ Vector(c) for c in o.bound_box])
+    for o in bpy.data.objects:                          # rótulos 3D: siempre dentro del plano mientras se ven
+        if o.type != "FONT" or o.get("encuadre") is False:
+            continue
+        if o.matrix_world.to_scale().x < 0.3:            # aún no ha aparecido (entra con escala 0 -> 1)
+            continue
+        pts.append([o.matrix_world @ Vector(c) for c in o.bound_box])
     return pts
 
 
@@ -711,3 +717,7 @@ def finalizar(sc, fps, n, rw, rh, muestras_antiguas=14, pro=None, hierba_en=None
             print("encuadre:", encuadre(sc, fps, n), flush=True)
         render(sc)
     estilo.si_toca(sc, formas=False)            # luz, materiales y color al final, con la cámara ya puesta
+    trozo = os.environ.get("B3D_TROZO")         # B3D_TROZO=41-80: solo esos fotogramas (render repartido en la nube)
+    if trozo:
+        a, b = (int(x) for x in trozo.split("-"))
+        sc.frame_start, sc.frame_end = max(1, a), min(n, b)

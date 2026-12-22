@@ -1,0 +1,30 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1240
+mascot: false
+experiment: storytime_3d
+title: "Me tocó marcar a LEWANDOWSKI en mi primer partido… 😰⚽ #shorts"
+description: |
+  Primer partido de titular, diecisiete años, y el míster me dice: tú marcas a Lewandowski. No le dejé ni beber agua… hasta el minuto noventa.
+  Parodia animada: personajes caricaturizados e historia de ficción.
+  #fútbol #storytime #lewandowski #defensa #animación3d #humor #shorts
+tags: [storytime fútbol, lewandowski, defensa, primer partido, humor fútbol, animación 3d, parodia, fyp]
+hook: "Mi primer partido"
+scenes:
+  - anim: x_3d_mister
+    say: "Mi primer partido de titular. Diecisiete años. Y el míster me dice: tú marcas a Lewandowski."
+    highlight: "Diecisiete Lewandowski"
+    sfx: [whoosh]
+  - anim: x_3d_pegado
+    say: "No le dejé ni respirar. Le seguí al córner, al banquillo… hasta a beber agua."
+    highlight: "respirar agua"
+  - anim: x_3d_cero
+    say: "En todo el partido, Lewandowski no tocó un solo balón."
+    highlight: "solo balón"
+  - anim: x_3d_salto
+    say: "Minuto noventa. Centro al área. Saltamos los dos."
+    highlight: "noventa Saltamos"
+  - anim: x_3d_cierre
+    say: "Le gané el salto. Remate perfecto… a mi portería. Ese día Lewandowski no marcó. Marqué yo."
+    highlight: "portería Marqué"
