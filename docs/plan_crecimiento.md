@@ -35,3 +35,29 @@ feb-2027 hacen falta 1.000 subs y 20 M de vistas de Shorts en 90 días (~220.000
 - Vistas/día del canal (objetivo: +15 % semanal).
 - Por vídeo a 48 h: % visto (objetivo > 100 %), compartidos, subs por 1.000 vistas.
 - Formato que no llegue a 90 % visto en 3 vídeos seguidos: fuera.
+
+## Actualización del 22-dic-2026 (376.540 vistas, 367 suscriptores)
+
+Vídeos publicados del 4 al 19 de diciembre, con 48 h o más (`python -m ytauto.stats`):
+
+| Figuras que nombra la voz | Vídeos | Mediana de vistas | Mínimo | Máximo |
+|---|---|---|---|---|
+| Messi o Cristiano | 6 | 30.094 | 25.019 | 36.826 |
+| Otra figura (Neymar no ha salido aún) | 7 | 5.432 | 1.407 | 8.501 |
+| Ninguna | 13 | 2.334 | 1.015 | 10.267 |
+
+- El peor vídeo con Messi o Cristiano supera al mejor de los demás. Es una comparación, no un experimento: esos
+  vídeos también juntan países con más público (Argentina, Brasil, Portugal, España).
+- Antes del 4-dic, con el estilo antiguo, nombrarlos no cambiaba nada (mediana 1.635 frente a 1.569).
+- Parejas europeas sin figura mundial (Serbia + Croacia, Suecia + Noruega, Irlandas, Francia + Bélgica): 1.000-1.800.
+- Comentarios de Brasil + Portugal: unas diez personas piden a Neymar; una, juntar Argentina, Brasil y Portugal.
+- Suscriptores: 1 por cada 1.000 vistas. De ahí el botón «SÍGUEME». Sustituye a la regla de cerrar sin pedirlo, pero
+  solo en imagen: la voz y el corte seco siguen igual.
+
+Reglas que salen de esto:
+1. Al menos uno de los dos vídeos del día lleva a Messi o a Cristiano.
+2. Ninguna pareja sin una figura mundial mientras queden parejas con ella.
+3. Ideas con Messi o Cristiano aún sin hacer: Argentina + España (Messi y Yamal), Argentina + Brasil + Portugal
+   (pedida), Portugal + Francia (Cristiano y Mbappé), Argentina + Colombia, Argentina + México. Comprobar los datos
+   antes del guion.
+4. Medir el botón: suscriptores por 1.000 vistas de los vídeos que lo llevan frente a 1,0. Si en 6 vídeos no sube, fuera.

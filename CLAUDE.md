@@ -12,6 +12,10 @@ Este archivo existe para AHORRAR TOKENS: lee esto en vez de explorar el repo.
   formatos, final en bucle, frase para compartir, público latino. Prevalecen sobre el reparto de formatos de la tarea
   diaria, pero nunca sobre la voz Orus.
 
+- Qué vídeo hacer antes: `python -m ytauto.temas` (docs/plan_crecimiento.md, «Actualización del 22-dic»). Messi o
+  Cristiano siempre que los datos lo permitan.
+- Guiones nuevos con `sigueme: "texto corto"`: botón «SÍGUEME» en la última escena (se va 0,2 s antes del final).
+
 ## Rutas
 - Secretos: /mnt/project-files/yt-auto/secrets/ (.env, token.json, gemini.env, tiktok.env).
 - Renders: /mnt/project-files/yt-auto/b3d/<num>_<tema>/  Shorts finales: /mnt/project-files/yt-auto/shorts/
@@ -21,8 +25,10 @@ Este archivo existe para AHORRAR TOKENS: lee esto en vez de explorar el repo.
 - Render escena: `python -m ytauto.b3d.<mod> OUT ESCENA DUR [ANCHO ALTO] [lista_only]` (dur = tts + 0.2). Reanudar: `B3D_REANUDAR=1`.
 - Montaje: `PYTHONPATH=. B3D_STRETCH=1 B3D_DIR=<dir> B3D_FPS=24 HF_HUB_DISABLE_XET=1 python -m ytauto.shorts guiones/X.yaml OUT.mp4`
 - Subir: `ytauto.publish.upload_video(..., synthetic=True, publish_at=UTC)`; TikTok solo borrador: `tiktok.upload_draft`.
-- Stats: `python -m ytauto.stats` y `python -m ytauto.tiktok stats`.
+- Stats: `python -m ytauto.stats` (si el permiso de YouTube ha caducado, usa la clave de la API) y `python -m ytauto.tiktok stats`.
 - Revisión visual: `python -m ytauto.hoja VIDEO.mp4|CARPETA_PNG [SALIDA.jpg] [N]` → UN JPG con N fotogramas.
+
+- Sin PC: `python -m ytauto.nube pedir guiones/X.yaml <módulo>` y, al acabar, `python -m ytauto.nube bajar <nº>` (docs/nube.md).
 
 ## Cómo gastar pocos tokens
 1. No leas módulos enteros (muchos pasan de 25 KB ≈ 7k tokens). Usa `grep -n` y `sed -n 'a,bp'` sobre la función que toques.
