@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: historia_3d
+sigueme: "Más historias"
+title: "El Barça dijo NO a CRISTIANO por 17 MILLONES 😱 #shorts"
+description: |
+  Messi y Cristiano pudieron ser compañeros. 👇
+  Datos: lo contó Joan Laporta, presidente del Barcelona: antes de fichar por el Manchester United en 2003, le ofrecieron a Cristiano por 17 millones de euros (al United, por 19). El club ya había invertido en Ronaldinho y dijo que no. «No me arrepiento», añadió. Messi ya estaba en la cantera del Barcelona.
+  Fuentes: ESPN, FourFourTwo.
+  Parodia animada: personajes caricaturizados; sin escudos ni logos.
+  #fútbol #cristiano #messi #barcelona #ronaldinho #animación3d #shorts
+tags: [messi, cristiano ronaldo, barcelona, laporta, ronaldinho, fichaje, animación 3d, fyp]
+# Es la versión de Laporta: la voz lo dice («según su presidente»).
+scenes:
+  # Imagen: los dos con la misma camiseta azulgrana sin escudo; un sello rojo de NO los separa
+  - anim: x_3d_gancho
+    say: "Messi y Cristiano pudieron jugar juntos. El Barça dijo que no."
+    highlight: "juntos Barça no"
+  # Imagen: un agente abre un maletín y sale Cristiano adolescente
+  - anim: x_3d_oferta
+    pause: 0.3
+    say: "Según su presidente, en 2003 le ofrecieron a Cristiano por diecisiete millones."
+    highlight: "2003 Cristiano diecisiete millones"
+  # Imagen: Ronaldinho entra sonriendo y ocupa la única silla
+  - anim: x_3d_motivo
+    pause: 0.3
+    say: "¿El problema? Acababan de fichar a Ronaldinho."
+    highlight: "problema Ronaldinho"
+  # Imagen: una puerta se abre y asoma Messi joven con el balón
+  - anim: x_3d_cantera
+    pause: 0.3
+    say: "Y en la cantera ya estaba un chico de dieciséis años: Messi."
+    highlight: "cantera dieciséis Messi"
+  # Imagen: Cristiano se va con la maleta y vuelve de blanco, frente a Messi
+  - anim: x_3d_despues
+    pause: 0.3
+    say: "Cristiano se fue al United... y después, al Real Madrid."
+    highlight: "United Real Madrid"
+  # Imagen: los dos abrazados junto a una montaña de copas genéricas
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Cuántas Champions habrían ganado juntos?"
+    highlight: "Champions juntos"
