@@ -543,6 +543,31 @@ def _hook_bar(img: Image.Image, hook: str, t: float, font) -> None:
         d.text(((W - lw) / 2, y0 + 22 + j * lh), l, font=font, fill=INK)
 
 
+def _sigueme_img(texto: str) -> Image.Image:
+    """Botón rojo «SÍGUEME» con una línea debajo (campo `sigueme` del guion)."""
+    fb, ft = ImageFont.truetype(BOLD, 74), ImageFont.truetype(BOLD, 46)
+    d = ImageDraw.Draw(Image.new("RGB", (4, 4)))
+    while d.textlength(texto, font=ft) > W - 220 and ft.size > 24:
+        ft = ImageFont.truetype(BOLD, ft.size - 2)
+    bw = int(d.textlength("SÍGUEME", font=fb)) + 110
+    w = max(bw, int(d.textlength(texto, font=ft))) + 40
+    im = Image.new("RGBA", (w, 230), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    x0 = (w - bw) // 2
+    d.rounded_rectangle([x0, 14, x0 + bw, 134], 60, fill=(0, 0, 0, 110))
+    d.rounded_rectangle([x0, 4, x0 + bw, 124], 60, fill=(230, 28, 36), outline=WHITE, width=6)
+    d.text((w / 2, 64), "SÍGUEME", font=fb, fill=WHITE, anchor="mm")
+    d.text((w / 2, 178), texto, font=ft, fill=WHITE, anchor="mm", stroke_width=7, stroke_fill=(8, 8, 12))
+    return im
+
+
+def _sigueme_escala(local: float, dur: float) -> float:
+    """Entra a los 0,5 s de la última escena y se va 0,2 s antes del final, para no ensuciar el bucle."""
+    if local < 0.5 or local > dur - 0.2:
+        return 0.0
+    return min(_ease_out_back((local - 0.5) / 0.3), max(0.0, (dur - 0.2 - local) / 0.12))
+
+
 GEMINI_ENV = os.environ.get("GEMINI_ENV", "/mnt/project-files/yt-auto/secrets/gemini.env")
 
 
@@ -655,6 +680,7 @@ def render(script_path: str | Path, out_path: str | Path) -> float:
         bg = KBackground() if karaoke else Background()
         hf = ImageFont.truetype(SEMI, 48)
         hookf = ImageFont.truetype(BOLD, 62)
+        boton = _sigueme_img(spec["sigueme"]) if spec.get("sigueme") else None
         proc = subprocess.Popen(
             ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
              "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", str(mixwav),
@@ -691,6 +717,12 @@ def render(script_path: str | Path, out_path: str | Path) -> float:
                 scene.draw_caption(img, local)
             elif karaoke and spec.get("hook"):
                 _hook_bar(img, spec["hook"], now, hookf)
+            if boton is not None and idx == len(scenes) - 1:
+                k = _sigueme_escala(local, total - start)
+                if k > 0.05:
+                    b = boton if abs(k - 1) < 0.01 else boton.resize(
+                        (max(1, int(boton.width * k)), max(1, int(boton.height * k))), Image.BILINEAR)
+                    img.paste(b, (int(W / 2 - b.width / 2), int(500 - b.height / 2)), b)
             if punches:
                 lp = max([p for p in punches if p <= now] or [-9])
                 a = now - lp

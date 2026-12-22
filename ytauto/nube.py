@@ -19,6 +19,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from datetime import datetime, timezone
 from pathlib import Path
 
 import yaml
@@ -95,7 +96,8 @@ def preparar(guion: str, modulo: str, destino: Path, ancho: int = ANCHO, alto: i
         d = round(duracion(tts_gemini._dur(voz), sc), 3)
         escenas.append(dict(anim=sc["anim"], dur=d, n=fotogramas(d)))
         voces.append(voz)
-    pedido = dict(guion=Path(guion).as_posix(), modulo=modulo, ancho=ancho, alto=alto, escenas=escenas)
+    pedido = dict(guion=Path(guion).as_posix(), modulo=modulo, ancho=ancho, alto=alto, escenas=escenas,
+                  pedido_en=datetime.now(timezone.utc).isoformat(timespec="seconds"))    # repetir un pedido lo relanza
     (destino / VOCES).mkdir(parents=True, exist_ok=True)
     for v in voces:
         shutil.copyfile(v, destino / VOCES / v.name)
