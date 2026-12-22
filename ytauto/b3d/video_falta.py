@@ -84,6 +84,27 @@ def estadio(brazos=0.45, botes=((0.0, 99, 0.12),)):
     vt.estadio(HINCHAS, ASIENTOS, brazos=brazos, botes=list(botes))
 
 
+def planos(sc, tomas, temblores=()):
+    """Cortes secos (regla del 13-dic): tomas = [(lente, [(f, pos, mira), ...])]."""
+    claves, lentes = [], []
+    for k, (lente, cl) in enumerate(tomas):
+        if k:
+            sc.timeline_markers.new(f"corte{cl[0][0]}", frame=cl[0][0])
+        claves += cl
+        lentes += [(cl[0][0], lente), (cl[-1][0], lente)]
+    cm = camara(sc, "c1", claves, lens=tomas[0][0])
+    for f, v in lentes:
+        cm.data.lens = v
+        cm.data.keyframe_insert("lens", frame=f)
+    for f, n, a in temblores:
+        temblor(cm, f, n, a, f % 7 + 1)
+    return cm
+
+
+def pos_balon(s):
+    return bezier(u_de(min(max(s, 0.0), 1.0)))
+
+
 # ------------------------------------------------------------------ la trayectoria
 def bezier(u, pts=CURVA):
     a, b, c, d = (Vector(p) for p in pts)
@@ -156,26 +177,33 @@ def portero(f_mira=None):
 
 # ------------------------------------------------------------------ escenas (tiempos: Whisper + 0,15)
 def s_gancho(sc, dur):
-    """Vista alta: el balón hace la curva entera dejando estela; sale abierto («fuera») y vuelve («volvió»)."""
+    """Fotograma 0: el balón ya en el aire, saliendo muy abierto (cámara persiguiéndolo); en «imposible» corte al
+    portero y la barrera que lo ven irse fuera; en «volvió» (3,3) corte detrás de la portería: se cierra y entra."""
     b = balon(P0)
-    f0, f1 = F(0.5), F(3.33)
-    key(b, 1, location=P0)
-    vuelo_balon(b, f0, f1)
+    s0, f1 = 0.12, F(3.33)
+    vuelo_balon(b, 1, f1, s0, 1.0)
     a_la_red(b, f1 + 1)
-    estela("estela", 0.0, 1.0, 0.5, 3.33, n=60, r=0.22)
+    estela("estela", 0.0, 1.0, 0.0, 3.33, n=60, r=0.16)
     vt.red_sacude(f1 + 2)
-    rc = roberto_carlos()
-    lr = Vector((1.2, 26.5, 0))
-    de_pie(rc, lr, mirar_a(lr, P0))
-    chute(rc, f0 - 3, tuple(Vector(P0) + Vector((0.45, 0.55, -0.11))), mirar_a(lr, (0.0, GY)))
-    rc.expresion(1, "picaro")
     js = barrera()
-    salto_barrera(js, f0 + 6)
     g, base = portero()
+    rc = roberto_carlos()
+    lr = Vector(P0) + Vector((0.35, 0.55, -0.11))
+    rc.place(tuple(lr), mirar_a(lr, (0.0, GY)), 1)
+    rc.pose(1, hips=(0.0, -1.3), knees=(0.1, 0.3), shoulders=((-0.2, 0.9), (0.2, -0.9)), elbows=(-0.4, -0.4), lean=-0.2)
+    rc.expresion(1, "grito")
     vida(rc, dur, 4001)
     estadio(brazos=0.5, botes=[(3.4, 99, 0.2)])
-    camara(sc, "c1", [(1, (-1.5, 26.0, 30.0), (-3.5, 6.0, 0.0)),
-                      (F(dur), (-2.0, 24.0, 28.0), (-3.8, 5.0, 0.0))], lens=24)
+    S = lambda t: s0 + (1 - s0) * F(t) / f1
+    fa, fb = F(1.0), F(2.55)
+    def chase(f):
+        q = pos_balon(S(f / FPS))
+        d = (pos_balon(S(f / FPS) + 0.03) - q).normalized()
+        return tuple(q - d * 2.4 + Vector((0.5, 0, 0.55))), tuple(q + d * 4.0 + Vector((0, 0, -0.2)))
+    t1 = [(f, *chase(f)) for f in range(1, fa, 3)] + [(fa - 1, *chase(fa - 1))]
+    t2 = [(fa, (1.6, -6.0, 1.6), tuple(pos_balon(S(fa / FPS)))), (fb - 1, (1.4, -6.3, 1.6), tuple(pos_balon(S((fb - 1) / FPS))))]
+    t3 = [(fb, (2.2, GY - 3.0, 1.5), (-4.0, -6.0, 1.2)), (F(dur), (1.8, GY - 2.6, 1.5), (-3.2, -8.0, 1.0))]
+    planos(sc, [(28, t1), (32, t2), (26, t3)], temblores=[(2, 6, 0.05), (f1 + 2, 8, 0.07)])
 
 
 def s_contexto(sc, dur):
@@ -230,9 +258,16 @@ def s_carrerilla(sc, dur):
     rc.expresion(F(3.1), "enfadado")
     vida(rc, dur, 4021)
     estadio(brazos=0.4)
-    camara(sc, "c1", [(1, (2.2, 31.0, 2.0), (0.0, 18.0, 1.0)),
-                      (F(2.0), (2.4, 31.0, 2.1), (0.2, 19.0, 1.1)),
-                      (F(dur), (3.0, 34.0, 2.3), (0.8, 25.0, 1.0))], lens=28)
+    pb = Vector(P0)
+    planos(sc, [
+        (40, [(1, tuple(pb + Vector((-0.9, -1.3, 0.35))), tuple(pb + Vector((0.2, 0.6, 0.35)))),          # balón y botas
+              (F(0.85), tuple(pb + Vector((-0.8, -1.1, 0.4))), tuple(pb + Vector((0.2, 0.6, 0.4))))]),
+        (26, [(F(0.85) + 1, (2.2, 31.0, 2.4), (0.0, 16.0, 1.0)), (F(2.1), (2.4, 31.5, 2.5), (0.0, 16.0, 1.2))]),
+        (36, [(F(2.1) + 1, tuple(l0 + Vector((0.4, -2.4, 1.55))), tuple(l0 + Vector((0, 0, 1.5)))),         # su cara
+              (F(2.75), tuple(l0 + Vector((0.4, -2.2, 1.55))), tuple(l0 + Vector((0, 0, 1.5))))]),
+        (28, [(F(2.75) + 1, tuple(pb + Vector((3.5, -1.5, 1.4))), tuple(l0 + Vector((0.4, 2.5, 0.9)))),
+              (F(dur), tuple(pb + Vector((4.2, 0.5, 1.5))), tuple(lf + Vector((0, 0, 0.9))))]),
+    ])
 
 
 def s_disparo(sc, dur):
@@ -256,10 +291,17 @@ def s_disparo(sc, dur):
     salto_barrera(js, f_k + 8)
     vida(rc, dur, 4031, skip=[(0.5, 2.0)])
     estadio(brazos=0.45, botes=[(1.2, 99, 0.12)])
-    cm = camara(sc, "c1", [(1, (2.2, 31.5, 1.7), (0.5, 22.0, 1.0)),
-                           (f_k, (1.8, 29.5, 1.8), (0.2, 21.0, 1.1)),
-                           (F(dur), (0.5, 28.5, 3.2), (-5.5, 8.0, 1.8))], lens=26)
-    temblor(cm, f_k, 6, 0.03, 4)
+    pb = Vector(P0)
+    fc = F(0.8)
+    planos(sc, [
+        (30, [(f, tuple(l_ini.lerp(lk, min(1.0, f / F(0.95))) + Vector((3.0, -1.0, 1.2))),
+               tuple(l_ini.lerp(lk, min(1.0, f / F(0.95))) + Vector((0, 0, 0.9)))) for f in list(range(1, fc - 1, 3)) + [fc - 1]]),
+        (50, [(fc, tuple(pb + Vector((1.25, -0.9, 0.25))), tuple(pb + Vector((0.15, 0.2, 0.1)))),         # el exterior
+              (F(1.6), tuple(pb + Vector((1.15, -0.8, 0.25))), tuple(pb + Vector((0.1, 0.1, 0.1))))]),
+        (28, [(F(1.6) + 1, tuple(pb + Vector((1.2, 5.0, 2.2))), tuple(pos_balon(0.3))),
+              (F(2.75), tuple(pb + Vector((0.6, 4.0, 2.4))), tuple(pos_balon(0.45)))]),
+        (24, [(F(2.75) + 1, (5.0, 6.0, 9.0), (-6.5, 9.0, 0.5)), (F(dur), (4.5, 4.0, 9.5), (-7.5, 6.0, 0.5))]),
+    ], temblores=[(f_k, 6, 0.04)])
 
 
 def s_curva(sc, dur):
@@ -327,8 +369,12 @@ def s_ciencia(sc, dur):
     yo(rc, F(3.2), "R")
     vida(rc, dur, 4061)
     estadio(brazos=0.3)
-    camara(sc, "c1", [(1, (0.4, -1.6, 3.6), (0.3, -6.3, 0.6)),
-                      (F(dur), (0.5, -2.0, 3.3), (0.4, -6.4, 0.8))], lens=28)
+    planos(sc, [
+        (26, [(1, (0.2, -4.0, 5.2), (0.0, -6.0, 0.0)), (F(1.25), (0.3, -4.3, 5.0), (0.0, -6.0, 0.0))]),     # espiral
+        (36, [(F(1.25) + 1, tuple(l + Vector((-0.6, 2.3, 1.6))), tuple(l + Vector((0, 0, 1.55)))),         # gafas
+              (F(2.6), tuple(l + Vector((-0.5, 2.1, 1.6))), tuple(l + Vector((0, 0, 1.55))))]),
+        (28, [(F(2.6) + 1, (-1.0, -1.8, 1.4), (0.5, -6.3, 0.8)), (F(dur), (-0.6, -1.5, 1.5), (0.6, -6.4, 0.9))]),
+    ])
 
 
 def s_cierre(sc, dur):
