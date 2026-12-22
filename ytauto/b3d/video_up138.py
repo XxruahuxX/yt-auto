@@ -5,6 +5,7 @@ africana en semifinales); en 2026 Egipto ganó por fin un partido de Mundial y S
 No son vecinos: mapa de broma, Marruecos (sin el Sáhara Occidental) desplazado junto a Egipto. Caricaturas.
 Guion y voz: guiones/138_egipto_marruecos.yaml."""
 from .video_unpais import main as _main
+from . import unpais_arreglos  # noqa: F401  (registra «dato2» y «pareja2»)
 
 ROJO_E, BLANCO, NEGRO, ROJO_M, VERDE_M, ORO = (200, 20, 34), (245, 245, 248), (20, 20, 24), (193, 39, 45), \
     (0, 98, 51), (192, 150, 50)
@@ -49,8 +50,8 @@ CFG = dict(
         mapa=("mapa", dict(hunde=0.6, oro=1.65, bandera=2.61)),
         copas=("bloques", dict(a=dict(cifra=("7", 0.63), alegre=0.65), b=dict(), bote=0.63)),
         mundial=("estrella", dict(quien="hakimi", sale=None, texto=("4º", 0.79), fiesta=3.8, lado=-1)),
-        egipcios=("pareja", dict(quienes=("salah", "aboutrika"), sale=(None, 2.27))),
-        marroquies=("pareja", dict(quienes=("hakimi", "bono"), sale=(None, 1.55), fiesta=1.6, lado=-1)),
+        egipcios=("pareja2", dict(quienes=("salah", "aboutrika"), sale=(None, 2.27))),
+        marroquies=("pareja2", dict(quienes=("hakimi", "bono"), sale=(None, 1.55), fiesta=1.6, lado=-1)),
         cierre=("cierre4", dict(brazalete=0.61, yo=1.21)),
     ),
     rotulos={

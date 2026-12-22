@@ -8,6 +8,7 @@ Brasil. Caricaturas (parodia). Guion y voz: guiones/141_argentina_brasil_portuga
 from .video_rioplata import FRONTERA as _UY, RESTO_AR as _AR
 from .video_up116 import BRASIL as _BR
 from .video_unpais import main as _main
+from . import unpais_arreglos  # noqa: F401  (registra «dato2» y «pareja2»)
 
 AMA, VERDE, AZU, CELESTE, BLANCO, NEGRO, ROJ_P, VERDE_P = (252, 214, 30), (0, 150, 64), (20, 60, 160), \
     (120, 185, 235), (245, 245, 250), (22, 22, 30), (200, 16, 46), (0, 102, 51)
@@ -43,7 +44,7 @@ CFG = dict(
         mapa=("mapa", dict(hunde=0.57, oro=1.23, bandera=2.09)),
         mundiales=("bloques", dict(a=dict(copas=[1.59 + 0.03 * i for i in range(8)], alegre=1.62),
                                    b=dict(cero=2.97, triste=2.99, nota=("2016", 4.55)), bote=1.59)),
-        pareja=("pareja", dict(quienes=("messi", "ney"), sale=(None, 1.53), fiesta=2.55)),
+        pareja=("pareja2", dict(quienes=("messi", "ney"), sale=(None, 1.53), fiesta=2.55)),
         cristiano=("estrella", dict(quien="b", sale=0.87, texto=("Nº1", 1.93), corona=True, fiesta=1.93, lado=-1)),
         cierre=("cierre4", dict(brazalete=0.61, yo=1.21)),
     ),

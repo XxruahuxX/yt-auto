@@ -5,6 +5,7 @@ del mundo en 1966; Gales semifinalista de la Eurocopa 2016; Kane, máximo golead
 2023), máximo goleador de Gales; Ramsey se retiró en abril de 2026, así que el actual es Brennan Johnson. Contornos
 simplificados a mano. Caricaturas. Guion y voz: guiones/137_inglaterra_gales.yaml."""
 from .video_unpais import main as _main
+from . import unpais_arreglos  # noqa: F401  (registra «dato2» y «pareja2»)
 
 BLANCO, MARINO, ROJO_G, VERDE_G, ROJO_I = (246, 246, 250), (24, 30, 72), (200, 16, 46), (0, 150, 64), (206, 17, 36)
 KIT_EN = dict(kit=BLANCO, pantalon=MARINO, medias=BLANCO, ribete=MARINO)
@@ -46,10 +47,10 @@ CFG = dict(
     escenas=dict(
         golpe=("golpe", dict(texto=("", 0.6), fiesta=2.1)),
         mapa=("mapa", dict(hunde=0.57, oro=1.23, bandera=2.09)),
-        historia=("dato", dict(texto=[("UK", 1.61, 0.6)], abrazo=0.87)),
+        historia=("dato2", dict(texto=[("UK", 1.61, 0.6)], abrazo=0.87)),
         mundiales=("bloques", dict(a=dict(copas=[1.53], alegre=1.55),
                                    b=dict(cifra=("1/2", 3.69), nota=("2016", 4.89), alegre=3.7), bote=1.53)),
-        ingleses=("pareja", dict(quienes=("kane", "bellingham"), sale=(None, 2.59), texto=("Nº1", 1.59))),
+        ingleses=("pareja2", dict(quienes=("kane", "bellingham"), sale=(None, 2.59), texto=("Nº1", 1.53))),
         galeses=("pareja", dict(quienes=("bale", "johnson"), sale=(None, 1.81), fiesta=1.85, lado=-1)),
         cierre=("cierre4", dict(brazalete=0.61, yo=1.21)),
     ),
@@ -61,7 +62,7 @@ CFG = dict(
         "historia": [("YA SON UN PAÍS", "blanco", 0.4, 1.58), ("REINO UNIDO", "amarillo", 1.61, 2.6),
                      ("PERO JUEGAN SEPARADOS", "blanco", 2.63, None)],
         "mundiales": [("INGLATERRA: MUNDIAL 1966", "blanco", 0.85, 2.85), ("GALES: SEMIS EURO 2016", "rojo", 2.91, None)],
-        "ingleses": [("KANE", "blanco", 1.09, 1.56), ("MÁXIMO GOLEADOR", "amarillo", 1.59, 2.56),
+        "ingleses": [("KANE", "blanco", 1.09, 1.56), ("MÁXIMO GOLEADOR", "amarillo", 1.53, 2.28),
                      ("BELLINGHAM", "blanco", 2.59, None)],
         "galeses": [("BALE", "rojo", 0.89, 1.78), ("BRENNAN JOHNSON", "rojo", 1.81, None)],
         "cierre": [("¿CAPITÁN?", "amarillo", 0.55, 1.18), ("COMENTA", "blanco", 1.21, None)],
