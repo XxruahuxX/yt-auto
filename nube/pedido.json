@@ -1,0 +1,44 @@
+{
+ "guion": "guiones/137_inglaterra_gales.yaml",
+ "modulo": "video_up137",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_golpe",
+   "dur": 4.333,
+   "n": 105
+  },
+  {
+   "anim": "x_3d_mapa",
+   "dur": 3.078,
+   "n": 75
+  },
+  {
+   "anim": "x_3d_historia",
+   "dur": 4.376,
+   "n": 106
+  },
+  {
+   "anim": "x_3d_mundiales",
+   "dur": 6.036,
+   "n": 146
+  },
+  {
+   "anim": "x_3d_ingleses",
+   "dur": 3.313,
+   "n": 81
+  },
+  {
+   "anim": "x_3d_galeses",
+   "dur": 2.72,
+   "n": 66
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 2.456,
+   "n": 60
+  }
+ ],
+ "pedido_en": "2026-12-22T17:49:36+00:00"
+}
