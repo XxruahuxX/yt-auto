@@ -1,0 +1,36 @@
+# yt-auto (DatoCrack) — guía corta para sesiones
+
+Canal de Shorts de fútbol en 3D (YouTube @datocrackfutboll, TikTok @datocrack5).
+Este archivo existe para AHORRAR TOKENS: lee esto en vez de explorar el repo.
+
+## Reglas fijas
+- Voz: SIEMPRE Gemini «Orus» (`python -m ytauto.tts_gemini guiones/X.yaml`). Si falla, no montes con otra voz: avisa.
+- Todo en 3D (ytauto/b3d/*, Blender vía `bpy`). Descripción con «Parodia animada: personajes caricaturizados e historia de ficción».
+- Programar solo por la tarde (14:00, 18:00 o 21:00 Madrid). Registrar en data/uploads.json.
+- Nunca commitear .env, token.json ni nada de secrets/.
+- Lee también docs/plan_crecimiento.md (si no está en main, de la rama claude/project-thread-jq3adc) y aplica sus reglas:
+  formatos, final en bucle, frase para compartir, público latino. Prevalecen sobre el reparto de formatos de la tarea
+  diaria, pero nunca sobre la voz Orus.
+
+## Rutas
+- Secretos: /mnt/project-files/yt-auto/secrets/ (.env, token.json, gemini.env, tiktok.env).
+- Renders: /mnt/project-files/yt-auto/b3d/<num>_<tema>/  Shorts finales: /mnt/project-files/yt-auto/shorts/
+- La carpeta del proyecto está casi llena (≈9,3 de 10 GB): borra los PNG de un render cuando el mp4 ya esté subido.
+
+## Comandos
+- Render escena: `python -m ytauto.b3d.<mod> OUT ESCENA DUR [ANCHO ALTO] [lista_only]` (dur = tts + 0.2). Reanudar: `B3D_REANUDAR=1`.
+- Montaje: `PYTHONPATH=. B3D_STRETCH=1 B3D_DIR=<dir> B3D_FPS=24 HF_HUB_DISABLE_XET=1 python -m ytauto.shorts guiones/X.yaml OUT.mp4`
+- Subir: `ytauto.publish.upload_video(..., synthetic=True, publish_at=UTC)`; TikTok solo borrador: `tiktok.upload_draft`.
+- Stats: `python -m ytauto.stats` y `python -m ytauto.tiktok stats`.
+- Revisión visual: `python -m ytauto.hoja VIDEO.mp4|CARPETA_PNG [SALIDA.jpg] [N]` → UN JPG con N fotogramas.
+
+## Cómo gastar pocos tokens
+1. No leas módulos enteros (muchos pasan de 25 KB ≈ 7k tokens). Usa `grep -n` y `sed -n 'a,bp'` sobre la función que toques.
+   Para un vídeo nuevo, copia el módulo más parecido (video_hielo.py, video_droide.py, cap06.py…) y edita solo lo necesario.
+2. Revisa imágenes con `ytauto.hoja`: abre una hoja, no fotogramas sueltos. Nunca abras PNG a 576x1024 uno a uno.
+3. Render largo (~13 s/fotograma): lánzalo con `setsid nohup … &` y espera con UN solo comando en segundo plano
+   que termine cuando acabe (p. ej. `while pgrep -f ytauto.b3d >/dev/null; do sleep 60; done`). Nada de sondeos
+   cada pocos minutos ni `send_later` repetidos: cada despertar relee todo el contexto de la sesión.
+4. Salida de comandos corta: `| tail -20`, `-q`, `2>&1 | grep -i error`. Blender y ffmpeg imprimen miles de líneas.
+5. No vuelvas a renderizar entero para un arreglo: usa la lista «only» con los fotogramas afectados y `B3D_REANUDAR=1`.
+6. Mensajes al hilo: solo resultado o bloqueo, ≤80 palabras.
