@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: mapa_fichas_3d
+sigueme: "Más países"
+title: "¿Y si ARGENTINA y ESPAÑA fueran UN SOLO PAÍS? 🇦🇷🇪🇸 #shorts"
+description: |
+  Los dos finalistas del último Mundial, en el mismo equipo. 👇
+  Datos: Mundiales: Argentina 3 (1978, 1986 y 2022) y España 2 (2010 y 2026). En la final de 2026, el 19 de julio, España ganó 1-0 a Argentina en la prórroga con gol de Ferran Torres. Messi, 126 goles con Argentina, anunció su retirada de la selección en agosto de 2026 y se despidió en octubre. Messi y Lamine Yamal salieron de La Masia.
+  Fuentes: FIFA, La Nación, La Gaceta.
+  Parodia animada: personajes caricaturizados; sin escudos ni logos.
+  #fútbol #argentina #españa #messi #lamineyamal #animación3d #shorts
+tags: [argentina, españa, messi, lamine yamal, mundial 2026, un solo país, animación 3d, fyp]
+# Módulo: configuración de video_unpais.py (polígonos de 099 y 102), como el 141.
+scenes:
+  # Imagen: los dos chocan las manos con media camiseta de cada país
+  - anim: x_3d_golpe
+    say: "Messi y Lamine Yamal... en la misma selección."
+    highlight: "Messi Lamine misma"
+  # Imagen: España cruza el Atlántico y encaja junto a Argentina
+  - anim: x_3d_mapa
+    pause: 0.3
+    say: "Quitamos el océano: un país, una selección."
+    highlight: "océano país selección"
+  # Imagen: cinco copas genéricas en fila y Brasil mirando con sorpresa
+  - anim: x_3d_mundiales
+    pause: 0.3
+    say: "Argentina pone tres Mundiales. España, dos. Juntos, cinco: los mismos que Brasil."
+    highlight: "tres dos cinco Brasil"
+  # Imagen: marcador 1-0 y Messi con la cabeza baja
+  - anim: x_3d_final
+    pause: 0.3
+    say: "Y pensar que en 2026 jugaron la final entre ellos... y ganó España."
+    highlight: "2026 final España"
+  # Imagen: pared entre los dos y gol
+  - anim: x_3d_pareja
+    pause: 0.3
+    say: "Aquí, Messi le da el pase a Yamal."
+    highlight: "Messi pase Yamal"
+  # Imagen: una camiseta con el 10 en el suelo entre los dos
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Quién llevaría el diez? Comenta."
+    highlight: "diez Comenta"

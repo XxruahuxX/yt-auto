@@ -40,9 +40,14 @@ México + Centroamérica. Hechos: 099 España + Portugal, 100 México + Texas/Ca
 
 - Tarea del Programador de tareas: **«DatoCrack render»** (usuario hugor, sin admin, sin contraseña guardada,
   prioridad baja 7). Disparadores: al iniciar sesión y al volver de suspensión (evento 1 de
-  Power-Troubleshooter), los dos con 2 minutos de retraso. Si ya está corriendo, no abre otra instancia.
-- Acción: `bash /c/Users/hugor/yt-auto-media/arranque_render.sh`. Si ya hay un `cola6.sh` vivo no hace nada; si
+  Power-Troubleshooter), los dos con 2 minutos de retraso, y **cada 15 minutos** (vigilancia, aprobada el 22-dic:
+  si el render se cae sin que el PC se apague, por ejemplo un apagado que se queda a medias, vuelve solo).
+  Si ya está corriendo, no abre otra instancia.
+- Acción: `conhost --headless bash /c/Users/hugor/yt-auto-media/arranque_render.sh` (sin ventana en pantalla). Si la
+  cola está viva o no queda ninguna escena pendiente en `cola_lista.txt`, sale sin hacer nada ni escribir en el registro. Si ya hay un `cola6.sh` vivo no hace nada; si
   `cola.lock` quedó huérfano lo quita; luego lanza `cola6.sh` (los vídeos de `cola_lista.txt`). Solo renderiza:
   no sube ni publica nada. Registro en `yt-auto-media/arranque.log`; definición en `yt-auto-media/tarea_render.xml`.
-- Quitarla: `Unregister-ScheduledTask -TaskName 'DatoCrack render' -Confirm:$false` (o desactivarla:
-  `Disable-ScheduledTask -TaskName 'DatoCrack render'`).
+- **Pausar el render a propósito**: primero `Disable-ScheduledTask -TaskName 'DatoCrack render'` (si no, la
+  vigilancia lo relanza en ≤15 min) y después cerrar Blender/la cola. Reanudar: `Enable-ScheduledTask -TaskName
+  'DatoCrack render'` (arranca solo en ≤15 min, o al momento con `Start-ScheduledTask -TaskName 'DatoCrack render'`).
+- Quitarla: `Unregister-ScheduledTask -TaskName 'DatoCrack render' -Confirm:$false`.

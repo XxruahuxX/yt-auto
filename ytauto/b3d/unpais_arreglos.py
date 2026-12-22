@@ -143,9 +143,23 @@ U.TIPOS.setdefault("pareja2", s_pareja2)
 _cortes_plantilla = U.cortes_auto
 
 
+# En «bloques» y «cierre» los planos laterales y la lente ×1,55 dejaban a un jugador cortado por el borde (visto en
+# las pruebas del 154): para esas escenas, planos más suaves (lente ≤1,12 y poco desplazamiento).
+PLANOS_SUAVES = [(None, 1.0), ((0.0, 0.0, 0.0), 1.12), ((0.45, 0.3, -0.4), 1.0), ((0.0, 0.3, -0.7), 1.05),
+                 ((-0.45, 0.3, -0.3), 1.0)]
+PLANOS_BLOQUES = [(None, 0.85), ((0.0, 0.0, 0.0), 0.95), ((0.0, 0.3, -0.6), 0.9)]     # más abierto: los dos caben
+
+
 def _cortes(sc, tipo, dur, t):
     if tipo in ("dato2", "pareja2"):
         return
+    if tipo in ("bloques", "cierre"):
+        orig = U.PLANOS
+        U.PLANOS = PLANOS_BLOQUES if tipo == "bloques" else PLANOS_SUAVES
+        try:
+            return _cortes_plantilla(sc, tipo, dur, t)
+        finally:
+            U.PLANOS = orig
     return _cortes_plantilla(sc, tipo, dur, t)
 
 

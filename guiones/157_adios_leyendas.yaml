@@ -1,0 +1,47 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: homenaje_3d
+sigueme: "Sígueme en 2027"
+title: "2026: el año que se fueron LOS TRES 💔 #shorts"
+description: |
+  Messi, Cristiano y Neymar dijeron adiós a sus selecciones en el mismo año. 👇
+  Datos: Messi se retiró de Argentina con 126 goles en 208 partidos; Cristiano, de Portugal con 146 en 234, récord mundial; Neymar, de Brasil con 80 en 130, máximo goleador de su selección (alguna fuente le da 79). El récord de Cristiano es el del fútbol masculino. Messi ganó el Mundial de 2022.
+  Fuentes: La Gaceta, ballondor.com.
+  Parodia animada: personajes caricaturizados; sin escudos ni logos.
+  #fútbol #messi #cristiano #neymar #adiós #2026 #animación3d #shorts
+tags: [messi, cristiano ronaldo, neymar, despedida, selección, 2026, animación 3d, fyp]
+# FECHA: 31 de diciembre. Se despiden de su selección, no del fútbol: que ni el título ni los rótulos digan que se retiran.
+# Referencia: «Goodbye Legends» (LoqFi_nhBNc) tiene 27,8 M de vistas con 61.900 suscriptores.
+scenes:
+  # Imagen: tres espaldas con el 10, el 7 y el 10 caminando hacia un túnel con luz
+  - anim: x_3d_gancho
+    say: "En 2026 se fueron los tres."
+    highlight: "2026 tres"
+  # Imagen: Neymar deja su camiseta doblada en el césped
+  - anim: x_3d_neymar
+    pause: 0.3
+    say: "Neymar dejó Brasil siendo su máximo goleador."
+    highlight: "Neymar Brasil máximo"
+  # Imagen: Cristiano se quita el brazalete y lo deja al lado
+  - anim: x_3d_cristiano
+    pause: 0.3
+    say: "Cristiano dejó Portugal con ciento cuarenta y seis goles: récord mundial."
+    highlight: "Cristiano ciento cuarenta y seis récord"
+  # Imagen: Messi deja la suya junto a una copa genérica
+  - anim: x_3d_messi
+    pause: 0.3
+    say: "Y Messi dejó Argentina con ciento veintiséis... y un Mundial."
+    highlight: "Messi ciento veintiséis Mundial"
+  # Imagen: plano desde arriba de las tres camisetas; se apaga el estadio
+  - anim: x_3d_juntos
+    pause: 0.3
+    say: "Tres camisetas que ya no volverán a jugar."
+    highlight: "Tres camisetas"
+  # Imagen: los tres se giran a la vez y saludan
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿A cuál vas a echar más de menos?"
+    highlight: "menos"
