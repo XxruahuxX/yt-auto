@@ -1,0 +1,48 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: carrera_goles_3d
+sigueme: "Más récords"
+title: "¡CRISTIANO MARCA EL GOL 1.000! 🐐⚽ #shorts"
+description: |
+  Así llegó a los mil goles oficiales. 👇
+  Datos: goles por equipo al llegar a mil: Real Madrid 450, Portugal 146, Manchester United 145, Juventus 101, Sporting 5 y Al Nassr 153. COMPLETAR ANTES DE PUBLICAR: fecha, rival y minuto. Opta le cuenta un gol menos que Al Nassr.
+  Fuentes: Canal 26, El Comercio y COMPLETAR con la crónica del partido.
+  Parodia animada: personajes caricaturizados; sin escudos ni logos.
+  #fútbol #cristiano #gol1000 #récord #alnassr #animación3d #shorts
+tags: [cristiano ronaldo, gol 1000, mil goles, récord, al nassr, animación 3d, fyp]
+# RESERVA: renderizar ya y NO PUBLICAR hasta que marque el gol 1.000. A 22-dic-2026 lleva 991. No programarlo con fecha.
+# Los 153 de Al Nassr suponen que los nueve que faltan los marca allí.
+# Previsión de Canal 26: entre la segunda mitad de enero y marzo de 2027.
+scenes:
+  # Imagen: el marcador pasa de 999 a 1.000 y explota en confeti
+  - anim: x_3d_gancho
+    say: "Cristiano ha marcado mil goles."
+    highlight: "Cristiano mil goles"
+  # Imagen: Cristiano adolescente sobre una columna muy baja
+  - anim: x_3d_inicio
+    pause: 0.3
+    say: "Empezó con cinco en el Sporting."
+    highlight: "cinco Sporting"
+  # Imagen: la columna sube de golpe y rompe el techo del estadio
+  - anim: x_3d_madrid
+    pause: 0.3
+    say: "Ciento cuarenta y cinco con el United... y cuatrocientos cincuenta con el Real Madrid."
+    highlight: "United cuatrocientos cincuenta Madrid"
+  # Imagen: dos tramos más, uno blanco y negro y otro rojo
+  - anim: x_3d_resto
+    pause: 0.3
+    say: "Ciento uno con la Juventus. Ciento cuarenta y seis con Portugal."
+    highlight: "Juventus Portugal"
+  # Imagen: último tramo amarillo hasta la línea dorada de 1.000
+  - anim: x_3d_mil
+    pause: 0.3
+    say: "Y con el Al Nassr llegó a mil."
+    highlight: "Nassr mil"
+  # Imagen: Messi abajo, mirando la línea con su columna en 937
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Messi llegará también?"
+    highlight: "Messi"
