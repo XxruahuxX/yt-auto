@@ -1,0 +1,44 @@
+{
+ "guion": "guiones/162_porteros_robot.yaml",
+ "modulo": "video_robots",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_gancho",
+   "dur": 3.794,
+   "n": 92
+  },
+  {
+   "anim": "x_3d_messi",
+   "dur": 2.06,
+   "n": 50
+  },
+  {
+   "anim": "x_3d_messi_gol",
+   "dur": 1.129,
+   "n": 28
+  },
+  {
+   "anim": "x_3d_cristiano",
+   "dur": 3.874,
+   "n": 94
+  },
+  {
+   "anim": "x_3d_paradas",
+   "dur": 2.262,
+   "n": 55
+  },
+  {
+   "anim": "x_3d_esquina",
+   "dur": 3.517,
+   "n": 85
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 1.976,
+   "n": 48
+  }
+ ],
+ "pedido_en": "2026-12-22T23:20:55+00:00"
+}
