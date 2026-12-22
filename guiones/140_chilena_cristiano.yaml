@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: chilena_3d
+title: "El estadio RIVAL le aplaudió este gol 😱👏 #shorts"
+description: |
+  La chilena de Cristiano en Turín: tan buena que hasta la afición rival se levantó a aplaudir. 👇
+  Datos: 3 de abril de 2018, ida de cuartos de final de la Champions League en Turín: Juventus 0-3 Real Madrid. En el minuto 64, Cristiano Ronaldo marcó de chilena su segundo gol de la noche; Buffon no pudo hacer nada y los aficionados de la Juventus le aplaudieron. UEFA lo eligió gol de la temporada. El 10 de julio de 2018 fichó por la Juventus.
+  Fuentes: UEFA, FIFA, Sports Illustrated, CBS Sports, Juventus.com.
+  Parodia animada: personajes caricaturizados; sin escudos ni logos.
+  #fútbol #cristiano #cristianoronaldo #chilena #juventus #championsleague #animación3d #shorts
+tags: [cristiano ronaldo, chilena, juventus, real madrid, champions league, buffon, 2018, animación 3d, fyp]
+scenes:
+  - anim: x_3d_gancho
+    say: "El estadio rival se levantó... para aplaudir este gol."
+    highlight: "rival aplaudir gol"
+  - anim: x_3d_contexto
+    pause: 0.3
+    say: "Turín, 2018. Cuartos de la Champions: Juventus contra Real Madrid."
+    highlight: "Turín 2018 Champions"
+  - anim: x_3d_centro
+    pause: 0.3
+    say: "Minuto 64. Llega un centro al área, alto, por detrás de Cristiano."
+    highlight: "64 centro Cristiano"
+  - anim: x_3d_chilena
+    pause: 0.2
+    say: "Salta, se pone de espaldas a la portería... ¡y la chuta de chilena!"
+    highlight: "espaldas chilena"
+  - anim: x_3d_buffon
+    pause: 0.2
+    say: "Buffon solo puede mirarla. ¡Golazo!"
+    highlight: "Buffon Golazo"
+  - anim: x_3d_aplausos
+    pause: 0.3
+    say: "Y entonces, la afición de la Juventus... se pone a aplaudirle."
+    highlight: "Juventus aplaudirle"
+  - anim: x_3d_fichaje
+    pause: 0.3
+    say: "Tres meses después, Cristiano fichó por la Juventus."
+    highlight: "Tres meses fichó Juventus"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿La mejor chilena de la historia? Comenta."
+    highlight: "mejor chilena Comenta"

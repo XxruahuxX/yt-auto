@@ -158,10 +158,10 @@ def carrera(quien, cual, dx, f0, f1, fnet, dur, u0=0.0, sem=0):
 
 def _tomas_carrera(pos, f0, a, bb, cc, dur, lens=(26, 30, 34, 30)):
     """Cuatro planos (general en diagonal, frontal bajo, lateral cerca y detrás de la portería)."""
-    t1 = [(1, tuple(pos(1) + Vector((4.2, 3.2, 3.6))), tuple(pos(1) + Vector((-0.4, -1.5, 0.6))))]
+    t1 = [(1, tuple(pos(1) + Vector((3.2, 2.4, 5.6))), tuple(pos(1) + Vector((-0.4, -1.5, 0.6))))]
     for f in range(max(2, f0), a, 8):
-        t1.append((f, tuple(pos(f) + Vector((4.2, 3.2, 3.6))), tuple(pos(f) + Vector((-0.4, -1.5, 0.6)))))
-    t1.append((a, tuple(pos(a) + Vector((4.2, 3.2, 3.4))), tuple(pos(a) + Vector((-0.4, -1.5, 0.6)))))
+        t1.append((f, tuple(pos(f) + Vector((3.2, 2.4, 5.6))), tuple(pos(f) + Vector((-0.4, -1.5, 0.6)))))
+    t1.append((a, tuple(pos(a) + Vector((3.2, 2.4, 5.4))), tuple(pos(a) + Vector((-0.4, -1.5, 0.6)))))
     t2 = [(f, tuple(pos(f) + Vector((0.6, -4.2, 1.5))), tuple(pos(f) + Vector((0, 0, 0.9)))) for f in range(a + 1, bb, 6)]
     t2.append((bb, tuple(pos(bb) + Vector((0.6, -4.2, 1.5))), tuple(pos(bb) + Vector((0, 0, 0.9)))))
     t3 = [(f, tuple(pos(f) + Vector((-2.6, 0.6, 1.1))), tuple(pos(f) + Vector((0, -0.4, 0.8)))) for f in range(bb + 1, cc, 5)]
@@ -268,7 +268,7 @@ def s_mano(sc, dur):
     c = (PD + PG) / 2 + Vector((0, 0, 1.6))
     vmn.planos(sc, [
         (26, [(1, (4.2, 1.0, 2.6), (1.0, -7.0, 1.1)), (fj - 1, (3.6, -1.5, 2.3), tuple(c))]),
-        (48, [(fj, tuple(tope + Vector((-1.0, 0.6, 0.2))), tuple(tope)), (ft + 3, tuple(tope + Vector((-0.85, 0.45, 0.1))), tuple(tope))]),
+        (38, [(fj, tuple(tope + Vector((2.4, 0.1, 0.15))), tuple(tope + Vector((0, 0, -0.3)))), (ft + 3, tuple(tope + Vector((2.2, 0.05, 0.1))), tuple(tope + Vector((0, 0, -0.3))))]),
         (30, [(ft + 4, (1.3, GY - 2.3, 1.2), (0.0, -9.3, 1.4)), (F(dur), (1.0, GY - 2.0, 1.3), (0.0, -9.3, 1.3))]),
     ], temblores=[(ft, 6, 0.05), (F(3.25), 8, 0.07)])
 
@@ -286,7 +286,7 @@ def s_cierre(sc, dur):
         jarras(p, 3)
         vida(p, dur, s)
     for nom, x in (("1986", 0.75), ("2007", -0.75)):
-        n = numero("c" + nom, nom, (x, -6.2, 2.25), 0.32, oro_m())
+        n = numero("c" + nom, nom, (x, -6.2, 2.0), 0.26, oro_m())
         aparecer(n, F(0.2))
     yo(da, F(1.15), "R")
     yo(ms, F(1.3), "L")
