@@ -162,7 +162,14 @@ class Piezas:
         k = int(max(0.0, t) * FPS) % max(1, 2 * n - 2)
         f = k + 1 if k < n else 2 * n - 1 - k
         im = self.marco(clip, f, round(esc * 100))
+        y_pies -= max(0, self.planta(clip, f) - self.planta(clip.rsplit("_", 1)[0] + "_idle", 1)) * esc
         pega(dst, im, x, y_pies, pop, alfa, 0.5, PIE / 860)
+
+    @lru_cache(maxsize=1200)
+    def planta(self, clip: str, f: int) -> int:
+        """Fila más baja del personaje: al coger impulso los pies bajan de más y se corrige al colocarlo."""
+        a = np.asarray(Image.open(self.base / clip / f"f_{f:03d}.png").getchannel("A"))
+        return int(np.flatnonzero((a > 60).any(1))[-1])
 
     @lru_cache(maxsize=1600)
     def bloque(self, color: str, h: int, tono: int) -> np.ndarray:
@@ -279,8 +286,8 @@ TORRE = {
                   gesto=[("cr7", "salto", "sesenta goles", 1.8)]),
     "a2009": dict(crece=[("messi", 2009, "marca 41", 1.5), ("cr7", 2009, "Cristiano 30", 1.1)],
                   gesto=[("messi", "salto", "Es el primer", 2.0)]),
-    "a2010": dict(ropa=[("cr7", "madrid", "ya en el")],
-                  crece=[("messi", 2010, "se dispara", 1.7), ("cr7", 2010, "hace 48", 1.3)]),
+    "a2010": dict(ropa=[("cr7", "madrid", None)],
+                  crece=[("messi", 2010, "se dispara", 1.7), ("cr7", 2010, "se dispara", 1.7)]),
     "a2011": dict(crece=[("cr7", 2011, "Cristiano sesenta", 1.4), ("messi", 2011, "Messi cincuenta", 1.4)],
                   gesto=[("cr7", "chulo", None, 1.6), ("messi", "chulo", None, 1.6)]),
     "a2012": dict(crece=[("cr7", 2012, "Cristiano marca", 1.6), ("messi", 2012, "Porque Messi", 2.6)],
@@ -296,7 +303,7 @@ TORRE = {
                          ("cr7", 2018, "gana los tres", 1.0)],
                   gesto=[("messi", "salto", "gana los tres", 1.8), ("messi", "chulo", "los gana por", 4)]),
     "a2019": dict(ropa=[("cr7", "juve", "la Juventus")],
-                  crece=[("messi", 2019, "Messi marca", 1.4), ("cr7", 2019, "y él 39", 1.2)]),
+                  crece=[("messi", 2019, "Messi marca", 1.4), ("cr7", 2019, "Messi marca", 1.4)]),
     "a2021": dict(ropa=[("messi", "psg", "se va a París"), ("cr7", "united", "vuelve a Manchester")],
                   crece=[("cr7", 2020, "2020 y", 1.1), ("messi", 2020, "2020 y", 1.1), ("cr7", 2021, "son de", 1.1),
                          ("messi", 2021, "son de", 1.1)],
@@ -506,7 +513,8 @@ def dibuja_torre(pz, car: Carrera, t: float, e: Escena, mil=False) -> np.ndarray
     tot = {q: car.total(q, t) for q in AMBOS}
     if y(1000) > -60:                                           # la meta: cinta dorada de los 1.000
         yy = y(1000) - 78                                       # a ras de la cara de arriba del bloque
-        a = suave((yy - 330) / 70)
+        aviso = any(e.en(fr) <= t < e.en(fr) + d for _, fr, d in AVISOS.get(e.id, []))
+        a = 0 if aviso and yy < 450 else suave((yy - 330) / 70)
         cv2.rectangle(im, (0, round(yy) - 5), (W, round(yy) + 5), ORO, -1)
         cv2.rectangle(im, (0, round(yy) + 5), (W, round(yy) + 9), (150, 104, 20), -1)
         pega(im, texto("1.000", 104, ORO, 10, TINTA, 8), 960, yy - 74, 1, a)
@@ -807,7 +815,7 @@ class Video:
         if t > self.dur - 0.5:
             im = cv2.convertScaleAbs(im, alpha=max(0, (self.dur - t) / 0.5))
         if e.id in TORRE and self.es[i].id == "final":
-            pega(im, texto(f"Datos a {self.spec['fecha']} · club + selección", 30, BLANCO, 4), 960, 1046)
+            pega(im, texto(f"Datos a {self.spec['fecha']} · club + selección", 25, BLANCO, 4), 960, 1046)
         return im
 
     def _cortinilla(self, im, e, dt):

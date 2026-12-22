@@ -14,3 +14,5 @@ bucle de cada crack, con fondo transparente, y el montaje los coloca sobre torre
 
 Para otra carrera sirven las mismas piezas: se cambian los goles y las frases del guion y, en `largo.py`, las tablas
 `TORRE`, `EDAD` y `AVISOS`. `tests/test_largo.py` comprueba que las cifras de la voz salen de la tabla.
+
+Las piezas del primero están en `/mnt/project-files/yt-auto/largos/L01/piezas.tar`: para actualizar cifras no hace falta Blender.
