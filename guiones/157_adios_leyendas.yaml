@@ -8,7 +8,7 @@ sigueme: "Sígueme en 2027"
 title: "2026: el año que se fueron LOS TRES 💔 #shorts"
 description: |
   Messi, Cristiano y Neymar dijeron adiós a sus selecciones en el mismo año. 👇
-  Datos: Messi se retiró de Argentina con 126 goles en 208 partidos; Cristiano, de Portugal con 146 en 234, récord mundial; Neymar, de Brasil con 80 en 130, máximo goleador de su selección (alguna fuente le da 79). El récord de Cristiano es el del fútbol masculino. Messi ganó el Mundial de 2022.
+  Datos: se despidieron de sus selecciones, no del fútbol. Messi se retiró de Argentina con 126 goles en 208 partidos; Cristiano, de Portugal con 146 en 234, récord mundial; Neymar, de Brasil con 80 en 130, máximo goleador de su selección (alguna fuente le da 79). El récord de Cristiano es el del fútbol masculino. Messi ganó el Mundial de 2022.
   Fuentes: La Gaceta, ballondor.com.
   Parodia animada: personajes caricaturizados; sin escudos ni logos.
   #fútbol #messi #cristiano #neymar #adiós #2026 #animación3d #shorts
@@ -18,8 +18,8 @@ tags: [messi, cristiano ronaldo, neymar, despedida, selección, 2026, animación
 scenes:
   # Imagen: tres espaldas con el 10, el 7 y el 10 caminando hacia un túnel con luz
   - anim: x_3d_gancho
-    say: "En 2026 se fueron los tres."
-    highlight: "2026 tres"
+    say: "Messi, Cristiano y Neymar... se despidieron el mismo año."
+    highlight: "Messi Cristiano Neymar mismo"
   # Imagen: Neymar deja su camiseta doblada en el césped
   - anim: x_3d_neymar
     pause: 0.3
