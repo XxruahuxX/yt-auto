@@ -1,0 +1,38 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: mapa_fichas_3d
+title: "¿Y si ARGENTINA, BRASIL y PORTUGAL fueran UN SOLO PAÍS? 🇦🇷🇧🇷🇵🇹 #shorts"
+description: |
+  Lo pedisteis en los comentarios: Messi, Neymar y Cristiano en la misma selección. 👇
+  Datos reales: Brasil tiene 5 Mundiales (1958, 1962, 1970, 1994 y 2002) y Argentina 3 (1978, 1986 y 2022); Portugal ninguno, pero ganó la Eurocopa 2016. Messi y Neymar jugaron juntos en el Barcelona y en el PSG. Neymar es el máximo goleador de la historia de Brasil y Cristiano, el máximo goleador de la historia de las selecciones. El último Mundial (2026) lo ganó España.
+  Fuentes: FIFA, UEFA, Wikipedia.
+  Parodia animada: personajes caricaturizados; sin escudos ni logos.
+  #fútbol #argentina #brasil #portugal #messi #neymar #cristiano #animación3d #shorts
+tags: [argentina, brasil, portugal, messi, neymar, cristiano ronaldo, mundial, animación 3d, fyp]
+scenes:
+  - anim: x_3d_golpe
+    say: "Messi, Neymar y Cristiano... en la misma selección."
+    highlight: "Messi Neymar Cristiano misma"
+  - anim: x_3d_mapa
+    pause: 0.3
+    say: "Quitamos la frontera: un país, una selección."
+    highlight: "frontera país selección"
+  - anim: x_3d_mundiales
+    pause: 0.3
+    say: "Brasil y Argentina ponen ocho Mundiales. Portugal, cero... pero trae una Eurocopa."
+    highlight: "ocho Mundiales cero Eurocopa"
+  - anim: x_3d_pareja
+    pause: 0.3
+    say: "Arriba, Messi y Neymar, que ya jugaron juntos en el Barça y en el PSG."
+    highlight: "Messi Neymar juntos"
+  - anim: x_3d_cristiano
+    pause: 0.3
+    say: "Y en el área, Cristiano: el máximo goleador de la historia de las selecciones."
+    highlight: "Cristiano máximo goleador"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Quién sería el capitán? Comenta."
+    highlight: "capitán Comenta"
