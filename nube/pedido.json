@@ -1,0 +1,44 @@
+{
+ "guion": "guiones/138_egipto_marruecos.yaml",
+ "modulo": "video_up138",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_golpe",
+   "dur": 4.396,
+   "n": 107
+  },
+  {
+   "anim": "x_3d_mapa",
+   "dur": 3.505,
+   "n": 85
+  },
+  {
+   "anim": "x_3d_copas",
+   "dur": 3.09,
+   "n": 75
+  },
+  {
+   "anim": "x_3d_mundial",
+   "dur": 4.744,
+   "n": 115
+  },
+  {
+   "anim": "x_3d_egipcios",
+   "dur": 3.078,
+   "n": 75
+  },
+  {
+   "anim": "x_3d_marroquies",
+   "dur": 2.108,
+   "n": 52
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 2.456,
+   "n": 60
+  }
+ ],
+ "pedido_en": "2026-12-22T18:53:42+00:00"
+}
