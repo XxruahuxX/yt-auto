@@ -396,12 +396,12 @@
   },
   "guiones/132_japon_corea.yaml": {
     "id": "ACIWyicFFac",
-    "publish_at": "2026-12-23T13:00:00Z",
+    "publish_at": "2026-12-24T20:00:00Z",
     "title": "¿Y si JAPÓN y COREA DEL SUR fueran UN SOLO PAÍS? 🇯🇵🇰🇷 #shorts"
   },
   "guiones/130_chequia_eslovaquia.yaml": {
     "id": "tv3rA8zHnn4",
-    "publish_at": "2026-12-23T20:00:00Z",
+    "publish_at": "2026-12-25T13:00:00Z",
     "title": "¿Y si CHEQUIA y ESLOVAQUIA fueran UN SOLO PAÍS? 🇨🇿🇸🇰 #shorts"
   },
   "guiones/131_austria_hungria.yaml": {
@@ -416,7 +416,12 @@
   },
   "guiones/136_alemania_polonia.yaml": {
     "id": "HmqKQG2LtHA",
-    "publish_at": "2026-12-24T20:00:00Z",
+    "publish_at": "2026-12-23T13:00:00Z",
     "title": "¿Y si ALEMANIA y POLONIA fueran UN SOLO PAÍS? 🇩🇪🇵🇱 #shorts"
+  },
+  "guiones/135_espana_francia.yaml": {
+    "id": "pvK4tLr2q8Y",
+    "publish_at": "2026-12-23T20:00:00Z",
+    "title": "¿Y si ESPAÑA y FRANCIA fueran UN SOLO PAÍS? 🇪🇸🇫🇷 #shorts"
   }
 }

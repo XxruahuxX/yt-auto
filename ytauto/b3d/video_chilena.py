@@ -178,12 +178,12 @@ def s_gancho(sc, dur):
     portero_vuela(g, f_t, f_r)
     vida(c, dur, 6001, skip=[(0, 2.4)])
     estadio(brazos=0.75, botes=[(1.53, 99, 0.3)])
-    cc = C + Vector((0, 0.1, 1.1))
+    cc = C + Vector((0, -0.8, 1.1))
     lado = lambda a, r, z: (cc.x + r * math.sin(a), cc.y + r * math.cos(a), z)
     planos(sc, [
-        (30, [(1, lado(1.3, 3.4, 1.2), tuple(cc)), (f_t - 1, lado(1.9, 3.2, 1.1), tuple(cc))]),          # gira
+        (26, [(1, lado(1.35, 4.4, 1.3), tuple(cc)), (f_t - 1, lado(1.9, 4.2, 1.2), tuple(cc))]),          # gira
         (30, [(f_t, (1.6, GY - 2.4, 1.4), (0.0, -8.5, 1.3)), (F(1.5), (1.4, GY - 2.2, 1.45), (0.0, -8.5, 1.3))]),
-        (22, [(F(1.5) + 1, (0.0, 2.0, 2.2), (0.0, -14.0, 4.5)), (F(2.5), (0.0, 1.0, 2.4), (0.0, -14.0, 5.0))]),   # grada
+        (22, [(F(1.5) + 1, (3.2, -7.6, 1.1), (3.6, -17.0, 3.6)), (F(2.5), (3.0, -8.0, 1.2), (3.6, -17.0, 3.9))]),   # grada
         (30, [(F(2.5) + 1, (0.8, 4.5, 1.6), tuple(C + Vector((1.5, 1.5, 1.2)))),
               (F(dur), (1.6, 6.0, 1.7), tuple(C + Vector((2.2, 2.0, 1.2))))]),
     ], temblores=[(2, 6, 0.05), (f_r, 8, 0.07), (F(1.53), 6, 0.04)])
@@ -242,7 +242,7 @@ def s_centro(sc, dur):
     balon_bombeado(b, F(1.95), F(dur) + 6, lm + Vector((-0.4, -0.4, 0.11)), toque + Vector((0.6, 0.5, 0.4)), 3.0)
     defs = [juventino(f"jd{k}", k) for k in range(2)]
     for k, e in enumerate(defs):
-        le = C + Vector((-1.4 + 2.8 * k, -1.2 - 0.5 * k, 0))
+        le = C + (Vector((-2.2, -0.6, 0)), Vector((-1.0, 1.9, 0)))[k]
         e.place(tuple(le), mirar_a(le, tuple(lm)[:2]), 1)
         vt.guardia(e, 1)
         e.mirar(F(2.0), 0.0, 0.5)
@@ -255,7 +255,7 @@ def s_centro(sc, dur):
     estadio(brazos=0.4)
     a, bb = F(1.5), F(2.9)
     planos(sc, [
-        (26, [(1, (2.5, -7.5, 3.4), (2.0, 0.0, 0.8)), (a, (2.8, -7.0, 3.2), (3.5, 0.5, 0.8))]),
+        (26, [(1, (-3.0, -9.5, 3.0), (3.0, 0.5, 0.6)), (a, (-2.6, -9.0, 3.0), (4.0, 1.0, 0.6))]),
         (30, [(a + 1, tuple(lm + Vector((3.0, 2.0, 1.5))), tuple(lm + Vector((-1.0, -1.0, 0.8)))),
               (bb, tuple(lm + Vector((2.4, 1.4, 1.6))), tuple(lm + Vector((-2.5, -2.0, 1.6))))]),
         (28, [(bb + 1, tuple(C + Vector((1.6, -3.0, 1.2))), tuple(C + Vector((0.2, 0.6, 1.6)))),
@@ -276,19 +276,19 @@ def s_chilena(sc, dur):
     portero_vuela(g, f_t, F(3.25))
     defs = [juventino(f"jc{k}", k) for k in range(2)]
     for k, e in enumerate(defs):
-        le = C + Vector((-1.6 + 3.2 * k, -1.0, 0))
+        le = C + (Vector((-0.9, -3.4, 0)), Vector((0.8, 2.4, 0)))[k]
         e.place(tuple(le), mirar_a(le, tuple(C)[:2]), 1)
         vt.guardia(e, 1)
         e.expresion(F(1.3), "sorpresa")
         vida(e, dur, 6300 + k)
     estadio(brazos=0.45, botes=[(3.25, 99, 0.25)])
-    cc = C + Vector((0, 0.1, 1.0))
+    cc = C + Vector((0, -0.8, 1.0))
     planos(sc, [
         (30, [(1, tuple(cc + Vector((3.6, 0.6, 0.0))), tuple(cc)), (F(1.25), tuple(cc + Vector((3.4, 1.2, 0.2))), tuple(cc))]),
         (26, [(F(1.25) + 1, tuple(cc + Vector((-0.6, -3.2, -0.6))), tuple(cc + Vector((0, 0.3, 0.3)))),
               (F(2.45), tuple(cc + Vector((-0.4, -2.9, -0.5))), tuple(cc + Vector((0, 0.3, 0.35))))]),
-        (45, [(F(2.45) + 1, tuple(toque + Vector((1.9, 0.6, 0.15))), tuple(toque)),                       # pie y balón
-              (f_t + 4, tuple(toque + Vector((1.7, 0.4, 0.1))), tuple(toque))]),
+        (32, [(F(2.45) + 1, (C.x + 3.8, C.y - 0.2, 1.35), (C.x, C.y - 0.3, 1.15)),                     # pie y balón
+              (f_t + 4, (C.x + 3.5, C.y - 0.3, 1.3), (C.x, C.y - 0.3, 1.15))]),
         (26, [(f_t + 5, (1.5, GY - 2.4, 1.4), (0.0, -8.0, 1.3)), (F(dur), (1.3, GY - 2.2, 1.45), (0.0, -8.0, 1.3))]),
     ], temblores=[(f_t, 7, 0.06)])
 
@@ -331,7 +331,7 @@ def s_aplausos(sc, dur):
     la grada y se lleva la mano al pecho en «aplaudirle» (3,17)."""
     c = cr7()
     lc = Vector((0.0, -6.0, 0))
-    c.place(tuple(lc), YAW, 1)
+    c.place(tuple(lc), 0.0, 1)                     # de cara a la grada de detrás de la portería
     c.reposo(1)
     c.expresion(1, "sorpresa")
     c.cabeza(F(1.5), 0.0, -0.25, 0.0)
@@ -340,8 +340,8 @@ def s_aplausos(sc, dur):
     vida(c, dur, 6501)
     estadio(brazos=0.95, botes=[(1.0, 99, 0.35), (2.0, 99, 0.35), (3.17, 99, 0.4)])
     planos(sc, [
-        (20, [(1, (0.0, 3.0, 1.4), (0.0, -14.0, 4.0)), (F(1.4), (0.0, 2.2, 1.6), (0.0, -14.0, 4.4))]),         # grada
-        (32, [(F(1.4) + 1, (-1.8, 0.5, 2.6), (0.3, -15.0, 4.5)), (F(2.6), (-1.6, -0.3, 2.7), (0.3, -15.0, 4.6))]),
+        (22, [(1, (0.8, -1.0, 1.5), (0.0, -17.0, 4.6)), (F(1.4), (0.6, -1.8, 1.6), (0.0, -17.0, 5.0))]),         # grada
+        (24, [(F(1.4) + 1, (-1.5, -8.4, 1.1), (0.0, -17.0, 5.2)), (F(2.6), (-1.2, -8.8, 1.2), (0.0, -17.0, 5.6))]),
         (32, [(F(2.6) + 1, tuple(lc + Vector((0.4, -2.4, 1.6))), tuple(lc + Vector((0, 0, 1.55)))),          # su cara
               (F(dur), tuple(lc + Vector((0.3, -2.1, 1.6))), tuple(lc + Vector((0, 0, 1.6))))]),
     ])
