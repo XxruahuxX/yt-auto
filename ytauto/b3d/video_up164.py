@@ -1,0 +1,68 @@
+"""164 «¿Y si Portugal y Francia fueran un solo país?» (plantilla video_unpais.py, sin cambiarla): Francia se desliza
+sobre España hasta tocar Portugal («quitamos España de en medio»). Cristiano, Figo, Mbappé y Zidane.
+
+Datos (comprobados el 22-dic-2026): Francia 2 Mundiales (1998, 2018); Portugal 0, pero campeón de la Eurocopa 2016
+ganando la final a Francia (1-0 en la prórroga, Éder 109', Stade de France, 10-jul-2016); Cristiano, máximo
+goleador de Portugal. Caricaturas (parodia), sin escudos ni logos.
+TIEMPOS PROVISIONALES: sin voz todavía (cupo de Gemini); ajustar con Whisper cuando exista.
+Guion y voz: guiones/164_portugal_francia.yaml."""
+from .video_up135 import FRONTERA as _PIRINEOS, RESTO_B as _FR_RESTO
+from .video_unpais import main as _main
+from . import unpais_arreglos  # noqa: F401  (registra «dato2» y «pareja2»; planos suaves)
+
+ROJ_P, VERDE_P, AZUL_F, BLANCO, ROJO_F = (200, 16, 46), (0, 102, 51), (22, 36, 92), (244, 244, 248), (206, 17, 38)
+KIT_PT = dict(kit=ROJ_P, pantalon=ROJ_P, medias=ROJ_P, ribete=VERDE_P)
+KIT_FR = dict(kit=AZUL_F, pantalon=BLANCO, medias=ROJO_F, ribete=BLANCO)
+
+PORTUGAL = [(-8.9, 41.9), (-8.2, 42.1), (-6.2, 41.9), (-6.9, 41.0), (-6.9, 40.2), (-7.0, 39.6), (-7.5, 39.6),
+            (-7.0, 38.9), (-7.3, 38.2), (-7.5, 37.2), (-8.9, 37.0), (-8.8, 38.7), (-9.5, 38.8), (-8.9, 40.3)]
+FRANCIA = _PIRINEOS + _FR_RESTO
+
+CFG = dict(
+    nombre_a="PORTUGAL", nombre_b="FRANCIA",
+    lon0=-3.0, lat0=42.5, k=0.45, vista=(-2.5, 42.5), cam_h=10.2, q_dx=-1.2,
+    caja_mar=((-16.0, 33.0), (12.0, 53.0)),
+    poly_a=PORTUGAL, poly_b=FRANCIA, acerca_b=(-7.2, -4.8),
+    centro_a=(-8.0, 39.6), centro_b=(2.5, 46.8), bandera_en=(-12.0, 45.0),
+    col_a=ROJ_P, col_b=AZUL_F, kit_a=KIT_PT, kit_b=KIT_FR,
+    bandera=(("v", VERDE_P, ROJ_P, ROJ_P), ("v", AZUL_F, BLANCO, ROJO_F)),
+    hinchas=[ROJ_P, VERDE_P, AZUL_F, BLANCO, ROJO_F, ROJ_P],
+    asientos=((200, 16, 46), (232, 232, 236), (22, 36, 92)),
+    estrella_a="cr7", estrella_b="mbappe",
+    cuatro=["figo", "cr7", "mbappe", "zidane"],
+    cracks=dict(cr7=("CR7", 1.87), mbappe=("MBAPPE", 1.78), zidane=("ZIDANE", 1.85),
+                figo=dict(kit=ROJ_P, num="", pelo="raya", pelo_col=(52, 36, 24), piel=(226, 182, 146),
+                          ojos=(70, 46, 26), pantalon=ROJ_P, medias=ROJ_P, ribete=VERDE_P, alto=1.80)),
+    extras_gancho=(("7", "raya", (40, 28, 20), (226, 180, 140)), ("10", "rapado", (28, 20, 16), (118, 76, 50))),
+    escenas=dict(
+        golpe=("golpe", dict(texto=("", 0.6), fiesta=2.6)),
+        mapa=("mapa", dict(hunde=0.6, oro=1.6, bandera=2.4)),
+        mundiales=("bloques", dict(a=dict(cero=2.6, triste=2.62, nota=("EURO", 3.9)),
+                                   b=dict(copas=[1.1, 1.13], alegre=1.12), bote=1.1)),
+        final=("dato2", dict(texto=[("2016", 1.9, 0.55), ("1-0", 3.4, 0.6)])),
+        portugueses=("pareja2", dict(quienes=("cr7", "figo"), sale=(None, 2.6), texto=("Nº1", 1.6))),
+        franceses=("pareja2", dict(quienes=("mbappe", "zidane"), sale=(None, 1.6), fiesta=1.65)),
+        cierre=("cierre4", dict(brazalete=0.6, yo=1.2)),
+    ),
+    rotulos={
+        "golpe": [("CRISTIANO + FIGO", "rojo", 0.0, 1.5), ("MBAPPÉ + ZIDANE", "blanco", 1.55, 2.9),
+                  ("¿EL MISMO EQUIPO?", "amarillo", 2.95, None)],
+        "mapa": [("SIN ESPAÑA EN MEDIO", "blanco", 0.5, 1.55), ("UN PAÍS", "amarillo", 1.6, 2.35),
+                 ("UNA SELECCIÓN", "amarillo", 2.4, None)],
+        "mundiales": [("FRANCIA: 2", "blanco", 0.8, 2.5), ("PORTUGAL: 0", "rojo", 2.55, 3.85),
+                      ("EURO 2016", "amarillo", 3.9, None)],
+        "final": [("FINAL 2016", "amarillo", 1.9, 3.35), ("PORTUGAL 1-0 FRANCIA", "rojo", 3.4, None)],
+        "portugueses": [("CRISTIANO", "rojo", 0.9, 1.55), ("MÁXIMO GOLEADOR", "amarillo", 1.6, 2.55),
+                        ("FIGO", "rojo", 2.6, None)],
+        "franceses": [("MBAPPÉ", "blanco", 0.9, 1.55), ("ZIDANE", "blanco", 1.6, None)],
+        "cierre": [("¿CAPITÁN?", "amarillo", 0.6, 1.18), ("COMENTA", "blanco", 1.2, None)],
+    },
+)
+
+
+def main():
+    _main(CFG)
+
+
+if __name__ == "__main__":
+    main()
