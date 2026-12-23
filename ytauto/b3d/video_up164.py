@@ -20,7 +20,7 @@ FRANCIA = _PIRINEOS + _FR_RESTO
 
 CFG = dict(
     nombre_a="PORTUGAL", nombre_b="FRANCIA",
-    lon0=-3.0, lat0=42.5, k=0.45, vista=(-2.5, 42.5), cam_h=10.2, q_dx=-1.2,
+    lon0=-3.0, lat0=42.5, k=0.45, vista=(-4.6, 42.0), cam_h=10.2, q_dx=-1.2,
     caja_mar=((-16.0, 33.0), (12.0, 53.0)),
     poly_a=PORTUGAL, poly_b=FRANCIA, acerca_b=(-7.2, -4.8),
     centro_a=(-8.0, 39.6), centro_b=(2.5, 46.8), bandera_en=(-12.0, 45.0),
