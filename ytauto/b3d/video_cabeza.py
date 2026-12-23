@@ -157,7 +157,7 @@ def s_gancho(sc, dur):
         key(b, f, location=Vector(q), rotation_euler=(0.35 * f, 0, 0.1 * f))
     red_ondea(fk + 8)
     campo(botes=[(0.4, 99, 0.16)])
-    cm = _planos(sc, [(26, [(1, (-0.75, -2.7, 1.5), (-0.35, -8.6, 1.65)), (fc - 1, (-0.6, -3.1, 1.55), (-0.25, -8.6, 1.65))]),
+    cm = _planos(sc, [(24, [(1, (-0.35, -2.3, 1.5), (-0.1, -8.6, 1.65)), (fc - 1, (-0.25, -2.0, 1.55), (-0.05, -8.6, 1.65))]),
                       (28, [(fc, (0.5, -2.2, 1.9), (0.0, Y, 2.4)), (F(dur), (0.2, -1.7, 2.3), (0.0, Y, 2.75))])])
     temblor(cm, fx + 2, 6, 0.05, 11)
     temblor(cm, fp, 5, 0.04, 12)
@@ -300,12 +300,12 @@ def s_cristiano(sc, dur):
     p.pose(ff + 5, shoulders=((0.35, 0.75), (0.35, -0.75)), elbows=(-0.05, -0.05), lean=-0.06)
     p.expresion(ff, "feliz")
     p.cabeza(ff, 0.0, -0.1)
-    contador("goles", ("40", "80", "115", "140", "+150"), 6, F(t["ciento"] + 0.2), (0, Y - 0.6, 3.72), 0.72)
+    contador("goles", ("40", "80", "115", "140", "+150"), 6, F(t["ciento"] + 0.2), (0, Y - 0.6, 4.25), 0.72)
     confeti_desde((0, Y - 0.3, 0), 2.4, 4.6, 90, F(t["ciento"] + 0.2), F(dur) + 24, 652)
     campo(botes=[(t["ciento"], 99, 0.16)], porteria=False)
     fc = F(t["ciento"])
-    cm = _planos(sc, [(26, [(1, (0.6, -2.3, 1.3), (0.0, Y, 2.2)), (fc - 1, (-0.4, -2.0, 1.4), (0.0, Y, 2.25))]),
-                      (30, [(fc, (-0.2, -1.4, 1.5), (0.0, Y, 2.3)), (F(dur), (0.1, -1.8, 1.55), (0.0, Y, 2.25))])])
+    cm = _planos(sc, [(24, [(1, (0.6, -2.0, 1.3), (0.0, Y, 2.35)), (fc - 1, (-0.4, -1.8, 1.4), (0.0, Y, 2.4))]),
+                      (28, [(fc, (-0.2, -1.4, 1.5), (0.0, Y, 2.5)), (F(dur), (0.1, -1.8, 1.55), (0.0, Y, 2.45))])])
     for i, f in enumerate(golpes):
         temblor(cm, f, 4, 0.03, 40 + i)
 
@@ -330,7 +330,7 @@ def s_klose(sc, dur):
     p.cabeza(fr + 9, 0.0, 0.0)
     p.expresion(fs, "feliz")
     k = corona("corona", (0, 0, 0), 1.45)
-    z = 0.95                                          # sobre la coronilla, en coordenadas del cuello
+    z = 0.76                                          # sobre la coronilla, en coordenadas del cuello
     k.parent = p.neck
     for f, dz in ((1, 5.0), (fr - 5, 5.0), (fr + 3, 0.0), (fr + 5, 0.07), (fr + 7, 0.0)):
         key(k, f, location=Vector((0, 0.02, z + dz)))
@@ -392,8 +392,12 @@ def s_cinco(sc, dur):
         else:
             aparecer(o, fa)
     fc = max(F(t["cabeza"]), f1 + 9)
+    key(o, fc - 1, location=o.location)               # en el primer plano, el 5 se pone al lado de la cara
+    key(o, fc, location=Vector((-0.66, -7.3, 2.3)))
+    key(g.root, fc - 1, location=g.root.location)
+    key(g.root, fc, location=Vector((0, Y_GOL, -12)))
     key(p.root, fc - 1, location=base, rotation_euler=(0, 0, 0))
-    key(p.root, fc, location=Vector((0, -7.2, 0)), rotation_euler=(0, 0, math.pi))
+    key(p.root, fc, location=Vector((0.3, -7.2, 0)), rotation_euler=(0, 0, math.pi))
     p.pose(fc, shoulders=((0.05, 0.12), (-2.2, -0.75)), elbows=(-0.2, -1.6))      # se señala la cabeza
     p.expresion(fc, "picaro")
     p.cabeza(fc, 0.0, 0.0)
