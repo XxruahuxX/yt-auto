@@ -218,7 +218,7 @@ def s_bano(sc, dur):
     de_pie(c, (-0.12, Y - 1.6, 0), math.pi)
     c.expresion(1, "picaro")
     c.place((-0.12, Y - 1.6, 0), math.pi, fb - 1)
-    c.place((-0.3, Y - 0.1, 0), math.pi, fb + 9)
+    c.place((-0.16, Y - 0.1, 0), math.pi, fb + 9)
     c.pose(fb + 2, shoulders=((0.05, 0.12), (0.05, -0.12)), elbows=(-0.2, -0.2))
     c.pose(fb + 10, shoulders=((0.35, 0.8), (-0.3, -2.2)), elbows=(-1.6, -2.2))      # se atusa el pelo
     c.pose(F(dur) + 3, shoulders=((0.35, 0.8), (-0.3, -2.3)), elbows=(-1.6, -2.0))
@@ -240,7 +240,7 @@ def s_bano(sc, dur):
     for z, h in ((0.75, 0.42), (1.95, 0.5)):
         cube(f"puerta_p{z}", (-0.12, yp + 0.05, z), (0.42, 0.012, h), _mat("puerta_pm", (98, 156, 212), 0.5, 0.3), hoja, bevel=0.01)
     sphere("puerta_pomo", (0.34, yp + 0.11, 1.25), (0.055,) * 3, oro_m(), hoja, seg=16, rings=10)
-    for f, a in ((1, 0.0), (fb - 3, 0.0), (fb + 4, -1.85), (F(dur) + 3, -1.9)):      # abre hacia dentro
+    for f, a in ((1, 0.0), (fb - 3, 0.0), (fb + 4, 2.35), (fb + 7, 2.2), (F(dur) + 3, 2.25)):      # de golpe, hacia fuera
         key(hoja, f, rotation_euler=(0, 0, a))
     azul = _mat("azulejo", (196, 232, 240), 0.25, 0.7)
     cube("bano_fondo", (-0.12, yp - 2.4, 1.6), (1.9, 0.05, 1.8), azul)
