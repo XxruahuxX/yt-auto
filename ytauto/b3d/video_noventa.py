@@ -297,8 +297,8 @@ def s_var(sc, dur):
     a.pose(1, shoulders=((0.1, 0.25), (0.1, -0.25)), elbows=(-0.4, -0.4))
     a.pose(ff - 2, shoulders=((0.1, 0.25), (0.1, -0.25)), elbows=(-0.4, -0.4))
     a.pose(ff + 4, shoulders=((0.1, 0.25), (-0.5, 0.3)), elbows=(-0.4, -2.0))      # busca en el bolsillo
-    a.pose(ft + 2, shoulders=((0.1, 0.25), (-1.75, -1.15)), elbows=(-0.4, -0.9))
-    a.pose(n + 2, shoulders=((0.1, 0.25), (-1.8, -1.15)), elbows=(-0.4, -0.95))
+    a.pose(ft + 2, shoulders=((0.1, 0.25), (-2.6, 0.5)), elbows=(-0.4, -0.1))
+    a.pose(n + 2, shoulders=((0.1, 0.25), (-2.65, 0.45)), elbows=(-0.4, -0.1))
     a.expresion(ft, "enfadado")
     tj = cube("amarilla", (0, 0, 0), (0.1, 0.012, 0.14), mat("tarj_a", srgb(255, 214, 20), 0.4, emit=0.5), bevel=0.01)
     tj.parent = a.el["R"]
