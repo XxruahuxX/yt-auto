@@ -1,0 +1,44 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: juego_3d
+sigueme: "Sígueme y grita"
+title: "CRISTIANO solo salta si GRITAS ¡SIUUU! 🗣️🔊 #shorts"
+description: |
+  Mándaselo al que más grita del grupo. 👇 ¿Hasta dónde has llegado: el muro, el autobús o la luna?
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #cristianoronaldo #messi #siuuu #juego #reto #shorts
+tags: [cristiano ronaldo, messi, siu, siuuu, grita, juego, reto, voz, animación 3d, fyp]
+# Referencia: «RONALDO Siuuu VS Messi voice game challenge» (7,9 M en Sami Trigger y 3,8 M en funny goroh; YouTube, nov-dic 2026).
+# Idea (un juego que se maneja con la voz); los niveles, la puerta de Messi y las escenas son nuestros.
+scenes:
+  # Imagen: mundo de videojuego; Cristiano empuja un muro; sube el medidor de voz y salta girando hasta arriba
+  - anim: x_3d_gancho
+    pause: 0.35
+    say: "Cristiano solo salta si gritas: ¡siuuu!"
+    highlight: "Cristiano salta gritas siuuu"
+  # Imagen: medidor a dos rayas; un saltito, la cara contra el muro y al suelo
+  - anim: x_3d_flojo
+    say: "Si gritas flojo, pasa esto."
+    highlight: "flojo esto"
+  # Imagen: llega un autobús a toda velocidad; salta por encima dando vueltas
+  - anim: x_3d_bus
+    say: "Más fuerte, ¡y salta un autobús!"
+    highlight: "fuerte autobús"
+  # Imagen: Messi llega andando; la cámara gira y se ve que el muro tiene puerta; la abre y pasa
+  - anim: x_3d_messi
+    pause: 0.3
+    say: "¿Messi? No grita. Abre la puerta."
+    highlight: "Messi grita puerta"
+  # Imagen: medidor al rojo; sale como un cohete y aterriza en la luna
+  - anim: x_3d_luna
+    pause: 0.3
+    say: "Grita con todo y llega a la luna."
+    highlight: "todo luna"
+  # Imagen: otra vez delante del muro, con la mano en la oreja; medidor a cero (enlaza con el gancho)
+  - anim: x_3d_cierre
+    pause: 0.4
+    say: "Mándaselo al que más grita, porque..."
+    highlight: "mándaselo grita"
