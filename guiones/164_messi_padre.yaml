@@ -1,0 +1,41 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: comedia_3d
+sigueme: "Sígueme, hijo"
+title: "¿Y si MESSI fuera tu PADRE? ¿O CRISTIANO? 😂 #shorts"
+description: |
+  ¿Messi o Cristiano de padre? 👇
+  Guiños reales: los 8 Balones de Oro de Messi, el Museo CR7 de Funchal, el autobús de campeones por Buenos Aires (diciembre de 2022), el agua de Cristiano en la rueda de prensa de la Eurocopa 2020 y el «¿qué mirás, bobo?» de Catar 2022.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #cristianoronaldo #humor #padre #animación3d #shorts
+tags: [messi, cristiano ronaldo, si messi fuera tu padre, humor, parodia, que miras bobo, animación 3d, fyp]
+# Referencia: idea 48 del banco, 1,89 M de vistas.
+scenes:
+  # Imagen: un niño en medio del salón; asoma Messi por un lado y Cristiano por el otro
+  - anim: x_3d_gancho
+    say: "¿Y si Messi fuera tu padre? ¿O Cristiano?"
+    highlight: "Messi padre Cristiano"
+  # Imagen: ocho balones dorados en la estantería; corte a un museo con una estatua de oro de Cristiano
+  - anim: x_3d_salon
+    say: "Con Messi, ocho Balones de Oro en el salón. Con Cristiano, un museo entero."
+    highlight: "ocho Oro museo entero"
+  # Imagen: Messi y el niño en un autobús descapotable; corte a Cristiano corriendo con el niño detrás
+  - anim: x_3d_cole
+    say: "Messi te lleva al cole en el autobús de campeón. Cristiano, corriendo."
+    highlight: "cole autobús campeón corriendo"
+  # Imagen: un mate gigante en la mesa; Cristiano aparta el refresco y planta una botella de agua
+  - anim: x_3d_merienda
+    say: "¿Merienda? Messi, mate. Cristiano... agua."
+    highlight: "mate agua"
+  # Imagen: el examen con un 3; Messi enfadado; el niño haciendo abdominales con Cristiano de entrenador
+  - anim: x_3d_notas
+    say: "¿Y si suspendes? «¿Qué mirás, bobo?». O cien abdominales."
+    highlight: "suspendes mirás bobo cien abdominales"
+  # Imagen: mismo encuadre que el gancho; Messi ofrece un balón dorado y sobre Cristiano llueven billetes
+  - anim: x_3d_cierre
+    pause: 0.4
+    say: "¿A cuál le pides la paga?"
+    highlight: "cuál paga"
