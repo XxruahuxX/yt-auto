@@ -1,0 +1,44 @@
+{
+ "guion": "guiones/161_cr7_airlines.yaml",
+ "modulo": "video_airlines",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_gancho",
+   "dur": 2.607,
+   "n": 64
+  },
+  {
+   "anim": "x_3d_embarque",
+   "dur": 2.956,
+   "n": 72
+  },
+  {
+   "anim": "x_3d_genova",
+   "dur": 3.424,
+   "n": 83
+  },
+  {
+   "anim": "x_3d_larguero",
+   "dur": 2.541,
+   "n": 62
+  },
+  {
+   "anim": "x_3d_madrid",
+   "dur": 3.76,
+   "n": 91
+  },
+  {
+   "anim": "x_3d_aro",
+   "dur": 3.088,
+   "n": 75
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 2.856,
+   "n": 70
+  }
+ ],
+ "pedido_en": "2026-12-23T02:16:22+00:00"
+}
