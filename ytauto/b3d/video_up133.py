@@ -58,7 +58,7 @@ CFG = dict(
         "mapa": [("SIN FRONTERA", "blanco", 0.5, 1.2), ("UN PAÍS", "amarillo", 1.23, 2.05),
                  ("UNA SELECCIÓN", "amarillo", 2.09, None)],
         "historia": [("CONFEDERACIÓN", "amarillo", 1.3, 2.0), ("PERÚ-BOLIVIANA", "blanco", 2.05, 3.05),
-                     ("1836-1839", "amarillo", 3.11, None)],
+                     ("1836-1839", "amarillo", 3.11, 3.9)],   # corto: en el primer plano taparía las caras
         "copas": [("PERÚ: 2", "rojo", 1.31, 2.35), ("BOLIVIA: 1", "verde", 2.39, 3.45), ("1963, EN CASA", "amarillo", 3.51, None)],
         "peruanos": [("CUBILLAS", "rojo", 0.91, 2.0), ("PAOLO GUERRERO", "rojo", 2.05, 3.05),
                      ("MÁXIMO GOLEADOR", "amarillo", 3.09, None)],
