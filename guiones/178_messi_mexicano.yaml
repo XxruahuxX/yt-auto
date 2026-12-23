@@ -1,0 +1,41 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: comedia_3d
+sigueme: "Sígueme, wey"
+title: "¿Y si MESSI fuera MEXICANO? 🇲🇽🌶️ #shorts"
+description: |
+  Ocho Mundiales, el mismo muro: octavos. 👇 ¿Con Messi lo rompería México?
+  Datos: México cayó en octavos en 1994, 1998, 2002, 2006, 2010, 2014, 2018 y 2026 (Vistazo). En 2006 (2-1) y en 2010 (3-1) lo eliminó Argentina, y Messi jugó los dos partidos (Excélsior, El Gráfico).
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #méxico #argentina #mundial #ysi #humor #shorts
+tags: [messi, méxico, selección mexicana, octavos, argentina, mundial, y si, humor, animación 3d, fyp]
+# Referencia: idea 28 del banco («Messi mexicano», 0,07 M de vistas en YouTube, 23-dic-2026). Público latino: docs/plan_crecimiento.md.
+scenes:
+  # Imagen: un enmascarado de verde da toques; se quita la máscara y es Messi
+  - anim: x_3d_gancho
+    say: "¿Y si Messi fuera mexicano?"
+    highlight: "Messi mexicano"
+  # Imagen: los jugadores se estampan contra un muro que pone OCTAVOS; contador hasta 8
+  - anim: x_3d_muro
+    say: "México ha caído en octavos en ocho Mundiales."
+    highlight: "octavos ocho Mundiales"
+  # Imagen: Messi, de albiceleste, saluda desde lo alto del muro; 2006 y 2010
+  - anim: x_3d_culpable
+    say: "Dos de esas veces, contra la Argentina de Messi."
+    highlight: "Dos Argentina Messi"
+  # Imagen: Messi, de verde, muerde un taco; se pone rojo y echa fuego
+  - anim: x_3d_salsa
+    say: "Pero con Messi de verde... y un poco de salsa..."
+    highlight: "Messi verde salsa"
+  # Imagen: el muro revienta hacia la cámara y aparece Messi con el balón
+  - anim: x_3d_adios
+    say: "¡Adiós, muro!"
+    highlight: "Adiós muro"
+  # Imagen: levanta la copa entre dos compañeros y se vuelve a poner la máscara (enlaza con el gancho)
+  - anim: x_3d_cierre
+    pause: 0.4
+    say: "¿México sería campeón? ¿Sí o no?"
+    highlight: "campeón sí no"
