@@ -144,7 +144,7 @@ def s_gancho(sc, dur):
 
 
 def s_goles(sc, dur):
-    """937 y 991 chocan encima de su cabeza y queda «+1.900»."""
+    """937 y +990 (Cristiano sigue sumando) chocan encima de su cabeza y queda «+1.900»."""
     t = T["goles"]
     fc, fg = F(t["mil"]), F(t["goles"])
     p = fusionado()
@@ -157,7 +157,7 @@ def s_goles(sc, dur):
     jarras(p, 6)
     fiesta(p, fc + 6, F(dur) + 4, (0, Y, 0), math.pi, 0.15)
     azul, rojo = _mat("n_celeste", CELESTE, 0.35, 0.5), _mat("n_rojo", (225, 30, 50), 0.35, 0.5)
-    for nom, tx, s, m in (("n937", "937", 1, azul), ("n991", "991", -1, rojo)):
+    for nom, tx, s, m in (("n937", "937", 1, azul), ("n991", "+990", -1, rojo)):
         o = numero(nom, tx, (0.95 * s, Y + 0.1, 3.35), 0.72, m)
         for f, x in ((1, 1.02), (max(4, fc - 9), 1.02), (fc - 5, 1.2), (fc, 0.15)):
             key(o, f, location=Vector((x * s, Y + 0.1, 3.35)), scale=(1, 1, 1))
@@ -331,7 +331,7 @@ ESCENAS = {"gancho": s_gancho, "goles": s_goles, "trofeos": s_trofeos, "poderes"
 ROTULOS = {
     "gancho": [("¡FUSIÓN!", "amarillo", T["gancho"]["fusionan"], T["gancho"]["esto"] - 0.1),
                ("¿QUÉ ES ESTO?", "amarillo", T["gancho"]["esto"], None)],
-    "goles": [("937 + 991", "blanco", 0.1, T["goles"]["mil"] - 0.1), ("+1.900 GOLES", "amarillo", T["goles"]["mil"], None)],
+    "goles": [("MESSI + CR7", "blanco", 0.1, T["goles"]["mil"] - 0.1), ("+1.900 GOLES", "amarillo", T["goles"]["mil"], None)],
     "trofeos": [("13 BALONES DE ORO", "amarillo", 0.15, T["trofeos"]["nueve"] - 0.1),
                 ("9 CHAMPIONS", "blanco", T["trofeos"]["nueve"], None)],
     "poderes": [("LA ZURDA DE MESSI", "blanco", T["poderes"]["zurda"], T["poderes"]["salto"] - 0.25),
