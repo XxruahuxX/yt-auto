@@ -1,0 +1,42 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: comedia_3d
+sigueme: "Sígueme, compi"
+title: "¿Y si HAALAND fuera tu COMPAÑERO DE PISO? 😂🥩 #shorts"
+description: |
+  Mbappé y Lamine no pueden más. 👇 ¿Tú vivirías con él?
+  Datos: Haaland come hasta 6.000 calorías en los días de más carga, con corazón e hígado de res (Diario Expreso, 10-jul-2026). Usa gafas naranjas tres horas antes de dormir y recomendó taparse la boca con cinta por la noche (Trendencias, 12-sep-2026, sobre el pódcast de Logan Paul). No lo copies sin preguntar a un médico.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #haaland #mbappe #lamineyamal #ysi #humor #parodia #shorts
+tags: [haaland, mbappé, lamine yamal, compañero de piso, y si, humor, parodia, animación 3d, fyp]
+# Referencia: el humor 3D con Haaland y Mbappé es lo más visto ahora (58,9 M, 32,6 M y 26,4 M en ainimal-rescue-ai; YouTube, 23-dic-2026).
+# Idea y formato; el guion, las escenas y los datos son nuestros.
+scenes:
+  # Imagen: Mbappé y Lamine en el sofá; tiembla el suelo, entra Haaland con su maleta, se sienta y salen volando
+  - anim: x_3d_gancho
+    say: "¿Y si Haaland fuera tu compañero de piso?"
+    highlight: "Haaland compañero piso"
+  # Imagen: la nevera abierta; la comida vuela a su boca y el contador sube a 6.000
+  - anim: x_3d_nevera
+    say: "Come hasta seis mil calorías al día."
+    highlight: "seis mil calorías"
+  # Imagen: desayuno; Lamine con cereales, Haaland con un corazón que late; Lamine se desmaya
+  - anim: x_3d_desayuno
+    say: "En su menú hay corazón e hígado de vaca."
+    highlight: "corazón hígado vaca"
+  # Imagen: los tres en el sofá viendo la tele; se pone unas gafas naranjas y apaga
+  - anim: x_3d_gafas
+    say: "De noche, gafas naranjas."
+    highlight: "gafas naranjas"
+  # Imagen: los tres en la cama; Haaland ronca con cinta en la boca y los otros botan
+  - anim: x_3d_cinta
+    say: "Y para dormir... cinta en la boca."
+    highlight: "dormir cinta boca"
+  # Imagen: solos en el sofá, aliviados; vuelve a temblar el suelo (enlaza con el gancho)
+  - anim: x_3d_cierre
+    pause: 0.4
+    say: "¿Tú vivirías con él? ¿Sí o no?"
+    highlight: "vivirías sí no"
