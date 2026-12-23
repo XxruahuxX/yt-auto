@@ -7,7 +7,7 @@ Caricaturas (parodia); el niño es un personaje inventado. Sin escudos ni logos.
 
 Uso: python -m ytauto.b3d.video_padre SALIDA_DIR ESCENA DURACION [ancho alto] [fotogramas]
      python -m ytauto.b3d.video_padre --rotulos SALIDA_DIR ESCENA
-Guion y voz: guiones/164_messi_padre.yaml. Los tiempos de cada palabra están en T."""
+Guion y voz: guiones/166_messi_padre.yaml. Los tiempos de cada palabra están en T."""
 from __future__ import annotations
 
 import math
