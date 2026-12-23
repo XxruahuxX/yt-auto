@@ -1,0 +1,42 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: historia_3d
+sigueme: "Sígueme sin bromas"
+title: "La BROMA más CARA a NEYMAR 😈🛞 #shorts"
+description: |
+  Mándaselo al bromista del equipo. 👇 ¿Tú le perdonabas?
+  Historia real (mayo de 2024, Al Hilal): Renan Lodi le ató los cordones a Neymar y Neymar le pinchó las ruedas del coche. Lo publicó él mismo en Instagram: «un día de cacería, el otro para el cazador». Lodi respondió: «La próxima temporada es larga, espero con ansias tu Rolls Royce» (Motor16, NTN24, Bleacher Report y TMZ).
+  Parodia animada: personajes caricaturizados e historia de ficción en los detalles; sin escudos ni logos.
+  #fútbol #neymar #lodi #broma #humor #historiareal #shorts
+tags: [neymar, renan lodi, broma, venganza, coche, humor, historia real, parodia, animación 3d, curiosidades, fyp]
+# Referencia: «Neymar engaña a Haaland con un caramelo» (15,9 M en FootyLOL; YouTube, 23-dic-2026).
+# Idea (Neymar bromista); la historia es real y el guion y las escenas son nuestros. Las fuentes no coinciden en cuántas ruedas: no se dice.
+scenes:
+  # Imagen: garaje a media luz; Neymar sonríe con un alfiler gigante en la mano; Lodi asoma detrás de su coche
+  - anim: x_3d_gancho
+    say: "Nunca le gastes una broma a Neymar."
+    highlight: "nunca broma Neymar"
+  # Imagen: vestuario; Neymar con cascos de música; Lodi le ata los cordones; se levanta y cae de boca
+  - anim: x_3d_cordones
+    say: "Su compañero Lodi le ató los cordones."
+    highlight: "Lodi ató cordones"
+  # Imagen: Neymar cruza el garaje a saltitos, con los cordones atados y el alfiler
+  - anim: x_3d_venganza
+    say: "Neymar no dijo nada... y fue a por su coche."
+    highlight: "nada coche"
+  # Imagen: pincha una rueda, el coche se hunde; pincha la otra; Lodi grita
+  - anim: x_3d_ruedas
+    say: "¡Le pinchó las ruedas!"
+    highlight: "pinchó ruedas"
+  # Imagen: Neymar, con sombrero de explorador, se hace una foto encima del coche; Lodi llora con un inflador
+  - anim: x_3d_foto
+    say: "Y lo publicó: un día es de la caza, y otro del cazador."
+    highlight: "publicó caza cazador"
+  # Imagen: Lodi con el alfiler; Neymar abraza un coche dorado
+  - anim: x_3d_cierre
+    pause: 0.4
+    say: "Lodi contestó: espero con ganas tu Rolls Royce."
+    highlight: "Lodi contestó Rolls Royce"
