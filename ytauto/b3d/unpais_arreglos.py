@@ -147,7 +147,7 @@ _cortes_plantilla = U.cortes_auto
 # las pruebas del 154): para esas escenas, planos más suaves (lente ≤1,12 y poco desplazamiento).
 PLANOS_SUAVES = [(None, 1.0), ((0.0, 0.0, 0.0), 1.12), ((0.45, 0.3, -0.4), 1.0), ((0.0, 0.3, -0.7), 1.05),
                  ((-0.45, 0.3, -0.3), 1.0)]
-PLANOS_BLOQUES = [(None, 0.85), ((0.0, 0.0, 0.0), 0.95), ((0.0, 0.3, -0.6), 0.9)]     # más abierto: los dos caben
+PLANOS_BLOQUES = [(None, 0.7), ((0.0, 0.0, 0.0), 0.76), ((0.0, 0.3, -0.6), 0.72)]     # más abierto: los dos enteros (23-dic)
 
 
 def _cortes(sc, tipo, dur, t):
