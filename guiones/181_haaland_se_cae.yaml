@@ -1,0 +1,42 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: comedia_3d
+sigueme: "Sígueme, amigo"
+title: "Todos se RÍEN de HAALAND... menos MBAPPÉ 🥹⚽ #shorts"
+description: |
+  Mándaselo a ese amigo que nunca se ríe de ti cuando te caes. 👇 Etiquétalo.
+  Historia inventada: ni Haaland ni Mbappé están lesionados aquí por nada real.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #haaland #mbappe #amistad #humor #parodia #shorts
+tags: [haaland, mbappé, amistad, amigos, vinicius, lamine yamal, bellingham, humor, parodia, animación 3d, fyp]
+# Referencia: «todos se ríen de Haaland lesionado menos Mbappé» (18,0 M en ainimal-rescue-ai; YouTube, 23-dic-2026).
+# Idea y formato; el guion, el giro y las escenas son nuestros. Sin datos: es un cuento.
+scenes:
+  # Imagen: Haaland corre, pisa una piel de plátano y vuela; Vini, Lamine y Bellingham se parten de risa
+  - anim: x_3d_gancho
+    say: "Haaland se cae... y todos se ríen."
+    highlight: "Haaland todos ríen"
+  # Imagen: Mbappé entra, mira mal a los tres (se callan) y le da la mano
+  - anim: x_3d_menos
+    say: "Todos... menos Mbappé."
+    highlight: "menos Mbappé"
+  # Imagen: carga con una mochila más grande que él; corte: lo lleva en carretilla
+  - anim: x_3d_carretilla
+    say: "Le lleva la mochila... y hasta lo pasea en carretilla."
+    highlight: "mochila pasea carretilla"
+  # Imagen: el mismo plátano; ahora vuela Mbappé y los tres se ríen
+  - anim: x_3d_vuelta
+    say: "Un mes después, el que se cae... es Mbappé."
+    highlight: "mes después Mbappé"
+  # Imagen: tiembla el suelo; Haaland cae del cielo y los tres salen despedidos
+  - anim: x_3d_heroe
+    say: "¿Y quién aparece?"
+    highlight: "quién aparece"
+  # Imagen: Haaland lo lleva en brazos y sale corriendo; el plátano se queda en el césped (enlaza con el gancho)
+  - anim: x_3d_cierre
+    pause: 0.4
+    say: "Mándaselo al amigo que nunca se ríe de ti."
+    highlight: "mándaselo amigo nunca"

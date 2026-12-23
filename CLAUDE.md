@@ -39,4 +39,6 @@ Este archivo existe para AHORRAR TOKENS: lee esto en vez de explorar el repo.
    cada pocos minutos ni `send_later` repetidos: cada despertar relee todo el contexto de la sesión.
 4. Salida de comandos corta: `| tail -20`, `-q`, `2>&1 | grep -i error`. Blender y ffmpeg imprimen miles de líneas.
 5. No vuelvas a renderizar entero para un arreglo: usa la lista «only» con los fotogramas afectados y `B3D_REANUDAR=1`.
-6. Mensajes al hilo: solo resultado o bloqueo, ≤80 palabras.
+6. En una escena con público, llama a `campo()` AL FINAL, después de crear personajes y atrezo: con miles de espectadores
+   puestos, cada pieza nueva es muy lenta (preparar la escena pasó de 6 min a 1; ejemplo: video_caida.py).
+7. Mensajes al hilo: solo resultado o bloqueo, ≤80 palabras.
