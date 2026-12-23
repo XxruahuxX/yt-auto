@@ -461,7 +461,7 @@ def s_notas(sc, dur):
     h.pose(f1, shoulders=((0.05, 0.12), (0.05, -0.12)), elbows=(-0.2, -0.2), lean=0.1)
     # abdominales: tumbado de perfil, con la cabeza a la izquierda de la pantalla
     k = 1.22 / 1.80
-    suelo = Vector((-0.35, Y + 0.35, 0.02))
+    suelo = Vector((-0.72, Y + 0.35, 0.02))
     key(h.root, f2 - 1, location=Vector((-0.62, Y + 0.15, 0)), rotation_euler=(0, 0, math.pi - 0.5))
     key(h.root, f2, location=suelo, rotation_euler=(-math.pi / 2, 0, -math.pi / 2))
     h.expresion(f2, "grito")
