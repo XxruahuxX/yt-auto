@@ -1,0 +1,42 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: comedia_3d
+sigueme: "Sígueme, hermano"
+title: "¿Y si MESSI y CRISTIANO fueran HERMANOS? 😂 #shorts"
+description: |
+  Mamá dice que los quiere igual. Mira los platos. 👇 Mándaselo a tu hermano.
+  Dato: Messi tiene ocho Balones de Oro (2009, 2010, 2011, 2012, 2015, 2019, 2021 y 2023) y Cristiano, cinco (2008, 2013, 2014, 2016 y 2017): trece en total.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #cristianoronaldo #ysi #humor #hermanos #shorts
+tags: [messi, cristiano ronaldo, hermanos, balón de oro, y si, humor, parodia, animación 3d, fyp]
+# Referencia: idea 24 del banco, 0,30 M de vistas.
+# Fuente de los Balones de Oro: Flashscore (palmarés hasta 2026, con Kane de último ganador).
+scenes:
+  # Imagen: una litera, Cristiano arriba y Messi abajo, cada mitad de la pared de un color
+  - anim: x_3d_gancho
+    say: "¿Y si Messi y Cristiano fueran hermanos?"
+    highlight: "Messi Cristiano hermanos"
+  # Imagen: Messi baila de ganas delante de la puerta; sale vapor y aparece Cristiano, repeinado
+  - anim: x_3d_bano
+    say: "Cristiano lleva dos horas en el baño."
+    highlight: "dos horas baño"
+  # Imagen: trece balones dorados en una balda; pesa más el lado de Messi y se le caen encima
+  - anim: x_3d_oro
+    say: "En el salón, trece Balones de Oro."
+    highlight: "trece Balones Oro"
+  # Imagen: Cristiano la manda al jarrón; corte: guantes amarillos y una torre de platos
+  - anim: x_3d_platos
+    say: "El que falla el penalti, friega los platos."
+    highlight: "falla penalti friega platos"
+  # Imagen: la madre en medio; el plato de Messi rebosa croquetas y el de Cristiano tiene dos
+  - anim: x_3d_mama
+    say: "Mamá jura que los quiere igual."
+    highlight: "Mamá quiere igual"
+  # Imagen: la litera a oscuras, guerra de almohadas; se enciende la luz y los dos se quedan quietos (enlaza con el gancho)
+  - anim: x_3d_cierre
+    pause: 0.4
+    say: "¿Quién es el favorito? Mándaselo a tu hermano."
+    highlight: "favorito Mándaselo hermano"
