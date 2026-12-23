@@ -1,0 +1,42 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: comedia_3d
+sigueme: "Sígueme (sin azúcar)"
+title: "¿HAALAND aguantaría la DIETA de CRISTIANO? 🥦😂 #shorts"
+description: |
+  Seis comidas al día suena bien... hasta que ves el plato. 👇 ¿Cuánto aguantarías tú?
+  Datos: el cocinero de Cristiano le prepara al menos seis comidas al día, ninguna grande; evita el azúcar y en su casa no hay refrescos (Falstaff, 16-ago-2024). Evra contó en televisión que fue a comer a su casa: ensalada, pollo sin salsa y agua, y después más ejercicio (ESPN; Falstaff).
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #haaland #cristianoronaldo #cr7 #dieta #humor #parodia #shorts
+tags: [haaland, cristiano ronaldo, cr7, dieta, evra, humor, parodia, animación 3d, curiosidades, fyp]
+# Referencia: el humor 3D de Haaland con la dieta de Cristiano (32,6 M en ainimal-rescue-ai; YouTube, 23-dic-2026).
+# Idea y formato; el guion, las escenas y los datos son nuestros.
+scenes:
+  # Imagen: Haaland con cuchillo y tenedor; Cristiano levanta la tapa y hay una hoja y un trocito de pollo
+  - anim: x_3d_gancho
+    say: "¿Haaland aguantaría la dieta de Cristiano?"
+    highlight: "Haaland dieta Cristiano"
+  # Imagen: aparecen seis tapas y Haaland lo celebra; se abren: un guisante en cada plato
+  - anim: x_3d_seis
+    say: "Son seis comidas al día... pero pequeñas."
+    highlight: "seis comidas pequeñas"
+  # Imagen: Cristiano quita el dónut de un manotazo y aparta el refresco; planta el agua
+  - anim: x_3d_azucar
+    say: "Ni azúcar... ni refrescos."
+    highlight: "azúcar refrescos"
+  # Imagen: Evra llega con la servilleta puesta; corte: está haciendo abdominales con ella
+  - anim: x_3d_evra
+    say: "Evra fue a comer a su casa... y acabó entrenando."
+    highlight: "Evra comer entrenando"
+  # Imagen: de noche, Haaland con un chuletón en cada mano a la luz de la nevera; se enciende la luz y está Cristiano
+  - anim: x_3d_noche
+    say: "¿Y Haaland? Aguantó... seis minutos."
+    highlight: "Haaland seis minutos"
+  # Imagen: Cristiano ofrece el plato a cámara y lo tapa (enlaza con el gancho)
+  - anim: x_3d_cierre
+    pause: 0.4
+    say: "¿Y tú, cuánto aguantarías?"
+    highlight: "cuánto aguantarías"
