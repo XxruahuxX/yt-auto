@@ -1,0 +1,45 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: comedia_3d
+sigueme: "Sígueme, vecino"
+title: "¿Y si MESSI y CRISTIANO hubieran sido VECINOS de niños? 🏠⚽ #shorts"
+description: |
+  Van 99-99. El que marque, gana. ¿Quién mete el último: Messi o Cristiano? 👇
+  Dato: Cristiano nació el 5 de febrero de 1985 en Funchal (Madeira) y Messi, el 24 de junio de 1987 en Rosario. Se llevan dos años y cuatro meses.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #cristianoronaldo #ysi #humor #infancia #shorts
+tags: [messi, cristiano ronaldo, de niños, vecinos, y si, humor, parodia, animación 3d, fyp]
+# Referencia: idea 23 del banco, 0,84 M de vistas.
+scenes:
+  # Imagen: dos casas pegadas, una celeste y otra roja; cae un balón entre los dos niños
+  - anim: x_3d_gancho
+    say: "¿Y si Messi y Cristiano hubieran sido vecinos de niños?"
+    highlight: "Messi Cristiano vecinos niños"
+  # Imagen: espalda con espalda; Cristiano mide con la mano y Messi se pone de puntillas
+  - anim: x_3d_edad
+    say: "Cristiano le saca dos años... y una cabeza."
+    highlight: "dos años cabeza"
+  # Imagen: el perro le entra a Messi y se queda dando vueltas
+  - anim: x_3d_perro
+    say: "Messi regatea hasta al perro."
+    highlight: "Messi regatea perro"
+  # Imagen: Cristiano, piernas abiertas, tira la falta; la ventana estalla
+  - anim: x_3d_ventana
+    say: "Cristiano tira una falta... y adiós, ventana."
+    highlight: "Cristiano falta ventana"
+  # Imagen: la vecina en jarras delante de una montaña de 40 balones
+  - anim: x_3d_vecina
+    say: "La vecina ya tiene cuarenta balones."
+    highlight: "vecina cuarenta balones"
+  # Imagen: de noche, bajo la farola, 99 y 99 de oro
+  - anim: x_3d_noche
+    say: "Se hace de noche. Van noventa y nueve a noventa y nueve."
+    highlight: "noche noventa nueve"
+  # Imagen: los dos chutan a la vez y el balón sale hacia la cámara (enlaza con el gancho)
+  - anim: x_3d_cierre
+    pause: 0.4
+    say: "El que marque, gana. ¿Quién mete el último?"
+    highlight: "gana quién último"
