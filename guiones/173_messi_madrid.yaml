@@ -1,0 +1,38 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: comedia_3d
+sigueme: "Sígueme, crack"
+title: "¿Y si MESSI hubiera fichado por el REAL MADRID? 😳⚪ #shorts"
+description: |
+  Messi y Cristiano, en el mismo equipo. ¿Quién tira el penalti del 90? 👇
+  Dato: según publicó Der Spiegel en 2018, el Real Madrid quiso pagar en 2013 los 250 millones de euros de la cláusula de Messi. En la temporada 2011-12, Messi marcó 73 goles con el Barcelona y Cristiano, 60 con el Real Madrid: 133 entre los dos.
+  Fuentes: Goal (12-ene-2018), The Analyst, Sportskeeda.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #cristianoronaldo #realmadrid #ysi #humor #shorts
+tags: [messi, cristiano ronaldo, real madrid, fichaje, y si, humor, parodia, animación 3d, fyp]
+# Referencia: idea 26 del banco, 0,17 M de vistas.
+scenes:
+  # Imagen: presentación en un escenario; Messi, de blanco, da toques; Cristiano entra y se queda con la boca abierta
+  - anim: x_3d_gancho
+    say: "¿Y si Messi hubiera fichado por el Real Madrid?"
+    highlight: "Messi fichado Real Madrid"
+  # Imagen: Messi de azulgrana; le cae al lado una montaña de billetes y dice que no con el dedo
+  - anim: x_3d_oferta
+    say: "Según Der Spiegel, lo intentaron en 2013: doscientos cincuenta millones."
+    highlight: "2013 doscientos cincuenta millones"
+  # Imagen: los dos ante el balón, a piedra, papel o tijera; Messi saca papel y Cristiano piedra
+  - anim: x_3d_falta
+    say: "Cada falta, a piedra, papel o tijera."
+    highlight: "falta piedra papel tijera"
+  # Imagen: llueven 133 balones y el portero queda enterrado; el marcador sube 73, 133
+  - anim: x_3d_goles
+    say: "En la once doce, entre los dos: ciento treinta y tres goles."
+    highlight: "ciento treinta tres goles"
+  # Imagen: tiran los dos del mismo balón; se les escapa hacia arriba (enlaza con los toques del gancho)
+  - anim: x_3d_cierre
+    pause: 0.4
+    say: "¿Y quién tira el penalti del noventa?"
+    highlight: "quién penalti noventa"
