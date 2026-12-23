@@ -1,0 +1,43 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: juego_3d
+sigueme: "Sígueme"
+title: "CRISTIANO solo puede salvar UNO: ¿MESSI o LA COPA? 🌋🏆 #shorts"
+description: |
+  ¿Tú qué salvarías? 👇 Messi o la copa. Solo uno.
+  Datos: Cristiano se despidió de los Mundiales en julio de 2026 sin ganar ninguno (El Universal, 6-jul-2026). Messi ganó el de 2022.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #cristianoronaldo #messi #mundial #lava #elige #shorts
+tags: [cristiano ronaldo, messi, mundial, el suelo es lava, elige, dilema, amistad, animación 3d, fyp]
+# Referencia: «Should Ronaldo give up from Lava and Messi?» (10,0 M en Nexo Exa, 3,1 M y 3,0 M en otros dos canales; YouTube, nov-dic 2026).
+# Idea (la lava y a quién salvar); la copa, el giro final y las escenas son nuestros.
+scenes:
+  # Imagen: tres columnas de roca sobre la lava; Cristiano en medio, Messi a un lado y la copa al otro
+  - anim: x_3d_gancho
+    say: "El suelo es lava, y Cristiano solo puede salvar una cosa."
+    highlight: "suelo lava Cristiano salvar una"
+  # Imagen: Messi, tan tranquilo, toma mate mientras su roca se hunde
+  - anim: x_3d_messi
+    say: "A un lado, Messi."
+    highlight: "Messi"
+  # Imagen: la copa brilla y se tambalea; Cristiano estira el brazo
+  - anim: x_3d_copa
+    say: "Al otro, la copa que nunca ganó."
+    highlight: "copa nunca ganó"
+  # Imagen: primer plano; suda, mira a un lado y al otro
+  - anim: x_3d_cuenta
+    say: "Tres... dos... uno..."
+    highlight: "tres dos uno"
+  # Imagen: tira de Messi hasta su roca; la copa se hunde; Messi saca la suya y se la da
+  - anim: x_3d_salva
+    pause: 0.2
+    say: "¡Salva a Messi! Y Messi le presta la suya."
+    highlight: "salva Messi presta suya"
+  # Imagen: los dos con la copa en alto; la lava sube otra vez (enlaza con el gancho)
+  - anim: x_3d_cierre
+    pause: 0.4
+    say: "¿Tú qué salvarías? Escríbelo ya, porque..."
+    highlight: "tú salvarías escríbelo"
