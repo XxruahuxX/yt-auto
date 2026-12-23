@@ -1,0 +1,45 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: comedia_3d
+sigueme: "Sígueme y te salvo"
+title: "Un METEORITO cae sobre el estadio: ¿quién lo PARA? ☄️ #shorts"
+description: |
+  Cae un meteorito en pleno partido. ¿Quién te salvaría a ti? 👇
+  Neymar, Mbappé, Messi, Cristiano... y un árbitro con ganas de pitar.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #cristianoronaldo #neymar #mbappe #humor #meteorito #shorts
+tags: [meteorito, messi, cristiano ronaldo, neymar, mbappe, humor, parodia, animación 3d, fyp]
+# Referencia: idea 53 del banco, 0,95 M de vistas.
+scenes:
+  # Imagen: bola de fuego sobre el estadio; los cuatro miran al cielo
+  - anim: x_3d_gancho
+    say: "Un meteorito va directo al estadio. ¿Quién lo para?"
+    highlight: "meteorito estadio para"
+  # Imagen: Neymar rueda por el césped sin que nadie lo toque
+  - anim: x_3d_neymar
+    say: "Neymar se tira... antes de que llegue."
+    highlight: "Neymar tira antes"
+  # Imagen: Mbappé corre y sale del estadio dejando una estela
+  - anim: x_3d_mbappe
+    say: "Mbappé corre tanto que ya está en otro país."
+    highlight: "Mbappé corre otro país"
+  # Imagen: Messi espera al meteorito y lo regatea
+  - anim: x_3d_messi
+    say: "Messi lo regatea. Dos veces."
+    highlight: "Messi regatea dos"
+  # Imagen: Cristiano salta y lo cabecea; el meteorito se estrella contra la Luna
+  - anim: x_3d_cristiano
+    say: "Cristiano salta, lo remata de cabeza... ¡y lo manda a la Luna!"
+    highlight: "Cristiano cabeza Luna"
+  # Imagen: el árbitro, chamuscado, levanta la bandera
+  - anim: x_3d_arbitro
+    say: "Y el árbitro pita... fuera de juego."
+    highlight: "árbitro fuera juego"
+  # Imagen: los cuatro miran al cielo otra vez, mismo encuadre que el gancho
+  - anim: x_3d_cierre
+    pause: 0.4
+    say: "¿Quién te salvaría a ti?"
+    highlight: "quién salvaría"
