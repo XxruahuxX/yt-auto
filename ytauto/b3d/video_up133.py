@@ -4,6 +4,7 @@ Datos (comprobados el 15-dic-2026): Confederación Perú-Boliviana (1836-1839, S
 1975, Bolivia 1963 (anfitriona). Leyendas: Cubillas y el Diablo Etcheverry (caricaturas). Contorno simplificado a
 mano. Guion y voz: guiones/133_peru_bolivia.yaml."""
 from .video_unpais import main as _main
+from . import unpais_arreglos  # noqa: F401  («dato2»: abrazo sin cabezas fundidas; planos de «bloques» abiertos, 23-dic)
 
 ROJO_P, BLANCO, ROJO_B, AMA_B, VERDE_B = (217, 16, 35), (246, 246, 250), (213, 43, 30), (249, 228, 0), (0, 122, 51)
 KIT_PE = dict(kit=BLANCO, pantalon=BLANCO, medias=BLANCO, ribete=ROJO_P)
@@ -44,7 +45,7 @@ CFG = dict(
     escenas=dict(
         golpe=("golpe", dict(texto=("", 0.6), fiesta=2.7)),
         mapa=("mapa", dict(hunde=0.57, oro=1.23, bandera=2.09)),
-        historia=("dato", dict(texto=[("1836", 3.11, 0.55), ("1839", 4.57, 0.55)], abrazo=1.31, antiguo=True)),
+        historia=("dato2", dict(texto=[("1836", 3.11, 0.55), ("1839", 4.57, 0.55)], abrazo=1.31, antiguo=True)),
         copas=("bloques", dict(a=dict(copas=[1.89, 1.93], alegre=1.9),
                                b=dict(copas=[2.79], nota=("1963", 3.51), alegre=2.8), bote=1.89)),
         peruanos=("pareja", dict(quienes=("cubillas", "guerrero"), sale=(None, 2.05), texto=("Nº1", 3.09))),
