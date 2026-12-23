@@ -379,11 +379,6 @@
     "title": "¿Y si ALEMANIA del ESTE y del OESTE fueran UN SOLO PAÍS? 🇩🇪 #shorts",
     "nota": "versión cortada (19 s), PÚBLICA desde el 12-dic; el dueño decidió dejarla pública (16-dic)"
   },
-  "guiones/132_japon_corea.yaml": {
-    "id": "ACIWyicFFac",
-    "publish_at": "2026-12-24T17:00:00Z",
-    "title": "¿Y si JAPÓN y COREA DEL SUR fueran UN SOLO PAÍS? 🇯🇵🇰🇷 #shorts"
-  },
   "guiones/130_chequia_eslovaquia.yaml": {
     "id": "tv3rA8zHnn4",
     "publish_at": "2026-12-26T17:00:00Z",
@@ -473,5 +468,16 @@
     "id": "WMYqasnE2uQ",
     "publish_at": "2027-01-01T13:00:00Z",
     "title": "¿Y si SOLO valieran los GOLES DE CABEZA? 🤯 #shorts"
+  },
+  "guiones/132_japon_corea.yaml#viejo": {
+    "id": "ACIWyicFFac",
+    "publish_at": null,
+    "title": "¿Y si JAPÓN y COREA DEL SUR fueran UN SOLO PAÍS? 🇯🇵🇰🇷 #shorts",
+    "nota": "versión vieja (cabezas fundidas), privada y sin fecha"
+  },
+  "guiones/132_japon_corea.yaml": {
+    "id": "YViw_bYowi0",
+    "publish_at": "2026-12-24T17:00:00Z",
+    "title": "¿Y si JAPÓN y COREA DEL SUR fueran UN SOLO PAÍS? 🇯🇵🇰🇷 #shorts"
   }
 }
