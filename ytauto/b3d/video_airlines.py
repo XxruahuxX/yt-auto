@@ -296,6 +296,10 @@ def s_embarque(sc, dur):
     poste = _mat("cartel_poste", (210, 214, 224), 0.4, 0.4)
     for sx in (-1, 1):
         _cilindro(f"cartel_poste{sx}", (sx * 1.35, Y - 0.96, 0), (sx * 1.35, Y - 0.96, 3.0), 0.05, poste)
+    for o in [o for o in bpy.data.objects if o.name.startswith("cartel")]:          # en el despegue taparía el subtítulo
+        for f, h in ((1, False), (fc, True)):
+            o.hide_render = h
+            o.keyframe_insert("hide_render", frame=f)
     _pista()
     estadio(brazos=0.4, botes=[(1.7, 99, 0.14)], rayado=False)
     vida(p, 1.6, 6102)
@@ -321,7 +325,9 @@ def _vuelo(sc, dur, ropa, metros, cortes, t_salto, t_marca, valores, semilla, t_
             (fp + 4, (base.x, Y + 0.78, zb)), (fp + 12, (-2.6, -2.8, zb - 1.0)), (F(dur) + 3, (-5.0, 1.0, zb - 2.5))])
     regla(0.95, Y - 0.25)
     flecha(0.55, Y - 0.05, [(1, 1.8), (fs, 1.8), (fp, metros), (F(dur) + 4, metros)], sentido=-1)
-    contador("metros", valores, fs + 2, fp, (-0.4, Y - 0.4, zb + 1.02), 0.62)
+    # el número sube con la cabeza: si no, al empezar el salto queda detrás del subtítulo
+    contador("metros", valores, fs + 2, fp,
+             [(-0.4, Y - 0.4, float(v.replace(",", ".")) * M + 1.02) for v in valores], 0.62)
     return p, base, f1, f2, fs, fp, zb
 
 

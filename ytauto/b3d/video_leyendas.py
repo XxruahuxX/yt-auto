@@ -139,11 +139,14 @@ def lagrima(p, f0, f1, lado=1):
 
 
 def contador(nombre, valores, f0, f1, loc, alto):
-    """Número de oro que sube de golpe por `valores` entre f0 y f1 y se queda en el último."""
+    """Número de oro que sube de golpe por `valores` entre f0 y f1 y se queda en el último.
+
+    `loc` es un punto o una lista con un punto por valor."""
+    locs = loc if isinstance(loc, list) else [loc] * len(valores)
     m = oro_m()
     paso = (f1 - f0) / max(1, len(valores) - 1)
     for i, v in enumerate(valores):
-        o = numero(f"{nombre}{i}", str(v), loc, alto, m)
+        o = numero(f"{nombre}{i}", str(v), locs[i], alto, m)
         fa = round(f0 + i * paso)
         if i == len(valores) - 1:
             aparecer(o, fa)
@@ -375,7 +378,7 @@ def s_cierre(sc, dur):
 ESCENAS = {"gancho": s_gancho, "neymar": s_neymar, "cristiano": s_cristiano, "messi": s_messi, "juntos": s_juntos,
            "cierre": s_cierre}
 ROTULOS = {
-    "gancho": [("MESSI", "blanco", 0.1, 0.7), ("CRISTIANO", "blanco", 0.75, 1.3), ("NEYMAR", "blanco", 1.37, 1.95),
+    "gancho": [("MESSI", "blanco", 0.1, 0.7), ("CRISTIANO", "blanco", 0.75, 1.26), ("NEYMAR", "blanco", 1.28, 1.95),
                ("¡EL MISMO AÑO!", "amarillo", 3.2, None)],
     "neymar": [("ADIÓS, BRASIL", "blanco", 0.2, 1.15), ("MÁXIMO GOLEADOR", "amarillo", 1.6, None)],
     "cristiano": [("ADIÓS, PORTUGAL", "blanco", 0.2, 1.55), ("146 GOLES", "amarillo", 2.2, 3.8),
