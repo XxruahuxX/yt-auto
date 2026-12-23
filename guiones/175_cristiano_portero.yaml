@@ -1,0 +1,37 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: comedia_3d
+sigueme: "Sígueme y elige"
+title: "¿Y si CRISTIANO fuera PORTERO? 🧤😂 #shorts"
+description: |
+  Salta más que el larguero. Y ese es el problema. 👇 ¿Lo pondrías en tu portería?
+  Dato: el 19 de diciembre de 2019, Cristiano marcó de cabeza a la Sampdoria saltando hasta 2,56 metros (Goal). El larguero está a 2,44.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #cristianoronaldo #portero #messi #ysi #humor #shorts
+tags: [cristiano ronaldo, portero, messi, salto, y si, humor, parodia, animación 3d, fyp]
+# Referencia: idea 30 del banco; «What if Ronaldo Was a Goalkeeper!» tiene 1,13 M de vistas (YouTube, 23-dic-2026).
+scenes:
+  # Imagen: Cristiano bajo palos con guantes; le llueven balones y los para todos
+  - anim: x_3d_gancho
+    say: "¿Y si Cristiano fuera portero?"
+    highlight: "Cristiano portero"
+  # Imagen: salta, la cabeza pasa del larguero y se la pega contra él
+  - anim: x_3d_salto
+    say: "Salta hasta dos cincuenta y seis. El larguero está a dos cuarenta y cuatro."
+    highlight: "dos cincuenta seis larguero cuarenta cuatro"
+  # Imagen: para el penalti y sale a celebrarlo; Messi empuja el rebote a puerta vacía
+  - anim: x_3d_penalti
+    say: "Para el penalti... y se va a celebrarlo."
+    highlight: "Para penalti celebrarlo"
+  # Imagen: remata un córner de cabeza, con los guantes puestos, entre dos defensas
+  - anim: x_3d_corner
+    say: "Y en cada córner, sube a rematar."
+    highlight: "córner sube rematar"
+  # Imagen: una mano con guante y la otra con el balón; se encoge de hombros y le empiezan a tirar (enlaza con el gancho)
+  - anim: x_3d_cierre
+    pause: 0.4
+    say: "¿Lo pondrías en tu portería?"
+    highlight: "pondrías portería"
