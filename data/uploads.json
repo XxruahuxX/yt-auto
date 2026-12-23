@@ -384,11 +384,6 @@
     "publish_at": "2026-12-26T17:00:00Z",
     "title": "¿Y si CHEQUIA y ESLOVAQUIA fueran UN SOLO PAÍS? 🇨🇿🇸🇰 #shorts"
   },
-  "guiones/131_austria_hungria.yaml": {
-    "id": "RpOGDBwR9iY",
-    "publish_at": "2026-12-27T13:00:00Z",
-    "title": "¿Y si AUSTRIA y HUNGRÍA fueran UN SOLO PAÍS? 🇦🇹🇭🇺 #shorts"
-  },
   "guiones/134_brasil_argentina.yaml": {
     "id": "Gjys0IOWvYc",
     "publish_at": "2026-12-22T20:00:00Z",
@@ -479,5 +474,16 @@
     "id": "YViw_bYowi0",
     "publish_at": "2026-12-24T17:00:00Z",
     "title": "¿Y si JAPÓN y COREA DEL SUR fueran UN SOLO PAÍS? 🇯🇵🇰🇷 #shorts"
+  },
+  "guiones/131_austria_hungria.yaml#viejo": {
+    "id": "RpOGDBwR9iY",
+    "publish_at": "2026-12-27T13:00:00Z",
+    "title": "¿Y si AUSTRIA y HUNGRÍA fueran UN SOLO PAÍS? 🇦🇹🇭🇺 #shorts",
+    "nota": "versión vieja (cabezas fundidas); sigue en el 27-dic 13:00Z hasta que suba Baggio"
+  },
+  "guiones/131_austria_hungria.yaml": {
+    "id": "WI-hjIoSr8E",
+    "publish_at": "2026-12-25T17:00:00Z",
+    "title": "¿Y si AUSTRIA y HUNGRÍA fueran UN SOLO PAÍS? 🇦🇹🇭🇺 #shorts"
   }
 }
