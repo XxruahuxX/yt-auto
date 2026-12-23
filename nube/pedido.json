@@ -1,0 +1,44 @@
+{
+ "guion": "guiones/163_delanteros_porteros.yaml",
+ "modulo": "video_guantes_delanteros",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_gancho",
+   "dur": 2.292,
+   "n": 56
+  },
+  {
+   "anim": "x_3d_kane",
+   "dur": 3.274,
+   "n": 80
+  },
+  {
+   "anim": "x_3d_falta",
+   "dur": 1.938,
+   "n": 48
+  },
+  {
+   "anim": "x_3d_giroud",
+   "dur": 4.472,
+   "n": 108
+  },
+  {
+   "anim": "x_3d_semana",
+   "dur": 2.576,
+   "n": 63
+  },
+  {
+   "anim": "x_3d_pele",
+   "dur": 3.508,
+   "n": 85
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 2.683,
+   "n": 65
+  }
+ ],
+ "pedido_en": "2026-12-23T11:28:15+00:00"
+}
