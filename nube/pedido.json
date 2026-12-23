@@ -1,0 +1,44 @@
+{
+ "guion": "guiones/165_solo_cabeza.yaml",
+ "modulo": "video_cabeza",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_gancho",
+   "dur": 2.135,
+   "n": 52
+  },
+  {
+   "anim": "x_3d_messi",
+   "dur": 3.403,
+   "n": 83
+  },
+  {
+   "anim": "x_3d_final",
+   "dur": 2.612,
+   "n": 64
+  },
+  {
+   "anim": "x_3d_cristiano",
+   "dur": 2.599,
+   "n": 63
+  },
+  {
+   "anim": "x_3d_klose",
+   "dur": 3.219,
+   "n": 78
+  },
+  {
+   "anim": "x_3d_cinco",
+   "dur": 3.429,
+   "n": 83
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 2.037,
+   "n": 50
+  }
+ ],
+ "pedido_en": "2026-12-23T11:28:23+00:00"
+}
