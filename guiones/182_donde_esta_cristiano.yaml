@@ -1,0 +1,45 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: juego_3d
+sigueme: "Sígueme y busca"
+title: "¿Dónde está CRISTIANO? 👀 El último casi nadie lo ve #shorts"
+description: |
+  Tres niveles: Cristiano, Messi y Haaland. 👇 Escribe en qué fila está Haaland. Pista: tiene hambre.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #cristianoronaldo #messi #haaland #juego #reto #adivina #shorts
+tags: [cristiano ronaldo, messi, haaland, encuentra, busca, juego, reto, adivina, animación 3d, fyp]
+# Referencia: «Find Ronaldo, Arda Güler, Yamal» (16,9 M en GoalSpot Quiz; YouTube, 23-dic-2026).
+# Idea y formato; los tres niveles, el truco del árbitro y las escenas son nuestros.
+# Solución (para fijar en comentarios al día siguiente): fila 3, el que se come un chuletón.
+scenes:
+  # Imagen: una grada con 25 futbolistas; Cristiano, en la fila 4; barra de tiempo y 3, 2, 1
+  - anim: x_3d_gancho
+    pause: 0.7
+    say: "¿Dónde está Cristiano? Tienes tres segundos."
+    highlight: "Cristiano tres segundos"
+  # Imagen: la cámara vuela hasta él; salta
+  - anim: x_3d_aqui
+    say: "¡Aquí! Ese era fácil."
+    highlight: "aquí fácil"
+  # Imagen: una grada de hinchas albicelestes; delante, el árbitro (es Messi)
+  - anim: x_3d_messi
+    pause: 0.9
+    say: "Ahora, Messi. Va disfrazado."
+    highlight: "Messi disfrazado"
+  # Imagen: zoom al árbitro, que saca una tarjeta y guiña
+  - anim: x_3d_arbitro
+    say: "¡Era el árbitro!"
+    highlight: "árbitro"
+  # Imagen: 25 rubios con coleta; solo uno se está comiendo un chuletón. Números de fila
+  - anim: x_3d_haaland
+    pause: 0.8
+    say: "Y el difícil: ¿en qué fila está Haaland?"
+    highlight: "difícil fila Haaland"
+  # Imagen: la cámara recorre las filas sin parar en ninguna
+  - anim: x_3d_cierre
+    pause: 0.4
+    say: "Escribe el número. Si lo dudas, míralo otra vez."
+    highlight: "escribe número otra"
