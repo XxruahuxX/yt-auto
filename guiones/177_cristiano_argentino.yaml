@@ -1,0 +1,42 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: comedia_3d
+sigueme: "Sígueme, che"
+title: "¿Y si CRISTIANO fuera ARGENTINO? 🇦🇷😂 #shorts"
+description: |
+  Messi y Cristiano en la misma selección. 👇 ¿Quién llevaría el 10?
+  Datos: Messi se retiró de Argentina con 126 goles y Cristiano, de Portugal con 146 (2026). Suman 272. Messi ganó el Mundial de 2022; Cristiano no ha ganado ninguno.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #cristianoronaldo #messi #argentina #portugal #ysi #humor #shorts
+tags: [cristiano ronaldo, messi, argentina, portugal, y si, humor, parodia, animación 3d, fyp]
+# Referencia: idea 32 del banco; «What if Ronaldo played for Argentina» tiene 0,54 M de vistas (YouTube, 23-dic-2026).
+# Goles de selección: los mismos datos que el vídeo 157 (La Gaceta, El Gráfico).
+scenes:
+  # Imagen: Cristiano de rojo gira sobre sí mismo y sale de albiceleste; Messi entra a celebrarlo
+  - anim: x_3d_gancho
+    say: "¿Y si Cristiano fuera argentino?"
+    highlight: "Cristiano argentino"
+  # Imagen: Messi en la parrilla; Cristiano llega con una ensalada enorme
+  - anim: x_3d_asado
+    say: "Messi hace el asado. Cristiano lleva... ensalada."
+    highlight: "asado ensalada"
+  # Imagen: los dos chutan el mismo balón a la vez; el portero acaba dentro con red y todo
+  - anim: x_3d_penalti
+    say: "El penalti lo tiran... a la vez."
+    highlight: "penalti la vez"
+  # Imagen: 126 y 146 chocan y sale 272
+  - anim: x_3d_goles
+    say: "Entre los dos, doscientos setenta y dos goles."
+    highlight: "doscientos setenta dos goles"
+  # Imagen: Messi le pasa la Copa del Mundo; Cristiano la besa y llora
+  - anim: x_3d_copa
+    say: "Y Cristiano, por fin, campeón del mundo."
+    highlight: "fin campeón mundo"
+  # Imagen: la camiseta cambia de celeste a roja con cada palabra (acaba roja, como empieza)
+  - anim: x_3d_cierre
+    pause: 0.4
+    say: "¿Argentino o portugués? Elige."
+    highlight: "Argentino portugués"
