@@ -1,0 +1,34 @@
+{
+ "guion": "guiones/153_un_solo_jugador.yaml",
+ "modulo": "video_fusion",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_gancho",
+   "dur": 3.633,
+   "n": 88
+  },
+  {
+   "anim": "x_3d_goles",
+   "dur": 2.73,
+   "n": 67
+  },
+  {
+   "anim": "x_3d_trofeos",
+   "dur": 3.038,
+   "n": 74
+  },
+  {
+   "anim": "x_3d_poderes",
+   "dur": 4.774,
+   "n": 116
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 2.608,
+   "n": 64
+  }
+ ],
+ "pedido_en": "2026-12-23T11:31:04+00:00"
+}
