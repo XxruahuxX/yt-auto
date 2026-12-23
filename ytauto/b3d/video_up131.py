@@ -5,6 +5,7 @@ Datos (comprobados el 14-dic-2026): Imperio austrohúngaro (1867-1918); Hungría
 mano. Austria con su blanco y negro tradicional para no repetir el rojo de Hungría. Guion y voz:
 guiones/131_austria_hungria.yaml."""
 from .video_unpais import main as _main
+from . import unpais_arreglos  # noqa: F401  («dato2»: abrazo sin cabezas fundidas, 23-dic)
 
 ROJO, BLANCO, VERDE, NEGRO = (200, 16, 46), (244, 244, 248), (67, 111, 77), (24, 24, 30)
 KIT_AT = dict(kit=BLANCO, pantalon=NEGRO, medias=BLANCO, ribete=ROJO)
@@ -44,7 +45,7 @@ CFG = dict(
     escenas=dict(
         golpe=("golpe", dict(texto=("", 0.6), fiesta=2.4)),
         mapa=("mapa", dict(hunde=0.57, oro=1.23, bandera=2.09)),
-        historia=("dato", dict(texto=[("1918", 2.79, 0.6)], abrazo=1.39, antiguo=True)),
+        historia=("dato2", dict(texto=[("1918", 2.79, 0.6)], abrazo=1.39, antiguo=True)),
         finales=("dato", dict(texto=[("1938", 2.27, 0.55), ("1954", 3.95, 0.55)], antiguo=True)),
         austria=("dato", dict(texto=[("3º", 0.95, 0.7)], antiguo=True)),
         austriacos=("pareja", dict(quienes=("alaba", "krankl"), sale=(None, 1.91))),

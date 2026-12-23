@@ -4,6 +4,7 @@ Datos (comprobados el 14-dic-2026): Checoslovaquia hasta el 31-dic-1992; finales
 y 1962 (Brasil); Eurocopa 1976 (penalti de Panenka, final contra la RFA). Chequia jugó el Mundial 2026. Contorno
 simplificado a mano. Guion y voz: guiones/130_chequia_eslovaquia.yaml."""
 from .video_unpais import main as _main
+from . import unpais_arreglos  # noqa: F401  («dato2»: abrazo sin cabezas fundidas, 23-dic)
 
 ROJO, AZUL, BLANCO = (215, 20, 26), (17, 69, 126), (244, 244, 248)
 KIT_CZ = dict(kit=ROJO, pantalon=AZUL, medias=ROJO, ribete=BLANCO)
@@ -35,9 +36,9 @@ CFG = dict(
     escenas=dict(
         golpe=("golpe", dict(texto=("2", 0.6))),
         mapa=("mapa", dict(hunde=0.57, oro=1.23, bandera=2.09)),
-        historia=("dato", dict(texto=[("1993", 2.21, 0.6)], abrazo=0.95, antiguo=True)),
+        historia=("dato2", dict(texto=[("1993", 2.21, 0.6)], abrazo=0.95, antiguo=True)),
         finales=("dato", dict(texto=[("1934", 0.81, 0.55), ("1962", 3.21, 0.55)], antiguo=True)),
-        euro=("dato", dict(texto=[("1976", 0.37, 0.6)], abrazo=2.29)),
+        euro=("dato2", dict(texto=[("1976", 0.37, 0.6)], abrazo=2.29)),
         schick=("estrella", dict(quien="a", sale=0.75, balon=True, fiesta=0.8)),
         lobotka=("estrella", dict(quien="b", sale=0.95, balon=True, fiesta=1.0, lado=-1)),
         cierre=("cierre", dict(brazalete=0.61, yo_a=1.21, yo_b=1.4)),

@@ -5,6 +5,7 @@ Sur cuarta (semifinales) en 2002; Japón en 8 Mundiales seguidos (1998-2026); So
 No son vecinos por tierra: el mar se «quita» acercando Japón (sin Hokkaido, contorno simplificado a mano).
 Guion y voz: guiones/132_japon_corea.yaml."""
 from .video_unpais import main as _main
+from . import unpais_arreglos  # noqa: F401  («dato2»: abrazo sin cabezas fundidas, 23-dic)
 
 AZUL_J, BLANCO, ROJO_K, NEGRO, AZUL_K, ROJO_J = (20, 40, 120), (244, 244, 248), (205, 30, 50), (24, 24, 30), \
     (0, 52, 120), (188, 0, 45)
@@ -46,7 +47,7 @@ CFG = dict(
     escenas=dict(
         golpe=("golpe", dict(texto=("", 0.6), fiesta=2.5)),
         mapa=("mapa", dict(hunde=0.61, oro=1.13, bandera=1.91)),
-        historia=("dato", dict(texto=[("2002", 1.99, 0.6)], abrazo=0.79)),
+        historia=("dato2", dict(texto=[("2002", 1.99, 0.6)], abrazo=0.79)),
         corea=("estrella", dict(quien="b", sale=1.01, texto=("4º", 1.69), fiesta=1.7, lado=-1)),
         japon=("estrella", dict(quien="a", sale=0.21, texto=("8", 0.61), fiesta=1.21)),
         coreanos=("pareja", dict(quienes=("son", "park"), sale=(None, 1.63), fiesta=1.7, lado=-1)),
