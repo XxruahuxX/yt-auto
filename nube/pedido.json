@@ -1,0 +1,39 @@
+{
+ "guion": "guiones/166_messi_padre.yaml",
+ "modulo": "video_padre",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_gancho",
+   "dur": 2.662,
+   "n": 65
+  },
+  {
+   "anim": "x_3d_salon",
+   "dur": 4.136,
+   "n": 100
+  },
+  {
+   "anim": "x_3d_cole",
+   "dur": 3.631,
+   "n": 88
+  },
+  {
+   "anim": "x_3d_merienda",
+   "dur": 3.355,
+   "n": 82
+  },
+  {
+   "anim": "x_3d_notas",
+   "dur": 3.256,
+   "n": 79
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 1.899,
+   "n": 47
+  }
+ ],
+ "pedido_en": "2026-12-23T11:28:19+00:00"
+}
