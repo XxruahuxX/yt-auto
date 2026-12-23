@@ -1,0 +1,43 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: broma_3d
+sigueme: "Sígueme"
+title: "La broma del REFRESCO a CRISTIANO salió MAL 🥤💥 #shorts"
+description: |
+  Mándaselo al bromista de tu grupo. 👇
+  Dato real: Cristiano no bebe refrescos (Falstaff, 16-ago-2024; beIN Sports, 24-abr-2026) y en 2021 apartó dos botellas en una rueda de prensa y pidió agua. La broma es ficción.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos, logos ni marcas.
+  #fútbol #cristianoronaldo #neymar #mbappé #broma #risa #shorts
+tags: [cristiano ronaldo, neymar, mbappé, broma, refresco, humor, vestuario, animación 3d, fyp]
+# Referencia: «Neymar & Mbappe Laughed Too Early... Haaland's Surprise Was INSANE!» (16,9 M en mrGaurav; YouTube, 19-dic-2026).
+# Idea (la broma del refresco que se vuelve contra ellos); el protagonista, el dato, el giro y las escenas son nuestros.
+scenes:
+  # Imagen: Neymar agita una botella con las dos manos; la botella se hincha; Mbappé se tapa la boca
+  - anim: x_3d_gancho
+    say: "Neymar agita el refresco de Cristiano."
+    highlight: "Neymar agita refresco Cristiano"
+  # Imagen: las dos cabezas asoman detrás del cesto de la ropa; la botella tiembla en el banco
+  - anim: x_3d_esconden
+    say: "Se esconde con Mbappé... y esperan."
+    highlight: "esconde Mbappé esperan"
+  # Imagen: Cristiano coge la botella, dice que no con la cabeza y saca un vaso de agua
+  - anim: x_3d_nobebe
+    say: "Pero Cristiano no bebe refrescos."
+    highlight: "Cristiano no bebe refrescos"
+  # Imagen: se gira hacia el cesto y se la regala; caras de terror
+  - anim: x_3d_regala
+    say: "Así que se lo regala a ellos."
+    highlight: "regala ellos"
+  # Imagen: la botella sale disparada con los dos agarrados; Cristiano bebe agua sin inmutarse
+  - anim: x_3d_boom
+    pause: 0.5
+    say: "Y pasa esto."
+    highlight: "pasa esto"
+  # Imagen: los dos cubiertos de espuma; Neymar saca otra botella y vuelve a agitar (enlaza con el gancho)
+  - anim: x_3d_cierre
+    pause: 0.4
+    say: "Mándaselo al bromista de tu grupo, porque..."
+    highlight: "mándaselo bromista grupo"

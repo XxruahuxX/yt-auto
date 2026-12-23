@@ -217,9 +217,9 @@ def neymar():
 
 def haaland(botas=True):
     p = HAALAND("haaland")
-    for n in ("haaland_parpado_m",):
-        if n in bpy.data.materials:
-            bpy.data.materials[n].node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*srgb(236, 180, 146)[:3], 1)
+    for q in (p.m_skin, bpy.data.materials.get("haaland_parpado_m")):       # al natural, la piel se quema
+        if q:
+            q.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*srgb(236, 180, 146)[:3], 1)
     if botas:
         for nm in ("L", "R"):
             o = bpy.data.objects[f"haaland_bota{nm}"]
