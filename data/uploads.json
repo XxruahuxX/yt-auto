@@ -379,11 +379,6 @@
     "title": "¿Y si ALEMANIA del ESTE y del OESTE fueran UN SOLO PAÍS? 🇩🇪 #shorts",
     "nota": "versión cortada (19 s), PÚBLICA desde el 12-dic; el dueño decidió dejarla pública (16-dic)"
   },
-  "guiones/130_chequia_eslovaquia.yaml": {
-    "id": "tv3rA8zHnn4",
-    "publish_at": "2026-12-26T17:00:00Z",
-    "title": "¿Y si CHEQUIA y ESLOVAQUIA fueran UN SOLO PAÍS? 🇨🇿🇸🇰 #shorts"
-  },
   "guiones/134_brasil_argentina.yaml": {
     "id": "Gjys0IOWvYc",
     "publish_at": "2026-12-22T20:00:00Z",
@@ -485,5 +480,16 @@
     "id": "WI-hjIoSr8E",
     "publish_at": "2026-12-25T17:00:00Z",
     "title": "¿Y si AUSTRIA y HUNGRÍA fueran UN SOLO PAÍS? 🇦🇹🇭🇺 #shorts"
+  },
+  "guiones/130_chequia_eslovaquia.yaml#viejo": {
+    "id": "tv3rA8zHnn4",
+    "publish_at": null,
+    "title": "¿Y si CHEQUIA y ESLOVAQUIA fueran UN SOLO PAÍS? 🇨🇿🇸🇰 #shorts",
+    "nota": "versión vieja (cabezas fundidas), privada y sin fecha"
+  },
+  "guiones/130_chequia_eslovaquia.yaml": {
+    "id": "OifBEbGFveI",
+    "publish_at": "2026-12-26T17:00:00Z",
+    "title": "¿Y si CHEQUIA y ESLOVAQUIA fueran UN SOLO PAÍS? 🇨🇿🇸🇰 #shorts"
   }
 }
