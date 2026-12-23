@@ -481,7 +481,7 @@ def s_notas(sc, dur):
     casa()
     cm = _planos(sc, [(32, [(1, (0.1, -3.9, 1.25), (0.0, Y, 1.05)), (f1 - 1, (0.05, -3.5, 1.2), (0.0, Y, 1.02))]),
                       (32, [(f1, (-0.4, -2.9, 1.15), (0.0, Y, 1.4)), (f2 - 1, (-0.3, -3.2, 1.25), (0.05, Y, 1.45))]),
-                      (30, [(f2, (0.35, -2.5, 1.0), (0.0, Y, 1.05)), (F(dur), (0.1, -2.3, 1.05), (0.0, Y, 1.05))])])
+                      (24, [(f2, (0.35, -2.5, 1.0), (0.0, Y, 0.72)), (F(dur), (0.1, -2.35, 1.05), (0.0, Y, 0.72))])])
     temblor(cm, F(t["bobo"]), 6, 0.04, 51)
     temblor(cm, f2, 5, 0.03, 52)
 
@@ -531,12 +531,10 @@ ROTULOS = {
                ("¿O CRISTIANO?", "amarillo", T["gancho"]["cristiano"] - 0.08, None)],
     "salon": [("8 BALONES DE ORO", "amarillo", T["salon"]["ocho"], T["salon"]["cristiano"] - 0.12),
               ("¡UN MUSEO!", "blanco", T["salon"]["museo"], None)],
-    "cole": [("AL COLE EN BUS", "blanco", T["cole"]["cole"], T["cole"]["cristiano"] - 0.12),
-             ("CORRIENDO", "amarillo", T["cole"]["corriendo"], None)],
+    "cole": [("CORRIENDO", "amarillo", T["cole"]["corriendo"], None)],
     "merienda": [("MATE", "blanco", T["merienda"]["mate"], T["merienda"]["cristiano"] - 0.12),
                  ("AGUA", "amarillo", T["merienda"]["agua"], None)],
-    "notas": [("¡UN 3!", "rojo", T["notas"]["suspendes"], T["notas"]["que"] - 0.12),
-              ("¿QUÉ MIRÁS, BOBO?", "blanco", T["notas"]["que"], T["notas"]["cien"] - 0.16),
+    "notas": [("¿QUÉ MIRÁS, BOBO?", "blanco", T["notas"]["que"], T["notas"]["cien"] - 0.16),
               ("100 ABDOMINALES", "amarillo", T["notas"]["cien"], None)],
     "cierre": [("¿MESSI O CR7?", "amarillo", 0.15, None)],
 }

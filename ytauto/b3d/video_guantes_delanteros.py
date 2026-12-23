@@ -297,7 +297,7 @@ def s_pele(sc, dur):
     q = Vector((0.0, Y_GOL + 0.6, 0))
     de_pie(p, q, math.pi)
     guantes(p, col=(150, 96, 50))
-    p.expresion(1, "picaro")
+    p.expresion(1, "feliz")                         # con «picaro» y sin flequillo, la ceja se sale de la cabeza
     p.expresion(f1, "enfadado")
     jarras(p, F(0.25))
     guardia(p, f1)
@@ -355,8 +355,8 @@ def s_cierre(sc, dur):
         vida(p, dur, 5601 + s)
     campo(brazos=0.45, botes=[(t["quien"], 99, 0.14)])
     f1, f2 = F(t["cristiano"]) - 2, F(t["cristiano"] + 0.45)
-    cm = _planos(sc, [(38, [(1, (1.05, -6.6, 1.5), (0.82, Y_GOL, 1.6)), (f1 - 1, (0.9, -7.0, 1.5), (0.82, Y_GOL, 1.6))]),
-                      (38, [(f1, (-1.05, -6.4, 1.6), (-0.82, Y_GOL, 1.75)), (f2 - 1, (-0.9, -6.7, 1.6), (-0.82, Y_GOL, 1.75))]),
+    cm = _planos(sc, [(38, [(1, (1.05, -6.3, 1.7), (0.82, Y_GOL, 2.1)), (f1 - 1, (0.9, -6.7, 1.7), (0.82, Y_GOL, 2.1))]),
+                      (38, [(f1, (-1.05, -6.1, 1.8), (-0.82, Y_GOL, 2.28)), (f2 - 1, (-0.9, -6.4, 1.8), (-0.82, Y_GOL, 2.28))]),
                       (26, [(f2, (0.2, -5.3, 1.3), (-0.05, Y_GOL, 1.65)), (F(dur), (0.0, -5.7, 1.3), (-0.05, Y_GOL, 1.7))])])
     temblor(cm, f1 + 1, 5, 0.03, 71)
     temblor(cm, fq + 4, 5, 0.03, 72)
@@ -375,8 +375,7 @@ ROTULOS = {
     "semana": [("PORTERO DE LA SEMANA", "amarillo", T["semana"]["portero"], None)],
     "pele": [("¿Y PELÉ?", "blanco", 0.15, T["pele"]["cuatro"] - 0.1), ("4 PARTIDOS", "blanco", T["pele"]["cuatro"], T["pele"]["goles"]),
              ("0 GOLES", "amarillo", T["pele"]["cero"], None)],
-    "cierre": [("¿MESSI", "blanco", T["cierre"]["messi"], T["cierre"]["cristiano"] - 0.1),
-               ("O CRISTIANO?", "blanco", T["cierre"]["cristiano"], T["cierre"]["quien"] - 0.1),
+    "cierre": [("¿MESSI O CR7?", "blanco", 0.12, T["cierre"]["quien"] - 0.14),
                ("¿A QUIÉN PONES?", "amarillo", T["cierre"]["quien"], None)],
 }
 

@@ -10,6 +10,7 @@ Uso: importar este módulo en el video_upNNN.py (registra los tipos) y poner "da
 from __future__ import annotations
 
 from . import video_unpais as U
+from .core import all_fcurves
 
 if U.bpy is not None:
     from mathutils import Vector
@@ -54,6 +55,9 @@ def _planos(sc, tomas):
     for f, v in lentes:
         cm.data.lens = v
         cm.data.keyframe_insert("lens", frame=f)
+    for fc in all_fcurves(cm.data):          # sin esto, la lente empieza a cambiar un fotograma antes del corte (sale borroso)
+        for kp in fc.keyframe_points:
+            kp.interpolation = "CONSTANT"
     return cm
 
 
