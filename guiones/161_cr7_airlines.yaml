@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: datos_3d
+sigueme: "Sígueme y despegamos"
+title: "CR7 AIRLINES ✈️ Cristiano cabeceó MÁS ALTO que el larguero #shorts"
+description: |
+  Cristiano cabeceó a 2,56 m. El larguero está a 2,44 m. 👇
+  Datos: el 18 de diciembre de 2019, en el Sampdoria - Juventus (1-2), golpeó el balón a 2,56 m con un salto de unos 71 cm. Una portería mide 2,44 m de alto. Los 2,93 m del Real Madrid - Manchester United de febrero de 2013 son la cifra que publica olympics.com, no una medición oficial. Un aro de baloncesto está a 3,05 m.
+  Fuentes: Sky TG24, Observador, olympics.com.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos. CR7 Airlines no existe.
+  #fútbol #cristianoronaldo #cr7 #salto #gol #animación3d #shorts
+tags: [cristiano ronaldo, cr7, cr7 airlines, salto cristiano, gol de cabeza, sampdoria, juventus, real madrid, animación 3d, fyp]
+# Referencia: «CR7 Airlines» (A4sluJv6NLA), 11,8 M de vistas.
+scenes:
+  # Imagen: Cristiano en el aire, la cabeza por encima del larguero, el portero mirando hacia arriba
+  - anim: x_3d_gancho
+    say: "Cristiano cabeceó más alto... que el larguero."
+    highlight: "Cristiano más alto larguero"
+  # Imagen: Cristiano piloto, con gorra y brazos en cruz, por una pista de despegue pintada en el césped
+  - anim: x_3d_embarque
+    say: "Bienvenidos a CR7 Airlines. Abróchense los cinturones."
+    highlight: "CR7 Airlines cinturones"
+  # Imagen: despegue junto a una regla gigante; el número sube hasta 2,56
+  - anim: x_3d_genova
+    say: "Vuelo uno: Génova. Cabeceó a dos metros cincuenta y seis."
+    highlight: "uno Génova cincuenta y seis"
+  # Imagen: congelado arriba; línea del larguero por debajo de su frente
+  - anim: x_3d_larguero
+    say: "El larguero está a dos cuarenta y cuatro. Lo miró desde arriba."
+    highlight: "larguero cuarenta y cuatro arriba"
+  # Imagen: segundo vuelo, de blanco, entre nubes; la regla llega a 2,93
+  - anim: x_3d_madrid
+    say: "Vuelo dos: Madrid, contra el United. Le midieron dos noventa y tres."
+    highlight: "dos Madrid United noventa y tres"
+  # Imagen: aro de baloncesto al lado de su cabeza y un pívot que lo mira con la boca abierta
+  - anim: x_3d_aro
+    say: "A doce centímetros... de un aro de la NBA."
+    highlight: "doce centímetros NBA"
+  # Imagen: un amigo salta y no se levanta del suelo; Cristiano pasa volando por encima y enlaza con el primer plano
+  - anim: x_3d_cierre
+    pause: 0.4
+    say: "Manda esto al amigo que no salta ni para celebrar."
+    highlight: "amigo no salta"
