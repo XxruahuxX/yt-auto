@@ -4,7 +4,7 @@ sobre España hasta tocar Portugal («quitamos España de en medio»). Cristiano
 Datos (comprobados el 22-dic-2026): Francia 2 Mundiales (1998, 2018); Portugal 0, pero campeón de la Eurocopa 2016
 ganando la final a Francia (1-0 en la prórroga, Éder 109', Stade de France, 10-jul-2016); Cristiano, máximo
 goleador de Portugal. Caricaturas (parodia), sin escudos ni logos.
-TIEMPOS PROVISIONALES: sin voz todavía (cupo de Gemini); ajustar con Whisper cuando exista.
+Tiempos de la voz Orus (Whisper + 0,15 s), 23-dic-2026.
 Guion y voz: guiones/164_portugal_francia.yaml."""
 from .video_up135 import FRONTERA as _PIRINEOS, RESTO_B as _FR_RESTO
 from .video_unpais import main as _main
@@ -35,27 +35,27 @@ CFG = dict(
                           ojos=(70, 46, 26), pantalon=ROJ_P, medias=ROJ_P, ribete=VERDE_P, alto=1.80)),
     extras_gancho=(("7", "raya", (40, 28, 20), (226, 180, 140)), ("10", "rapado", (28, 20, 16), (118, 76, 50))),
     escenas=dict(
-        golpe=("golpe", dict(texto=("", 0.6), fiesta=2.6)),
-        mapa=("mapa", dict(hunde=0.6, oro=1.6, bandera=2.4)),
-        mundiales=("bloques", dict(a=dict(cero=2.6, triste=2.62, nota=("EURO", 3.9)),
-                                   b=dict(copas=[1.1, 1.13], alegre=1.12), bote=1.1)),
-        final=("dato2", dict(texto=[("2016", 1.9, 0.55), ("1-0", 3.4, 0.6)])),
-        portugueses=("pareja2", dict(quienes=("cr7", "figo"), sale=(None, 2.6), texto=("Nº1", 1.6))),
-        franceses=("pareja2", dict(quienes=("mbappe", "zidane"), sale=(None, 1.6), fiesta=1.65)),
-        cierre=("cierre4", dict(brazalete=0.6, yo=1.2)),
+        golpe=("golpe", dict(texto=("", 0.6), fiesta=3.47)),
+        mapa=("mapa", dict(hunde=1.39, oro=3.45, bandera=4.21)),
+        mundiales=("bloques", dict(a=dict(cero=2.55, triste=2.57, nota=("EURO", 3.87)),
+                                   b=dict(copas=[1.05, 1.08], alegre=1.06), bote=1.05)),
+        final=("dato2", dict(texto=[("2016", 1.75, 0.55), ("1-0", 3.95, 0.6)])),
+        portugueses=("pareja2", dict(quienes=("cr7", "figo"), sale=(None, 3.63), texto=("Nº1", 2.45))),
+        franceses=("pareja2", dict(quienes=("mbappe", "zidane"), sale=(None, 1.57), fiesta=2.31)),
+        cierre=("cierre4", dict(brazalete=0.61, yo=1.21)),
     ),
     rotulos={
-        "golpe": [("CRISTIANO + FIGO", "rojo", 0.0, 1.5), ("MBAPPÉ + ZIDANE", "blanco", 1.55, 2.9),
-                  ("¿EL MISMO EQUIPO?", "amarillo", 2.95, None)],
-        "mapa": [("¡ES BROMA! SOLO EN EL MAPA", "blanco", 0.5, 1.55), ("UN PAÍS", "amarillo", 1.6, 2.35),
-                 ("UNA SELECCIÓN", "amarillo", 2.4, None)],
-        "mundiales": [("FRANCIA: 2", "blanco", 0.8, 2.5), ("PORTUGAL: 0", "rojo", 2.55, 3.85),
-                      ("EURO 2016", "amarillo", 3.9, None)],
-        "final": [("FINAL 2016", "amarillo", 1.9, 3.35), ("PORTUGAL 1-0 FRANCIA", "rojo", 3.4, None)],
-        "portugueses": [("CRISTIANO", "rojo", 0.9, 1.55), ("MÁXIMO GOLEADOR", "amarillo", 1.6, 2.55),
-                        ("FIGO", "rojo", 2.6, None)],
-        "franceses": [("MBAPPÉ", "blanco", 0.9, 1.55), ("ZIDANE", "blanco", 1.6, None)],
-        "cierre": [("¿CAPITÁN?", "amarillo", 0.6, 1.18), ("COMENTA", "blanco", 1.2, None)],
+        "golpe": [("CRISTIANO + FIGO", "rojo", 0.15, 1.7), ("MBAPPÉ + ZIDANE", "blanco", 1.75, 3.4),
+                  ("¿EL MISMO EQUIPO?", "amarillo", 3.47, None)],
+        "mapa": [("SIN ESPAÑA EN MEDIO", "blanco", 1.39, 2.55), ("¡ES BROMA! SOLO EN EL MAPA", "amarillo", 2.59, 3.4),
+                 ("UN PAÍS", "amarillo", 3.45, 4.15), ("UNA SELECCIÓN", "amarillo", 4.21, None)],
+        "mundiales": [("FRANCIA: 2", "blanco", 1.05, 2.5), ("PORTUGAL: 0", "rojo", 2.55, 3.8),
+                      ("EURO 2016", "amarillo", 3.87, None)],
+        "final": [("FINAL 2016", "amarillo", 1.75, 3.9), ("1-0 EN LA PRÓRROGA", "rojo", 3.95, None)],
+        "portugueses": [("CRISTIANO", "rojo", 1.39, 2.4), ("MÁXIMO GOLEADOR", "amarillo", 2.45, 3.58),
+                        ("FIGO", "rojo", 3.63, None)],
+        "franceses": [("MBAPPÉ", "blanco", 0.77, 1.52), ("ZIDANE", "blanco", 1.57, None)],
+        "cierre": [("¿CAPITÁN?", "amarillo", 0.61, 1.18), ("COMENTA", "blanco", 1.21, None)],
     },
 )
 

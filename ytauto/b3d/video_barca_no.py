@@ -11,8 +11,8 @@ oferta (un agente abre un maletín y sale Cristiano adolescente; «17M»), motiv
 (Cristiano se va con una maleta y vuelve de blanco frente a Messi) y cierre (los dos juntos y una montaña de copas).
 
 Caricaturas (parodia), camisetas genéricas sin escudos ni logos.
-TIEMPOS PROVISIONALES: sin voz todavía (cupo de Gemini); ajustar con Whisper cuando exista.
-Uso: igual que video_mano.py. Guion y voz: guiones/156_barca_no_cristiano.yaml."""
+Tiempos de la voz Orus (Whisper + 0,15 s), 23-dic-2026.
+Uso: igual que video_mano.py. Guion y voz: guiones/156_barca_cristiano.yaml."""
 from __future__ import annotations
 
 import math
@@ -124,7 +124,7 @@ def s_gancho(sc, dur):
         p.expresion(1, "feliz")
     a.pose(F(0.3), shoulders=((-0.3, 0.2), (-1.0, -1.3)), elbows=(-0.2, -0.6))
     b.pose(F(0.3), shoulders=((-1.0, 1.3), (-0.3, -0.2)), elbows=(-0.6, -0.2))
-    f_no = F(2.4)
+    f_no = F(2.73)
     for p, l, d in ((a, la, -1), (b, lb, 1)):
         p.place(tuple(l), mirar_a(l, (0, 0)), f_no)
         p.place(tuple(l + Vector((0.55 * d, 0, 0))), mirar_a(l, (0, 0)), f_no + 8)
@@ -156,7 +156,7 @@ def s_oferta(sc, dur):
     caja("maletin_base", (0.15, -6.0, 0.18), (0.75, 0.42, 0.34), (70, 46, 30), mal)
     bis = pivote("maletin_bisagra", (0.15, -5.79, 0.36))
     tapa = caja("maletin_tapa", (0.15, -6.0, 0.38), (0.75, 0.42, 0.05), (90, 60, 40), bis)
-    f_abre, f_sale, f_17 = F(0.9), F(1.3), F(3.2)
+    f_abre, f_sale, f_17 = F(1.69), F(2.29), F(2.95)
     key(bis, 1, rotation_euler=(0, 0, 0))
     key(bis, f_abre, rotation_euler=(0, 0, 0))
     key(bis, f_abre + 6, rotation_euler=(-1.9, 0, 0))
@@ -172,7 +172,7 @@ def s_oferta(sc, dur):
     c.pose(f_sale + 6, shoulders=((-0.2, 1.4), (-0.2, -1.4)), elbows=(-0.2, -0.2))
     c.expresion(f_sale, "feliz")
     n1 = numero("anio", "2003", (0.0, -6.6, 2.6), 0.5, oro_m())
-    aparecer(n1, F(0.2))
+    aparecer(n1, F(1.07))
     n2 = numero("precio", "17M", (0.95, -6.3, 1.7), 0.55, oro_m())
     aparecer(n2, f_17)
     vida(g, dur, 1563)
@@ -204,7 +204,7 @@ def s_motivo(sc, dur):
     c.reposo(1)
     c.expresion(1, "feliz")
     r = _alto(RONALDINHO("ronaldinho_m"), 1.81)
-    f_entra, f_sienta = F(0.6), F(1.6)
+    f_entra, f_sienta = F(0.75), F(1.79)
     r.correr(f_entra, f_sienta - 4, (2.6, -6.0, 0), (0.3, -6.0, 0), yaw=mirar_a((2.6, -6.0), (0.3, -6.0)), amp=0.5)
     oculto(r.root, f_entra)
     r.place((0.3, -6.05, 0), mirar_a((0.3, -6.2), (0.3, 0)), f_sienta)
@@ -231,7 +231,7 @@ def s_cantera(sc, dur):
     caja("pared", (x0 + 0.5, -6.45, 1.3), (5.0, 0.1, 2.6), (60, 70, 120))
     bis = pivote("puerta_bisagra", (x0, -6.25, 0))
     caja("puerta", (x0 + 0.5, -6.25, 1.1), (1.0, 0.06, 2.2), GRANATE, bis)
-    f_abre = F(0.6)
+    f_abre = F(0.49)
     key(bis, 1, rotation_euler=(0, 0, 0))
     key(bis, f_abre, rotation_euler=(0, 0, 0))
     key(bis, f_abre + 10, rotation_euler=(0, 0, -1.7))
@@ -242,8 +242,8 @@ def s_cantera(sc, dur):
     m.place(tuple(lm + Vector((0, 1.0, 0))), mirar_a(lm, (0, 0)), F(1.9))
     m.reposo(1)
     m.expresion(1, "feliz")
-    m.pose(F(2.9), shoulders=((-0.2, 1.3), (0.05, -0.12)), elbows=(-0.3, -0.2))
-    m.expresion(F(2.9), "grito")
+    m.pose(F(3.07), shoulders=((-0.2, 1.3), (0.05, -0.12)), elbows=(-0.3, -0.2))
+    m.expresion(F(3.07), "grito")
     bpy.ops.mesh.primitive_uv_sphere_add(radius=0.11, location=(0, 0, 0), segments=20, ring_count=10)
     bal = bpy.context.active_object
     bal.name = "balon_m"
@@ -253,7 +253,7 @@ def s_cantera(sc, dur):
         y = -6.5 if f < f_abre + 6 else min(-5.1, -6.5 + (f - f_abre - 6) * 0.06)
         key(bal, f, location=(x0 + 0.85, y, mz))
     n = numero("dieciseis", "16", (x0 + 1.5, -6.3, 1.8), 0.6, oro_m())
-    aparecer(n, F(2.0))
+    aparecer(n, F(1.91))
     vida(m, dur, 1567)
     estadio()
     planos(sc, [(28, [(1, (0.6, -2.2, 1.6), (0.1, -6.2, 1.2)), (F(1.9), (0.5, -2.5, 1.5), (0.0, -6.2, 1.1))]),
@@ -264,7 +264,7 @@ def s_despues(sc, dur):
     """«Se fue al United» (0,8): se va con la maleta (de rojo); «al Real Madrid» (2,2): vuelve de blanco, frente a
     Messi."""
     c = cr7("cr7_u", "united")
-    f_cambio = F(2.0)
+    f_cambio = F(2.3)
     c.correr(1, f_cambio - 2, (-0.2, -6.0, 0), (2.4, -6.6, 0), yaw=mirar_a((-0.2, -6.0), (2.4, -6.6)), amp=0.4)
     c.expresion(1, "picaro")
     mal = caja("maleta", (0, 0, 0), (0.42, 0.18, 0.55), (60, 40, 30))
@@ -325,11 +325,11 @@ ESCENAS = {"gancho": s_gancho, "oferta": s_oferta, "motivo": s_motivo, "cantera"
            "cierre": s_cierre}
 
 ROTULOS = {
-    "gancho": [("MESSI + CRISTIANO", "amarillo", 0.15, 2.35), ("EL BARÇA DIJO NO", "rojo", 2.4, None)],
-    "oferta": [("2003", "blanco", 0.9, 3.1), ("POR 17 MILLONES", "amarillo", 3.2, None)],
-    "motivo": [("¿EL PROBLEMA?", "blanco", 0.15, 1.25), ("RONALDINHO", "amarillo", 1.3, None)],
-    "cantera": [("EN LA CANTERA...", "blanco", 0.5, 1.95), ("16 AÑOS: MESSI", "amarillo", 2.0, None)],
-    "despues": [("AL UNITED", "rojo", 0.8, 2.15), ("Y AL REAL MADRID", "blanco", 2.2, None)],
+    "gancho": [("MESSI + CRISTIANO", "amarillo", 0.15, 2.65), ("EL BARÇA DIJO NO", "rojo", 2.73, None)],
+    "oferta": [("EN 2003", "blanco", 1.07, 2.9), ("POR 17 MILLONES", "amarillo", 2.95, None)],
+    "motivo": [("¿EL PROBLEMA?", "blanco", 0.15, 1.72), ("RONALDINHO", "amarillo", 1.79, None)],
+    "cantera": [("EN LA CANTERA...", "blanco", 0.49, 1.85), ("16 AÑOS...", "blanco", 1.91, 3.0), ("¡MESSI!", "amarillo", 3.07, None)],
+    "despues": [("AL UNITED", "rojo", 0.87, 2.3), ("Y AL REAL MADRID", "blanco", 2.35, None)],
     "cierre": [("¿CUÁNTAS CHAMPIONS JUNTOS?", "amarillo", 0.15, None)],
 }
 

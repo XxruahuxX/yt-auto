@@ -10,8 +10,8 @@ rival, que va de rojo: «2026»), derrota (Messi pasa junto a una copa genérica
 levanta la copa de 2022 y, al lado, la percha con la camiseta roja).
 
 Caricaturas (parodia), camisetas genéricas sin escudos ni logos.
-TIEMPOS PROVISIONALES: sin voz todavía (cupo de Gemini); ajustar con Whisper cuando exista.
-Uso: igual que video_mano.py. Guion y voz: guiones/155_messi_espana.yaml."""
+Tiempos de la voz Orus (Whisper + 0,15 s), 23-dic-2026.
+Uso: igual que video_mano.py. Guion y voz: guiones/155_messi_con_espana.yaml."""
 from __future__ import annotations
 
 import math
@@ -106,7 +106,7 @@ def s_gancho(sc, dur):
     m.place(tuple(lm), mirar_a(lm, (0.25, -5.6)), 1)
     m.reposo(1)
     m.expresion(1, "picaro")
-    f_no = F(1.5)
+    f_no = F(1.63)
     m.pose(f_no - 4, shoulders=((-0.3, 0.1), (-1.3, -0.4)), elbows=(-0.2, -0.3))
     m.pose(f_no + 4, shoulders=((-0.3, 0.1), (-1.2, 0.5)), elbows=(-0.2, -0.2))
     key(cam, 1, rotation_euler=(0, 0, 0))
@@ -136,13 +136,13 @@ def s_partido(sc, dur):
     caja("calendario_top", (0.0, -5.575, 1.45), (0.6, 0.02, 0.12), (200, 30, 40))
     n = numero("anio", "2004", (0.0, -5.57, 0.98), 0.26, _mat("tinta", (30, 30, 40), 0.6, 0.0))
     nb = numero("vs", "ARG - PAR", (0.0, -7.0, 2.6), 0.4, oro_m())
-    aparecer(nb, F(1.6))
+    aparecer(nb, F(1.83))
     bpy.ops.mesh.primitive_uv_sphere_add(radius=0.11, location=(0.9, -6.3, 0.11), segments=20, ring_count=10)
     bpy.context.active_object.data.materials.append(_mat("balon_b", (250, 250, 250), 0.4, 0.3))
     vida(d, dur, 1552)
     estadio(brazos=0.25)
-    planos(sc, [(30, [(1, (0.0, -3.2, 1.55), (0.0, -5.8, 1.45)), (F(1.5), (0.0, -3.5, 1.55), (0.0, -5.8, 1.45))]),
-                (26, [(F(1.5) + 1, (0.2, -2.8, 1.9), (0.0, -6.5, 1.8)), (F(dur), (0.2, -3.1, 1.9), (0.0, -6.5, 1.8))])])
+    planos(sc, [(30, [(1, (0.0, -3.2, 1.55), (0.0, -5.8, 1.45)), (F(1.79), (0.0, -3.5, 1.55), (0.0, -5.8, 1.45))]),
+                (26, [(F(1.79) + 1, (0.2, -2.8, 1.9), (0.0, -6.5, 1.8)), (F(dur), (0.2, -3.1, 1.9), (0.0, -6.5, 1.8))])])
 
 
 def s_gol(sc, dur):
@@ -150,7 +150,7 @@ def s_gol(sc, dur):
     from .video_chilena import portero, BASE_P, YAW
     from .escenario import GY
     m = messi("messi_j", alto=1.55)
-    f_reg, f_tiro, f_red = F(1.2), F(1.9), F(2.3)
+    f_reg, f_tiro, f_red = F(1.3), F(2.0), F(2.39)
     p0, p1 = Vector((0.4, -3.0, 0)), Vector((-1.1, -8.6, 0))
     m.correr(1, f_tiro, p0, p1, yaw=mirar_a(p0, p1), amp=0.9)
     m.expresion(1, "picaro")
@@ -176,7 +176,7 @@ def s_gol(sc, dur):
     aparecer(n, f_red + 2)
     confeti_desde((0.0, GY + 1.0, 3.0), 2.5, 3.0, 100, f_red, F(dur) + 24, 1553)
     vida(m, dur, 1554)
-    estadio(brazos=0.4, botes=[(2.3, 99, 0.2)])
+    estadio(brazos=0.4, botes=[(2.39, 99, 0.2)])
     planos(sc, [(28, [(1, (2.2, 0.2, 1.6), (0.0, -4.5, 0.9)), (f_reg - 1, (1.6, -2.4, 1.6), (-0.4, -6.4, 0.9))]),
                 (30, [(f_reg, (1.6, -4.6, 1.5), (-0.8, -8.8, 0.9)), (f_red + 6, (1.2, -5.2, 1.6), (-0.8, -9.4, 1.2))]),
                 (26, [(f_red + 7, (-0.6, -5.0, 1.5), (-1.0, -8.6, 1.4)), (F(dur), (-0.6, -5.3, 1.5), (-1.0, -8.6, 1.4))])],
@@ -205,7 +205,7 @@ def s_final(sc, dur):
     r.reposo(1)
     m.expresion(1, "picaro")
     r.expresion(1, "picaro")
-    f_q, f_es = F(2.4), F(3.4)
+    f_q, f_es = F(3.83), F(5.01)
     m.cabeza(f_q, 0.0)
     m.cabeza(f_q + 8, -0.8)
     m.expresion(f_es, "sorpresa")
@@ -231,7 +231,7 @@ def s_derrota(sc, dur):
     for f in range(1, F(dur) + 1, 6):
         m.cabeza(f, -0.6 if f > F(0.6) else 0.0, 0.25)
     n = numero("marcador", "1-0", (0.0, -7.6, 2.6), 0.6, _mat("rojo_m", (210, 24, 36), 0.4, 0.2))
-    aparecer(n, F(1.2))
+    aparecer(n, F(0.99))
     vida(m, dur, 1557)
     estadio(brazos=0.6, botes=[(0.0, 99, 0.2)])
     planos(sc, [(28, [(1, (0.1, -3.2, 1.5), (0.0, -6.5, 1.2)), (F(dur), (0.3, -3.4, 1.5), (0.3, -6.5, 1.2))])])
@@ -260,13 +260,13 @@ ESCENAS = {"gancho": s_gancho, "partido": s_partido, "gol": s_gol, "final": s_fi
            "cierre": s_cierre}
 
 ROTULOS = {
-    "gancho": [("ESPAÑA LO QUISO", "rojo", 0.15, 1.45), ("Y DIJO QUE NO", "amarillo", 1.5, None)],
-    "partido": [("2004", "blanco", 0.15, 1.55), ("UN AMISTOSO PARA ÉL", "amarillo", 1.6, None)],
-    "gol": [("ARGENTINA 8-0 PARAGUAY", "blanco", 0.15, 2.35), ("¡Y MARCÓ!", "amarillo", 2.4, None)],
-    "final": [("22 AÑOS DESPUÉS", "blanco", 0.15, 2.35), ("SU ÚLTIMA FINAL", "amarillo", 2.4, 3.35),
-              ("¿CONTRA QUIÉN? ESPAÑA", "rojo", 3.4, None)],
-    "derrota": [("GANA ESPAÑA 1-0", "rojo", 0.6, None)],
-    "cierre": [("¿ELIGIÓ BIEN?", "amarillo", 0.15, 1.2), ("COMENTA", "blanco", 1.25, None)],
+    "gancho": [("ESPAÑA LO QUISO", "rojo", 0.15, 1.3), ("Y DIJO QUE NO", "amarillo", 1.35, None)],
+    "partido": [("2004", "blanco", 0.41, 1.75), ("UN AMISTOSO PARA ÉL", "amarillo", 1.83, None)],
+    "gol": [("ARGENTINA 8-0 PARAGUAY", "blanco", 0.65, 2.33), ("¡Y MARCÓ!", "amarillo", 2.39, None)],
+    "final": [("22 AÑOS DESPUÉS", "blanco", 0.15, 2.4), ("SU ÚLTIMA FINAL", "amarillo", 2.47, 3.77),
+              ("¿CONTRA QUIÉN?", "blanco", 3.83, 4.95), ("¡ESPAÑA!", "rojo", 5.01, None)],
+    "derrota": [("GANA ESPAÑA", "rojo", 0.41, None)],
+    "cierre": [("¿ELIGIÓ BIEN?", "amarillo", 0.15, 0.84), ("COMENTA", "blanco", 0.89, None)],
 }
 
 

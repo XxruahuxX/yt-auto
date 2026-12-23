@@ -9,7 +9,7 @@ saco y se le caen más: «8»), cristiano (aparta una copa genérica y señala e
 del camello y rueda por la arena; el camello lo mira) y cierre (los tres alargan la mano hacia una carta).
 
 Caricaturas (parodia), camisetas genéricas sin escudos ni logos.
-TIEMPOS PROVISIONALES: sin voz todavía (cupo de Gemini); ajustar con Whisper cuando exista.
+Tiempos de la voz Orus (Whisper + 0,15 s), 23-dic-2026.
 Uso: igual que video_mano.py. Guion y voz: guiones/158_reyes_magos.yaml."""
 from __future__ import annotations
 
@@ -220,9 +220,9 @@ def s_gancho(sc, dur):
         p.expresion(1, "picaro")
         p.expresion(F(0.8) + 4 * i, "feliz")
         gente[q] = (p, cr)
-    planos(sc, [(30, [(1, (0.0, -2.6, 3.0), (0.0, -8.6, 2.5)), (F(1.0), (0.0, -3.0, 3.0), (0.0, -8.6, 2.5))]),
-                (40, [(F(1.0) + 1, (1.3, -3.2, 2.8), (1.9, -7.6, 2.6)), (F(1.9), (1.2, -3.4, 2.8), (1.9, -7.4, 2.6))]),
-                (40, [(F(1.9) + 1, (-1.3, -3.2, 2.8), (-1.9, -7.4, 2.6)), (F(dur), (-1.2, -3.4, 2.8), (-1.9, -7.2, 2.6))])])
+    planos(sc, [(30, [(1, (0.0, -2.6, 3.0), (0.0, -8.6, 2.5)), (F(0.67), (0.0, -3.0, 3.0), (0.0, -8.6, 2.5))]),
+                (40, [(F(0.67) + 1, (1.3, -3.2, 2.8), (1.9, -7.6, 2.6)), (F(1.27), (1.2, -3.4, 2.8), (1.9, -7.4, 2.6))]),
+                (40, [(F(1.27) + 1, (-1.3, -3.2, 2.8), (-1.9, -7.4, 2.6)), (F(dur), (-1.2, -3.4, 2.8), (-1.9, -7.2, 2.6))])])
 
 
 def s_messi(sc, dur):
@@ -242,7 +242,7 @@ def s_messi(sc, dur):
     bo = oro.node_tree.nodes["Principled BSDF"]
     bo.inputs["Emission Color"].default_value = (1.0, 0.75, 0.25, 1)
     bo.inputs["Emission Strength"].default_value = 0.6
-    f_saca, f_caen, f_ocho = F(0.6), F(1.8), F(2.7)
+    f_saca, f_caen, f_ocho = F(0.87), F(1.79), F(2.41)
     p.pose(f_saca, shoulders=((-0.9, 0.7), (-0.4, -0.2)), elbows=(-0.6, -0.3))
     p.pose(f_saca + 8, shoulders=((-2.2, 0.4), (-0.4, -0.2)), elbows=(-0.3, -0.3))
     p.expresion(f_saca + 8, "feliz")
@@ -283,7 +283,7 @@ def s_cristiano(sc, dur):
     p.reposo(1)
     p.expresion(1, "picaro")
     copa = copa_mundo("copa", (0.5, -5.7, 1.0), 1.0)
-    f_copa, f_aparta, f_cien = F(0.5), F(1.8), F(2.6)
+    f_copa, f_aparta, f_cien = F(1.15), F(2.05), F(2.39)
     aparecer(copa, f_copa, 1.0)
     p.pose(f_copa, shoulders=((-0.9, 0.0), (-0.3, -0.2)), elbows=(-1.2, -0.3))
     key(copa, f_aparta, location=Vector((0.5, -5.7, 1.0)), rotation_euler=(0, 0, 0))
@@ -304,7 +304,7 @@ def s_neymar(sc, dur):
     desierto()
     cr, cab, patas, silla = camello("camello_ney", (0.0, -6.5, 0), math.pi * 0.5)
     p = rey("ney", "ney_r")
-    f_cae = F(1.3)
+    f_cae = F(1.17)
     montar(p, cr, silla)
     p.expresion(1, "feliz")
     # se suelta del camello en f_cae: deja de ser hijo y rueda por la arena
@@ -363,10 +363,10 @@ def s_cierre(sc, dur):
 ESCENAS = {"gancho": s_gancho, "messi": s_messi, "cristiano": s_cristiano, "neymar": s_neymar, "cierre": s_cierre}
 
 ROTULOS = {
-    "gancho": [("LOS REYES MAGOS", "amarillo", 0.15, None)],
-    "messi": [("UN BALÓN DE ORO", "amarillo", 0.6, 1.75), ("TIENE 8", "amarillo", 2.7, None)],
-    "cristiano": [("UNA CHAMPIONS", "blanco", 0.5, 1.75), ("ANTES: 100 ABDOMINALES", "amarillo", 2.6, None)],
-    "neymar": [("NEYMAR...", "blanco", 0.15, 1.25), ("¡SE CAYÓ DEL CAMELLO!", "amarillo", 1.3, None)],
+    "gancho": [("MESSI, CRISTIANO Y NEYMAR", "blanco", 0.15, 2.0), ("LOS REYES MAGOS", "amarillo", 2.07, None)],
+    "messi": [("UN BALÓN DE ORO", "amarillo", 0.87, 2.35), ("TIENE 8", "amarillo", 2.41, None)],
+    "cristiano": [("UNA CHAMPIONS", "blanco", 1.15, 2.33), ("ANTES: 100 ABDOMINALES", "amarillo", 2.39, None)],
+    "neymar": [("NEYMAR...", "blanco", 0.21, 1.12), ("¡SE CAYÓ DEL CAMELLO!", "amarillo", 1.17, None)],
     "cierre": [("¿A QUIÉN LE ESCRIBES?", "amarillo", 0.15, None)],
 }
 
