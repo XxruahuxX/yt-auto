@@ -26,11 +26,11 @@ Y = -6.0
 CELESTE, ROJO = (120, 185, 235), (200, 16, 46)
 # segundos dentro de la escena en que empieza cada palabra clave (Whisper + 0,15)
 T = {
-    "gancho": dict(fusionan=1.05, esto=2.1),
-    "goles": dict(mas=0.6, mil=0.85, goles=1.9),
-    "trofeos": dict(trece=0.15, oro=0.85, nueve=1.35, champions=1.7),
-    "poderes": dict(zurda=0.3, messi=0.75, salto=1.55, cristiano=2.0, remato=2.75, dos=3.2, altura=4.1),
-    "cierre": dict(quien=0.15, pararlo=0.7, comenta=1.35),
+    "gancho": dict(fusionan=1.67, esto=2.55),
+    "goles": dict(mas=0.61, mil=1.11, goles=2.05),
+    "trofeos": dict(trece=0.15, oro=1.01, nueve=1.49, champions=1.93),
+    "poderes": dict(zurda=0.39, messi=0.75, salto=1.59, cristiano=2.09, remato=2.81, dos=3.23, altura=4.17),
+    "cierre": dict(quien=0.15, pararlo=0.63, comenta=1.23),
 }
 
 if bpy is not None:

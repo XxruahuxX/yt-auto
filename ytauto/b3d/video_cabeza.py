@@ -25,13 +25,13 @@ except ImportError:
 Y = -6.0
 # segundos dentro de la escena en que empieza cada palabra clave (Whisper + 0,15)
 T = {
-    "gancho": dict(solo=0.6, cabeza=1.75),
-    "messi": dict(novecientos=0.95, treinta=3.0),
-    "final": dict(uno=0.6, final=1.4, champions=1.85),
-    "cristiano": dict(conservaria=0.7, ciento=1.75),
-    "klose": dict(mundiales=0.55, rey=1.15, klose=1.6, siete=2.25),
-    "cinco": dict(dosmildos=0.3, cinco=1.2, los=2.05, cabeza=2.6),
-    "cierre": dict(mejor=0.5, cabeza=1.0),
+    "gancho": dict(solo=0.51, cabeza=1.67),
+    "messi": dict(novecientos=0.95, treinta=2.81),
+    "final": dict(uno=0.53, final=1.69, champions=2.07),
+    "cristiano": dict(conservaria=0.65, ciento=1.57),
+    "klose": dict(mundiales=0.41, rey=1.33, klose=2.05, siete=2.69),
+    "cinco": dict(dosmildos=0.23, cinco=1.15, los=2.27, cabeza=2.97),
+    "cierre": dict(mejor=0.39, cabeza=0.77),
 }
 
 if bpy is not None:
@@ -351,7 +351,7 @@ def s_cinco(sc, dur):
     t = T["cinco"]
     p = klose()
     base = Vector((0.0, -7.4, 0))
-    f0, f1 = 8, F(t["los"] + 0.45)
+    f0, f1 = 8, F(t["los"] + 0.1)
     paso = (f1 - f0) / 4
     p.expresion(1, "grito")
     p.reposo(1)

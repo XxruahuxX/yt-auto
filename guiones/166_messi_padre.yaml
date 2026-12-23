@@ -16,6 +16,7 @@ tags: [messi, cristiano ronaldo, si messi fuera tu padre, humor, parodia, que mi
 scenes:
   # Imagen: un niño en medio del salón; asoma Messi por un lado y Cristiano por el otro
   - anim: x_3d_gancho
+    pause: 0.25
     say: "¿Y si Messi fuera tu padre? ¿O Cristiano?"
     highlight: "Messi padre Cristiano"
   # Imagen: ocho balones dorados en la estantería; corte a un museo con una estatua de oro de Cristiano
@@ -28,6 +29,7 @@ scenes:
     highlight: "cole autobús campeón corriendo"
   # Imagen: un mate gigante en la mesa; Cristiano aparta el refresco y planta una botella de agua
   - anim: x_3d_merienda
+    pause: 0.35
     say: "¿Merienda? Messi, mate. Cristiano... agua."
     highlight: "mate agua"
   # Imagen: el examen con un 3; Messi enfadado; el niño haciendo abdominales con Cristiano de entrenador
@@ -36,6 +38,6 @@ scenes:
     highlight: "suspendes mirás bobo cien abdominales"
   # Imagen: mismo encuadre que el gancho; Messi ofrece un balón dorado y sobre Cristiano llueven billetes
   - anim: x_3d_cierre
-    pause: 0.4
+    pause: 0.6
     say: "¿A cuál le pides la paga?"
     highlight: "cuál paga"

@@ -26,12 +26,12 @@ MUSEO_X = 30.0
 BALDAS = (2.4, 3.1)               # altura de las estanterías: por encima de las cabezas
 # segundos dentro de la escena en que empieza cada palabra clave (Whisper + 0,15)
 T = {
-    "gancho": dict(messi=0.5, padre=1.05, cristiano=1.75),
-    "salon": dict(ocho=0.75, salon=1.75, cristiano=2.5, museo=3.1),
-    "cole": dict(cole=0.8, autobus=1.35, campeon=1.9, cristiano=2.6, corriendo=3.25),
-    "merienda": dict(messi=0.8, mate=1.2, cristiano=1.8, agua=2.5),
-    "notas": dict(suspendes=0.5, que=1.15, bobo=1.75, cien=2.5, abdominales=2.9),
-    "cierre": dict(cual=0.3, paga=1.0),
+    "gancho": dict(messi=0.43, padre=1.21, cristiano=1.83),
+    "salon": dict(ocho=0.75, salon=1.87, cristiano=2.45, museo=3.39),
+    "cole": dict(cole=1.09, autobus=1.47, campeon=1.91, cristiano=2.67, corriendo=3.15),
+    "merienda": dict(messi=0.83, mate=1.47, cristiano=2.11, agua=2.71),
+    "notas": dict(suspendes=0.31, que=0.97, bobo=1.53, cien=2.07, abdominales=2.61),
+    "cierre": dict(cual=0.25, paga=0.89),
 }
 
 if bpy is not None:

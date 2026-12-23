@@ -22,13 +22,13 @@ except ImportError:
 
 # segundos dentro de la escena en que empieza cada palabra clave (Whisper + 0,15)
 T = {
-    "gancho": dict(tres=0.45, goles=0.7, acabo=1.35, portero=1.8),
-    "kane": dict(expulsan=0.15, portero=0.75, kane=2.0, guantes=3.1),
-    "falta": dict(tiro=0.4, escapa=1.35),
-    "giroud": dict(giroud=0.15, minuto=1.35, cuatro=2.0, lanza=2.65, salva=3.2),
-    "semana": dict(liga=0.25, eligio=1.0, portero=1.4, semana=1.95),
-    "pele": dict(pele=0.3, cuatro=0.9, portero=1.7, goles=2.3, cero=3.2),
-    "cierre": dict(messi=0.5, cristiano=0.95, quien=1.6),
+    "gancho": dict(tres=0.45, goles=0.63, acabo=1.21, portero=1.71),
+    "kane": dict(expulsan=0.15, portero=0.69, kane=1.99, guantes=2.73),
+    "falta": dict(tiro=0.39, escapa=1.37),
+    "giroud": dict(giroud=0.15, minuto=1.29, cuatro=1.95, lanza=2.83, salva=3.45),
+    "semana": dict(liga=0.23, eligio=0.95, portero=1.29, semana=2.11),
+    "pele": dict(pele=0.25, cuatro=0.65, portero=1.51, goles=2.07, cero=2.99),
+    "cierre": dict(messi=0.31, cristiano=0.67, quien=1.39),
 }
 
 if bpy is not None:
