@@ -404,11 +404,6 @@
     "publish_at": "2026-12-25T20:00:00Z",
     "title": "¿Y si EGIPTO y MARRUECOS fueran UN SOLO PAÍS? 🇪🇬🇲🇦 #shorts"
   },
-  "guiones/141_argentina_brasil_portugal.yaml": {
-    "id": "0Ihvv4ziw4k",
-    "publish_at": "2026-12-26T20:00:00Z",
-    "title": "¿Y si ARGENTINA, BRASIL y PORTUGAL fueran UN SOLO PAÍS? 🇦🇷🇧🇷🇵🇹 #shorts"
-  },
   "guiones/139_messi_calco_maradona.yaml": {
     "id": "nhPUdLUIoFM",
     "publish_at": "2026-12-24T13:00:00Z",
@@ -537,5 +532,16 @@
     "id": "Z9YavBIHbp8",
     "publish_at": "2027-01-03T20:00:00Z",
     "title": "La SERVILLETA que vale casi 1 MILLÓN 😳 #shorts"
+  },
+  "guiones/141_argentina_brasil_portugal.yaml": {
+    "id": "nfdvFz9nxJM",
+    "publish_at": "2026-12-26T20:00:00Z",
+    "title": "¿Y si ARGENTINA, BRASIL y PORTUGAL fueran UN SOLO PAÍS? 🇦🇷🇧🇷🇵🇹 #shorts"
+  },
+  "guiones/141_argentina_brasil_portugal.yaml#viejo_gancho_nombres": {
+    "id": "0Ihvv4ziw4k",
+    "publish_at": null,
+    "title": "¿Y si ARGENTINA, BRASIL y PORTUGAL fueran UN SOLO PAÍS? 🇦🇷🇧🇷🇵🇹 #shorts",
+    "nota": "versión con gancho de nombres; sustituida por la de pregunta (24-dic), privada y sin fecha"
   }
 }
