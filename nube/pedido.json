@@ -1,0 +1,39 @@
+{
+ "guion": "guiones/172_hermanos.yaml",
+ "modulo": "video_hermanos",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_gancho",
+   "dur": 2.455,
+   "n": 60
+  },
+  {
+   "anim": "x_3d_bano",
+   "dur": 2.202,
+   "n": 54
+  },
+  {
+   "anim": "x_3d_oro",
+   "dur": 2.068,
+   "n": 51
+  },
+  {
+   "anim": "x_3d_platos",
+   "dur": 2.429,
+   "n": 59
+  },
+  {
+   "anim": "x_3d_mama",
+   "dur": 1.625,
+   "n": 40
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 2.836,
+   "n": 69
+  }
+ ],
+ "pedido_en": "2026-12-24T12:49:58+00:00"
+}
