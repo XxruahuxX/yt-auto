@@ -1,0 +1,44 @@
+{
+ "guion": "guiones/168_meteorito.yaml",
+ "modulo": "video_meteorito",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_gancho",
+   "dur": 2.723,
+   "n": 66
+  },
+  {
+   "anim": "x_3d_neymar",
+   "dur": 1.879,
+   "n": 46
+  },
+  {
+   "anim": "x_3d_mbappe",
+   "dur": 2.524,
+   "n": 62
+  },
+  {
+   "anim": "x_3d_messi",
+   "dur": 1.857,
+   "n": 46
+  },
+  {
+   "anim": "x_3d_cristiano",
+   "dur": 3.293,
+   "n": 80
+  },
+  {
+   "anim": "x_3d_arbitro",
+   "dur": 1.603,
+   "n": 39
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 1.627,
+   "n": 40
+  }
+ ],
+ "pedido_en": "2026-12-24T08:38:48+00:00"
+}
