@@ -1,0 +1,39 @@
+{
+ "guion": "guiones/169_antigua_roma.yaml",
+ "modulo": "video_roma",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_gancho",
+   "dur": 2.895,
+   "n": 70
+  },
+  {
+   "anim": "x_3d_coliseo",
+   "dur": 3.0,
+   "n": 73
+  },
+  {
+   "anim": "x_3d_harpastum",
+   "dur": 3.734,
+   "n": 91
+  },
+  {
+   "anim": "x_3d_messi",
+   "dur": 2.695,
+   "n": 66
+  },
+  {
+   "anim": "x_3d_cristiano",
+   "dur": 3.428,
+   "n": 83
+  },
+  {
+   "anim": "x_3d_cesar",
+   "dur": 3.872,
+   "n": 94
+  }
+ ],
+ "pedido_en": "2026-12-24T08:30:49+00:00"
+}
