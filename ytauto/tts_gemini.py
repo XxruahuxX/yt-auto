@@ -214,7 +214,8 @@ def cached(text: str, style: str | None = None, voice: str | None = None) -> Pat
 
 
 _WHISPER = None
-_FUGA = ("acento", "peninsular", "tiktok", "párrafo", "parrafo", "director", "tono cercano", "ritmo rápido")
+_FUGA = ("acento", "peninsular", "tiktok", "párrafo", "parrafo", "director", "tono cercano", "ritmo rápido",
+         "audio profile", "narrador de shorts")
 
 
 def _palabras(t: str) -> list[str]:

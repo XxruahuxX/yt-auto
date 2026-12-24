@@ -10,7 +10,7 @@ adulto de azulgrana; contador «672» y balones), subasta (atril con mazo: golpe
 en la mesa y una papelera al lado; «?»).
 
 Caricaturas (parodia); Messi niño con ropa de calle y gesto alegre. Sin escudos ni logos.
-TIEMPOS PROVISIONALES: sin voz todavía (cupo de Gemini); ajustar con Whisper cuando exista.
+Tiempos ajustados a la voz Orus con Whisper (24-dic).
 Uso: igual que video_mano.py. Guion y voz: guiones/159_servilleta_messi.yaml."""
 from __future__ import annotations
 
@@ -80,13 +80,13 @@ def nino(n="messi_nino"):
 
 # ------------------------------------------------------------------ escenas
 def s_gancho(sc, dur):
-    """Fotograma 0: la servilleta en primer plano, girando y brillando; «casi un millón» (1,6): «~1 MILLÓN»."""
+    """Fotograma 0: la servilleta en primer plano, girando y brillando; «millón» (1,5): «~1 MILLÓN»."""
     sv = servilleta("serv", (0.0, -6.0, 1.75), 2.3)
     for f in range(1, F(dur) + 2, 4):
         key(sv, f, rotation_euler=(0.05 * math.sin(f / 9), 0, 0.35 * math.sin(f / 14)))
     n = numero("millon", "1.000.000 $", (0.0, -6.4, 2.85), 0.42, oro_m())
-    aparecer(n, F(1.6))
-    confeti_desde((0.0, -6.0, 3.6), 2.0, 3.0, 90, F(1.6), F(dur) + 24, 1591)
+    aparecer(n, F(1.5))
+    confeti_desde((0.0, -6.0, 3.6), 2.0, 3.0, 90, F(1.5), F(dur) + 24, 1591)
     estadio()
     planos(sc, [(32, [(1, (0.0, -2.6, 1.7), (0.0, -6.0, 1.7)), (F(1.5), (0.0, -2.9, 1.8), (0.0, -6.0, 1.8))]),
                 (28, [(F(1.5) + 1, (0.5, -2.8, 2.2), (0.0, -6.0, 2.2)), (F(dur), (0.4, -3.1, 2.25), (0.0, -6.0, 2.2))])])
@@ -106,20 +106,20 @@ def s_club(sc, dur):
     d.place(tuple(ld), mirar_a(ld, (-0.5, -6.0)), 1)
     d.reposo(1)
     d.expresion(1, "picaro")
-    f_duda = F(2.2)
+    f_duda = F(2.6)
     d.place(tuple(ld), mirar_a(ld, (-0.5, -6.0)), f_duda - 6)
     d.place(tuple(ld), mirar_a(ld, (0.6, 0.0)), f_duda)      # se gira hacia cámara para dudar
     d.pose(f_duda, shoulders=((-0.1, 0.1), (-2.6, -0.3)), elbows=(-0.2, -1.6))
     d.expresion(f_duda, "sorpresa")
-    n = numero("anio", "2000", (0.2, -6.6, 2.25), 0.45, oro_m())
-    aparecer(n, F(0.2))
-    key(n, F(1.4) - 1, scale=(1, 1, 1))
-    key(n, F(1.4), scale=(0.001, 0.001, 0.001))      # fuera antes del plano corto del niño
+    n = numero("anio", "2000", (0.3, -6.6, 2.55), 0.45, oro_m())
+    aparecer(n, F(0.5))
+    key(n, F(1.1) - 1, scale=(1, 1, 1))
+    key(n, F(1.1), scale=(0.001, 0.001, 0.001))      # fuera antes del plano corto del niño
     vida(m, dur, 1592)
     vida(d, dur, 1593)
     estadio()
-    planos(sc, [(28, [(1, (0.0, -2.4, 1.6), (0.0, -6.0, 1.4)), (F(1.4), (0.0, -2.7, 1.6), (0.0, -6.0, 1.4))]),
-                (40, [(F(1.4) + 1, (-0.6, -3.2, 1.05), (-0.5, -6.0, 0.95)), (f_duda - 1, (-0.6, -3.4, 1.05), (-0.5, -6.0, 0.95))]),
+    planos(sc, [(28, [(1, (0.5, -1.7, 1.6), (0.45, -6.0, 1.4)), (F(1.1), (0.5, -2.0, 1.6), (0.45, -6.0, 1.4))]),
+                (40, [(F(1.1) + 1, (-0.6, -3.2, 1.05), (-0.5, -6.0, 0.95)), (f_duda - 1, (-0.6, -3.4, 1.05), (-0.5, -6.0, 0.95))]),
                 (36, [(f_duda, (1.1, -3.3, 1.75), (1.0, -6.1, 1.7)), (F(dur), (1.1, -3.5, 1.75), (1.0, -6.1, 1.7))])])
 
 
@@ -136,7 +136,7 @@ def s_firma(sc, dur):
     d.reposo(1)
     d.expresion(1, "picaro")
     sv = servilleta("serv_f", (0.0, -5.75, 0.79), 0.5, rot=(-math.pi / 2, 0, 0))
-    f_coge, f_firma = F(1.6), F(3.4)
+    f_coge, f_firma = F(1.5), F(2.75)
     key(sv, f_coge, location=Vector((0.0, -5.75, 0.79)), rotation_euler=(-math.pi / 2, 0, 0))
     key(sv, f_coge + 8, location=Vector((0.0, -5.75, 1.25)), rotation_euler=(-0.2, 0, 0))
     d.pose(f_coge, shoulders=((-0.6, 0.1), (-0.6, -0.1)), elbows=(-0.8, -0.8), lean=0.2)
@@ -157,17 +157,16 @@ def s_goles(sc, dur):
     m.place(tuple(lm), mirar_a(lm, (0, 0)), 1)
     m.reposo(1)
     m.expresion(1, "picaro")
-    f_g = F(1.4)
+    f_g = F(0.85)
     m.pose(f_g + 4, shoulders=((-0.2, 1.4), (-0.2, -1.4)), elbows=(-0.2, -0.2))
     m.expresion(f_g, "grito")
     pasos = ["100", "300", "500", "672"]
     for i, tx in enumerate(pasos):
         n = numero(f"cont{i}", tx, (0.0, -6.4, 2.9), 0.5, oro_m())
-        f0 = f_g + 5 * i
+        f0 = f_g + 10 * i                               # aparecer() fija la escala hasta f0+8
         aparecer(n, f0)
         if i < len(pasos) - 1:
-            key(n, f0 + 5, scale=(1, 1, 1))
-            key(n, f0 + 6, scale=(0.001, 0.001, 0.001))
+            key(n, f0 + 9, scale=(0.001, 0.001, 0.001))
     for k in range(14):
         bpy.ops.mesh.primitive_uv_sphere_add(radius=0.11, location=(0, 0, 0), segments=16, ring_count=8)
         b = bpy.context.active_object
@@ -194,18 +193,21 @@ def s_subasta(sc, dur):
     sub.place(tuple(ls), mirar_a(ls, (0, 0)), 1)
     sub.reposo(1)
     sub.expresion(1, "picaro")
-    f_v = F(1.6)
+    f_v = F(2.05)
     sub.pose(f_v - 6, shoulders=((-0.1, 0.1), (-2.8, -0.2)), elbows=(-0.2, -0.3))
     sub.pose(f_v, shoulders=((-0.1, 0.1), (-1.3, -0.2)), elbows=(-0.2, -0.6))
     sub.expresion(f_v, "grito")
     n1 = numero("anio", "2024", (0.0, -6.8, 2.75), 0.4, oro_m())
-    aparecer(n1, F(0.4))
+    aparecer(n1, F(0.5))
+    key(n1, F(1.0) - 1, scale=(1, 1, 1))
+    key(n1, F(1.0), scale=(0.001, 0.001, 0.001))     # fuera al cortar al subastador (lo dice el rótulo)
     n2 = numero("precio", "889.000 €", (-0.55, -6.3, 2.3), 0.3, oro_m())
     aparecer(n2, f_v)
     confeti_desde((0.0, -6.0, 3.4), 2.0, 3.0, 90, f_v, F(dur) + 24, 1596)
     vida(sub, dur, 1597)
     estadio()
-    planos(sc, [(28, [(1, (0.1, -2.6, 1.8), (0.1, -6.2, 1.6)), (f_v - 1, (0.1, -2.9, 1.8), (0.1, -6.2, 1.6))]),
+    planos(sc, [(28, [(1, (0.1, -2.6, 1.8), (0.1, -6.2, 1.6)), (F(1.0), (0.1, -2.9, 1.8), (0.1, -6.2, 1.6))]),
+                (34, [(F(1.0) + 1, (1.0, -3.4, 1.9), (0.75, -6.6, 1.55)), (f_v - 1, (0.95, -3.6, 1.9), (0.75, -6.6, 1.55))]),
                 (34, [(f_v, (-0.6, -3.4, 1.85), (-0.55, -6.0, 1.8)), (F(dur), (-0.6, -3.6, 1.85), (-0.55, -6.0, 1.8))])],
            temblores=[(f_v, 6, 0.05)])
 
@@ -226,12 +228,12 @@ ESCENAS = {"gancho": s_gancho, "club": s_club, "firma": s_firma, "goles": s_gole
            "cierre": s_cierre}
 
 ROTULOS = {
-    "gancho": [("ESTA SERVILLETA...", "blanco", 0.15, 1.55), ("¡CASI 1 MILLÓN!", "amarillo", 1.6, None)],
-    "club": [("AÑO 2000", "blanco", 0.15, 1.35), ("MESSI: 13 AÑOS", "amarillo", 1.4, 2.15),
-             ("EL BARÇA DUDA", "blanco", 2.2, None)],
-    "firma": [("EN UNA COMIDA...", "blanco", 0.15, 3.35), ("¡FIRMA EN LA SERVILLETA!", "amarillo", 3.4, None)],
-    "goles": [("AQUEL CHICO...", "blanco", 0.15, 1.35), ("672 GOLES CON EL BARÇA", "amarillo", 1.4, None)],
-    "subasta": [("2024: SUBASTA", "blanco", 0.4, 1.55), ("889.000 €", "amarillo", 1.6, None)],
+    "gancho": [("ESTA SERVILLETA...", "blanco", 0.15, 1.45), ("¡CASI 1 MILLÓN!", "amarillo", 1.5, None)],
+    "club": [("AÑO 2000", "blanco", 0.15, 1.05), ("MESSI: 13 AÑOS", "amarillo", 1.1, 2.55),
+             ("EL BARÇA DUDA", "blanco", 2.6, None)],
+    "firma": [("EN UNA COMIDA...", "blanco", 0.15, 2.7), ("¡FIRMA EN LA SERVILLETA!", "amarillo", 2.75, None)],
+    "goles": [("AQUEL CHICO...", "blanco", 0.15, 0.8), ("672 GOLES CON EL BARÇA", "amarillo", 0.85, None)],
+    "subasta": [("2024: SUBASTA", "blanco", 0.5, 2.0), ("889.000 €", "amarillo", 2.05, None)],
     "cierre": [("MIRA BIEN...", "amarillo", 0.15, None)],
 }
 
