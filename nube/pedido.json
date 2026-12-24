@@ -1,0 +1,39 @@
+{
+ "guion": "guiones/171_nunca_se_fue.yaml",
+ "modulo": "video_barca",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_gancho",
+   "dur": 2.03,
+   "n": 50
+  },
+  {
+   "anim": "x_3d_cancelado",
+   "dur": 2.86,
+   "n": 70
+  },
+  {
+   "anim": "x_3d_goles",
+   "dur": 3.417,
+   "n": 83
+  },
+  {
+   "anim": "x_3d_diez",
+   "dur": 2.319,
+   "n": 57
+  },
+  {
+   "anim": "x_3d_banda",
+   "dur": 1.744,
+   "n": 43
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 2.409,
+   "n": 59
+  }
+ ],
+ "pedido_en": "2026-12-24T08:38:52+00:00"
+}
