@@ -194,7 +194,7 @@ def s_gancho(sc, dur):
     almohada("alm_c", (0.62, Y - 0.3, Z2 + 0.24), ROJO, "7", (-0.25, 0, 0))
     almohada("alm_m", (-0.72, Y - 0.3, Z1 + 0.24), BLANCO, "10", (-0.25, 0, 0))
     cuarto()
-    cm = _planos(sc, [(28, [(1, (0.2, -1.25, 2.2), (0.0, Y, 2.5)), (F(dur), (-0.12, -1.45, 2.15), (0.0, Y, 2.48))])])
+    cm = _planos(sc, [(28, [(1, (0.2, -0.45, 2.45), (0.0, Y, 3.0)), (F(dur), (-0.12, -0.65, 2.4), (0.0, Y, 2.98))])])
     temblor(cm, fh, 5, 0.02, 11)
 
 
@@ -563,12 +563,13 @@ def s_cierre(sc, dur):
     b.name = "pelota"
     b.location = (-0.75, Y + 1.0, 0.17)
     cuarto(f_luz=fl)
-    cm = _planos(sc, [(28, [(1, (-0.15, -1.45, 2.15), (0.0, Y, 2.48)), (F(dur), (0.2, -1.25, 2.2), (0.0, Y, 2.5))])])
+    cm = _planos(sc, [(28, [(1, (-0.15, -0.65, 2.4), (0.0, Y, 2.98)), (F(dur), (0.2, -0.45, 2.45), (0.0, Y, 3.0))])])
     for k, f in enumerate(golpes):
         temblor(cm, f + 4, 3, 0.02, 60 + k)
 
 
 ESCENAS = {"gancho": s_gancho, "bano": s_bano, "oro": s_oro, "platos": s_platos, "mama": s_mama, "cierre": s_cierre}
+ALTO_ROTULO = {"gancho": 0.5, "cierre": 0.5}        # en la litera, entre los dos: no tapa ninguna cara
 ROTULOS = {
     "gancho": [("HERMANOS", "amarillo", T["gancho"]["hermanos"], None)],
     "bano": [("2 HORAS", "blanco", T["bano"]["dos"], T["bano"]["bano"] - 0.12), ("¡OCUPADO!", "rojo", T["bano"]["bano"], None)],
@@ -582,7 +583,7 @@ ROTULOS = {
 def main():
     if sys.argv[1] == "--rotulos":
         from .rotulos import rotular_dir
-        rotular_dir(os.path.join(sys.argv[2], "x_3d_" + sys.argv[3]), ROTULOS[sys.argv[3]], 24)
+        rotular_dir(os.path.join(sys.argv[2], "x_3d_" + sys.argv[3]), ROTULOS[sys.argv[3]], 24, alto_grande=ALTO_ROTULO.get(sys.argv[3], 0.7))
         return
     out, name, dur = sys.argv[1], sys.argv[2], float(sys.argv[3])
     _set_out(os.path.join(out, "tex_" + name))
