@@ -8,7 +8,8 @@ Caricaturas (parodia); sin escudos ni logos.
 
 Uso: python -m ytauto.b3d.video_goles_sel SALIDA_DIR ESCENA DURACION [ancho alto] [fotogramas]
      python -m ytauto.b3d.video_goles_sel --rotulos SALIDA_DIR ESCENA
-Guion y voz: guiones/107_goles_seleccion.yaml (tiempos medidos con Whisper; +0,15 s)."""
+Guion y voz: guiones/107_goles_seleccion.yaml (tiempos medidos con Whisper; +0,15 s).
+24-dic: rehecho con las reglas de ahora: un corte cada 1-1,5 s y primer plano en cada cifra y en cada cara."""
 from __future__ import annotations
 
 import math
@@ -41,6 +42,7 @@ if bpy is not None:
     from .video_maldicion import aparecer, confeti_desde, temblor
     from .video_penalti import FPS, F, vida
     from .video_temblor import _alto, camara, jarras
+    from .video_mano import planos
 
     def chhetri():
         p = Personaje("chhetri", kit=AZUL_IN, num="11", pelo="raya", pelo_col=(22, 18, 16), piel=(184, 132, 96),
@@ -60,6 +62,25 @@ if bpy is not None:
     vg.linea_mil = lambda *a, **k: None                                # aquí no hay meta de 1.000
 
 OUT = "/tmp"
+
+
+def _x(k):
+    return vg.CARRILES[k]
+
+
+def _tope(k, v):
+    """Toma de la punta de la columna `k` (valor v) desde delante."""
+    z = v * vg.H + 0.2                                # columna creciendo, cifra y cabezas en el mismo plano
+    return (_x(k) * 0.9, vg.Y_COL + 5.0, z), (_x(k), vg.Y_COL, z - 0.3)
+
+
+def _cara(k, alto=1.75, d=2.7):
+    y = vg.Y_JUG
+    return (_x(k) * 0.95, y + d, alto + 0.05), (_x(k), y, alto - 0.05)
+
+
+def _general(z_mira=2.6, d=7.2):
+    return (0.0, vg.Y_COL + d, 2.3), (0.0, vg.Y_COL, z_mira)
 
 
 def _set_out(o):
@@ -91,10 +112,13 @@ def s_gancho(sc, dur):
         q2.cabeza(F(2.9), -0.55, 0.05, 0.0)
         q2.expresion(F(3.0), "sorpresa", 0.7)
     vg.estadio(brazos=0.45, botes=[(2.6, 99, 0.16)])
-    cm = camara(sc, "c1", [(1, (0.0, vg.Y_COL + 5.8, 1.7), (0.0, vg.Y_COL, 1.5)),
-                           (F(2.4), (0.0, vg.Y_COL + 5.4, 1.75), (0.0, vg.Y_COL, 1.55)),
-                           (F(dur), (-0.9, vg.Y_COL + 4.0, 1.8), (-1.2, vg.Y_COL, 1.8))], lens=26)
-    temblor(cm, F(2.6), 6, 0.03, 2)
+    # general de los cuatro con la pregunta; Messi y Cristiano; primer plano de Cristiano con la corona
+    xm = (_x("messi") + _x("cr7")) / 2
+    c, m = _cara("cr7", 1.85, 3.2)                                     # la corona no se ve: lo dice el rótulo «Nº1»
+    planos(sc, [(26, [(1, (0.0, vg.Y_COL + 5.8, 1.7), (0.0, vg.Y_COL, 1.5)), (F(1.3), (0.0, vg.Y_COL + 5.5, 1.72), (0.0, vg.Y_COL, 1.52))]),
+                (30, [(F(1.3) + 1, (xm, vg.Y_JUG + 4.0, 1.7), (xm, vg.Y_JUG, 1.6)), (F(2.5), (xm, vg.Y_JUG + 3.8, 1.72), (xm, vg.Y_JUG, 1.62))]),
+                (30, [(F(2.5) + 1, c, m), (F(dur), (c[0], c[1] - 0.3, c[2]), m)])],
+           temblores=[(F(2.6), 6, 0.03)])
 
 
 def s_carrera(sc, dur):
@@ -109,7 +133,9 @@ def s_carrera(sc, dur):
         p.expresion(F(0.6), "grito")
         vida(p, dur, 5011 + i)
     vg.estadio(brazos=0.4, botes=[(0.53, 99, 0.14)])
-    vg.camara_carrera(sc, dur, z_mira=2.2)
+    a, b = _general(2.2)
+    planos(sc, [(24, [(1, a, b), (F(1.1), (a[0], a[1] - 0.3, a[2]), b)]),
+                (24, [(F(1.1) + 1, (2.6, vg.Y_COL + 5.6, 1.3), (0.0, vg.Y_COL, 1.6)), (F(dur), (2.4, vg.Y_COL + 5.3, 1.35), (0.0, vg.Y_COL, 1.7))])])
 
 
 def s_chhetri(sc, dur):
@@ -119,7 +145,12 @@ def s_chhetri(sc, dur):
     p.expresion(F(2.1), "triste")
     p.reposo(F(2.15))
     vg.estadio(brazos=0.4)
-    vg.camara_carrera(sc, dur, z_mira=2.4)
+    a, b = _general(2.4)
+    t, tm = _tope("chhetri", 95)
+    c, m = _cara("chhetri", 1.6)
+    planos(sc, [(24, [(1, a, b), (F(1.0), (a[0], a[1] - 0.3, a[2]), b)]),
+                (26, [(F(1.0) + 1, t, tm), (F(2.6), (t[0], t[1] - 0.25, t[2]), tm)]),
+                (32, [(F(2.6) + 1, c, m), (F(dur), (c[0], c[1] - 0.2, c[2]), m)])])
 
 
 def s_daei(sc, dur):
@@ -129,7 +160,12 @@ def s_daei(sc, dur):
     p = js["daei"][0]
     p.expresion(F(1.55), "picaro")
     vg.estadio(brazos=0.4)
-    vg.camara_carrera(sc, dur, z_mira=2.6)
+    a, b = _general(2.6)
+    t, tm = _tope("daei", 108)
+    c, m = _cara("daei", 1.8)
+    planos(sc, [(24, [(1, a, b), (F(0.8), (a[0], a[1] - 0.3, a[2]), b)]),
+                (26, [(F(0.8) + 1, t, tm), (F(2.0), (t[0], t[1] - 0.25, t[2]), tm)]),
+                (32, [(F(2.0) + 1, c, m), (F(dur), (c[0], c[1] - 0.2, c[2]), m)])])
 
 
 def s_messi(sc, dur):
@@ -141,7 +177,12 @@ def s_messi(sc, dur):
     fiesta(p, F(1.5), F(dur) + 4, l, y, 0.14)
     js["daei"][0].cabeza(F(0.6), -0.5, 0.2, 0.0)
     vg.estadio(brazos=0.5, botes=[(1.5, 99, 0.16)])
-    vg.camara_carrera(sc, dur, z_mira=2.9, d=7.0)
+    a, b = _general(2.9, 7.0)
+    t, tm = _tope("messi", 125)
+    c, m = _cara("messi", 1.6)
+    planos(sc, [(24, [(1, a, b), (F(0.9), (a[0], a[1] - 0.3, a[2]), b)]),
+                (26, [(F(0.9) + 1, t, tm), (F(1.9), (t[0], t[1] - 0.25, t[2]), tm)]),
+                (32, [(F(1.9) + 1, c, m), (F(dur), (c[0], c[1] - 0.2, c[2]), m)])])
 
 
 def s_cristiano(sc, dur):
@@ -156,9 +197,14 @@ def s_cristiano(sc, dur):
     fiesta(p, F(2.0), F(dur) + 4, l, y, 0.16)
     confeti_desde((vg.CARRILES["cr7"], vg.Y_COL, 0), 1.5, 4.5, 120, F(2.0), F(dur) + 24, 501)
     vg.estadio(brazos=0.55, botes=[(2.0, 99, 0.2)])
-    cm = camara(sc, "c1", [(1, (-0.6, vg.Y_COL + 6.4, 2.6), (-0.8, vg.Y_COL, 3.0)),
-                           (F(dur), (-0.9, vg.Y_COL + 5.4, 2.8), (-1.2, vg.Y_COL, 3.4))], lens=24)
-    temblor(cm, F(2.0), 8, 0.04, 5)
+    c, m = _cara("cr7", 1.85)
+    t, tm = _tope("cr7", 146)
+    t = (t[0], t[1], t[2] + 0.5)
+    tm = (tm[0], tm[1], tm[2] + 0.5)                                   # que entre la corona
+    planos(sc, [(32, [(1, c, m), (F(1.0), (c[0], c[1] - 0.2, c[2]), m)]),
+                (24, [(F(1.0) + 1, (-0.6, vg.Y_COL + 6.4, 2.6), (-0.8, vg.Y_COL, 3.0)), (F(1.85), (-0.7, vg.Y_COL + 6.1, 2.7), (-0.9, vg.Y_COL, 3.2))]),
+                (28, [(F(1.85) + 1, t, tm), (F(dur), (t[0], t[1] - 0.3, t[2]), tm)])],
+           temblores=[(F(2.0), 8, 0.04)])
 
 
 def s_record(sc, dur):
@@ -177,8 +223,10 @@ def s_record(sc, dur):
         vida(p, dur, 5061 + i)
     confeti_desde((0, vg.Y_COL, 0), 3.0, 5.0, 140, F(0.2), F(dur) + 24, 511)
     vg.estadio(brazos=0.5, botes=[(0.0, 99, 0.16)])
-    camara(sc, "c1", [(1, (0.0, vg.Y_COL + 7.4, 2.2), (0.0, vg.Y_COL, 2.4)),
-                      (F(dur), (-1.0, vg.Y_COL + 4.8, 4.0), (-1.4, vg.Y_COL, 4.3))], lens=24)
+    t, tm = _tope("cr7", 146)
+    planos(sc, [(24, [(1, (0.0, vg.Y_COL + 7.4, 2.2), (0.0, vg.Y_COL, 2.4)), (F(1.6), (0.0, vg.Y_COL + 7.0, 2.4), (0.0, vg.Y_COL, 2.6))]),
+                (28, [(F(1.6) + 1, (t[0], t[1], t[2] + 0.5), (tm[0], tm[1], tm[2] + 0.5)),
+                      (F(dur), (t[0], t[1] - 0.3, t[2] + 0.55), (tm[0], tm[1], tm[2] + 0.55))])])
 
 
 def s_cierre(sc, dur):
@@ -197,8 +245,9 @@ def s_cierre(sc, dur):
     q = numero("interroga", "?", (0.1, vg.Y_COL + 0.2, 2.9), 0.9, oro_m())
     aparecer(q, F(0.45))
     vg.estadio(brazos=0.45, botes=[(0.0, 99, 0.1)])
-    camara(sc, "c1", [(1, (-1.0, vg.Y_COL + 3.8, 1.8), (-1.0, vg.Y_COL, 1.9)),
-                      (F(dur), (-1.0, vg.Y_COL + 3.4, 1.85), (-1.0, vg.Y_COL, 1.95))], lens=28)
+    c, m = _cara("cr7", 1.85)
+    planos(sc, [(28, [(1, (-1.0, vg.Y_COL + 3.8, 1.8), (-1.0, vg.Y_COL, 1.9)), (F(1.3), (-1.0, vg.Y_COL + 3.6, 1.82), (-1.0, vg.Y_COL, 1.92))]),
+                (30, [(F(1.3) + 1, c, m), (F(dur), (c[0], c[1] - 0.2, c[2]), m)])])
 
 
 ESCENAS = {"gancho": s_gancho, "carrera": s_carrera, "chhetri": s_chhetri, "daei": s_daei, "messi": s_messi,
