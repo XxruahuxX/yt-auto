@@ -25,12 +25,12 @@ except ImportError:
 
 # segundos dentro de la escena en que empieza cada palabra clave (Whisper + 0,15)
 T = {
-    "gancho": dict(messi=0.45, cristiano=0.95, hermanos=2.0),
-    "bano": dict(dos=0.9, bano=1.8),
-    "oro": dict(trece=1.0, oro=2.0),
-    "platos": dict(falla=0.4, penalti=0.9, friega=1.7, platos=2.2),
-    "mama": dict(jura=0.5, igual=1.7),
-    "cierre": dict(favorito=0.6, mandaselo=1.5, hermano=2.4),
+    "gancho": dict(messi=0.45, cristiano=1.03, hermanos=1.93),
+    "bano": dict(dos=0.71, bano=1.85),
+    "oro": dict(trece=0.83, oro=1.81),
+    "platos": dict(falla=0.37, penalti=0.63, friega=1.29, platos=1.75),
+    "mama": dict(jura=0.37, igual=1.11),
+    "cierre": dict(favorito=0.43, mandaselo=1.47, hermano=1.87),
 }
 
 CELESTE, ROJO, BLANCO = (120, 185, 235), (200, 16, 46), (246, 246, 250)

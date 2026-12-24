@@ -23,13 +23,13 @@ except ImportError:
 
 # segundos dentro de la escena en que empieza cada palabra clave (Whisper + 0,15)
 T = {
-    "gancho": dict(meteorito=0.25, estadio=1.3, quien=1.95),
-    "neymar": dict(tira=0.6, antes=1.2),
-    "mbappe": dict(corre=0.55, ya=1.2, pais=2.0),
-    "messi": dict(regatea=0.55, dos=1.35),
-    "cristiano": dict(salta=0.6, cabeza=1.6, manda=2.4, luna=2.8),
-    "arbitro": dict(pita=0.65, fuera=1.3),
-    "cierre": dict(salvaria=0.3, ti=1.0),
+    "gancho": dict(meteorito=0.25, estadio=1.39, quien=1.93),
+    "neymar": dict(tira=0.61, antes=1.07),
+    "mbappe": dict(corre=0.77, ya=1.51, pais=2.13),
+    "messi": dict(regatea=0.63, dos=1.31),
+    "cristiano": dict(salta=0.71, cabeza=1.71, manda=2.49, luna=2.93),
+    "arbitro": dict(pita=0.55, fuera=0.75),
+    "cierre": dict(salvaria=0.39, ti=0.89),
 }
 
 if bpy is not None:
@@ -281,10 +281,11 @@ def s_neymar(sc, dur):
     key(e, ft - 2, location=Vector((-0.2, -7.0, 0)), rotation_euler=(0, 0, 0))
     key(e, ft + 2, location=Vector((-0.55, -6.9, 0.55)), rotation_euler=(0, 0.75, 0))
     key(e, ft + 6, location=Vector((-1.05, -6.7, 0.36)), rotation_euler=(0, math.pi / 2, 0))
-    fr = max(ft + 34, F(dur) - 8)
+    fr = max(ft + 22, F(dur) - 7)                                   # acaba de rodar, de cara a la cámara, antes del corte
+    vueltas = 2 if fr - ft >= 32 else 1
     key(e, fr, location=Vector((-1.05, -4.5, 0.36)), rotation_euler=(0, math.pi / 2, 0))
     p.place((0, 0, 0), math.pi, ft + 6)
-    p.place((0, 0, 0), math.pi + 0.45 - 4 * math.pi, fr)
+    p.place((0, 0, 0), math.pi + 0.45 - 2 * vueltas * math.pi, fr)
     p.expresion(ft, "grito")
     p.expresion(ft + 10, "dolor")
     p.pose(ft, shoulders=((-2.4, 0.6), (-2.4, -0.6)), elbows=(-0.2, -0.2), hips=(0.4, -0.3), knees=(0.8, 0.5))

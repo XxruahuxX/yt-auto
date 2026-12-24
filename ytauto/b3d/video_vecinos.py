@@ -25,13 +25,13 @@ except ImportError:
 
 # segundos dentro de la escena en que empieza cada palabra clave (Whisper + 0,15)
 T = {
-    "gancho": dict(messi=0.5, cristiano=1.0, vecinos=2.1, ninos=2.7),
-    "edad": dict(dos=0.95, cabeza=2.1),
-    "perro": dict(regatea=0.5, perro=1.4),
-    "ventana": dict(falta=0.9, adios=1.6, ventana=2.0),
-    "vecina": dict(vecina=0.25, cuarenta=1.0),
-    "noche": dict(noche=0.5, noventa=1.4, segundo=2.3),
-    "cierre": dict(gana=0.9, quien=1.4, ultimo=2.1),
+    "gancho": dict(messi=0.41, cristiano=0.77, vecinos=1.55, ninos=2.09),
+    "edad": dict(dos=0.95, cabeza=2.03),
+    "perro": dict(regatea=0.43, perro=1.15),
+    "ventana": dict(falta=0.81, adios=1.67, ventana=1.99),
+    "vecina": dict(vecina=0.27, cuarenta=0.95),
+    "noche": dict(noche=0.57, noventa=1.43, segundo=2.25),
+    "cierre": dict(gana=0.61, quien=1.05, ultimo=1.59),
 }
 
 if bpy is not None:

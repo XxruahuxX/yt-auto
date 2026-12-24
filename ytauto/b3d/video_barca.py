@@ -24,12 +24,12 @@ except ImportError:
 
 # segundos dentro de la escena en que empieza cada palabra clave (Whisper + 0,15)
 T = {
-    "gancho": dict(messi=0.55, nunca=0.95, ido=1.7, barca=2.2),
-    "cancelado": dict(paris=0.15, no1=0.7, miami=1.5, no2=2.05),
-    "goles": dict(fuera=0.95, llevaria=1.5, ochocientos=2.0, goles=2.9),
-    "diez": dict(diez=0.4, lamine=0.9, seguiria=1.6, messi=2.5),
-    "banda": dict(zurdos=0.4, misma=1.0, banda=1.5),
-    "cierre": dict(uno=0.75, quien=1.3, sientas=1.7),
+    "gancho": dict(messi=0.35, nunca=0.57, ido=1.27, barca=1.59),
+    "cancelado": dict(paris=0.15, no1=0.65, miami=1.45, no2=2.11),
+    "goles": dict(fuera=0.95, llevaria=1.43, ochocientos=1.77, goles=2.81),
+    "diez": dict(diez=0.33, lamine=0.61, seguiria=0.97, messi=1.99),
+    "banda": dict(zurdos=0.41, misma=1.01, banda=1.29),
+    "cierre": dict(uno=0.61, quien=1.09, sientas=1.31),
 }
 
 GRANATE, AZUL = (165, 20, 60), (20, 60, 150)

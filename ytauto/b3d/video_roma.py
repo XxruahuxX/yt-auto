@@ -26,12 +26,12 @@ except ImportError:
 
 # segundos dentro de la escena en que empieza cada palabra clave (Whisper + 0,15)
 T = {
-    "gancho": dict(messi=0.15, cristiano=0.6, gladiadores=1.1, roma=2.1),
-    "coliseo": dict(coliseo=0.45, cincuenta=1.6),
-    "harpastum": dict(pelota=1.0, harpastum=1.7, empujones=2.7),
-    "messi": dict(leon=0.5, messi=1.4, cano=2.2),
-    "cristiano": dict(mira=0.8, leon=1.5, abdominales=2.6),
-    "cesar": dict(cesar=0.2, decide=0.7, quien=1.4, messi=2.5, cristiano=3.0),
+    "gancho": dict(messi=0.15, cristiano=0.67, gladiadores=1.29, roma=2.57),
+    "coliseo": dict(coliseo=0.59, cincuenta=1.55),
+    "harpastum": dict(pelota=0.95, harpastum=1.63, empujones=2.73),
+    "messi": dict(leon=0.77, messi=1.45, cano=2.25),
+    "cristiano": dict(mira=0.89, leon=1.67, abdominales=2.61),
+    "cesar": dict(cesar=0.29, decide=0.65, quien=1.31, messi=2.17, cristiano=2.79),
 }
 
 if bpy is not None:

@@ -26,12 +26,12 @@ except ImportError:
 
 # segundos dentro de la escena en que empieza cada palabra clave (Whisper + 0,15)
 T = {
-    "gancho": dict(nunca=1.15, gol=2.05),
-    "cero": dict(corner=0.5, olimpico=1.25, dos=2.0, cero=2.6),
-    "neymar": dict(si=0.55, clavo=1.0, santos=1.75),
-    "mundial": dict(colombiano=1.2, ano=2.0, yashin=3.3),
-    "rey": dict(rey=0.25, gulesin=1.2, cuentan=2.0, treinta=2.55),
-    "cierre": dict(suyo=1.1, messi=1.7, cristiano=2.2),
+    "gancho": dict(nunca=1.19, gol=2.59),
+    "cero": dict(corner=0.53, olimpico=1.51, dos=2.79, cero=3.27),
+    "neymar": dict(si=0.45, clavo=0.99, santos=1.63),
+    "mundial": dict(colombiano=1.01, ano=1.77, yashin=3.47),
+    "rey": dict(rey=0.25, gulesin=1.23, cuentan=2.07, treinta=2.43),
+    "cierre": dict(suyo=0.79, messi=1.37, cristiano=1.85),
 }
 
 if bpy is not None:
@@ -401,7 +401,7 @@ def s_mundial(sc, dur):
     y.cabeza(fg + 7, 0.0, -0.6)                       # la cara, hacia la cámara
     corner(botes=[(t["yashin"] + 0.2, 99, 0.2)])
     confeti_desde(L(5.6, 1.2), 2.4, 4.2, 90, fg + 2, F(dur) + 24, 674)
-    cm = _planos(sc, [(30, [(1, (0.9, -0.5, 1.35), (2.6, -4.6, 1.4)), (fc - 1, (0.5, -0.5, 1.45), (2.2, -4.7, 1.4))]),
+    cm = _planos(sc, [(30, [(1, (0.9, -0.5, 1.35), (3.2, -4.6, 1.4)), (fc - 1, (0.5, -0.5, 1.45), (2.5, -4.7, 1.4))]),
                       (28, [(fc, (-2.6, -2.8, 1.15), (-1.6, -9.3, 1.6)), (fg, (-2.2, -3.4, 1.05), (-1.0, -8.8, 1.45)),
                             (F(dur), (-2.0, -3.7, 1.1), (-0.7, -8.6, 0.55))])])
     temblor(cm, fg + 1, 8, 0.055, 41)
