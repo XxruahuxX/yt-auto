@@ -1,0 +1,39 @@
+{
+ "guion": "guiones/167_goles_olimpicos.yaml",
+ "modulo": "video_olimpicos",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_gancho",
+   "dur": 3.15,
+   "n": 77
+  },
+  {
+   "anim": "x_3d_cero",
+   "dur": 3.628,
+   "n": 88
+  },
+  {
+   "anim": "x_3d_neymar",
+   "dur": 2.246,
+   "n": 55
+  },
+  {
+   "anim": "x_3d_mundial",
+   "dur": 4.031,
+   "n": 98
+  },
+  {
+   "anim": "x_3d_rey",
+   "dur": 3.476,
+   "n": 84
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 2.899,
+   "n": 71
+  }
+ ],
+ "pedido_en": "2026-12-24T08:38:45+00:00"
+}
