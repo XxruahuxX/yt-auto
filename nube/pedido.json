@@ -1,0 +1,44 @@
+{
+ "guion": "guiones/170_vecinos.yaml",
+ "modulo": "video_vecinos",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_gancho",
+   "dur": 2.582,
+   "n": 63
+  },
+  {
+   "anim": "x_3d_edad",
+   "dur": 2.693,
+   "n": 66
+  },
+  {
+   "anim": "x_3d_perro",
+   "dur": 1.541,
+   "n": 38
+  },
+  {
+   "anim": "x_3d_ventana",
+   "dur": 2.418,
+   "n": 59
+  },
+  {
+   "anim": "x_3d_vecina",
+   "dur": 1.986,
+   "n": 49
+  },
+  {
+   "anim": "x_3d_noche",
+   "dur": 2.964,
+   "n": 72
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 2.511,
+   "n": 61
+  }
+ ],
+ "pedido_en": "2026-12-24T08:30:52+00:00"
+}
