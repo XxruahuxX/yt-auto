@@ -517,14 +517,20 @@
     "publish_at": "2027-01-05T20:00:00Z",
     "title": "Si MESSI, CRISTIANO y NEYMAR fueran los REYES MAGOS 👑🎁 #shorts"
   },
-  "guiones/133_peru_bolivia.yaml": {
-    "id": "GRS88ehBfrk",
-    "publish_at": "2026-12-27T17:00:00Z",
-    "title": "¿Y si PERÚ y BOLIVIA fueran UN SOLO PAÍS? 🇵🇪🇧🇴 #shorts"
-  },
   "guiones/152_cuatro_pruebas.yaml": {
     "id": "BaqGdqavYdw",
     "publish_at": "2027-01-01T20:00:00Z",
     "title": "Messi vs Cristiano en 4 PRUEBAS: ¡acaba EMPATE! 😳 #shorts"
+  },
+  "guiones/133_peru_bolivia.yaml#viejo": {
+    "id": "GRS88ehBfrk",
+    "publish_at": null,
+    "title": "¿Y si PERÚ y BOLIVIA fueran UN SOLO PAÍS? 🇵🇪🇧🇴 #shorts",
+    "nota": "versión vieja (cabezas fundidas), privada y sin fecha"
+  },
+  "guiones/133_peru_bolivia.yaml": {
+    "id": "iivkm_g7tLc",
+    "publish_at": "2026-12-27T17:00:00Z",
+    "title": "¿Y si PERÚ y BOLIVIA fueran UN SOLO PAÍS? 🇵🇪🇧🇴 #shorts"
   }
 }
