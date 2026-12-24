@@ -21,8 +21,8 @@ scenes:
     highlight: "Messi fichado Real Madrid"
   # Imagen: Messi de azulgrana; le cae al lado una montaña de billetes y dice que no con el dedo
   - anim: x_3d_oferta
-    say: "Según Der Spiegel, lo intentaron en 2013: doscientos cincuenta millones."
-    highlight: "2013 doscientos cincuenta millones"
+    say: "Doscientos cincuenta millones quisieron pagar en 2013, según Der Spiegel."
+    highlight: "doscientos cincuenta millones 2013"
   # Imagen: los dos ante el balón, a piedra, papel o tijera; Messi saca papel y Cristiano piedra
   - anim: x_3d_falta
     say: "Cada falta, a piedra, papel o tijera."

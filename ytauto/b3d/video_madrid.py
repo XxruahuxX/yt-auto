@@ -26,7 +26,7 @@ except ImportError:
 # segundos dentro de la escena en que empieza cada palabra clave (Whisper + 0,15)
 T = {
     "gancho": dict(messi=0.5, fichado=1.2, madrid=2.3),
-    "oferta": dict(spiegel=0.5, ano=1.9, doscientos=2.8, millones=3.7),
+    "oferta": dict(doscientos=0.15, millones=1.05, ano=2.1, spiegel=3.0),
     "falta": dict(falta=0.45, piedra=0.9, papel=1.4, tijera=1.9),
     "goles": dict(once=0.4, dos=1.3, ciento=1.9, goles=3.2),
     "cierre": dict(quien=0.4, penalti=1.0, noventa=1.7),
@@ -156,14 +156,14 @@ def s_gancho(sc, dur):
 
 
 def s_oferta(sc, dur):
-    """2013: a Messi, de azulgrana, le cae al lado una montaña de billetes con el 250; dice que no con el dedo."""
+    """El 250, desde el principio: a Messi, de azulgrana, le cae al lado una montaña de billetes; en «2013» dice que no con el dedo."""
     t = T["oferta"]
-    fd, fm = F(t["doscientos"]), F(t["millones"])
+    fd = F(t["ano"])                                      # la montaña está entera y Messi dice que no
     m = messi_azulgrana()
     de_pie(m, (0.72, Y, 0), math.pi + 0.15)
     m.expresion(1, "sorpresa")
     m.cabeza(1, 0.3, -0.35)
-    m.cabeza(F(t["ano"]), 0.3, -0.35)
+    m.cabeza(fd - 8, 0.3, -0.35)
     m.cabeza(fd, 0.7, -0.05)
     for i, f in enumerate(range(fd + 10, F(dur) + 6, 5)):
         m.pose(f, shoulders=((0.05, 0.12), (-0.9, 0.0)), elbows=(-0.2, -1.75))
@@ -198,11 +198,8 @@ def s_oferta(sc, dur):
             z = max(0.03 + 0.004 * (i % 7), 4.6 - 1.9 * u)
             key(o, f, location=Vector((x + 0.12 * math.sin(3 * u + a[0]), y + 0.08 * math.cos(2.4 * u + a[1]), z)),
                 rotation_euler=(0.0, 0.0, a[2]) if z < 0.08 else (a[0] + 4.2 * u, a[1] + 3.1 * u, a[2]))
-    n1 = numero("ano", "2013", (0, Y - 0.6, 3.05), 0.8, _mat("num_b", (250, 250, 252), 0.35, 0.5))
-    aparecer(n1, F(t["ano"]))
-    visible(n1, 1, fd)
     n2 = numero("m250", "250 M€", (0, Y - 0.6, 3.05), 0.8, oro_m())
-    aparecer(n2, fd)
+    aparecer(n2, F(t["doscientos"]))
     visible(n2, 1)
     campo()
     cm = _planos(sc, [(28, [(1, (0.3, -2.1, 1.5), (0.0, Y, 1.78)), (F(dur), (-0.1, -1.8, 1.5), (0.0, Y, 1.8))])])
@@ -371,7 +368,7 @@ def s_cierre(sc, dur):
 ESCENAS = {"gancho": s_gancho, "oferta": s_oferta, "falta": s_falta, "goles": s_goles, "cierre": s_cierre}
 ROTULOS = {
     "gancho": [("¿DE BLANCO?", "amarillo", T["gancho"]["madrid"], None)],
-    "oferta": [("DIJO QUE NO", "rojo", T["oferta"]["doscientos"] + 0.45, None)],
+    "oferta": [("AÑO 2013", "blanco", T["oferta"]["ano"], T["oferta"]["spiegel"] - 0.12), ("DIJO QUE NO", "rojo", T["oferta"]["spiegel"], None)],
     "falta": [("¿QUIÉN LA TIRA?", "blanco", T["falta"]["falta"], T["falta"]["tijera"] - 0.12), ("¡GANA MESSI!", "amarillo", T["falta"]["tijera"] + 0.2, None)],
     "goles": [("73 + 60", "blanco", T["goles"]["dos"], T["goles"]["ciento"] - 0.12), ("133 GOLES", "amarillo", T["goles"]["ciento"], None)],
     "cierre": [("¿MESSI O CR7?", "amarillo", T["cierre"]["quien"], None)],
