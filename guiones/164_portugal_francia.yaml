@@ -15,9 +15,9 @@ description: |
 tags: [portugal, francia, cristiano ronaldo, mbappé, zidane, figo, eurocopa 2016, un solo país, animación 3d, fyp]
 # Datos comprobados el 22-dic-2026 (UEFA, ESPN). Módulo: video_up164.py (plantilla video_unpais.py).
 scenes:
-  - anim: x_3d_golpe
-    say: "Cristiano, Figo, Mbappé y Zidane... en el mismo equipo."
-    highlight: "Cristiano Figo Mbappé Zidane"
+  - anim: x_3d_gancho
+    say: "¿Y si Portugal y Francia fueran un solo país? Su selección daría miedo."
+    highlight: "Portugal Francia miedo"
   - anim: x_3d_mapa
     pause: 0.3
     say: "En el mapa, quitamos España de en medio... es broma. Un país, una selección."

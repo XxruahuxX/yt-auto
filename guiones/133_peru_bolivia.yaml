@@ -14,9 +14,9 @@ description: |
   #fútbol #perú #bolivia #copaamérica #cubillas #guerrero #etcheverry #marcelomartins #animación3d #shorts
 tags: [perú, bolivia, confederación perú-boliviana, copa américa, cubillas, paolo guerrero, etcheverry, marcelo martins, animación 3d, fyp]
 scenes:
-  - anim: x_3d_golpe
-    say: "Cubillas, Guerrero, Etcheverry y Marcelo Martins... en el mismo equipo."
-    highlight: "Cubillas Guerrero Etcheverry Martins"
+  - anim: x_3d_gancho
+    say: "¿Y si Perú y Bolivia fueran un solo país? Su selección daría miedo."
+    highlight: "Perú Bolivia miedo"
   - anim: x_3d_mapa
     pause: 0.3
     say: "Quitamos la frontera: un país, una selección."

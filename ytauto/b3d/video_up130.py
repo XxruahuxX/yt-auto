@@ -34,6 +34,7 @@ CFG = dict(
     ),
     extras_gancho=(("10", "raya", (120, 84, 50), (240, 200, 170)), ("22", "rapado", (50, 36, 26), (236, 196, 166))),
     escenas=dict(
+        gancho=("gancho2", dict(q=2.51, corte=3.71, miedo=4.63)),   # gancho de pregunta (24-dic)
         golpe=("golpe", dict(texto=("2", 0.6))),
         mapa=("mapa", dict(hunde=0.57, oro=1.23, bandera=2.09)),
         historia=("dato2", dict(texto=[("1993", 2.21, 0.6)], abrazo=0.95, antiguo=True)),
@@ -44,6 +45,7 @@ CFG = dict(
         cierre=("cierre", dict(brazalete=0.61, yo_a=1.21, yo_b=1.4)),
     ),
     rotulos={
+        "gancho": [("¿CHEQUIA + ESLOVAQUIA?", "amarillo", 0.1, 3.66), ("DARÍA MIEDO", "rojo", 4.61, None)],
         "golpe": [("2 FINALES DEL MUNDIAL", "amarillo", 0.0, 1.0), ("¿CHEQUIA + ESLOVAQUIA?", "blanco", 1.05, None)],
         "mapa": [("SIN FRONTERA", "blanco", 0.5, 1.2), ("UN PAÍS", "amarillo", 1.23, 2.05),
                  ("UNA SELECCIÓN", "amarillo", 2.09, None)],

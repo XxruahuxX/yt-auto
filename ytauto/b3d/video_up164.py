@@ -35,6 +35,7 @@ CFG = dict(
                           ojos=(70, 46, 26), pantalon=ROJ_P, medias=ROJ_P, ribete=VERDE_P, alto=1.80)),
     extras_gancho=(("7", "raya", (40, 28, 20), (226, 180, 140)), ("10", "rapado", (28, 20, 16), (118, 76, 50))),
     escenas=dict(
+        gancho=("gancho2", dict(q=2.23, corte=3.33, miedo=4.05)),   # gancho de pregunta (24-dic)
         golpe=("golpe", dict(texto=("", 0.6), fiesta=3.47)),
         mapa=("mapa", dict(hunde=1.39, oro=3.45, bandera=4.21)),
         mundiales=("bloques", dict(a=dict(cero=2.55, triste=2.57, nota=("EURO", 3.87)),
@@ -45,6 +46,7 @@ CFG = dict(
         cierre=("cierre4", dict(brazalete=0.61, yo=1.21)),
     ),
     rotulos={
+        "gancho": [("¿PORTUGAL + FRANCIA?", "amarillo", 0.1, 3.28), ("DARÍA MIEDO", "rojo", 4.03, None)],
         "golpe": [("CRISTIANO + FIGO", "rojo", 0.15, 1.7), ("MBAPPÉ + ZIDANE", "blanco", 1.75, 3.4),
                   ("¿EL MISMO EQUIPO?", "amarillo", 3.47, None)],
         "mapa": [("SIN ESPAÑA EN MEDIO", "blanco", 1.39, 2.55), ("¡ES BROMA! SOLO EN EL MAPA", "amarillo", 2.59, 3.4),

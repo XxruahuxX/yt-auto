@@ -135,6 +135,110 @@ def s_pareja2(cfg, sc, dur, t):
         _planos(sc, _tramos(1, F(dur) + 1, duo))
 
 
+def s_gancho2(cfg, sc, dur, t):
+    """Como «gancho» (la del 116: losas con su estrella en el mapa, «?» y corte a los dos frente al portero que
+    tiembla), con tres cambios (24-dic): las dos estrellas se ven ya en el fotograma 0, sin animación de entrada;
+    el primer plano es corto, sobre las dos estrellas, y luego se abre al mapa (y en «q» otro ángulo si la toma
+    pasa de 2,2 s); t["quienes"] (opcional) elige las caricaturas del gancho si no son estrella_a/estrella_b.
+    t: q (sale «?»), corte (al portero), miedo."""
+    F = U.F
+    fc = U.corte(sc, t["corte"])
+    mp, root, a, b, mu, _ = U.tablero(cfg)
+    U.key(root, fc - 1, location=(0, 0, 0))
+    U.key(root, fc, location=(0, 0, -30))
+    zt = U.Z_MAR + U.Z_TIERRA
+    qa, qb = t.get("quienes", ("a", "b"))
+    pa, pb = U.crack(cfg, qa), U.crack(cfg, qb)
+    la = Vector((*mp.xy(*cfg["centro_a"]), zt))
+    lb = Vector((*mp.xy(*cfg["centro_b"]), zt))
+    ya, yb = U.mirar_a(la, (la.x * 0.3, 4.0)), U.mirar_a(lb, (lb.x * 0.3, 4.0))
+    U.de_pie(pa, la, ya)
+    U.de_pie(pb, lb, yb)
+    for p, l0, y0, otro in ((pa, la, ya, lb), (pb, lb, yb, la)):
+        p.expresion(1, "feliz")
+        U.jarras(p, 2)
+        key_q = F(t["q"])
+        U.key(p.root, key_q - 12, location=l0, rotation_euler=(0, 0, y0))
+        y1 = U.mirar_a(l0, otro)
+        U.key(p.root, key_q - 2, location=l0, rotation_euler=(0, 0, (y0 + y1) / 2))
+        p.expresion(key_q - 10, "picaro")
+        U.key(p.root, fc - 1, location=l0, rotation_euler=(0, 0, (y0 + y1) / 2))
+    v = Vector(mp.xy(*cfg["vista"]))
+    qx = v.x + cfg.get("q_dx", 1.6)
+    q = U.numero("interroga", "?", (qx, v.y, 2.0), 1.5, U.oro_m())
+    U.aparecer(q, F(t["q"]))
+    U.key(q, F(t["q"]) + 8, location=(qx, v.y, 2.0))
+    U.key(q, fc - 1, location=(qx, v.y, 2.2))
+    U.key(q, fc, location=(v.x, v.y, -30))
+    # plano final: frente al portero (de espaldas a cámara), igual que «gancho»
+    gk = U.Personaje("portero", kit=(44, 46, 56), num="1", pelo="raya", pelo_col=(60, 40, 24), piel=(236, 196, 164),
+                     ojos=(60, 90, 140), pantalon=(30, 30, 36), medias=(44, 46, 56), guantes=True,
+                     ribete=(190, 240, 60)).build()
+    base = Vector((0.0, -10.55, 0))
+    U.oculto(gk.root, fc)
+    gk.place(tuple(base), U.math.pi, fc)
+    U.vt.guardia(gk, fc)
+    gk.expresion(fc, "sorpresa", 0.6)
+    U.temblar(gk, fc + 2, F(dur) + 2, base, U.math.pi, 0.02, 7)
+    U.manos_cabeza(gk, F(t["miedo"]))
+    gk.expresion(F(t["miedo"]) - 2, "sorpresa")
+    gk.cabeza(F(t["miedo"]), 0.0, 0.08, 0.0)
+    U.vida(gk, dur, 2991, skip=[(0, t["corte"] + 0.6)])
+    U._kits(cfg)
+    filas = [(pa, Vector((-0.95, -8.2, 0))), (pb, Vector((0.95, -8.15, 0)))]
+    ex = cfg.get("extras_gancho", (("7", "rapado", (30, 22, 16), (150, 100, 70)),
+                                   ("11", "pinchos", (40, 28, 20), (220, 180, 140))))
+    extras = [U.vb.jugador("ex_a", "pa", ex[0][0], pelo=ex[0][1], pelo_col=ex[0][2], piel=ex[0][3]),
+              U.vb.jugador("ex_b", "pb", ex[1][0], pelo=ex[1][1], pelo_col=ex[1][2], piel=ex[1][3])]
+    filas += [(extras[0], Vector((-1.75, -8.85, 0))), (extras[1], Vector((1.75, -8.9, 0)))]
+    for k, (p, l) in enumerate(filas):
+        if p in extras:
+            U.oculto(p.root, fc)
+        y = U.mirar_a(l, (0, -10.6))
+        p.place(tuple(l), y, fc)
+        U.jarras(p, fc)
+        p.expresion(fc, "picaro")
+        U.key(p.root, F(t["miedo"]) - 7, location=l, rotation_euler=(0, 0, y))
+        U.key(p.root, F(t["miedo"]), location=l + Vector((0, -0.18, 0)), rotation_euler=(0, 0, y))
+        if p in extras:
+            U.vida(p, dur, 2990 + k)
+    U.vida(pa, dur, 2993)
+    U.vida(pb, dur, 2994)
+    U.estadio(cfg, brazos=0.4, botes=[(0.0, t["corte"], 0.12)])
+    # cámara: 1) las dos estrellas de cerca; 2) el mapa entero (y otro ángulo en «q» si es larga); 3) el portero
+    h = cfg.get("cam_h", 9.6)
+    m = (la + lb) / 2
+    hc = max(0.85 * h, 2.2 * (la - lb).length + 2.0) * t.get("cerca", 1.0)     # los dos enteros desde el fotograma 0
+    f1 = F(t.get("abre", 1.3))
+    tomas = [(1, (m.x, m.y + 0.55 * hc, zt + 0.8 * hc), (m.x, m.y, zt + 0.7)),
+             (f1 - 1, (m.x, m.y + 0.52 * hc, zt + 0.76 * hc), (m.x, m.y, zt + 0.7)),
+             (f1, (v.x, v.y + 0.62 * h, h), (v.x, v.y, 0.3))]
+    fq = F(t["q"])
+    if t["corte"] - t.get("abre", 1.3) > 2.2 and fc - fq > 12:
+        sc.timeline_markers.new(f"corte{fq}", frame=fq)
+        tomas += [(fq - 1, (v.x, v.y + 0.6 * h, 0.96 * h), (v.x, v.y, 0.4)),
+                  (fq, (v.x - 0.25 * h, v.y + 0.5 * h, 0.8 * h), (v.x, v.y + 0.1, 0.5)),
+                  (fc - 1, (v.x - 0.2 * h, v.y + 0.47 * h, 0.78 * h), (v.x, v.y + 0.1, 0.55))]
+    else:
+        tomas += [(fc - 1, (v.x + 0.1, v.y + 0.55 * h, 0.92 * h), (v.x, v.y + 0.1, 0.5))]
+    sc.timeline_markers.new(f"corte{f1}", frame=f1)
+    # portero: plano abierto con los cuatro enteros (lente 24 desde más atrás) y, en «miedo», corte a primer plano
+    # del portero solo (cámara pasada la fila de los cuatro: nadie cortado por el borde)
+    fm = F(t["miedo"]) - 2
+    sc.timeline_markers.new(f"corte{fm}", frame=fm)
+    tomas += [(fc, (0.0, -3.0, 2.3), (0.0, -10.6, 1.15)),
+              (fm - 1, (0.0, -3.3, 2.25), (0.0, -10.6, 1.18)),
+              (fm, (0.0, -8.3, 1.55), (0.0, -10.55, 1.35)),
+              (F(dur), (0.0, -8.45, 1.55), (0.0, -10.55, 1.38))]
+    cm = U.camara(sc, "c1", tomas, lens=30)
+    lente = cm.data
+    for f, val in ((1, 30.0), (fc - 1, 30.0), (fc, 22.0), (fm - 1, 22.0), (fm, 26.0), (F(dur), 26.0)):
+        lente.lens = val
+        lente.keyframe_insert("lens", frame=f)
+    U.temblor(cm, F(t["miedo"]), 8, 0.05, 3)
+
+
+U.TIPOS.setdefault("gancho2", s_gancho2)
 U.TIPOS.setdefault("dato2", s_dato2)
 U.TIPOS.setdefault("pareja2", s_pareja2)
 
@@ -151,7 +255,7 @@ PLANOS_BLOQUES = [(None, 0.7), ((0.0, 0.0, 0.0), 0.76), ((0.0, 0.3, -0.6), 0.72)
 
 
 def _cortes(sc, tipo, dur, t):
-    if tipo in ("dato2", "pareja2"):
+    if tipo in ("dato2", "pareja2", "gancho2"):
         return
     if tipo in ("bloques", "cierre"):
         orig = U.PLANOS

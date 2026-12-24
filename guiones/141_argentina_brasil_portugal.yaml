@@ -14,9 +14,9 @@ description: |
   #fútbol #argentina #brasil #portugal #messi #neymar #cristiano #animación3d #shorts
 tags: [argentina, brasil, portugal, messi, neymar, cristiano ronaldo, mundial, animación 3d, fyp]
 scenes:
-  - anim: x_3d_golpe
-    say: "Messi, Neymar y Cristiano... en la misma selección."
-    highlight: "Messi Neymar Cristiano misma"
+  - anim: x_3d_gancho
+    say: "¿Y si Argentina, Brasil y Portugal fueran un solo país? Su selección daría miedo."
+    highlight: "Argentina Brasil Portugal miedo"
   - anim: x_3d_mapa
     pause: 0.3
     say: "Quitamos la frontera: un país, una selección."

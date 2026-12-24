@@ -15,10 +15,10 @@ description: |
 tags: [argentina, españa, messi, lamine yamal, mundial 2026, un solo país, animación 3d, fyp]
 # Módulo: configuración de video_unpais.py (polígonos de 099 y 102), como el 141.
 scenes:
-  # Imagen: los dos chocan las manos con media camiseta de cada país
-  - anim: x_3d_golpe
-    say: "Messi y Lamine Yamal... en la misma selección."
-    highlight: "Messi Lamine misma"
+  # Imagen (24-dic): las dos estrellas sobre el mapa desde el fotograma 0, «?» y el portero que tiembla
+  - anim: x_3d_gancho
+    say: "¿Y si Argentina y España fueran un solo país? Su selección daría miedo."
+    highlight: "Argentina España miedo"
   # Imagen: España cruza el Atlántico y encaja junto a Argentina
   - anim: x_3d_mapa
     pause: 0.3

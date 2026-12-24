@@ -33,6 +33,7 @@ CFG = dict(
     cracks=dict(messi=("MESSI", 1.70), lamine=("LAMINE", 1.80)),
     extras_gancho=(("10", "raya", (92, 58, 32), (238, 192, 158)), ("19", "rizos", (16, 12, 10), (132, 84, 54))),
     escenas=dict(
+        gancho=("gancho2", dict(q=2.17, corte=3.35, miedo=4.07)),   # gancho de pregunta (24-dic)
         golpe=("golpe", dict(texto=("", 0.6), fiesta=1.6)),
         mapa=("mapa", dict(hunde=0.47, oro=1.23, bandera=2.21)),
         mundiales=("bloques", dict(a=dict(copas=[1.13, 1.16, 1.19], alegre=1.15), b=dict(copas=[2.43, 2.46], alegre=2.44),
@@ -42,6 +43,7 @@ CFG = dict(
         cierre=("cierre", dict(brazalete=99, yo_a=1.47, yo_b=1.62)),   # sin brazalete: la pregunta es por el 10
     ),
     rotulos={
+        "gancho": [("¿ARGENTINA + ESPAÑA?", "amarillo", 0.1, 3.3), ("DARÍA MIEDO", "rojo", 4.05, None)],
         "golpe": [("MESSI", "blanco", 0.15, 0.75), ("LAMINE YAMAL", "rojo", 0.77, 1.5),
                   ("¿MISMA SELECCIÓN?", "amarillo", 1.55, None)],
         "mapa": [("SIN OCÉANO", "blanco", 0.47, 1.2), ("UN PAÍS", "amarillo", 1.23, 2.18),

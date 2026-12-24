@@ -13,9 +13,9 @@ description: |
   #fútbol #chequia #eslovaquia #checoslovaquia #panenka #mundial #animación3d #shorts
 tags: [chequia, eslovaquia, checoslovaquia, panenka, eurocopa 1976, mundial, schick, lobotka, animación 3d, fyp]
 scenes:
-  - anim: x_3d_golpe
-    say: "Este país jugó dos finales del Mundial."
-    highlight: "dos finales"
+  - anim: x_3d_gancho
+    say: "¿Y si Chequia y Eslovaquia fueran un solo país? Su selección daría miedo."
+    highlight: "Chequia Eslovaquia miedo"
   - anim: x_3d_mapa
     pause: 0.3
     say: "Quitamos la frontera: un país, una selección."
