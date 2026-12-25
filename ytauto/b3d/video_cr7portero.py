@@ -24,11 +24,11 @@ except ImportError:
 
 # segundos dentro de la escena en que empieza cada palabra clave (Whisper + 0,15)
 T = {
-    "gancho": dict(cristiano=0.45, portero=1.4),
-    "salto": dict(salta=0.15, dos=0.7, larguero=2.2, cuarenta=3.2),
-    "penalti": dict(para=0.15, penalti=0.5, celebrarlo=1.7),
-    "corner": dict(corner=0.7, sube=1.2, rematar=1.6),
-    "cierre": dict(pondrias=0.3, porteria=1.1),
+    "gancho": dict(cristiano=0.33, portero=1.07),
+    "salto": dict(salta=0.15, dos=0.67, larguero=2.31, cuarenta=3.27),
+    "penalti": dict(para=0.15, penalti=0.41, celebrarlo=1.65),
+    "corner": dict(corner=0.47, sube=1.15, rematar=1.57),
+    "cierre": dict(pondrias=0.27, porteria=0.85),
 }
 
 if bpy is not None:

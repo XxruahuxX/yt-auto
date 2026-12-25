@@ -32,6 +32,7 @@ scenes:
     highlight: "Messi verde salsa"
   # Imagen: el muro revienta hacia la cámara y aparece Messi con el balón
   - anim: x_3d_adios
+    pause: 0.4
     say: "¡Adiós, muro!"
     highlight: "Adiós muro"
   # Imagen: levanta la copa entre dos compañeros y se vuelve a poner la máscara (enlaza con el gancho)

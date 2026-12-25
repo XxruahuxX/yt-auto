@@ -25,12 +25,12 @@ except ImportError:
 
 # segundos dentro de la escena en que empieza cada palabra clave (Whisper + 0,15)
 T = {
-    "gancho": dict(neymar=0.4, nunca=0.9, lesionado=1.7),
-    "partidos": dict(perdido=0.45, doscientos=0.95, partidos=1.9),
-    "goles": dict(ellos=0.3, seiscientos=1.3, goles=2.0),
-    "medico": dict(medico=0.4, playa=1.2),
-    "rodar": dict(rodar=0.9, igual=1.8),
-    "cierre": dict(balon=0.6, si=1.7, no=2.1),
+    "gancho": dict(neymar=0.53, nunca=0.95, lesionado=1.75),
+    "partidos": dict(perdido=0.29, doscientos=0.67, partidos=1.77),
+    "goles": dict(ellos=0.23, seiscientos=1.05, goles=1.71),
+    "medico": dict(medico=0.35, playa=1.25),
+    "rodar": dict(rodar=0.73, igual=1.75),
+    "cierre": dict(balon=0.53, si=1.29, no=1.53),
 }
 
 if bpy is not None:
@@ -479,7 +479,7 @@ def s_cierre(sc, dur):
     p.place((0, Y, 0), math.pi, fc)
     p.reposo(fc)
     p.expresion(fc + 1, "dolor")
-    fe = max(fc + 16, F(dur) - 14)                        # vuelve la escayola
+    fe = max(fc + 6, F(dur) - 14)                         # vuelve la escayola, siempre antes del corte
     coge = dict(hips=(0.05, -1.25), knees=(0.1, 1.5), shoulders=((-0.75, -0.25), (-0.85, 0.1)), elbows=(-0.75, -0.6), lean=0.3)
     for i, f in enumerate(range(fc + 4, fe - 3, 4)):      # a la pata coja
         p.place((0.05 * (i % 2), Y, 0.22 if i % 2 == 0 else 0.0), math.pi, f)
@@ -500,7 +500,7 @@ def s_cierre(sc, dur):
             key(b, f, location=q + Vector((0, 0, h)), rotation_euler=(0, 0.06 * s, 0))
     campo(botes=[(t["balon"], t["si"], 0.35)])
     confeti_desde((0, Y, 0), 2.0, 4.2, 50, 1, F(dur) + 24, 771)
-    cm = _planos(sc, [(28, [(1, (-0.15, -2.7, 1.35), (0.0, Y, 1.45)), (fs, (0.05, -2.6, 1.3), (0.0, Y, 1.42)), (F(dur), (0.25, -2.7, 1.3), (0.0, Y, 1.42))])])
+    cm = _planos(sc, [(28, [(1, (-0.15, -2.4, 1.5), (0.0, Y, 1.8)), (fs, (0.05, -2.3, 1.5), (0.0, Y, 1.8)), (F(dur), (0.25, -2.4, 1.5), (0.0, Y, 1.78))])])
     temblor(cm, fc, 7, 0.045, 51)
     temblor(cm, fe, 4, 0.03, 52)
 

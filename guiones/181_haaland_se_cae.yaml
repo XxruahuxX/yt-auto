@@ -33,6 +33,7 @@ scenes:
     highlight: "mes después Mbappé"
   # Imagen: tiembla el suelo; Haaland cae del cielo y los tres salen despedidos
   - anim: x_3d_heroe
+    pause: 0.5
     say: "¿Y quién aparece?"
     highlight: "quién aparece"
   # Imagen: Haaland lo lleva en brazos y sale corriendo; el plátano se queda en el césped (enlaza con el gancho)

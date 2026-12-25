@@ -25,12 +25,12 @@ except ImportError:
 
 # segundos dentro de la escena en que empieza cada palabra clave (Whisper + 0,15)
 T = {
-    "gancho": dict(haaland=0.45, fuera=0.95, companero=1.4, piso=2.1),
-    "nevera": dict(come=0.15, seis=0.8, calorias=1.3),
-    "desayuno": dict(menu=0.4, corazon=0.9, higado=1.6, vaca=2.1),
-    "gafas": dict(noche=0.35, gafas=0.9, naranjas=1.3),
-    "cinta": dict(dormir=0.5, cinta=1.2, boca=1.8),
-    "cierre": dict(vivirias=0.4, si=1.5, no=1.9),
+    "gancho": dict(haaland=0.57, fuera=0.91, companero=1.35, piso=2.01),
+    "nevera": dict(come=0.15, seis=0.51, calorias=1.19),
+    "desayuno": dict(menu=0.35, corazon=0.81, higado=1.53, vaca=1.95),
+    "gafas": dict(noche=0.21, gafas=0.79, naranjas=1.05),
+    "cinta": dict(dormir=0.35, cinta=1.03, boca=1.55),
+    "cierre": dict(vivirias=0.33, si=1.29, no=1.57),
 }
 
 if bpy is not None:

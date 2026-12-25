@@ -25,6 +25,7 @@ scenes:
     highlight: "asado ensalada"
   # Imagen: los dos chutan el mismo balón a la vez; el portero acaba dentro con red y todo
   - anim: x_3d_penalti
+    pause: 0.9        # el balón se lleva al portero: se ve después de la frase
     say: "El penalti lo tiran... a la vez."
     highlight: "penalti la vez"
   # Imagen: 126 y 146 chocan y sale 272

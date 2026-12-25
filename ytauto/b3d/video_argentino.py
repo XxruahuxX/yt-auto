@@ -25,12 +25,12 @@ except ImportError:
 
 # segundos dentro de la escena en que empieza cada palabra clave (Whisper + 0,15)
 T = {
-    "gancho": dict(cristiano=0.45, fuera=1.1, argentino=1.4),
-    "asado": dict(asado=0.85, cristiano=1.5, ensalada=2.5),
-    "penalti": dict(penalti=0.3, tiran=0.9, vez=1.7),
-    "goles": dict(dos=0.6, doscientos=1.0, goles=2.3),
-    "copa": dict(fin=1.0, campeon=1.5, mundo=2.1),
-    "cierre": dict(argentino=0.25, portugues=1.1, elige=1.8),
+    "gancho": dict(cristiano=0.33, fuera=0.69, argentino=0.87),
+    "asado": dict(asado=0.71, cristiano=1.21, ensalada=2.29),
+    "penalti": dict(penalti=0.23, tiran=0.59, vez=1.43),
+    "goles": dict(dos=0.43, doscientos=0.77, goles=1.65),
+    "copa": dict(fin=0.87, campeon=1.29, mundo=1.77),
+    "cierre": dict(argentino=0.15, portugues=0.63, elige=1.25),
 }
 
 if bpy is not None:
@@ -463,7 +463,7 @@ def s_cierre(sc, dur):
     jarras(c.rojo, F(dur) + 3)
     jarras(c.celeste, F(dur) + 3)
     campo(brazos=0.4)
-    _planos(sc, [(28, [(1, (-0.15, -2.5, 1.35), (0.0, Y, 1.5)), (F(dur), (0.25, -2.7, 1.35), (0.0, Y, 1.5))])])
+    _planos(sc, [(28, [(1, (-0.15, -2.4, 1.5), (0.0, Y, 1.78)), (F(dur), (0.25, -2.5, 1.5), (0.0, Y, 1.76))])])
 
 
 ESCENAS = {"gancho": s_gancho, "asado": s_asado, "penalti": s_penalti, "goles": s_goles, "copa": s_copa, "cierre": s_cierre}
