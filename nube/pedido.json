@@ -1,0 +1,39 @@
+{
+ "guion": "guiones/178_messi_mexicano.yaml",
+ "modulo": "video_mexicano",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_gancho",
+   "dur": 1.375,
+   "n": 34
+  },
+  {
+   "anim": "x_3d_muro",
+   "dur": 2.952,
+   "n": 72
+  },
+  {
+   "anim": "x_3d_culpable",
+   "dur": 2.572,
+   "n": 63
+  },
+  {
+   "anim": "x_3d_salsa",
+   "dur": 2.829,
+   "n": 69
+  },
+  {
+   "anim": "x_3d_adios",
+   "dur": 1.148,
+   "n": 29
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 2.53,
+   "n": 62
+  }
+ ],
+ "pedido_en": "2026-12-25T08:34:02+00:00"
+}
