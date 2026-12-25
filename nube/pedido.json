@@ -1,0 +1,39 @@
+{
+ "guion": "guiones/179_haaland_piso.yaml",
+ "modulo": "video_piso",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_gancho",
+   "dur": 2.372,
+   "n": 58
+  },
+  {
+   "anim": "x_3d_nevera",
+   "dur": 2.234,
+   "n": 55
+  },
+  {
+   "anim": "x_3d_desayuno",
+   "dur": 2.334,
+   "n": 57
+  },
+  {
+   "anim": "x_3d_gafas",
+   "dur": 1.664,
+   "n": 41
+  },
+  {
+   "anim": "x_3d_cinta",
+   "dur": 1.923,
+   "n": 47
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 2.333,
+   "n": 57
+  }
+ ],
+ "pedido_en": "2026-12-25T12:48:59+00:00"
+}
