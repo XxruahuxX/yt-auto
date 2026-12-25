@@ -1,0 +1,39 @@
+{
+ "guion": "guiones/182_donde_esta_cristiano.yaml",
+ "modulo": "video_busca",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_gancho",
+   "dur": 3.125,
+   "n": 76
+  },
+  {
+   "anim": "x_3d_aqui",
+   "dur": 1.974,
+   "n": 48
+  },
+  {
+   "anim": "x_3d_messi",
+   "dur": 2.765,
+   "n": 67
+  },
+  {
+   "anim": "x_3d_arbitro",
+   "dur": 1.134,
+   "n": 28
+  },
+  {
+   "anim": "x_3d_haaland",
+   "dur": 3.159,
+   "n": 77
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 3.205,
+   "n": 78
+  }
+ ],
+ "pedido_en": "2026-12-25T08:34:11+00:00"
+}
