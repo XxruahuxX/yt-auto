@@ -1,0 +1,39 @@
+{
+ "guion": "guiones/177_cristiano_argentino.yaml",
+ "modulo": "video_argentino",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_gancho",
+   "dur": 1.448,
+   "n": 36
+  },
+  {
+   "anim": "x_3d_asado",
+   "dur": 2.963,
+   "n": 72
+  },
+  {
+   "anim": "x_3d_penalti",
+   "dur": 2.515,
+   "n": 61
+  },
+  {
+   "anim": "x_3d_goles",
+   "dur": 2.05,
+   "n": 50
+  },
+  {
+   "anim": "x_3d_copa",
+   "dur": 2.125,
+   "n": 52
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 2.145,
+   "n": 52
+  }
+ ],
+ "pedido_en": "2026-12-25T08:33:59+00:00"
+}
