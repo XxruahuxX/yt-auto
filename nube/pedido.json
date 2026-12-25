@@ -1,0 +1,39 @@
+{
+ "guion": "guiones/176_neymar_sin_lesiones.yaml",
+ "modulo": "video_neymar",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_gancho",
+   "dur": 2.404,
+   "n": 59
+  },
+  {
+   "anim": "x_3d_partidos",
+   "dur": 2.322,
+   "n": 57
+  },
+  {
+   "anim": "x_3d_goles",
+   "dur": 2.072,
+   "n": 51
+  },
+  {
+   "anim": "x_3d_medico",
+   "dur": 1.675,
+   "n": 41
+  },
+  {
+   "anim": "x_3d_rodar",
+   "dur": 2.142,
+   "n": 52
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 2.247,
+   "n": 55
+  }
+ ],
+ "pedido_en": "2026-12-25T08:33:57+00:00"
+}
