@@ -1,0 +1,39 @@
+{
+ "guion": "guiones/181_haaland_se_cae.yaml",
+ "modulo": "video_caida",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_gancho",
+   "dur": 2.463,
+   "n": 60
+  },
+  {
+   "anim": "x_3d_menos",
+   "dur": 1.721,
+   "n": 42
+  },
+  {
+   "anim": "x_3d_carretilla",
+   "dur": 3.002,
+   "n": 73
+  },
+  {
+   "anim": "x_3d_vuelta",
+   "dur": 2.735,
+   "n": 67
+  },
+  {
+   "anim": "x_3d_heroe",
+   "dur": 1.318,
+   "n": 33
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 3.103,
+   "n": 75
+  }
+ ],
+ "pedido_en": "2026-12-25T08:34:08+00:00"
+}
