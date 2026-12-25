@@ -1,0 +1,34 @@
+{
+ "guion": "guiones/175_cristiano_portero.yaml",
+ "modulo": "video_cr7portero",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_gancho",
+   "dur": 1.859,
+   "n": 46
+  },
+  {
+   "anim": "x_3d_salto",
+   "dur": 4.139,
+   "n": 100
+  },
+  {
+   "anim": "x_3d_penalti",
+   "dur": 2.288,
+   "n": 56
+  },
+  {
+   "anim": "x_3d_corner",
+   "dur": 2.096,
+   "n": 51
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 1.885,
+   "n": 46
+  }
+ ],
+ "pedido_en": "2026-12-25T12:48:55+00:00"
+}
