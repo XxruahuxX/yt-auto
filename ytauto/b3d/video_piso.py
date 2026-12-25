@@ -276,7 +276,7 @@ def s_nevera(sc, dur):
     h.expresion(f1 + 2, "feliz")
     h.cabeza(f1 + 3, 0.0, 0.0)
     h.pose(f1 + 3, shoulders=((-0.45, -0.35), (-0.45, 0.35)), elbows=(-1.2, -1.2), lean=-0.08)       # manos a la barriga
-    contador("kcal", ["500", "1.200", "1.900", "2.700", "3.400", "4.200", "4.900", "5.500", "6.000"], f0, fn, (0.3, yn + 0.9, 3.05), 0.5)
+    contador("kcal", ["500", "1.200", "1.900", "2.700", "3.400", "4.200", "4.900", "5.500", "6.000"], f0, fn, (0.5, yn + 0.9, 2.68), 0.4)
     for p, x, y in ((mbappe(), -1.32, yn + 0.1),):        # Mbappé, con el plato vacío
         de_pie(p, (x, y, 0), math.pi - 0.35)
         p.expresion(1, "feliz")

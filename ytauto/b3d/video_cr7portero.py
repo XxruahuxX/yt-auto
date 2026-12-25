@@ -200,7 +200,7 @@ def s_salto(sc, dur):
         key(o, 1, scale=(0.001,) * 3)
     oro, rojo = oro_m(), _mat("num_r", (226, 40, 48), 0.35, 0.5)
     zc = ALTO_CR7 * 2.56 / 1.87
-    n = numero("n256", "2,56", (0.0, y - 0.1, zc + 0.74), 0.62, oro)
+    n = numero("n256", "2,56", (-1.0, y - 0.1, zc + 0.32), 0.5, oro)
     aparecer(n, fd)
     raya = cube("raya256", (0.0, y - 0.1, zc + 0.06), (0.95, 0.02, 0.022), oro)
     for f, e in ((1, 0.001), (fd - 1, 0.001), (fd + 5, 1.0)):
