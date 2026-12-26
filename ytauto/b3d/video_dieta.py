@@ -24,12 +24,12 @@ except ImportError:
 
 # segundos dentro de la escena en que empieza cada palabra clave (Whisper + 0,15)
 T = {
-    "gancho": dict(haaland=0.3, aguantaria=0.8, dieta=1.5, cristiano=1.95),
-    "seis": dict(seis=0.4, comidas=0.75, dia=1.3, pequenas=2.0),
-    "azucar": dict(azucar=0.35, refrescos=1.25),
-    "evra": dict(evra=0.15, comer=0.7, casa=1.2, acabo=1.95, entrenando=2.3),
-    "noche": dict(haaland=0.35, aguanto=0.95, seis=1.6, minutos=1.95),
-    "cierre": dict(tu=0.3, cuanto=0.6, aguantarias=0.95),
+    "gancho": dict(haaland=0.15, aguantaria=0.53, dieta=1.55, cristiano=1.89),
+    "seis": dict(seis=0.47, comidas=0.77, dia=1.31, pequenas=2.01),
+    "azucar": dict(azucar=0.28, refrescos=1.08),
+    "evra": dict(evra=0.15, comer=0.61, casa=0.97, acabo=1.59, entrenando=2.03),
+    "noche": dict(haaland=0.23, aguanto=0.99, seis=1.59, minutos=2.13),
+    "cierre": dict(tu=0.25, cuanto=0.59, aguantarias=0.87),
 }
 
 if bpy is not None:
@@ -508,7 +508,7 @@ def s_cierre(sc, dur):
     c.expresion(f1 + 2, "picaro")
     c.cabeza(n - 9, 0.0, 0.05)
     c.cabeza(n - 4, -0.25, 0.1)
-    cm = _planos(sc, [(28, [(1, (0.0, -3.75, 1.95), (-0.15, YT - 0.3, 1.4)), (n - 6, (0.0, -3.6, 1.85), (-0.16, YT - 0.35, 1.41)), (n, (0.0, -3.5, 1.75), (-0.17, YT - 0.4, 1.42))])])
+    cm = _planos(sc, [(28, [(1, (0.0, -3.6, 2.05), (-0.15, YT - 0.3, 1.8)), (n - 9, (0.0, -3.5, 2.0), (-0.16, YT - 0.35, 1.8)), (n, (0.0, -3.5, 1.75), (-0.17, YT - 0.4, 1.42))])])
     temblor(cm, n - 5, 3, 0.015, 100)
 
 

@@ -25,12 +25,12 @@ except ImportError:
 
 # segundos dentro de la escena en que empieza cada palabra clave (Whisper + 0,15)
 T = {
-    "gancho": dict(messi=0.25, robado=0.85, balon=1.45, oro=1.8),
-    "huella": dict(primera=0.15, pista=0.5, huella=1.2, gigante=1.5),
-    "sospechosos": dict(neymar=0.15, no=0.6, cristiano=0.95, tampoco=1.5, haaland=2.1, si=2.65),
-    "queso": dict(creia=0.15, queso=0.95),
-    "otro": dict(caso=0.15, resuelto=0.45, espera=1.2, falta=1.6, otro=1.85),
-    "cierre": dict(escribe=0.15, quien=0.55, porque=1.35),
+    "gancho": dict(messi=0.27, robado=0.81, balon=1.35, oro=1.75),
+    "huella": dict(primera=0.15, pista=0.69, huella=1.55, gigante=2.03),
+    "sospechosos": dict(neymar=0.15, no=0.81, cristiano=1.31, tampoco=1.65, haaland=2.31, si=2.83),
+    "queso": dict(creia=0.15, queso=0.69),
+    "otro": dict(caso=0.15, resuelto=0.49, espera=1.21, falta=1.75, otro=1.95),
+    "cierre": dict(escribe=0.15, quien=0.49, porque=1.13),
 }
 
 if bpy is not None:

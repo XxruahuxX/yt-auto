@@ -25,12 +25,12 @@ except ImportError:
 
 # segundos dentro de la escena en que empieza cada palabra clave (Whisper + 0,15)
 T = {
-    "gancho": dict(cristiano=0.4, jugara=0.95, mil=1.45, noventa=2.05),
-    "patada": dict(patada=0.15, detras=0.65, roja=1.2, faltan=1.65, ocho=1.95),
-    "var": dict(pide=0.15, var=0.45, faltan=1.05, veintiocho=1.35),
-    "portero": dict(portero=0.25, coge=0.65, mano=1.35, legal=2.05),
-    "gol": dict(golazo=0.4, grita=0.95, siu=1.3, nadie=2.1, contesta=2.35),
-    "cierre": dict(mandaselo=0.15, dice=1.0, antes=1.4, mejor=2.2),
+    "gancho": dict(cristiano=0.33, jugara=0.79, mil=1.29, noventa=2.03),
+    "patada": dict(patada=0.15, detras=0.61, roja=1.29, faltan=1.93, ocho=2.41),
+    "var": dict(pide=0.15, var=0.41, faltan=0.93, veintiocho=1.29),
+    "portero": dict(portero=0.25, coge=0.69, mano=1.47, legal=2.17),
+    "gol": dict(golazo=0.47, grita=1.09, siu=1.35, nadie=2.09, contesta=2.41),
+    "cierre": dict(mandaselo=0.15, dice=0.69, antes=1.05, mejor=1.71),
 }
 
 ROJO, VERDE, AZUL, BLANCO = (200, 16, 46), (0, 105, 62), (44, 74, 170), (244, 242, 236)

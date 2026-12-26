@@ -25,12 +25,12 @@ except ImportError:
 
 # segundos dentro de la escena en que empieza cada palabra clave (Whisper + 0,15)
 T = {
-    "gancho": dict(elige=0.15, naces=0.75, messi=1.4, cristiano=1.95),
-    "crecer": dict(messi=0.15, once=0.95, casi=1.55, creces=2.0),
-    "maleta": dict(cristiano=0.15, doce=1.0, vas=1.5, casa=1.85),
-    "copa": dict(messi=0.15, ocho=0.7, oro=1.35, mundial=1.95),
-    "goles": dict(cristiano=0.15, mas=0.8, goles=1.05, nadie=1.95),
-    "cierre": dict(escribe=0.15, uno=0.5, dos=1.0, vale=1.4),
+    "gancho": dict(elige=0.15, naces=0.83, messi=1.49, cristiano=2.21),
+    "crecer": dict(messi=0.15, once=0.81, casi=1.45, creces=1.91),
+    "maleta": dict(cristiano=0.15, doce=1.11, vas=1.61, casa=1.91),
+    "copa": dict(messi=0.15, ocho=0.61, oro=1.33, mundial=1.83),
+    "goles": dict(cristiano=0.15, mas=0.81, goles=1.11, nadie=1.95),
+    "cierre": dict(escribe=0.15, uno=0.43, dos=1.05, vale=1.59),
 }
 
 CELESTE, ROJO = (120, 185, 235), (206, 28, 40)

@@ -23,12 +23,12 @@ except ImportError:
 
 # segundos dentro de la escena en que empieza cada palabra clave (Whisper + 0,15)
 T = {
-    "gancho": dict(futbolistas=0.5, piratas=1.4),
-    "capitan": dict(cristiano=0.15, capitan=0.8, cuarenta=1.6, suelta=2.5, timon=2.85),
-    "canon": dict(haaland=0.15, seria=0.65, canon=1.05),
-    "agua": dict(neymar=0.15, caeria=0.6, agua=1.05, solito=1.8),
-    "tesoro": dict(tesoro=0.35, encuentra=1.0, messi=1.35, andando=2.0),
-    "cierre": dict(barco=0.45, subes=0.8, tu=1.15),
+    "gancho": dict(futbolistas=0.59, piratas=1.59),
+    "capitan": dict(cristiano=0.15, capitan=0.81, cuarenta=1.79, suelta=2.75, timon=3.13),
+    "canon": dict(haaland=0.15, seria=0.55, canon=1.03),
+    "agua": dict(neymar=0.15, caeria=0.65, agua=1.15, solito=1.73),
+    "tesoro": dict(tesoro=0.47, encuentra=1.17, messi=1.45, andando=2.15),
+    "cierre": dict(barco=0.69, subes=1.07, tu=1.31),
 }
 
 if bpy is not None:
