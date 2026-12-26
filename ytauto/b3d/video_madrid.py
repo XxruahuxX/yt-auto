@@ -25,11 +25,11 @@ except ImportError:
 
 # segundos dentro de la escena en que empieza cada palabra clave (Whisper + 0,15)
 T = {
-    "gancho": dict(messi=0.5, fichado=1.2, madrid=2.3),
-    "oferta": dict(doscientos=0.15, millones=1.05, ano=2.1, spiegel=3.0),
-    "falta": dict(falta=0.45, piedra=0.9, papel=1.4, tijera=1.9),
-    "goles": dict(once=0.4, dos=1.3, ciento=1.9, goles=3.2),
-    "cierre": dict(quien=0.4, penalti=1.0, noventa=1.7),
+    "gancho": dict(messi=0.39, fichado=0.93, madrid=1.71),
+    "oferta": dict(doscientos=0.15, millones=1.19, ano=2.41, spiegel=3.05),
+    "falta": dict(falta=0.61, piedra=1.31, papel=1.79, tijera=2.13),
+    "goles": dict(once=0.37, dos=1.17, ciento=1.55, goles=2.85),
+    "cierre": dict(quien=0.23, penalti=0.73, noventa=1.17),
 }
 
 BLANCO, MORADO, DORADO = (246, 246, 250), (92, 62, 160), (244, 196, 70)
@@ -358,7 +358,7 @@ def s_cierre(sc, dur):
         cl.append((f, (0.13 if i % 2 else -0.13, Y + 0.12, 1.28)))
     cl += [(fs, (0.0, Y + 0.12, 1.3)), (fs + 4, (0.05, Y + 0.2, 2.35)), (fs + 8, (0.12, Y + 0.3, 2.85)), (fs + 12, (0.2, Y + 0.35, 3.0)), (fs + 16, (0.25, Y + 0.4, 2.9))]
     pelota(cl)
-    n = numero("m90", "90'", (0, Y - 0.8, 3.0), 0.85, oro_m())
+    n = numero("m90", "90'", (0, Y - 0.8, 2.72), 0.6, oro_m())
     aparecer(n, F(t["noventa"]))
     campo(brazos=0.5)
     cm = _planos(sc, [(28, [(1, (0.25, -2.25, 1.35), (0.0, Y, 1.62)), (F(dur), (-0.1, -2.0, 1.35), (0.0, Y, 1.7))])])
