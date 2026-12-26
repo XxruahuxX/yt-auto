@@ -1,0 +1,39 @@
+{
+ "guion": "guiones/184_piratas.yaml",
+ "modulo": "video_piratas",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_gancho",
+   "dur": 2.189,
+   "n": 54
+  },
+  {
+   "anim": "x_3d_capitan",
+   "dur": 3.477,
+   "n": 84
+  },
+  {
+   "anim": "x_3d_canon",
+   "dur": 1.999,
+   "n": 49
+  },
+  {
+   "anim": "x_3d_agua",
+   "dur": 2.184,
+   "n": 53
+  },
+  {
+   "anim": "x_3d_tesoro",
+   "dur": 2.707,
+   "n": 66
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 1.829,
+   "n": 45
+  }
+ ],
+ "pedido_en": "2026-12-26T08:27:35+00:00"
+}
