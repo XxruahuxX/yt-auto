@@ -1,0 +1,34 @@
+{
+ "guion": "guiones/173_messi_madrid.yaml",
+ "modulo": "video_madrid",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_gancho",
+   "dur": 2.38,
+   "n": 58
+  },
+  {
+   "anim": "x_3d_oferta",
+   "dur": 3.985,
+   "n": 97
+  },
+  {
+   "anim": "x_3d_falta",
+   "dur": 2.814,
+   "n": 69
+  },
+  {
+   "anim": "x_3d_goles",
+   "dur": 3.519,
+   "n": 85
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 2.139,
+   "n": 52
+  }
+ ],
+ "pedido_en": "2026-12-26T08:21:02+00:00"
+}
