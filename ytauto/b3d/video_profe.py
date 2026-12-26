@@ -202,17 +202,17 @@ def s_abdominales(sc, dur):
     yaw = -math.pi / 2
     for i, f in enumerate(range(1, n + 6, 5)):
         tumbado(c, f, (-1.08, Y + 0.95, 0.2), i % 2, yaw)
-        c.cabeza(f, 0.55, 0.25 * (i % 2))
+        c.cabeza(f, -0.6, 0.15 * (i % 2))
     c.expresion(1, "enfadado")
     c.expresion(F(t["eso"]), "feliz")
     a, b = nino(0), nino(1)
     for i, f in enumerate(range(1, n + 16, 15)):
         tumbado(a, f, (-0.95, Y - 0.55, 0.13), 0.75 * (i % 2), yaw)
-        a.cabeza(f, 0.45, 0.2 * (i % 2))
+        a.cabeza(f, -0.8, 0.1 * (i % 2))
     a.expresion(1, "dolor")
     for f, u in ((1, 0.8), (F(t["abdominales"]) + 8, 0.55), (F(t["eso"]) + 3, 0.0), (n + 2, 0.0)):   # cae y ya no sube
         tumbado(b, f, (-0.2, Y - 1.75, 0.13), u, yaw)
-        b.cabeza(f, 0.5, 0.0)
+        b.cabeza(f, -0.9, 0.0)
     b.expresion(1, "dolor")
     b.expresion(F(t["eso"]) + 3, "triste")
     m = [_mat(f"est{i}", c_, 0.6, 0.2) for i, c_ in enumerate(((230, 70, 60), (40, 120, 210), (250, 190, 50)))]

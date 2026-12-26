@@ -1,0 +1,41 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: vida_3d
+sigueme: "Sígueme, midas lo que midas"
+title: "¿Y si MESSI midiera DOS METROS? 📏😱 #shorts"
+description: |
+  Mándaselo a tu amigo el bajito. 👇 ¿Cuánto mide?
+  Datos: Messi mide 1,70 m y tiene ocho Balones de Oro. De niño le diagnosticaron un problema de crecimiento (El Debate, ene-2026).
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #leomessi #haaland #courtois #ysi #altura #shorts
+tags: [messi, leo messi, altura de messi, haaland, courtois, y si, bajito, humor, animación 3d, fyp]
+# Idea 29 del banco («¿Y si Messi midiera 2 metros?»); el guion y las escenas son nuestros.
+scenes:
+  # Imagen: Messi entre Haaland y Courtois; las piernas se le estiran de golpe y los mira desde arriba
+  - anim: x_3d_gancho
+    say: "¿Y si Messi midiera dos metros?"
+    highlight: "Messi dos metros"
+  # Imagen: dos defensas saltan y le llegan a la barbilla; él remata sin saltar y el balón viene a la cámara
+  - anim: x_3d_cabeza
+    say: "De cabeza, no habría quien lo parara."
+    highlight: "cabeza nadie parara"
+  # Imagen: un niño pequeño le pasa corriendo entre las piernas con el balón
+  - anim: x_3d_cano
+    say: "Pero hasta un niño le haría un caño."
+    highlight: "niño caño"
+  # Imagen: Messi dormido; la cámara recorre las piernas, que salen metro y medio de la cama
+  - anim: x_3d_cama
+    say: "Y dormiría con los pies fuera."
+    highlight: "dormiría pies fuera"
+  # Imagen: vuelve a su altura de un salto delante de los ocho balones de oro
+  - anim: x_3d_real
+    say: "En realidad mide uno setenta. Y tiene ocho Balones de Oro."
+    highlight: "uno setenta ocho Balones Oro"
+  # Imagen: Haaland le apoya el brazo en la cabeza; Messi saca un balón de oro (enlaza con el gancho)
+  - anim: x_3d_cierre
+    pause: 0.4
+    say: "Mándaselo a tu amigo el bajito."
+    highlight: "mándaselo amigo bajito"
