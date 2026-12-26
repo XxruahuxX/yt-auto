@@ -1,0 +1,39 @@
+{
+ "guion": "guiones/188_balon_de_oro_robado.yaml",
+ "modulo": "video_robo",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_gancho",
+   "dur": 2.047,
+   "n": 50
+  },
+  {
+   "anim": "x_3d_huella",
+   "dur": 2.583,
+   "n": 63
+  },
+  {
+   "anim": "x_3d_sospechosos",
+   "dur": 3.141,
+   "n": 76
+  },
+  {
+   "anim": "x_3d_queso",
+   "dur": 1.043,
+   "n": 26
+  },
+  {
+   "anim": "x_3d_otro",
+   "dur": 2.308,
+   "n": 56
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 2.191,
+   "n": 54
+  }
+ ],
+ "pedido_en": "2026-12-26T08:30:44+00:00"
+}
