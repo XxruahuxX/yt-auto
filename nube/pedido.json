@@ -1,0 +1,39 @@
+{
+ "guion": "guiones/183_neymar_broma.yaml",
+ "modulo": "video_broma",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_gancho",
+   "dur": 2.101,
+   "n": 51
+  },
+  {
+   "anim": "x_3d_cordones",
+   "dur": 2.112,
+   "n": 52
+  },
+  {
+   "anim": "x_3d_venganza",
+   "dur": 2.676,
+   "n": 65
+  },
+  {
+   "anim": "x_3d_ruedas",
+   "dur": 1.478,
+   "n": 36
+  },
+  {
+   "anim": "x_3d_foto",
+   "dur": 3.257,
+   "n": 79
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 3.269,
+   "n": 79
+  }
+ ],
+ "pedido_en": "2026-12-26T08:27:31+00:00"
+}
