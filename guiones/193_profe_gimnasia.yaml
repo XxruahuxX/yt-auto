@@ -1,0 +1,42 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: vida_3d
+sigueme: "Sígueme o cien más"
+title: "¿Y si CRISTIANO fuera tu PROFE de gimnasia? 😰💪 #shorts"
+description: |
+  Mándaselo a tu profe de gimnasia. 👇 ¿Aprobarías?
+  Dato: el salto más famoso de Cristiano llegó a 2,56 metros; fue contra la Juventus, en abril de 2018 (Goal). Y su dorsal es el siete.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #cristianoronaldo #cr7 #gimnasia #educaciónfísica #colegio #ysi #shorts
+tags: [cristiano ronaldo, cr7, profe de gimnasia, educación física, colegio, y si, humor, animación 3d, fyp]
+# Referencia: vídeos de «si un crack fuera tu padre o tu profesor» (1,89 M; YouTube, dic-2026; ver el banco de ideas).
+# Idea (un crack en un oficio de todos los días); el guion y las escenas son nuestros.
+scenes:
+  # Imagen: Cristiano en chándal y con silbato; pita y a los cuatro niños se les van los pelos hacia atrás
+  - anim: x_3d_gancho
+    say: "¿Y si Cristiano fuera tu profe de gimnasia?"
+    highlight: "Cristiano profe gimnasia"
+  # Imagen: Cristiano hace abdominales a toda velocidad; un niño va despacio y otro ya está tumbado
+  - anim: x_3d_abdominales
+    say: "Cien abdominales. Eso, para calentar."
+    highlight: "cien abdominales calentar"
+  # Imagen: un niño le enseña una nota de su madre; Cristiano la parte en dos y el niño echa a correr
+  - anim: x_3d_excusa
+    say: "¿Traes una excusa? Corres el doble."
+    highlight: "excusa doble"
+  # Imagen: un balón colgado a dos metros y medio; el niño salta un palmo y Cristiano lo remata
+  - anim: x_3d_examen
+    say: "El examen: saltar más que él."
+    highlight: "examen saltar más"
+  # Imagen: en la pizarra tacha el 10 y aparece un 7 enorme
+  - anim: x_3d_nota
+    say: "Y la nota más alta no es un diez: es un siete."
+    highlight: "nota diez siete"
+  # Imagen: toda la clase cae a la vez con el salto de Cristiano (enlaza con el gancho)
+  - anim: x_3d_cierre
+    pause: 0.4
+    say: "Mándaselo a tu profe de gimnasia."
+    highlight: "mándaselo profe gimnasia"
