@@ -1,0 +1,39 @@
+{
+ "guion": "guiones/180_haaland_dieta_cr7.yaml",
+ "modulo": "video_dieta",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_gancho",
+   "dur": 2.449,
+   "n": 60
+  },
+  {
+   "anim": "x_3d_seis",
+   "dur": 2.704,
+   "n": 66
+  },
+  {
+   "anim": "x_3d_azucar",
+   "dur": 1.79,
+   "n": 44
+  },
+  {
+   "anim": "x_3d_evra",
+   "dur": 2.897,
+   "n": 71
+  },
+  {
+   "anim": "x_3d_noche",
+   "dur": 2.814,
+   "n": 69
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 1.764,
+   "n": 43
+  }
+ ],
+ "pedido_en": "2026-12-26T08:27:28+00:00"
+}
