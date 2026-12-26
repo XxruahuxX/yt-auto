@@ -1,0 +1,41 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: vida_3d
+sigueme: "Sígueme hasta 2067"
+title: "MESSI y CRISTIANO con 80 AÑOS 👴⚽ ¿Quién ganaría? #shorts"
+description: |
+  Mándaselo a tu amigo de toda la vida. 👇 ¿Quién ganaría con 80 años?
+  Dato: en 2067, Messi (24-jun-1987) cumplirá 80 años y Cristiano (5-feb-1985), 82.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #cristianoronaldo #cr7 #ysi #abuelos #siuuu #shorts
+tags: [messi, cristiano ronaldo, messi y cristiano viejos, 80 años, 2067, y si, humor, animación 3d, fyp]
+# Idea 56 del banco («Los cracks con 80 años»); el guion y las escenas son nuestros.
+scenes:
+  # Imagen: los dos, con canas y bastón, salen al campo pasito a pasito
+  - anim: x_3d_gancho
+    say: "¿Y si Messi y Cristiano jugaran con ochenta años?"
+    highlight: "Messi Cristiano ochenta años"
+  # Imagen: Cristiano levanta una barra de pesas; Messi, a su lado, duerme de pie sobre el bastón
+  - anim: x_3d_pesas
+    say: "En 2067, Cristiano aún levantaría pesas."
+    highlight: "2067 Cristiano pesas"
+  # Imagen: Messi regatea en zigzag empujando un andador; los defensas canosos ni se enteran
+  - anim: x_3d_andador
+    say: "Y Messi regatearía con andador."
+    highlight: "Messi regatearía andador"
+  # Imagen: saltito de un palmo, cae clavado y se lleva las manos a la espalda
+  - anim: x_3d_siu
+    say: "Cada siuuu, un crujido de espalda."
+    highlight: "siuuu crujido espalda"
+  # Imagen: sentados en un banco, discuten a la vez con el dedo levantado
+  - anim: x_3d_banco
+    say: "Y seguirían discutiendo quién es el mejor."
+    highlight: "discutiendo quién mejor"
+  # Imagen: abrazados y muertos de risa (enlaza con el gancho)
+  - anim: x_3d_cierre
+    pause: 0.4
+    say: "Mándaselo a tu amigo de toda la vida."
+    highlight: "mándaselo amigo vida"
