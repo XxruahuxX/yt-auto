@@ -1,0 +1,39 @@
+{
+ "guion": "guiones/187_cristiano_1990.yaml",
+ "modulo": "video_noventa",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_gancho",
+   "dur": 2.5,
+   "n": 61
+  },
+  {
+   "anim": "x_3d_patada",
+   "dur": 3.105,
+   "n": 76
+  },
+  {
+   "anim": "x_3d_var",
+   "dur": 2.01,
+   "n": 49
+  },
+  {
+   "anim": "x_3d_portero",
+   "dur": 2.539,
+   "n": 62
+  },
+  {
+   "anim": "x_3d_gol",
+   "dur": 3.255,
+   "n": 79
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 2.415,
+   "n": 59
+  }
+ ],
+ "pedido_en": "2026-12-26T08:30:05+00:00"
+}
