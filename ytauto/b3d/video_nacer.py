@@ -377,7 +377,7 @@ def s_cierre(sc, dur):
     a.expresion(fv + 5, "enfadado")
     b.expresion(fv + 5, "enfadado")
     maternidad()
-    _planos(sc, [(28, [(1, (0.0, -1.95, 1.65), (0.0, Y, 1.4)), (n, (0.0, -1.55, 1.7), (0.0, Y, 1.45))])])
+    _planos(sc, [(28, [(1, (0.0, -1.7, 1.95), (0.0, Y, 1.8)), (n, (0.0, -1.55, 1.95), (0.0, Y, 1.82))])])
 
 
 ESCENAS = {"gancho": s_gancho, "crecer": s_crecer, "maleta": s_maleta, "copa": s_copa, "goles": s_goles, "cierre": s_cierre}
