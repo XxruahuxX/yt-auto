@@ -1,0 +1,40 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: juego_3d
+sigueme: "Sígueme y di con quién vas"
+title: "ONCE MESSIS contra ONCE CRISTIANOS: ¿quién gana? 🤯⚽ #shorts"
+description: |
+  Diez a diez y queda un minuto. 👇 ¿Quién mete el último: Messi o Cristiano?
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #cristianoronaldo #cr7 #siuuu #quiengana #ysi #shorts
+tags: [messi, cristiano ronaldo, messi vs ronaldo, once contra once, quién gana, siuuu, y si, animación 3d, fyp]
+# Idea 34 del banco («Once Messis contra once Cristianos»); el guion y las escenas son nuestros.
+scenes:
+  # Imagen: dos ejércitos frente a frente; los capitanes, nariz con nariz
+  - anim: x_3d_gancho
+    say: "Once Messis contra once Cristianos: ¿quién gana?"
+    highlight: "once Messis Cristianos gana"
+  # Imagen: los Messis se pasan el balón en arco; dos Cristianos, sentados en el césped, lo siguen con la cabeza
+  - anim: x_3d_tocan
+    say: "Los Messis tocan, tocan y tocan."
+    highlight: "Messis tocan"
+  # Imagen: once Cristianos con las piernas abiertas detrás del mismo balón; todos levantan la mano
+  - anim: x_3d_falta
+    say: "Los Cristianos: los once piden la falta."
+    highlight: "Cristianos once falta"
+  # Imagen: los once saltan, giran y caen a la vez; tiembla el campo
+  - anim: x_3d_siu
+    say: "Gol de Cristiano: once siuuu a la vez."
+    highlight: "gol Cristiano siuuu"
+  # Imagen: once Messis señalan al cielo a la vez
+  - anim: x_3d_cielo
+    say: "Gol de Messi: once dedos al cielo."
+    highlight: "gol Messi dedos cielo"
+  # Imagen: marcador 10-10; los dos capitanes, otra vez nariz con nariz (enlaza con el gancho)
+  - anim: x_3d_cierre
+    pause: 0.4
+    say: "Van diez a diez. ¿Quién mete el último?"
+    highlight: "diez último"
