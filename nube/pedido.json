@@ -1,0 +1,39 @@
+{
+ "guion": "guiones/186_grita_siuuu.yaml",
+ "modulo": "video_siu",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_gancho",
+   "dur": 3.811,
+   "n": 92
+  },
+  {
+   "anim": "x_3d_flojo",
+   "dur": 1.74,
+   "n": 43
+  },
+  {
+   "anim": "x_3d_bus",
+   "dur": 2.021,
+   "n": 50
+  },
+  {
+   "anim": "x_3d_messi",
+   "dur": 2.463,
+   "n": 60
+  },
+  {
+   "anim": "x_3d_luna",
+   "dur": 2.095,
+   "n": 51
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 2.563,
+   "n": 63
+  }
+ ],
+ "pedido_en": "2026-12-26T08:30:03+00:00"
+}
