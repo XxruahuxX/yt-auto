@@ -1,0 +1,39 @@
+{
+ "guion": "guiones/189_naces_messi_o_cristiano.yaml",
+ "modulo": "video_nacer",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_gancho",
+   "dur": 2.853,
+   "n": 69
+  },
+  {
+   "anim": "x_3d_crecer",
+   "dur": 2.423,
+   "n": 59
+  },
+  {
+   "anim": "x_3d_maleta",
+   "dur": 2.286,
+   "n": 56
+  },
+  {
+   "anim": "x_3d_copa",
+   "dur": 2.368,
+   "n": 58
+  },
+  {
+   "anim": "x_3d_goles",
+   "dur": 2.26,
+   "n": 55
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 2.233,
+   "n": 55
+  }
+ ],
+ "pedido_en": "2026-12-26T08:32:20+00:00"
+}
