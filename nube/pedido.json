@@ -1,0 +1,39 @@
+{
+ "guion": "guiones/185_cristiano_hamburguesas.yaml",
+ "modulo": "video_hamburguesa",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_gancho",
+   "dur": 3.354,
+   "n": 81
+  },
+  {
+   "anim": "x_3d_madre",
+   "dur": 2.62,
+   "n": 64
+  },
+  {
+   "anim": "x_3d_regalo",
+   "dur": 1.966,
+   "n": 48
+  },
+  {
+   "anim": "x_3d_hoy",
+   "dur": 2.19,
+   "n": 54
+  },
+  {
+   "anim": "x_3d_cena",
+   "dur": 3.246,
+   "n": 79
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 2.755,
+   "n": 67
+  }
+ ],
+ "pedido_en": "2026-12-26T08:29:32+00:00"
+}
