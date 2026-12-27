@@ -1,0 +1,39 @@
+{
+ "guion": "guiones/196_con_ochenta.yaml",
+ "modulo": "video_ochenta",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_gancho",
+   "dur": 2.977,
+   "n": 72
+  },
+  {
+   "anim": "x_3d_pesas",
+   "dur": 3.277,
+   "n": 80
+  },
+  {
+   "anim": "x_3d_andador",
+   "dur": 2.068,
+   "n": 51
+  },
+  {
+   "anim": "x_3d_siu",
+   "dur": 2.706,
+   "n": 66
+  },
+  {
+   "anim": "x_3d_banco",
+   "dur": 2.014,
+   "n": 49
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 2.156,
+   "n": 53
+  }
+ ],
+ "pedido_en": "2026-12-27T08:32:52+00:00"
+}
