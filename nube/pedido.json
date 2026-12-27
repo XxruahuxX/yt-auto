@@ -1,0 +1,39 @@
+{
+ "guion": "guiones/195_once_contra_once.yaml",
+ "modulo": "video_once",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_gancho",
+   "dur": 2.91,
+   "n": 71
+  },
+  {
+   "anim": "x_3d_tocan",
+   "dur": 2.456,
+   "n": 60
+  },
+  {
+   "anim": "x_3d_falta",
+   "dur": 2.399,
+   "n": 59
+  },
+  {
+   "anim": "x_3d_siu",
+   "dur": 2.816,
+   "n": 69
+  },
+  {
+   "anim": "x_3d_cielo",
+   "dur": 2.192,
+   "n": 54
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 2.535,
+   "n": 62
+  }
+ ],
+ "pedido_en": "2026-12-27T08:32:42+00:00"
+}
