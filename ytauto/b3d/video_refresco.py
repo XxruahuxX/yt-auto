@@ -430,7 +430,7 @@ def s_cierre(sc, dur):
         a, r = rng.uniform(0, 6.28), rng.uniform(0.4, 1.9)
         sphere(f"charco{i}", (0.0 + r * math.cos(a), Y - 0.1 + 0.7 * r * math.sin(a), 0.03), (rng.uniform(0.1, 0.24), rng.uniform(0.1, 0.24), rng.uniform(0.04, 0.1)), m, None, seg=18, rings=10)
     vestuario()
-    _planos(sc, [(28, [(1, (0.05, -1.5, 1.55), (-0.05, Y, 1.35)), (n, (0.1, -2.1, 1.55), (0.0, Y, 1.35))])])
+    _planos(sc, [(28, [(1, (0.05, -1.5, 1.6), (-0.05, Y, 1.5)), (n, (0.1, -1.9, 1.6), (0.0, Y, 1.62))])])
 
 
 ESCENAS = {"gancho": s_gancho, "esconden": s_esconden, "nobebe": s_nobebe, "regala": s_regala, "boom": s_boom, "cierre": s_cierre}
