@@ -318,7 +318,7 @@ TORRE = {
                   gesto=[("cr7", "salto", "Es la ventaja", 2.4)]),
     "a2026": dict(ropa=[("messi", "arg", "con ocho goles")],
                   crece=[("messi", 2025, "Messi gana", 1.4), ("cr7", 2025, "Messi gana", 1.2),
-                         ("messi", 2026, "va ganando", 1.4), ("cr7", 2026, "va ganando", 1.2)],
+                         ("messi", 2026, "también gana", 1.4), ("cr7", 2026, "también gana", 1.2)],
                   gesto=[("messi", "salto", "con ocho goles", 2.4)]),
     "final": dict(ropa=[("cr7", "por", None), ("messi", "arg", None)],
                   gesto=[("cr7", "salto", "Gana Cristiano", 2.4), ("messi", "chulo", "Gana Cristiano", 3)]),
@@ -359,7 +359,7 @@ AVISOS = {                                  # (texto, frase, segundos): cartelit
     "a2026": [("8 goles en el Mundial", "con ocho goles", 2.4)],
     "e25": [("113 goles más", "Messi 319", 2.6)],
     "e36": [("A solo 18", "solo dieciocho", 2)],
-    "mil": [("Le faltan 9", "A Cristiano", 2.4), ("Le faltan 63", "A Messi", 2)],
+    "mil": [("Le faltan 8", "A Cristiano", 2.4), ("Le faltan 63", "A Messi", 2)],
 }
 ROPA_ANO = {"cr7": [(2002, "sporting"), (2003, "united"), (2010, "madrid"), (2019, "juve"), (2022, "united"), (2023, "nassr")],
             "messi": [(2002, "barca"), (2022, "psg"), (2024, "miami"), (2026, "arg")]}
@@ -728,13 +728,13 @@ def dibuja_plato(pz, e: Escena, t: float, spec) -> np.ndarray:
             cuenta(im, n, 140, x, 960 - al - 150, t, t0, 0.7)
             pega(im, texto(str(y), 56, BLANCO, 6), x, 915, suave((t - t0) / 0.5))
     elif s == "partidos":
-        a, b, c, d = e.en("Cristiano ha"), e.en("Messi 164"), e.en("Messi marca"), e.en("Cristiano 73")
+        a, b, c, d = e.en("Cristiano ha"), e.en("Messi 165"), e.en("Messi marca"), e.en("Cristiano 73")
         dos("idle", "salto" if t >= c else "idle", tgm=c)
         if t < c - 0.1:
             cartel(im, "PARTIDOS JUGADOS", 92, 960, 120, t, e.t0 + 0.2, ORO)
-            cuenta(im, 1351, 170, 730, 400, t, a)
-            cuenta(im, 1187, 170, W - 730, 400, t, b)
-            cartel(im, "164 menos", 66, W - 730, 560, t, b + 0.7, (190, 215, 245))
+            cuenta(im, spec["partidos"]["cr7"], 128, 738, 390, t, a)
+            cuenta(im, spec["partidos"]["messi"], 128, W - 738, 390, t, b)
+            cartel(im, f"{spec['partidos']['cr7'] - spec['partidos']['messi']} menos", 60, W - 738, 520, t, b + 0.7, (190, 215, 245))
         else:
             cartel(im, "GOLES CADA 100 PARTIDOS", 68, 960, 120, t, c - 0.1, ORO)
             cuenta(im, 73, 270, 730, 420, t, d)
@@ -897,7 +897,7 @@ class Video:
 
     # ------------------------------------------------------------------ textos para YouTube
     def capitulos(self) -> str:
-        fila = [(0.0, "991 contra 937")] + [(e.t0, e.cap) for e in self.caps]
+        fila = [(0.0, " contra ".join(str(sum(self.spec["goles"][q].values())) for q in AMBOS))] + [(e.t0, e.cap) for e in self.caps]
         return "\n".join(f"{int(t) // 60}:{int(t) % 60:02d} {s}" for t, s in fila)
 
     def srt(self) -> str:
@@ -981,6 +981,9 @@ def voz(guion, grupo: int):
         sys.exit("Falta GEMINI_API_KEY")
     spec = yaml.safe_load(Path(guion).read_text(encoding="utf-8"))
     xs = [s["say"] for s in spec["scenes"] if s["grupo"] == grupo]
+    xs = [x for x in xs if tts_gemini.cached(x, spec["voice_style"]) is None]      # solo las frases nuevas
+    if not xs:
+        return print(f"grupo {grupo}: la voz ya está entera en la caché")
     with tempfile.TemporaryDirectory() as d:
         ds = tts_gemini.tts_batch(xs, [Path(d) / f"{i}.wav" for i in range(len(xs))], spec["voice_style"])
     for x, s in zip(xs, ds):

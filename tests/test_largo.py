@@ -4,6 +4,7 @@ from pathlib import Path
 import yaml
 
 SPEC = yaml.safe_load((Path(__file__).parent.parent / "guiones/L01_messi_cristiano_carrera.yaml").read_text(encoding="utf-8"))
+P = SPEC["partidos"]
 C, M = SPEC["goles"]["cr7"], SPEC["goles"]["messi"]
 
 
@@ -16,9 +17,9 @@ def dif(ano):
 
 
 def test_totales_y_diferencias():
-    assert (hasta(C, 2026), hasta(M, 2026)) == (991, 937)
+    assert (hasta(C, 2026), hasta(M, 2026)) == (992, 937)
     assert {a: dif(a) for a in (2005, 2008, 2010, 2012, 2015, 2019, 2021, 2024, 2026)} == {
-        2005: 31, 2008: 60, 2010: 37, 2012: 10, 2015: 42, 2019: 24, 2021: 45, 2024: 66, 2026: 54}
+        2005: 31, 2008: 60, 2010: 37, 2012: 10, 2015: 42, 2019: 24, 2021: 45, 2024: 66, 2026: 55}
     assert all(dif(a) > 0 for a in C) and min(dif(a) for a in range(2012, 2027)) == 10
     assert max(dif(a) for a in C) == 66
 
@@ -36,4 +37,4 @@ def test_misma_edad():
 
 
 def test_por_partido():
-    assert 1351 - 1187 == 164 and round(100 * 937 / 1187) == 79 and round(100 * 991 / 1351) == 73
+    assert P["cr7"] - P["messi"] == 165 and round(100 * 937 / P["messi"]) == 79 and round(100 * 992 / P["cr7"]) == 73
