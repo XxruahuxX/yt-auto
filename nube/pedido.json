@@ -1,0 +1,39 @@
+{
+ "guion": "guiones/194_messi_dos_metros.yaml",
+ "modulo": "video_dosmetros",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_gancho",
+   "dur": 2.141,
+   "n": 52
+  },
+  {
+   "anim": "x_3d_cabeza",
+   "dur": 2.106,
+   "n": 52
+  },
+  {
+   "anim": "x_3d_cano",
+   "dur": 2.567,
+   "n": 63
+  },
+  {
+   "anim": "x_3d_cama",
+   "dur": 1.824,
+   "n": 45
+  },
+  {
+   "anim": "x_3d_real",
+   "dur": 3.537,
+   "n": 86
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 2.05,
+   "n": 50
+  }
+ ],
+ "pedido_en": "2026-12-27T08:28:42+00:00"
+}
