@@ -968,7 +968,7 @@ def montar(guion, piezas, out: Path, procesos=4):
         (d / "l.txt").write_text("".join(f"file '{p}'\n" for p in partes))
         out.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(d / "l.txt"),
-                        "-i", str(d / "a.wav"), "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000",
+                        "-i", str(d / "a.wav"), "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,alimiter=limit=0.8:level=false", "-ar", "48000",
                         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", str(out)], check=True)
     out.with_suffix(".srt").write_text(v.srt(), encoding="utf-8")
     out.with_suffix(".txt").write_text(v.capitulos() + "\n", encoding="utf-8")
