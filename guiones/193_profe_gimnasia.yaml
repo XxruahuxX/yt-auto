@@ -37,6 +37,6 @@ scenes:
     highlight: "nota diez siete"
   # Imagen: toda la clase cae a la vez con el salto de Cristiano (enlaza con el gancho)
   - anim: x_3d_cierre
-    pause: 0.4
+    pause: 0.6
     say: "Mándaselo a tu profe de gimnasia."
     highlight: "mándaselo profe gimnasia"

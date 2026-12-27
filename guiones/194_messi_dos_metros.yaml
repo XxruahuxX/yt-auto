@@ -28,6 +28,7 @@ scenes:
     highlight: "niño caño"
   # Imagen: Messi dormido; la cámara recorre las piernas, que salen metro y medio de la cama
   - anim: x_3d_cama
+    pause: 0.55
     say: "Y dormiría con los pies fuera."
     highlight: "dormiría pies fuera"
   # Imagen: vuelve a su altura de un salto delante de los ocho balones de oro
@@ -36,6 +37,6 @@ scenes:
     highlight: "uno setenta ocho Balones Oro"
   # Imagen: Haaland le apoya el brazo en la cabeza; Messi saca un balón de oro (enlaza con el gancho)
   - anim: x_3d_cierre
-    pause: 0.4
+    pause: 0.75
     say: "Mándaselo a tu amigo el bajito."
     highlight: "mándaselo amigo bajito"

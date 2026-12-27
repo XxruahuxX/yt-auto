@@ -25,12 +25,12 @@ except ImportError:
 
 # segundos dentro de la escena en que empieza cada palabra clave (Whisper + 0,15)
 T = {
-    "gancho": dict(cristiano=0.55, profe=1.35, gimnasia=1.85),
-    "abdominales": dict(cien=0.15, abdominales=0.5, eso=1.4, calentar=1.95),
-    "excusa": dict(traes=0.15, excusa=0.6, corres=1.3, doble=1.75),
-    "examen": dict(examen=0.25, saltar=0.95, mas=1.4, el=1.75),
-    "nota": dict(nota=0.35, alta=0.75, diez=1.5, siete=2.4),
-    "cierre": dict(mandaselo=0.15, profe=0.95, gimnasia=1.4),
+    "gancho": dict(cristiano=0.37, profe=1.49, gimnasia=1.93),
+    "abdominales": dict(cien=0.15, abdominales=0.41, eso=1.21, calentar=1.81),
+    "excusa": dict(traes=0.15, excusa=0.47, corres=1.19, doble=1.65),
+    "examen": dict(examen=0.25, saltar=0.71, mas=1.31, el=1.61),
+    "nota": dict(nota=0.37, alta=0.73, diez=1.33, siete=2.03),
+    "cierre": dict(mandaselo=0.15, profe=0.87, gimnasia=1.17),
 }
 
 ROJO, VERDE, BLANCO, ORO = (206, 28, 40), (0, 105, 62), (250, 250, 252), (255, 200, 60)

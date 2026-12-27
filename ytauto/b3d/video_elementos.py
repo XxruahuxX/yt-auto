@@ -23,12 +23,12 @@ except ImportError:
 
 # segundos dentro de la escena en que empieza cada palabra clave (Whisper + 0,15)
 T = {
-    "gancho": dict(messi=0.15, hielo=0.85, cristiano=1.45, fuego=2.2),
-    "hielo": dict(chuta=0.5, congela=1.0, portero=1.6),
-    "fuego": dict(chuta=0.7, quema=1.15, red=1.55),
-    "choque": dict(chutan=0.5, vez=1.1),
-    "lluvia": dict(llover=0.7, gana=1.35, portero=1.7),
-    "cierre": dict(escribe=0.15, hielo=0.6, fuego=1.1, porque=1.5),
+    "gancho": dict(messi=0.15, hielo=0.87, cristiano=1.55, fuego=2.45),
+    "hielo": dict(chuta=0.55, congela=1.05, portero=1.59),
+    "fuego": dict(chuta=0.55, quema=1.13, red=1.57),
+    "choque": dict(chutan=0.79, vez=1.27),
+    "lluvia": dict(llover=0.57, gana=1.05, portero=1.33),
+    "cierre": dict(escribe=0.15, hielo=0.51, fuego=1.17, porque=1.75),
 }
 
 if bpy is not None:

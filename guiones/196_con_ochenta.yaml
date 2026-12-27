@@ -32,10 +32,11 @@ scenes:
     highlight: "siuuu crujido espalda"
   # Imagen: sentados en un banco, discuten a la vez con el dedo levantado
   - anim: x_3d_banco
+    pause: 0.35
     say: "Y seguirían discutiendo quién es el mejor."
     highlight: "discutiendo quién mejor"
   # Imagen: abrazados y muertos de risa (enlaza con el gancho)
   - anim: x_3d_cierre
-    pause: 0.4
+    pause: 0.5
     say: "Mándaselo a tu amigo de toda la vida."
     highlight: "mándaselo amigo vida"
