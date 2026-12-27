@@ -34,7 +34,7 @@ T = {
 
 if bpy is not None:
     from . import video_goles as vg
-    from .core import cube, key
+    from .core import cube, key, limb, sphere
     from .escenario import balon
     from .pulido import finalizar
     from .unpais_arreglos import _planos
@@ -237,23 +237,33 @@ def s_siu(sc, dur):
     temblor(cm, f1, 14, 0.13)
 
 
+def dedo_espuma(p):
+    """Mano gigante de espuma con el índice estirado, puesta en la derecha."""
+    m = _mat("espuma", (36, 96, 214), 0.85, 0.0)
+    for o in (sphere("esp_p", (0, 0, -0.12), (0.17, 0.09, 0.2), m, None, seg=32, rings=20), limb("esp_i", (0.04, 0, -0.2), (0.04, 0, -0.82), 0.078, m, None),
+              limb("esp_g", (-0.12, 0, -0.12), (-0.25, 0, -0.32), 0.058, m, None)):
+        o.parent = p.el["R"]
+        o.location = o.location + Vector((0, 0, -0.52))
+
+
 def s_cielo(sc, dur):
-    """Los once miran arriba y señalan al cielo con las dos manos."""
+    """Los once miran arriba y señalan al cielo, cada uno con un dedo de espuma."""
     t = T["cielo"]
     n, fd = F(dur), F(t["dedos"]) - 3
     m = messi()
+    dedo_espuma(m)
     q = (0, Y, 0)
     m.place(q, math.pi, 1)
     m.expresion(1, "feliz")
     m.cabeza(1, 0.0, 0.0)
     for i, f in enumerate(range(1, fd - 5, 5)):                      # botan abrazando el aire
         key(m.root, f, location=(0, Y, 0.16 * (i % 2)))
-        m.pose(f, shoulders=((-0.3, 1.9 + 0.3 * (i % 2)), (-0.3, -1.9 - 0.3 * (i % 2))), elbows=(-0.4, -0.4))
+        m.pose(f, shoulders=((0.25, 0.75), (-2.7 - 0.25 * (i % 2), 0.16)), elbows=(-1.5, -0.1))
     key(m.root, fd - 3, location=q)
-    m.pose(fd - 3, shoulders=((-0.9, -0.1), (-0.9, 0.1)), elbows=(-1.4, -1.4), hips=(-0.25, -0.25), knees=(0.5, 0.5), pelvis_z=-0.05, lean=0.15)
+    m.pose(fd - 3, shoulders=((0.25, 0.75), (-0.9, 0.1)), elbows=(-1.5, -1.4), hips=(-0.25, -0.25), knees=(0.5, 0.5), pelvis_z=-0.05, lean=0.15)
     m.cabeza(fd - 3, 0.0, 0.25)
-    m.pose(fd + 3, shoulders=((-2.75, -0.42), (-2.75, 0.42)), elbows=(-0.05, -0.05), lean=-0.1)
-    m.pose(n + 2, shoulders=((-2.75, -0.5), (-2.75, 0.5)), elbows=(-0.05, -0.05), lean=-0.1)
+    m.pose(fd + 3, shoulders=((0.25, 0.75), (-3.0, 0.16)), elbows=(-1.5, -0.02), lean=-0.02)
+    m.pose(n + 2, shoulders=((0.25, 0.75), (-3.0, 0.24)), elbows=(-1.5, -0.02), lean=-0.02)
     m.cabeza(fd + 3, 0.0, -0.3)
     m.cabeza(n + 2, 0.0, -0.35)
     m.expresion(fd + 2, "grito")
