@@ -15,6 +15,7 @@ from __future__ import annotations
 import base64
 import difflib
 import hashlib
+import io
 import os
 import re
 import shutil
@@ -32,8 +33,11 @@ STYLE = ("Lee este guion como un narrador de Shorts de humor y fútbol en YouTub
          "de España (castellano peninsular). Ritmo RÁPIDO, como en TikTok, sin pausas dentro de "
          "las frases. Tono cercano y con chispa, remarcando lo gracioso y bajando la voz en el "
          "suspense. Deja una pausa corta solo entre párrafos.")
-# Formato de la guía de prompts de Gemini TTS: notas de dirección + transcripción.
-# Solo se lee en voz alta lo que va bajo TRANSCRIPT.
+# Desde Gemini 3.8, el campo `text` se lee tal cual y el estilo va aparte, en `speech_metadata.style`, y corto
+# (https://ai.google.dev/gemini-api/docs/generate-content/speech-generation). Con PROMPT, el 3.8 leía a veces las
+# notas en voz alta y cada repetición gasta una petición del cupo diario.
+ESTILO_CORTO = "narrador de Shorts de humor y fútbol, acento de España (castellano), ritmo rápido, cercano y con chispa"
+# Modelos anteriores: notas de dirección + transcripción en el mismo texto. También con GEMINI_TTS_NOTAS=1.
 PROMPT = """# AUDIO PROFILE: Narrador de Shorts de fútbol y humor
 ## DIRECTOR'S NOTES
 {style}
@@ -42,10 +46,17 @@ PROMPT = """# AUDIO PROFILE: Narrador de Shorts de fútbol y humor
 URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
 
+def _parte(model: str, text: str, style: str) -> dict:
+    """El trozo del cuerpo con el texto y el estilo, según el modelo."""
+    if model.startswith("gemini-3.8") and not os.environ.get("GEMINI_TTS_NOTAS"):
+        return {"text": text, "speech_metadata": {"style": ESTILO_CORTO if style == STYLE else style}}
+    return {"text": PROMPT.format(style=style, text=text)}
+
+
 def _request(text: str, style: str, voice: str) -> np.ndarray:
     model = os.environ.get("GEMINI_TTS_MODEL", "gemini-3.8-flash-tts")
     body = {
-        "contents": [{"parts": [{"text": PROMPT.format(style=style, text=text)}]}],
+        "contents": [{"role": "user", "parts": [_parte(model, text, style)]}],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}},
@@ -60,7 +71,11 @@ def _request(text: str, style: str, voice: str) -> np.ndarray:
     if not r.ok:
         raise RuntimeError(f"Gemini TTS HTTP {r.status_code}: {r.text[:300]}")
     data = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]
-    return np.frombuffer(base64.b64decode(data), dtype=np.int16).astype(np.float32) / 32768
+    crudo = base64.b64decode(data)
+    if crudo[:4] == b"RIFF":                                        # WAV completo: fuera la cabecera
+        with wave.open(io.BytesIO(crudo)) as w:
+            crudo = w.readframes(w.getnframes())
+    return np.frombuffer(crudo[: len(crudo) // 2 * 2], dtype=np.int16).astype(np.float32) / 32768
 
 
 def _silences(x: np.ndarray, min_len: float = 0.18, thr_db: float = -38) -> list[tuple[int, int]]:
