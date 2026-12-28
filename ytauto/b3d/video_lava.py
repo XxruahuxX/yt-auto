@@ -25,12 +25,12 @@ except ImportError:
 
 # segundos dentro de la escena en que empieza cada palabra clave (Whisper + 0,15)
 T = {
-    "gancho": dict(suelo=0.25, lava=0.75, cristiano=1.3, salvar=2.2, una=2.6),
-    "messi": dict(lado=0.4, messi=0.8),
-    "copa": dict(otro=0.25, copa=0.75, nunca=1.25, gano=1.55),
-    "cuenta": dict(tres=0.15, dos=0.75, uno=1.35),
-    "salva": dict(salva=0.15, messi=0.6, presta=1.75, suya=2.15),
-    "cierre": dict(tu=0.15, salvarias=0.45, escribelo=1.15, porque=1.9),
+    "gancho": dict(suelo=0.31, lava=0.85, cristiano=1.47, salvar=2.55, una=2.87),
+    "messi": dict(lado=0.57, messi=1.0),
+    "copa": dict(otro=0.41, copa=1.19, nunca=1.77, gano=2.07),
+    "cuenta": dict(tres=0.15, dos=0.73, uno=1.57),
+    "salva": dict(salva=0.15, messi=0.61, presta=1.89, suya=2.27),
+    "cierre": dict(tu=0.15, salvarias=0.53, escribelo=1.33, porque=2.13),
 }
 
 if bpy is not None:
@@ -282,7 +282,7 @@ def s_messi(sc, dur):
     c.cabeza(1, -0.5, 0.0)
     c.expresion(1, "grito")
     volcan(n)
-    _planos(sc, [(28, [(1, (XL - 0.25, -2.1, 1.95), (XL - 0.35, Y, 1.55)), (n, (XL - 0.2, -2.6, 1.85), (XL - 0.3, Y, 1.45))])])
+    _planos(sc, [(28, [(1, (XL - 0.4, -1.75, 2.1), (XL - 0.5, Y, 2.0)), (n, (XL - 0.4, -2.15, 2.0), (XL - 0.5, Y, 1.9))])])
 
 
 def s_copa(sc, dur):
@@ -310,7 +310,7 @@ def s_copa(sc, dur):
     c.cabeza(1, -0.35, 0.0)
     c.cabeza(fc, -0.3, 0.05)
     volcan(n)
-    _planos(sc, [(28, [(1, (-0.55, -2.0, 1.95), (-0.62, Y, 1.6)), (n, (-0.65, -2.35, 1.85), (-0.62, Y, 1.5))])])
+    _planos(sc, [(28, [(1, (-0.55, -1.9, 2.05), (-0.62, Y, 2.05)), (n, (-0.65, -2.2, 1.95), (-0.62, Y, 1.95))])])
 
 
 def s_cuenta(sc, dur):
@@ -343,7 +343,7 @@ def s_cuenta(sc, dur):
         visible(o, f0, f0 + 13)
     volcan(n)
     z = H + 1.42 * k
-    _planos(sc, [(28, [(1, (0.0, -2.9, z + 0.1), (0.0, Y, z - 0.18)), (n, (0.0, -3.5, z + 0.05), (0.0, Y, z - 0.02))])])
+    _planos(sc, [(28, [(1, (0.0, -2.9, z + 0.1), (0.0, Y, z + 0.08)), (n, (0.0, -3.4, z + 0.05), (0.0, Y, z + 0.2))])])
 
 
 def s_salva(sc, dur):
@@ -417,7 +417,7 @@ def s_salva(sc, dur):
     c.cabeza(fs + 3, 0.0, 0.1)
     c.expresion(fs + 1, "feliz")
     volcan(n)
-    _planos(sc, [(28, [(1, (0.35, -1.4, 2.1), (0.3, Y, 1.65)), (fl, (0.05, -1.2, 2.1), (0.0, Y, 1.7)), (n, (0.05, -1.9, 2.05), (0.03, Y, 1.8))])])
+    _planos(sc, [(28, [(1, (0.35, -1.4, 2.1), (0.3, Y, 1.8)), (fl, (0.05, -1.2, 2.1), (0.0, Y, 2.0)), (n, (0.05, -1.8, 2.05), (0.03, Y, 2.2))])])
     temblor(sc.camera, fl, 7, 0.04)
 
 
@@ -455,7 +455,7 @@ def s_cierre(sc, dur):
         key(k, f, location=(0.04, Y + 0.52, H + 0.74), rotation_euler=(0, 0.08 * s, 0))
     volcan(n, sube=((1, 0.0), (fe - 2, 0.0), (n + 2, 0.72)))
     confeti_desde((0, Y + 0.4, 4.2), 1.5, 1.4, 60, 1, fe + 14, 5)
-    _planos(sc, [(28, [(1, (0.1, -1.7, 2.1), (0.03, Y, 1.75)), (n, (0.0, -1.2, 2.3), (0.0, Y, 1.75))])])
+    _planos(sc, [(28, [(1, (0.1, -1.5, 2.1), (0.03, Y, 2.6)), (n, (0.0, -1.0, 2.3), (0.0, Y, 2.5))])])
 
 
 ESCENAS = {"gancho": s_gancho, "messi": s_messi, "copa": s_copa, "cuenta": s_cuenta, "salva": s_salva, "cierre": s_cierre}
