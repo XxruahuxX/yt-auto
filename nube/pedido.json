@@ -1,0 +1,39 @@
+{
+ "guion": "guiones/191_suelo_lava.yaml",
+ "modulo": "video_lava",
+ "ancho": 720,
+ "alto": 1280,
+ "escenas": [
+  {
+   "anim": "x_3d_gancho",
+   "dur": 3.83,
+   "n": 93
+  },
+  {
+   "anim": "x_3d_messi",
+   "dur": 1.658,
+   "n": 41
+  },
+  {
+   "anim": "x_3d_copa",
+   "dur": 2.889,
+   "n": 70
+  },
+  {
+   "anim": "x_3d_cuenta",
+   "dur": 2.309,
+   "n": 56
+  },
+  {
+   "anim": "x_3d_salva",
+   "dur": 2.79,
+   "n": 68
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 2.985,
+   "n": 73
+  }
+ ],
+ "pedido_en": "2026-12-28T08:23:39+00:00"
+}
