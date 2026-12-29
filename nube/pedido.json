@@ -1,6 +1,6 @@
 {
- "guion": "guiones/168_meteorito.yaml",
- "modulo": "video_meteorito",
+ "guion": "guiones/177_cristiano_argentino.yaml",
+ "modulo": "video_argentino",
  "version": "v2",
  "ancho": 1080,
  "alto": 1920,
@@ -9,39 +9,34 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 2.723,
-   "n": 84
+   "dur": 1.448,
+   "n": 46
   },
   {
-   "anim": "x_3d_neymar",
-   "dur": 1.879,
-   "n": 59
+   "anim": "x_3d_asado",
+   "dur": 2.963,
+   "n": 91
   },
   {
-   "anim": "x_3d_mbappe",
-   "dur": 2.524,
-   "n": 79
+   "anim": "x_3d_penalti",
+   "dur": 2.515,
+   "n": 77
   },
   {
-   "anim": "x_3d_messi",
-   "dur": 1.857,
-   "n": 59
+   "anim": "x_3d_goles",
+   "dur": 2.05,
+   "n": 64
   },
   {
-   "anim": "x_3d_cristiano",
-   "dur": 3.293,
-   "n": 101
-  },
-  {
-   "anim": "x_3d_arbitro",
-   "dur": 1.603,
-   "n": 50
+   "anim": "x_3d_copa",
+   "dur": 2.125,
+   "n": 66
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 1.627,
-   "n": 51
+   "dur": 2.145,
+   "n": 66
   }
  ],
- "pedido_en": "2026-12-29T17:51:41+00:00"
+ "pedido_en": "2026-12-29T17:51:45+00:00"
 }
