@@ -1,6 +1,6 @@
 {
- "guion": "guiones/163_delanteros_porteros.yaml",
- "modulo": "video_guantes_delanteros",
+ "guion": "guiones/151_sin_penaltis.yaml",
+ "modulo": "video_up151",
  "version": "v2",
  "ancho": 1080,
  "alto": 1920,
@@ -9,39 +9,29 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 2.292,
-   "n": 71
-  },
-  {
-   "anim": "x_3d_kane",
-   "dur": 3.274,
-   "n": 101
-  },
-  {
-   "anim": "x_3d_falta",
-   "dur": 1.938,
-   "n": 61
-  },
-  {
-   "anim": "x_3d_giroud",
-   "dur": 4.472,
-   "n": 136
-  },
-  {
-   "anim": "x_3d_semana",
-   "dur": 2.576,
-   "n": 80
-  },
-  {
-   "anim": "x_3d_pele",
-   "dur": 3.508,
+   "dur": 3.507,
    "n": 107
   },
   {
+   "anim": "x_3d_total",
+   "dur": 5.764,
+   "n": 175
+  },
+  {
+   "anim": "x_3d_penaltis",
+   "dur": 4.982,
+   "n": 152
+  },
+  {
+   "anim": "x_3d_quita",
+   "dur": 4.747,
+   "n": 145
+  },
+  {
    "anim": "x_3d_cierre",
-   "dur": 2.683,
-   "n": 82
+   "dur": 3.033,
+   "n": 94
   }
  ],
- "pedido_en": "2026-12-29T16:38:19+00:00"
+ "pedido_en": "2026-12-29T16:38:23+00:00"
 }
