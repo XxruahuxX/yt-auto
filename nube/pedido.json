@@ -1,6 +1,6 @@
 {
- "guion": "guiones/192_hielo_fuego.yaml",
- "modulo": "video_elementos",
+ "guion": "guiones/187_cristiano_1990.yaml",
+ "modulo": "video_noventa",
  "version": "v2",
  "ancho": 1080,
  "alto": 1920,
@@ -9,34 +9,34 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 2.925,
-   "n": 90
+   "dur": 2.5,
+   "n": 77
   },
   {
-   "anim": "x_3d_hielo",
-   "dur": 2.101,
-   "n": 65
+   "anim": "x_3d_patada",
+   "dur": 3.105,
+   "n": 96
   },
   {
-   "anim": "x_3d_fuego",
-   "dur": 1.829,
-   "n": 57
+   "anim": "x_3d_var",
+   "dur": 2.01,
+   "n": 62
   },
   {
-   "anim": "x_3d_choque",
-   "dur": 1.891,
-   "n": 59
+   "anim": "x_3d_portero",
+   "dur": 2.539,
+   "n": 79
   },
   {
-   "anim": "x_3d_lluvia",
-   "dur": 2.197,
-   "n": 69
+   "anim": "x_3d_gol",
+   "dur": 3.255,
+   "n": 100
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 2.697,
-   "n": 84
+   "dur": 2.415,
+   "n": 75
   }
  ],
- "pedido_en": "2026-12-29T12:38:53+00:00"
+ "pedido_en": "2026-12-29T12:38:55+00:00"
 }
