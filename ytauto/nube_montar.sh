@@ -8,7 +8,7 @@ tag="render-$NUM"
 run="${ORIGEN:-$GITHUB_RUN_ID}"
 api="repos/$GITHUB_REPOSITORY"
 
-if [ "$(gh release view "$tag" --json targetCommitish -q .targetCommitish 2>/dev/null || true)" = "$GITHUB_SHA" ]; then
+if gh release view "$tag" --json body -q .body 2>/dev/null | grep -q "$GITHUB_SHA"; then
   echo "$tag ya está montado con este mismo código"
   exit 0
 fi
@@ -30,5 +30,6 @@ rm -rf partes
 python -m ytauto.nube montar juntas "salida/$NUM.mp4"
 ffprobe -v error -show_entries format=duration,size -of default=nw=1 "salida/$NUM.mp4"
 
+# sin --target: si la rama ha seguido avanzando, GitHub no deja apuntar a este commit (403) y se pierde el vídeo
 gh release delete "$tag" --yes 2>/dev/null || true
-gh release create "$tag" "salida/$NUM.mp4" --draft --target "$GITHUB_SHA" --title "$tag" --notes "Render en la nube. Sin publicar en YouTube."
+gh release create "$tag" "salida/$NUM.mp4" --draft --title "$tag" --notes "Render en la nube, código $GITHUB_SHA. Sin publicar en YouTube."

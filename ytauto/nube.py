@@ -127,10 +127,10 @@ def pedir(guion: str, modulo: str, fotogramas_de: str = "") -> str:
     return rama
 
 
-def repetir(num: str, version: str = "v2") -> dict:
+def repetir(num: str, version: str = "v2", fotogramas_de: str = "") -> dict:
     """Rehace un vídeo ya montado con el motor de ahora: mismas voces y duraciones que su pedido anterior (rama render/<nº>),
     a 1080x1920 y 30 por segundo. Deja un commit en la rama actual y la sube; el resultado es render-<nº>-<versión>,
-    así que el borrador anterior se conserva."""
+    así que el borrador anterior se conserva. fotogramas_de: ejecución que ya tiene los fotogramas; solo se repite el montaje."""
     if _git("status", "--porcelain", "--", "ytauto", "guiones", ".github"):
         raise RuntimeError("Hay cambios sin guardar: haz commit antes de pedir el render.")
     rama = _git("rev-parse", "--abbrev-ref", "HEAD")
@@ -138,6 +138,8 @@ def repetir(num: str, version: str = "v2") -> dict:
     escenas = [dict(anim=e["anim"], dur=e["dur"], n=fotogramas(e["dur"])) for e in antes["escenas"]]
     p = dict(guion=antes["guion"], modulo=antes["modulo"], version=version, ancho=ANCHO, alto=ALTO, fps=SALIDA, muestras=MUESTRAS,
              escenas=escenas, pedido_en=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+    if fotogramas_de:
+        p["fotogramas_de"] = fotogramas_de
     if (RAIZ / "nube").exists():
         _git("rm", "-r", "-q", "-f", "--ignore-unmatch", "nube")
     _git("checkout", f"origin/render/{num}", "--", "nube/voces")
