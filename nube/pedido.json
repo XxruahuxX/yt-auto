@@ -1,6 +1,6 @@
 {
- "guion": "guiones/189_naces_messi_o_cristiano.yaml",
- "modulo": "video_nacer",
+ "guion": "guiones/180_haaland_dieta_cr7.yaml",
+ "modulo": "video_dieta",
  "version": "v2",
  "ancho": 1080,
  "alto": 1920,
@@ -9,34 +9,34 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 2.853,
+   "dur": 2.449,
+   "n": 76
+  },
+  {
+   "anim": "x_3d_seis",
+   "dur": 2.704,
+   "n": 84
+  },
+  {
+   "anim": "x_3d_azucar",
+   "dur": 1.79,
+   "n": 56
+  },
+  {
+   "anim": "x_3d_evra",
+   "dur": 2.897,
+   "n": 90
+  },
+  {
+   "anim": "x_3d_noche",
+   "dur": 2.814,
    "n": 87
   },
   {
-   "anim": "x_3d_crecer",
-   "dur": 2.423,
-   "n": 75
-  },
-  {
-   "anim": "x_3d_maleta",
-   "dur": 2.286,
-   "n": 71
-  },
-  {
-   "anim": "x_3d_copa",
-   "dur": 2.368,
-   "n": 74
-  },
-  {
-   "anim": "x_3d_goles",
-   "dur": 2.26,
-   "n": 70
-  },
-  {
    "anim": "x_3d_cierre",
-   "dur": 2.233,
-   "n": 70
+   "dur": 1.764,
+   "n": 55
   }
  ],
- "pedido_en": "2026-12-29T14:41:41+00:00"
+ "pedido_en": "2026-12-29T14:41:45+00:00"
 }
