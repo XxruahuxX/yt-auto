@@ -295,7 +295,7 @@ def s_edad(sc, dur):
     t = T["edad"]
     a, b = mini_messi(), mini_cr7()
     fc = F(t["cabeza"])
-    for p, s, x in ((a, 1, 0.3), (b, -1, -0.27)):
+    for p, s, x in ((a, 1, 0.38), (b, -1, -0.32)):
         yaw = math.pi - s * 1.0                      # hacia fuera, algo de cara
         de_pie(p, (x, Y, 0), yaw)
         p.expresion(1, "feliz" if s < 0 else "enfadado")
@@ -527,7 +527,7 @@ def s_cierre(sc, dur):
 
 
 ESCENAS = {"gancho": s_gancho, "edad": s_edad, "perro": s_perro, "ventana": s_ventana, "vecina": s_vecina, "noche": s_noche, "cierre": s_cierre}
-TOMAS = {"perro": []}                                                     # el quiebro se ve con el perro entero
+TOMAS = {"perro": [], "cierre": [(1.0, 1.95, "corto", "cr7")]}                                                     # el quiebro se ve con el perro entero
 ROTULOS = {
     "gancho": [("VECINOS", "amarillo", T["gancho"]["vecinos"], None)],
     "edad": [("2 AÑOS MÁS", "blanco", T["edad"]["dos"], T["edad"]["cabeza"] - 0.12), ("Y UNA CABEZA", "amarillo", T["edad"]["cabeza"], None)],
