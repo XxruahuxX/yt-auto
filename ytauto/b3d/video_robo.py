@@ -51,7 +51,8 @@ if bpy is not None:
     from .video_temblor import _alto, _cilindro
 
 OUT = "/tmp"
-TOMAS = {"sospechosos": [(1.60, 2.20, "corto", "cr7"), (2.78, 9.0, "corto", "haaland")]}     # más abierto se vería a los que esperan fuera
+TOMAS = {"sospechosos": [(1.60, 2.20, "corto", "cr7"), (2.78, 9.0, "corto", "haaland")],     # más abierto se vería a los que esperan fuera
+         "otro": [(1.70, 9.0, "corto", "messi")]}                      # antes hay que ver a Cristiano irse con el balón en la barriga
 Y = -5.7
 YV = -8.2                                # vitrina
 SITIOS = [(x, z) for z in (2.95, 2.1) for x in (1.29, 0.43, -0.43, -1.29)]

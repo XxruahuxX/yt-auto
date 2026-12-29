@@ -49,6 +49,7 @@ if bpy is not None:
     from .video_temblor import _alto, _cilindro
 
 OUT = "/tmp"
+TOMAS = {"cierre": []}                   # la tapa que baja y los cubiertos arriba tienen que enlazar con el gancho
 YT = -6.55                               # centro de la mesa
 TOP = 0.88                               # altura del tablero
 
