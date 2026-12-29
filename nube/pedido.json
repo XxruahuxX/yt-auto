@@ -1,6 +1,6 @@
 {
- "guion": "guiones/169_antigua_roma.yaml",
- "modulo": "video_roma",
+ "guion": "guiones/157_adios_leyendas.yaml",
+ "modulo": "video_leyendas",
  "version": "v2",
  "ancho": 1080,
  "alto": 1920,
@@ -9,34 +9,34 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 2.895,
-   "n": 89
+   "dur": 4.145,
+   "n": 126
   },
   {
-   "anim": "x_3d_coliseo",
-   "dur": 3.0,
-   "n": 92
-  },
-  {
-   "anim": "x_3d_harpastum",
-   "dur": 3.734,
-   "n": 115
-  },
-  {
-   "anim": "x_3d_messi",
-   "dur": 2.695,
-   "n": 84
+   "anim": "x_3d_neymar",
+   "dur": 2.84,
+   "n": 87
   },
   {
    "anim": "x_3d_cristiano",
-   "dur": 3.428,
-   "n": 105
+   "dur": 5.06,
+   "n": 154
   },
   {
-   "anim": "x_3d_cesar",
-   "dur": 3.872,
-   "n": 119
+   "anim": "x_3d_messi",
+   "dur": 3.898,
+   "n": 120
+  },
+  {
+   "anim": "x_3d_juntos",
+   "dur": 2.936,
+   "n": 90
+  },
+  {
+   "anim": "x_3d_cierre",
+   "dur": 2.236,
+   "n": 70
   }
  ],
- "pedido_en": "2026-12-29T20:02:16+00:00"
+ "pedido_en": "2026-12-29T20:02:19+00:00"
 }
