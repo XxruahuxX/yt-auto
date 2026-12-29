@@ -113,11 +113,11 @@ def maternidad():
     """Habitación clara: papel de lunares, zócalo, lámpara y suelo de madera."""
     _mundo("maternidad", (255, 240, 224), 0.55)
     cube("m_suelo", (0, -5, -0.05), (6, 6, 0.05), _mat("m_suelo", (226, 190, 150), 0.55, 0.2))
-    cube("m_pared", (0, -8.6, 3), (6, 0.1, 3.2), _mat("m_pared", (250, 214, 150), 0.9, 0.0))
+    cube("m_pared", (0, -8.6, 4.6), (6, 0.1, 4.8), _mat("m_pared", (250, 214, 150), 0.9, 0.0))
     cube("m_zoc", (0, -8.48, 0.55), (6, 0.03, 0.55), _mat("m_zoc", (250, 246, 238), 0.7, 0.1))
     cube("m_zocf", (0, -8.45, 1.12), (6, 0.04, 0.03), _mat("m_zoc", (250, 246, 238), 0.7, 0.1))
     for i in range(9):
-        for k in range(6):
+        for k in range(9):
             sphere(f"lunar{i}{k}", (-3.2 + 0.8 * i + 0.4 * (k % 2), -8.5, 1.55 + 0.62 * k), (0.085, 0.012, 0.085), _mat(f"lunar{(i + k) % 3}", ((255, 246, 226), (250, 168, 130), (150, 200, 214))[(i + k) % 3], 0.9, 0.0), None, seg=20, rings=8)
     for j, (x, z) in enumerate(((0.0, 3.55),)):                      # móvil de balones colgando
         _cilindro(f"mov{j}", (x, -7.2, z), (x, -7.2, z + 2.5), 0.012, _mat("m_zoc", (250, 246, 238), 0.7, 0.1), verts=10)
