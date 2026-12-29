@@ -1,7 +1,6 @@
 {
- "guion": "guiones/179_haaland_piso.yaml",
- "modulo": "video_piso",
- "version": "v2",
+ "guion": "guiones/158_reyes_magos.yaml",
+ "modulo": "video_reyes",
  "ancho": 1080,
  "alto": 1920,
  "fps": 30,
@@ -9,34 +8,30 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 2.372,
-   "n": 74
+   "dur": 2.943,
+   "n": 91
   },
   {
-   "anim": "x_3d_nevera",
-   "dur": 2.234,
-   "n": 70
+   "anim": "x_3d_messi",
+   "dur": 3.011,
+   "n": 92
   },
   {
-   "anim": "x_3d_desayuno",
-   "dur": 2.334,
-   "n": 72
+   "anim": "x_3d_cristiano",
+   "dur": 3.844,
+   "n": 117
   },
   {
-   "anim": "x_3d_gafas",
-   "dur": 1.664,
-   "n": 52
-  },
-  {
-   "anim": "x_3d_cinta",
-   "dur": 1.923,
-   "n": 60
+   "anim": "x_3d_neymar",
+   "dur": 2.777,
+   "n": 86
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 2.333,
+   "dur": 2.347,
    "n": 72
   }
  ],
- "pedido_en": "2026-12-29T20:24:41+00:00"
+ "pedido_en": "2026-12-29T20:24:43+00:00",
+ "version": "v2"
 }
