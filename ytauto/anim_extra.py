@@ -159,15 +159,17 @@ def render(kind, t, dur):
         import os
         from pathlib import Path as _P
         base = _P(os.environ.get("B3D_DIR", "")) / kind
-        fps = float(os.environ.get("B3D_FPS", "24"))
+        from .fps3d import fps_de, indice
+        fps = fps_de(base, float(os.environ.get("B3D_FPS", "24")))
         fs = sorted(base.glob("f_*.png"))
         if not fs:
             return Image.new("RGB", (int(PW), int(PH)), (20, 30, 50))
         if os.environ.get("B3D_STRETCH") and dur > 0:
             i = min(len(fs) - 1, int(t / dur * len(fs)))      # ajusta el clip a la duración de la voz
         else:
-            i = min(len(fs) - 1, int(t * fps))
-        return Image.open(fs[i]).convert("RGB").resize((int(PW), int(PH)), Image.LANCZOS)
+            i = indice(t, fps, len(fs))
+        im = Image.open(fs[i]).convert("RGB")
+        return im if im.size == (int(PW), int(PH)) else im.resize((int(PW), int(PH)), Image.LANCZOS)
     if kind[:5] in ("x_gk_", "x_sd_", "x_tj_"):
         from .anim_pro import render as rp
         return rp(kind, t, dur)

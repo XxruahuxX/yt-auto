@@ -19,7 +19,30 @@ def test_trozos_cubren_todo_sin_repetir(ns):
 
 
 def test_fotogramas_como_la_plantilla():
-    assert nube.fotogramas(4.3) == 104          # F(4.3) en video_penalti
+    assert nube.fotogramas(4.3, 24) == 104      # F(4.3) en video_penalti
+    assert nube.fotogramas(2.91) == 90          # los 71 del guion, llevados a 30 por segundo
+
+
+def test_cada_fotograma_del_video_usa_uno_distinto():
+    """A 30 por segundo no puede haber imágenes repetidas: es lo que hacía que el movimiento fuera a tirones."""
+    from ytauto.fps3d import fotogramas, indice
+    inicio = 0.0
+    for dur in (2.91, 2.456, 2.399, 2.816, 2.192, 2.535):
+        n = fotogramas(dur)
+        locales = [f / 30 - inicio for f in range(2000) if inicio <= f / 30 < inicio + dur]
+        idx = [indice(t, 30, n) for t in locales]
+        assert idx == list(range(idx[0], idx[0] + len(idx))) and idx[-1] <= n - 1
+        inicio += dur
+
+
+def test_fps_de_la_carpeta(tmp_path):
+    from ytauto.fps3d import fps_de
+    assert fps_de(tmp_path) == 24
+    (tmp_path / "fps.txt").write_text("30")
+    assert fps_de(tmp_path, 24) == 30
+
+
+def test_duracion():
     assert nube.duracion(3.0, {"pause": 0.6}) == pytest.approx(3.75)
     assert nube.duracion(3.0, {}) == pytest.approx(3.2)
 

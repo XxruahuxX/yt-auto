@@ -211,6 +211,10 @@ def clavado(p, f, golpe=0.0):
 
 
 def polvo(q, f0, n=10, r=0.9, semilla=1):
+    from . import fx, vida
+    if vida.activa() and fx.activos():                               # humo que se deshace, no bolas (f0 va a 24 por segundo: luego se estira)
+        fx.polvo(Vector(q), f0, n=n + 2, r=r * 0.85, talla=0.20, fps=FPS, semilla=semilla, a_mano=True)
+        return
     m = _mat("polvo", (255, 250, 236), 0.95, 0.0)
     rng = random.Random(semilla)
     for i in range(n):

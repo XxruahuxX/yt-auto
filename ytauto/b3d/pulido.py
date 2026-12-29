@@ -685,12 +685,13 @@ def finalizar(sc, fps, n, rw, rh, muestras_antiguas=14, pro=None, hierba_en=None
     """Sustituye el bloque «interpolación + setup_render» de los main() de cada escena.
     contacto: función opcional que ajusta apoyos con el suelo; se llama con la animación ya definitiva
     (después del follow-through), para que lo que se mide sea lo que se renderiza."""
-    from . import estilo
+    from . import detalle, direccion, estilo, fondos, fx, vida
     from .core import setup_render
     pro = PRO if pro is None else pro
+    vivo = pro and vida.activa()                # B3D_VIDA=0: movimiento y 24 fps de antes
     estilo.si_toca(sc, look=False)              # vinilo por defecto: proporciones antes de colisiones y encuadre
     interpolar(sc)
-    if pro:
+    if pro and not vivo:                        # con vida, el retraso de brazos y cabeza lo ponen los muelles
         overlap()
         interpolar(sc)
     if contacto is not None:
@@ -702,9 +703,18 @@ def finalizar(sc, fps, n, rw, rh, muestras_antiguas=14, pro=None, hierba_en=None
             print(f"colisiones pasada {it + 1} (m):", {k: round(v, 3) for k, v in pen.items()}, flush=True)
             if max(pen.values(), default=0) < 0.012:
                 break
+    if vivo:
+        fps, n = vida.a_fps(sc, fps, n)         # de aquí en adelante, todo a 30 fps
+        movido = vida.animar(sc, fps, n)
+        dirige = direccion.activa()
+        if dirige:                              # cortes, primeros planos, cámara en mano y foco
+            direccion.aplicar(sc, fps, n, movido)
+        fx.auto(sc, fps, n, movido)
     if pro:
-        micro()
-        camaras(sc, fps, n)
+        if not vivo:
+            micro()
+        if not (vivo and dirige):
+            camaras(sc, fps, n)
         luces()
         materiales()
         if hierba_en is not None:
@@ -717,6 +727,12 @@ def finalizar(sc, fps, n, rw, rh, muestras_antiguas=14, pro=None, hierba_en=None
             print("encuadre:", encuadre(sc, fps, n), flush=True)
         render(sc)
     estilo.si_toca(sc, formas=False)            # luz, materiales y color al final, con la cámara ya puesta
+    if vivo:
+        fondos.final(sc, fps, n)                # cielo, césped y luz del ambiente de la escena
+        detalle.materiales()                    # ojos, colorete y pliegues
+    vida.apunta_fps(sc, fps)                    # deja fps.txt junto a los fotogramas: rótulos y montaje lo leen
+    if os.environ.get("B3D_GUARDA"):            # B3D_GUARDA=x.blend: guarda la escena montada, para probar luz y fondos
+        bpy.ops.wm.save_as_mainfile(filepath=os.environ["B3D_GUARDA"], check_existing=False)
     trozo = os.environ.get("B3D_TROZO")         # B3D_TROZO=41-80: solo esos fotogramas (render repartido en la nube)
     if trozo:
         a, b = (int(x) for x in trozo.split("-"))

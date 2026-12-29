@@ -32,8 +32,11 @@ T = {
     "cierre": dict(diez=0.53, diez2=0.93, quien=1.33, ultimo=1.81),
 }
 
+# planos a mano: [(desde, hasta, tipo, personaje)] en segundos; lo que falta, el de la escena (direccion.py)
+TOMAS = {"tocan": [(1.40, 2.05, "corto", "cr7")]}
+
 if bpy is not None:
-    from . import video_goles as vg
+    from . import fondos, video_goles as vg
     from .core import cube, key, limb, sphere
     from .escenario import balon
     from .pulido import finalizar
@@ -69,6 +72,7 @@ def crear_clones(sc):
             for c in list(o.users_collection):
                 c.objects.unlink(o)
             col.objects.link(o)
+            fondos.enlaza(o)                                         # al sacarlo de sus colecciones perdía la luz de borde
         sc.collection.children.link(col)
         col.instance_offset = q0
         for k, (x, y, g) in enumerate(sitios):
@@ -76,6 +80,7 @@ def crear_clones(sc):
             e.instance_type, e.instance_collection = "COLLECTION", col
             e.location, e.rotation_euler = (x, y, q0.z), (0, 0, g)
             sc.collection.objects.link(e)
+            fondos.enlaza(e)
 
 
 # once en tres filas, para verlos a todos de frente

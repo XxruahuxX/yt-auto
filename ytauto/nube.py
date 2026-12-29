@@ -1,7 +1,8 @@
 """Render en la nube (GitHub Actions): el vídeo sale entero sin que el PC esté encendido.
 
     python -m ytauto.nube pedir guiones/134_brasil_argentina.yaml video_up134   -> crea y sube la rama render/134
-    python -m ytauto.nube bajar 134 [CARPETA]                                    -> descarga el vídeo terminado
+    python -m ytauto.nube repetir 134 v2                                         -> lo rehace con el motor de ahora, desde la rama actual
+    python -m ytauto.nube bajar 134 [CARPETA]                                    -> descarga el vídeo terminado (134-v2 si es repetido)
 
 `pedir` necesita que la voz Orus del guion ya esté en la caché (python -m ytauto.tts_gemini guiones/X.yaml):
 copia esos audios a la rama para que el montaje use exactamente la misma voz. En la nube no hay ninguna clave.
@@ -24,9 +25,11 @@ from pathlib import Path
 
 import yaml
 
-FPS = 24
+from .fps3d import SALIDA, fotogramas
+
 MAQUINAS = 18                   # partes en que se divide; en la prueba del 22-dic GitHub dio 8 máquinas a la vez
-ANCHO, ALTO = 720, 1280         # en el PC se hacía a 540x960
+ANCHO, ALTO = 1080, 1920        # nativo: hasta el 29-dic-2026 se hacía a 720x1280 y 24 por segundo
+MUESTRAS = 16                   # a 1080 hay 2,25 veces más píxeles: con el filtro de ruido, 16 bastan
 PEDIDO = Path("nube/pedido.json")
 VOCES = Path("nube/voces")
 RAIZ = Path(__file__).resolve().parent.parent
@@ -43,10 +46,6 @@ def numero(guion: str | Path) -> str:
 def duracion(voz: float, escena: dict) -> float:
     """La misma cuenta que shorts.render() en los guiones karaoke."""
     return voz + escena.get("pause", 0.05) + 0.15
-
-
-def fotogramas(dur: float) -> int:
-    return int(round(1 + dur * FPS))          # igual que F() en video_penalti
 
 
 def trozos(escenas: list[dict], maquinas: int = MAQUINAS) -> list[dict]:
@@ -82,7 +81,7 @@ def _git(*a: str, cwd: str | Path = RAIZ) -> str:
 
 
 def preparar(guion: str, modulo: str, destino: Path, ancho: int = ANCHO, alto: int = ALTO,
-             fotogramas_de: str = "") -> dict:
+             fotogramas_de: str = "", fps: int = SALIDA, muestras: int = MUESTRAS) -> dict:
     """Escribe el pedido y las voces dentro de `destino` (una copia del repositorio)."""
     from . import tts_gemini
     spec = yaml.safe_load((RAIZ / guion).read_text(encoding="utf-8"))
@@ -95,9 +94,9 @@ def preparar(guion: str, modulo: str, destino: Path, ancho: int = ANCHO, alto: i
             raise RuntimeError(f"Falta la voz Orus de «{(sc.get('say') or sc['text'])[:50]}». "
                                f"Antes: python -m ytauto.tts_gemini {guion}")
         d = round(duracion(tts_gemini._dur(voz), sc), 3)
-        escenas.append(dict(anim=sc["anim"], dur=d, n=fotogramas(d)))
+        escenas.append(dict(anim=sc["anim"], dur=d, n=fotogramas(d, fps)))
         voces.append(voz)
-    pedido = dict(guion=Path(guion).as_posix(), modulo=modulo, ancho=ancho, alto=alto, escenas=escenas,
+    pedido = dict(guion=Path(guion).as_posix(), modulo=modulo, ancho=ancho, alto=alto, fps=fps, muestras=muestras, escenas=escenas,
                   pedido_en=datetime.now(timezone.utc).isoformat(timespec="seconds"))    # repetir un pedido lo relanza
     if fotogramas_de:
         pedido["fotogramas_de"] = str(int(fotogramas_de))
@@ -126,6 +125,28 @@ def pedir(guion: str, modulo: str, fotogramas_de: str = "") -> str:
             _git("worktree", "remove", "--force", str(copia))
     print(f"{rama} en marcha: {len(p['escenas'])} escenas, {sum(e['n'] for e in p['escenas'])} fotogramas")
     return rama
+
+
+def repetir(num: str, version: str = "v2") -> dict:
+    """Rehace un vídeo ya montado con el motor de ahora: mismas voces y duraciones que su pedido anterior (rama render/<nº>),
+    a 1080x1920 y 30 por segundo. Deja un commit en la rama actual y la sube; el resultado es render-<nº>-<versión>,
+    así que el borrador anterior se conserva."""
+    if _git("status", "--porcelain", "--", "ytauto", "guiones", ".github"):
+        raise RuntimeError("Hay cambios sin guardar: haz commit antes de pedir el render.")
+    rama = _git("rev-parse", "--abbrev-ref", "HEAD")
+    antes = json.loads(_git("show", f"origin/render/{num}:nube/pedido.json"))
+    escenas = [dict(anim=e["anim"], dur=e["dur"], n=fotogramas(e["dur"])) for e in antes["escenas"]]
+    p = dict(guion=antes["guion"], modulo=antes["modulo"], version=version, ancho=ANCHO, alto=ALTO, fps=SALIDA, muestras=MUESTRAS,
+             escenas=escenas, pedido_en=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+    if (RAIZ / "nube").exists():
+        _git("rm", "-r", "-q", "-f", "--ignore-unmatch", "nube")
+    _git("checkout", f"origin/render/{num}", "--", "nube/voces")
+    (RAIZ / PEDIDO).write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding="utf-8")
+    _git("add", "-f", "nube")
+    _git("commit", "-m", f"Render en la nube: {Path(p['guion']).stem} ({version})")
+    _git("push", "-u", "origin", rama)
+    print(f"{num}-{version} en marcha: {len(escenas)} escenas, {sum(e['n'] for e in escenas)} fotogramas")
+    return p
 
 
 def bajar(num: str, carpeta: str = "videos") -> Path:
@@ -159,13 +180,15 @@ def plan() -> None:
         return
     p = _pedido()
     print("matriz=" + json.dumps({"include": trozos(p["escenas"])}))
-    print("num=" + numero(p["guion"]))
+    print("num=" + numero(p["guion"]) + (f"-{p['version']}" if p.get("version") else ""))
     print("origen=" + str(p.get("fotogramas_de", "")))
 
 
 def trozo(escena: str, dur: str, desde: str, hasta: str, out: str = "render") -> None:
     p = _pedido()
-    env = dict(os.environ, B3D_TROZO=f"{desde}-{hasta}")
+    env = dict(os.environ, B3D_TROZO=f"{desde}-{hasta}", B3D_VIDA="1" if p.get("fps", 24) != 24 else "0")
+    if p.get("muestras"):
+        env["B3D_MUESTRAS"] = str(p["muestras"])
     subprocess.run([sys.executable, "-m", f"ytauto.b3d.{p['modulo']}", out, escena, dur,
                     str(p["ancho"]), str(p["alto"])], check=True, env=env)
     hechos = len(list(Path(out, f"x_3d_{escena}").glob("f_*.png")))
@@ -182,13 +205,13 @@ def montar(carpeta: str, salida: str) -> None:
         subprocess.run([sys.executable, "-m", f"ytauto.b3d.{p['modulo']}", "--rotulos", carpeta,
                         e["anim"].removeprefix("x_3d_")], check=True)
     # la clave es un relleno: todas las frases salen de nube/voces y, si faltara una, el montaje falla
-    env = dict(os.environ, B3D_DIR=carpeta, B3D_FPS=str(FPS), GEMINI_CACHE=str(VOCES), GEMINI_API_KEY="solo-cache")
+    env = dict(os.environ, B3D_DIR=carpeta, B3D_FPS=str(p.get("fps", 24)), GEMINI_CACHE=str(VOCES), GEMINI_API_KEY="solo-cache")
     env.pop("TTS_ALLOW_FALLBACK", None)
     subprocess.run([sys.executable, "-m", "ytauto.shorts", p["guion"], salida], check=True, env=env)
 
 
 if __name__ == "__main__":
-    orden = {"pedir": pedir, "bajar": bajar, "plan": plan, "trozo": trozo, "montar": montar}.get(
+    orden = {"pedir": pedir, "repetir": repetir, "bajar": bajar, "plan": plan, "trozo": trozo, "montar": montar}.get(
         sys.argv[1] if len(sys.argv) > 1 else "")
     if orden is None:
         sys.exit(__doc__)

@@ -5,9 +5,10 @@ on:
   push:
     paths: ["nube/pedido.json"]
 
+# cada pedido es un commit: varios vídeos pueden ir a la vez desde la misma rama y ninguno corta a otro
 concurrency:
-  group: ${{ github.ref }}
-  cancel-in-progress: true
+  group: render-${{ github.sha }}
+  cancel-in-progress: false
 
 permissions:
   contents: read

@@ -458,8 +458,12 @@ def marcador(loc, yaw, estados, w=3.4, h=1.9, alto=3.0):
     return root
 
 
-def publico(cols, asientos, brazos=0.22, botes=(), grupos=6, semilla=7):
-    """Gradas con la afición de un equipo. botes: [(t0, t1, altura)]: la grada entera salta (por grupos)."""
+def publico(cols, asientos, brazos=0.22, botes=(), grupos=6, semilla=7, cols2=None):
+    """Gradas con la afición de un equipo. botes: [(t0, t1, altura)]: la grada entera salta (por grupos).
+    cols2: colores del otro equipo; ocupa la media grada de la derecha de la pantalla (solo en el estadio nuevo)."""
+    from . import fondos
+    if fondos.activo():
+        return fondos.gradas(cols, asientos, brazos, botes, cols2, semilla)
     crowd = gradas(semilla=semilla)
     m = bpy.data.materials["afic_camiseta"]
     ramp = next(n for n in m.node_tree.nodes if n.type == "VALTORGB")

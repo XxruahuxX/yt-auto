@@ -120,8 +120,11 @@ def rotular_dir(d, entradas, fps=24, w=1080, h=1920, alto_grande=0.7):
     """Escala cada fotograma f_*.png de `d` a w×h y le pone rótulos grandes que entran con un «pop».
 
     entradas: [(texto, color, t0, t1 | None)] en segundos de la escena. Cada rótulo crece, se pasa un poco
-    y asienta (0,25 s); si tiene t1, se encoge y desaparece en 0,12 s a partir de t1."""
+    y asienta (0,25 s); si tiene t1, se encoge y desaparece en 0,12 s a partir de t1.
+    Si la carpeta tiene fps.txt, manda sobre `fps`."""
     import math
+    from ..fps3d import fps_de
+    fps = fps_de(d, fps)
     sprites = []
     for txt, col, t0, t1 in entradas:
         lay = capa(w, h, grande=txt, color=col, alto_grande=alto_grande)
@@ -130,7 +133,9 @@ def rotular_dir(d, entradas, fps=24, w=1080, h=1920, alto_grande=0.7):
     fs = sorted(f for f in os.listdir(d) if f.startswith("f_") and f.endswith(".png"))
     for i, fn in enumerate(fs):
         t = i / fps
-        im = Image.open(os.path.join(d, fn)).convert("RGBA").resize((w, h), Image.LANCZOS)
+        im = Image.open(os.path.join(d, fn)).convert("RGBA")
+        if im.size != (w, h):
+            im = im.resize((w, h), Image.LANCZOS)
         for spr, cx, cy, t0, t1 in sprites:
             if t < t0 or (t1 is not None and t >= t1 + 0.12):
                 continue
