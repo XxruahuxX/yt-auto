@@ -226,7 +226,7 @@ def s_asado(sc, dur):
     if fondos.activo():                                   # llamas de verdad entre las brasas y humo que se deshace
         from .video_elementos import llamas
         llamas("fuego_p", None, [((xg - 0.36 + 0.103 * i, Y + 0.80 + 0.07 * (-1) ** i, 0.42), 0.20 + 0.05 * ((i * 5) % 4)) for i in range(8)], F(dur), semilla=5)
-        decorado.vapor("humo_p", (xg + 0.16, Y + 0.62, 0.95), 9, (236, 238, 244), 2.3, 0.26, 0.30, 0.34, 2.6, 4)
+        decorado.vapor("humo_p", (xg + 0.66, Y + 0.45, 0.95), 9, (236, 238, 244), 2.3, 0.14, 0.27, 0.32, 2.6, 4)
     else:
         humo(xg + 0.42, Y + 0.5, 0.85, 1, F(dur) + 4)
     pal = pivot("paleta", (0, 0, 0))

@@ -334,6 +334,7 @@ def s_cierre(sc, dur):
 
 
 ESCENAS = {"gancho": s_gancho, "salto": s_salto, "penalti": s_penalti, "corner": s_corner, "cierre": s_cierre}
+TOMAS = {"salto": [], "penalti": [(1.2, 1.72, "lateral", "cr7")]}        # el 2,56 y el gol de Messi a puerta vacía, a la vista
 ROTULOS = {
     "gancho": [("¿PORTERO?", "amarillo", T["gancho"]["portero"], None)],
     "salto": [("2,56 METROS", "amarillo", T["salto"]["dos"], T["salto"]["larguero"] - 0.12), ("¡PUM!", "rojo", T["salto"]["larguero"], None)],

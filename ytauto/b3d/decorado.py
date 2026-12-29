@@ -601,6 +601,8 @@ def _casa(sc):
         k.pon(b, "Emission Color", c)
         b.inputs["Emission Strength"].default_value = 1.15
     halo("lamp_h", (2.35, -7.85, 1.93), 0.95, (255, 214, 140), 0.55)
+    if bpy.data.objects.get("coc_fondo") is not None:
+        _cocina(bpy.data.objects["coc_fondo"].location.x)
     return dict(motas=((-0.6, -6.6, 1.7), (255, 232, 190), 34))
 
 
@@ -1088,6 +1090,164 @@ def _patio(sc):
     return dict(motas=((0, YV + 2.4, 1.3), (255, 232, 170), 26))
 
 
+def estrella(nombre, c, r, m, giro=0.0, puntas=5, hueco=0.45):
+    """Estrella plana de cara a la cámara."""
+    v = []
+    for i in range(2 * puntas):
+        a, q = giro + math.pi * i / puntas, r if i % 2 == 0 else r * hueco
+        v.append((q * math.sin(a), 0.0, q * math.cos(a)))
+    me = bpy.data.meshes.new(nombre)
+    me.from_pydata(v + [(0, 0.02, 0)], [], [(i, (i + 1) % (2 * puntas), 2 * puntas) for i in range(2 * puntas)])
+    return _obj(nombre, me, m, c)
+
+
+def _litera(sc):
+    """Cuarto de dos hermanos: cada mitad a rayas de su color, banderines, estrellas que brillan, pósteres, baldas y juguetes."""
+    y = -7.5
+    for n in ("pared1", "pared-1"):
+        pared(n, _rayas_papel(0.29, 1.20 if n == "pared1" else 1.32), arriba=0.62, z0=0.6, z1=6.6, grano=0.05, rincon=0.30)
+    suelo("tarima", 0.16, 0.42, 0.92, 0.26)
+    guirnalda("cuarto_b", (2.7, y + 0.10, 5.25), (-2.7, y + 0.10, 5.25), 0.42, 19, ((250, 250, 252), (255, 206, 70), (60, 160, 90), (250, 250, 252), (70, 120, 220)), "banderines")
+    guirnalda("cuarto_l", (2.7, y + 0.06, 4.55), (-2.7, y + 0.06, 4.55), 0.30, 15, ((255, 214, 140), (255, 190, 110)), "bombillas", 9.0)
+    es = _m("estrella_b", (255, 238, 150), 0.6, 0.55)
+    rng = random.Random(14)
+    for i in range(13):
+        estrella(f"estr{i}", (rng.uniform(-2.5, 2.5), y + 0.03, rng.uniform(5.35, 6.7)), rng.uniform(0.07, 0.15), es, rng.uniform(0, 1.2))
+    for s, col, num, vivo, marco in ((1, (108, 182, 236), "10", (250, 250, 252), (250, 246, 238)), (-1, (206, 26, 42), "7", (40, 130, 70), (60, 44, 40))):
+        cuadro(f"poster{s}", (1.92 * s, y + 0.02, 3.62), 0.74, 0.96, (246, 238, 220) if s > 0 else (252, 214, 96), marco)
+        camiseta(f"poster_c{s}", (1.92 * s, y + 0.08, 3.62), col, vivo, num, 1.0)
+        caja(f"balda_c{s}", (1.92 * s, y + 0.16, 2.52), (0.50, 0.16, 0.03), _m("vent_b", (250, 246, 240), 0.6), bisel=0.01)
+        oro = _m("oro_d", (250, 190, 70), 0.25, 0.15, 0.6)
+        for k, dx in enumerate((-0.32, 0.0, 0.32)):
+            tubo(f"trofeo_b{s}{k}", (1.92 * s + dx, y + 0.16, 2.55), (1.92 * s + dx, y + 0.16, 2.60), 0.075, _m("negro_t", (40, 38, 46), 0.4))
+            tubo(f"trofeo_c{s}{k}", (1.92 * s + dx, y + 0.16, 2.60), (1.92 * s + dx, y + 0.16, 2.70), 0.02, oro, 0.045)
+            bola(f"trofeo_o{s}{k}", (1.92 * s + dx, y + 0.16, 2.78), 0.095, oro, seg=18)
+    # juguetes: el cajón de los balones, las botas y la alfombra convertida en campo
+    caja("cajon", (-1.95, -6.0, 0.24), (0.38, 0.28, 0.24), _m("cajon_m", (70, 130, 214), 0.6, barniz=0.2), bisel=0.03)
+    caja("cajon_f", (-1.95, -5.71, 0.24), (0.30, 0.01, 0.10), _m("vent_b", (250, 246, 240), 0.6), bisel=0.01)
+    for i, (dx, dz) in enumerate(((-0.17, 0.50), (0.16, 0.52), (0.0, 0.72))):
+        balon_deco(f"bal_j{i}", (-1.95 + dx, -6.0, dz), 0.165)
+    for i, (x, g) in enumerate(((1.86, 0.4), (2.08, 0.15))):
+        o = bola(f"bota{i}", (x, -4.75, 0.075), (0.085, 0.17, 0.075), _m("bota_j", (255, 120, 40), 0.4, barniz=0.5), seg=20)
+        o.rotation_euler = (0, 0, g)
+        q = bola(f"bota_s{i}", (x, -4.75, 0.02), (0.09, 0.18, 0.025), _m("vent_b", (250, 246, 240), 0.6), seg=20)
+        q.rotation_euler = (0, 0, g)
+    ce, bl = _m("alf_v", (84, 168, 104), 0.9), _m("alf_b", (240, 246, 238), 0.9)
+    tubo("alf_l", (0, -4.9, 0.024), (0, -4.9, 0.030), 1.28, bl, lados=64)
+    tubo("alf_i", (0, -4.9, 0.026), (0, -4.9, 0.034), 1.21, ce, lados=64)
+    caja("alf_m", (0, -4.9, 0.030), (1.22, 0.035, 0.006), bl)
+    tubo("alf_c", (0, -4.9, 0.028), (0, -4.9, 0.037), 0.40, bl, lados=48)
+    tubo("alf_d", (0, -4.9, 0.030), (0, -4.9, 0.040), 0.34, ce, lados=48)
+    return dict(motas=((0, -6.2, 2.4), (255, 236, 200), 24))
+
+
+def _pasillo(sc):
+    """Pasillo de casa: papel de rayas, zócalo de madera blanca, fotos, un reloj que vuela y el cartel de «OCUPADO» en la puerta."""
+    y = -5.62
+    pared("pared_p", _rayas_papel(0.15, 1.12), arriba=0.60, z0=0.8, z1=5.2, grano=0.05, rincon=0.22)
+    pared("azulejo", _bloques(0.26, 0.26, 0.014, 0.94), arriba=1.0, z0=0.0, z1=9.0, grano=0.04, rincon=0.0)
+    suelo("tarima", 0.14, 0.40, 0.92, 0.24)
+    bl, li = _m("vent_b", (250, 246, 240), 0.6), _m("junta_z", (214, 204, 192), 0.7)
+    for s, a, b in ((1, 0.62, 4.7), (-1, -0.86, -4.9)):               # friso
+        m, h = (a + b) / 2, abs(b - a) / 2
+        caja(f"friso{s}", (m, y + 0.01, 0.52), (h, 0.025, 0.52), bl)
+        caja(f"friso_r{s}", (m, y + 0.045, 1.06), (h, 0.05, 0.035), bl, bisel=0.015)
+        for q in range(int(2 * h / 0.26)):
+            caja(f"friso_j{s}{q}", (min(a, b) + 0.13 + 0.26 * q, y + 0.037, 0.55), (0.008, 0.003, 0.46), li)
+    # el reloj: dos vueltas de aguja, dos horas
+    c = Vector((1.34, y + 0.03, 2.86))
+    tubo("reloj_m", c, c + Vector((0, 0.05, 0)), 0.36, _m("reloj_r", (222, 60, 60), 0.4, barniz=0.5), lados=48)
+    tubo("reloj_e", c, c + Vector((0, 0.06, 0)), 0.31, bl, lados=48)
+    ne = _m("negro_t", (40, 38, 46), 0.4)
+    for i in range(12):
+        a = math.pi * i / 6
+        caja(f"reloj_h{i}", c + Vector((0.26 * math.sin(a), 0.065, 0.26 * math.cos(a))), (0.010, 0.004, 0.030 if i % 3 == 0 else 0.018), ne, (0, a, 0))
+    fin = sc.frame_end or 60
+    for nm, l, w, v in (("hora", 0.15, 0.018, 2 / 12), ("minuto", 0.24, 0.012, 2.0)):
+        g = bpy.data.objects.new(f"de_reloj_{nm}", None)
+        _coleccion().objects.link(g)
+        g.location = c + Vector((0, 0.075 if nm == "hora" else 0.085, 0))
+        caja(f"reloj_{nm}", (0, 0, l / 2), (w, 0.004, l / 2), ne, padre=g)
+        for f in (1, fin + 6):
+            g.rotation_euler = (0, -(0.6 + 2 * math.pi * v * (f - 1) / max(1, fin - 1)), 0)
+            g.keyframe_insert("rotation_euler", index=1, frame=f)
+        for fc in all_fcurves(g):
+            for kp in fc.keyframe_points:
+                kp.interpolation = "LINEAR"
+    bola("reloj_p", c + Vector((0, 0.09, 0)), 0.024, _m("oro_d", (250, 190, 70), 0.25, 0.15, 0.6), seg=12)
+    for i, (x, z, w, h, col, cam, num) in enumerate(((-1.42, 2.62, 0.50, 0.62, (246, 238, 220), (108, 182, 236), "10"), (-2.12, 2.36, 0.46, 0.56, (252, 214, 96), (206, 26, 42), "7"), (2.10, 2.30, 0.46, 0.58, (200, 226, 210), (250, 250, 252), None))):
+        cuadro(f"foto{i}", (x, y + 0.02, z), w, h, col, (120, 76, 44))
+        camiseta(f"foto_c{i}", (x, y + 0.075, z), cam, (250, 250, 252), num, 0.62)
+    # cartel colgado de la puerta: gira con ella
+    h = bpy.data.objects.get("puerta")
+    if h is not None:
+        o = Vector((-0.72, -5.7, 0))
+        for nm, q, d, m in (("cartel_f", Vector((-0.12, -5.625, 1.98)), (0.35, 0.012, 0.135), bl), ("cartel_r", Vector((-0.12, -5.619, 1.98)), (0.325, 0.012, 0.112), _m("rojo_c", (222, 40, 46), 0.5, barniz=0.3))):
+            caja(nm, q - o, d, m, bisel=0.012, padre=h)
+        t = letra("cartel_t", "OCUPADO", (0, 0, 0), 0.145, _m("num_b", (255, 255, 255), 0.5), 0.008)
+        if t is not None:
+            t.parent, t.location = h, Vector((-0.12, -5.600, 1.98)) - o
+        for i, (a, b) in enumerate((((-0.40, 2.10), (-0.12, 2.32)), ((0.16, 2.10), (-0.12, 2.32)))):
+            tubo(f"cartel_h{i}", Vector((a[0], -5.63, a[1])) - o, Vector((b[0], -5.63, b[1])) - o, 0.008, _m("cuerda", (60, 52, 58), 0.8), padre=h, lados=8)
+    caja("alfombrilla", (-0.12, -5.12, 0.014), (0.56, 0.30, 0.014), _m("alfombrilla_m", (92, 176, 200), 0.95), bisel=0.01)
+    caja("alfombrilla_i", (-0.12, -5.12, 0.020), (0.47, 0.22, 0.012), _m("alfombrilla_c", (240, 236, 220), 0.95), bisel=0.01)
+    planta("ficus_p", (2.0, -5.22, 0), 1.25)
+    return dict(motas=((0.4, -4.6, 1.8), (255, 240, 214), 22))
+
+
+def _cocina(X):
+    """Ventana con sol, armarios, baldas con botes, sartenes colgadas y puertas en la encimera."""
+    y = -7.91
+    bl, ve, ma = _m("vent_b", (250, 246, 240), 0.6), _m("armario_v", (92, 168, 150), 0.5, barniz=0.3), _m("mesa_m", (176, 120, 74), 0.6)
+    vo, oro = _m("armario_o", (70, 140, 124), 0.55), _m("oro_d", (250, 190, 70), 0.25, 0.15, 0.6)
+    pared("pared_coc", _rayas_papel(0.24, 1.10), arriba=0.66, z0=1.0, z1=5.6, grano=0.05, rincon=0.0)
+    for i in range(6):                                                # armarios de arriba
+        x = X - 2.15 + 0.86 * i
+        caja(f"arm{i}", (x, y + 0.20, 4.75), (0.42, 0.20, 0.52), ve, bisel=0.02)
+        caja(f"arm_p{i}", (x, y + 0.405, 4.75), (0.33, 0.012, 0.42), vo, bisel=0.015)
+        bola(f"arm_t{i}", (x + 0.27 * (-1) ** i, y + 0.44, 4.44), 0.035, oro, seg=12)
+    x, z, w, h = X + 1.05, 3.12, 0.62, 0.72                           # ventana
+    caja("vc_m", (x, y + 0.03, z), (w + 0.09, 0.05, h + 0.09), bl, bisel=0.02)
+    g = _m("vc_cielo", (150, 208, 255), 0.4, 1.15)
+    caja("vc_v", (x, y + 0.075, z), (w, 0.012, h), g)
+    b = g.node_tree.nodes["Principled BSDF"]
+    if not b.inputs["Emission Color"].is_linked:
+        k = Nodos(g.node_tree)
+        zz = k.sep(k.n("ShaderNodeNewGeometry").outputs["Position"])[2]
+        k.pon(b, "Emission Color", k.rampa(k.suave(zz, z - h, z + h), [(0.0, _col((255, 226, 170))), (0.45, _col((190, 226, 255))), (1.0, _col((96, 176, 250)))]))
+    caja("vc_1", (x, y + 0.095, z), (0.022, 0.015, h), bl)
+    caja("vc_2", (x, y + 0.095, z), (w, 0.015, 0.022), bl)
+    for q in range(12):                                               # visillo a cuadros
+        caja(f"vc_c{q}", (x - 0.66 + 0.12 * q, y + 0.15 + 0.012 * (-1) ** q, z + 0.56), (0.06, 0.012, 0.20), _m("mantel_r", (222, 60, 60), 0.85) if q % 2 else _m("mantel_b", (250, 248, 244), 0.85))
+    caja("vc_a", (x, y + 0.16, z - h - 0.12), (w + 0.16, 0.14, 0.03), bl, bisel=0.01)
+    fl = [_m(f"flor{i}_j", c, 0.8) for i, c in enumerate(((236, 70, 90), (255, 206, 70), (250, 250, 250), (226, 110, 190)))]
+    for i, dx in enumerate((-0.42, 0.42)):
+        tubo(f"maceta{i}", (x + dx, y + 0.18, z - h - 0.09), (x + dx, y + 0.18, z - h + 0.07), 0.075, _m("tiesto", (224, 120, 84), 0.7), 0.10)
+        for q in range(7):
+            a = 0.9 * q
+            bola(f"mflor{i}{q}", (x + dx + 0.08 * math.cos(a), y + 0.18 + 0.05 * math.sin(a), z - h + 0.13 + 0.035 * (q % 3)), 0.045, fl[(q + i) % 4] if q % 2 else _m("hoja1", (84, 184, 96), 0.7), seg=12)
+    haz("sol_c", (x, y + 0.12, z), 1.1, 1.3, (-0.45, 1.0, -0.62), 3.6, (255, 226, 170), 0.12)
+    bx = X - 1.15                                                     # balda con botes y sartenes colgadas
+    caja("coc_b", (bx, y + 0.18, 3.02), (0.86, 0.18, 0.03), ma, bisel=0.01)
+    for i, (dx, c, hh) in enumerate(((-0.68, (232, 92, 76), 0.30), (-0.40, (250, 190, 70), 0.24), (-0.13, (96, 170, 214), 0.34), (0.15, (120, 184, 104), 0.26))):
+        tubo(f"bote{i}", (bx + dx, y + 0.18, 3.05), (bx + dx, y + 0.18, 3.05 + hh), 0.105, _m(f"bote{i}", c, 0.35, barniz=0.5), lados=28)
+        tubo(f"bote_t{i}", (bx + dx, y + 0.18, 3.05 + hh), (bx + dx, y + 0.18, 3.09 + hh), 0.112, ma, lados=28)
+    planta("albahaca", (bx + 0.58, y + 0.18, 3.05), 0.52)
+    me = _m("sarten", (70, 72, 84), 0.3, barniz=0.4)
+    for i, (dx, r) in enumerate(((-0.55, 0.17), (-0.08, 0.21), (0.42, 0.15))):
+        tubo(f"sart{i}", (bx + dx, y + 0.10, 2.50 - r), (bx + dx, y + 0.15, 2.50 - r), r, me, lados=32)
+        caja(f"sart_m{i}", (bx + dx, y + 0.12, 2.66), (0.022, 0.015, 0.20), ma, bisel=0.008)
+        o = bola(f"sart_g{i}", (bx + dx, y + 0.12, 2.88), 0.02, oro, seg=10)
+        o.name = f"de_sart_g{i}"
+    yb = -4.03                                                        # frente de la encimera
+    for i in range(6):
+        x = X - 1.58 + 0.63 * i
+        caja(f"enc_p{i}", (x, yb, 0.42), (0.27, 0.012, 0.34), _m("encimera_p", (112, 188, 170), 0.5, barniz=0.3), bisel=0.015)
+        bola(f"enc_t{i}", (x + 0.20 * (-1) ** i, yb + 0.03, 0.66), 0.032, oro, seg=12)
+    for q in range(5):                                                # paño a rayas
+        caja(f"pano{q}", (X + 0.55 + 0.06 * q, yb + 0.05, 0.56), (0.03, 0.008, 0.20), _m("pano_a", (108, 182, 236), 0.9) if q % 2 else bl)
+
+
 def _cuarto(sc):
     y = min((o.location.y for o in bpy.data.objects if o.type == "MESH" and max(o.dimensions) > 5 and o.location.y < -7), default=-8.6) + 0.16
     guirnalda("luces", (3.4, y, 3.5), (-3.4, y, 3.5), 0.3, 14, ((255, 214, 140), (170, 200, 255), (255, 150, 190)), brillo=9.0)
@@ -1277,7 +1437,7 @@ def _mundo_juego(sc):
 
 
 SITIOS = {"vest": _vestuario, "garaje": _garaje, "casa": _casa, "sala": _sala, "gimnasio": _gimnasio, "maternidad": _maternidad, "noche_c": _calle,
-          "cuarto_n": _cuarto, "volcan": _volcan, "cielo_j": _mundo_juego}
+          "cuarto_n": _cuarto, "cuarto": _litera, "pasillo": _pasillo, "volcan": _volcan, "cielo_j": _mundo_juego}
 CLAVE = "decorado"
 
 
@@ -1335,6 +1495,8 @@ LUZ = {
     "maternidad": dict(clave=((255, 244, 232), 0.75), relleno=0.40, contra=(((255, 226, 170), 4.4), ((170, 210, 255), 3.4)), exp=0.05, areas=0.70, mundo=0.7),
     "noche_c": dict(clave=((255, 236, 214), 1.05), relleno=0.75, contra=(((255, 170, 90), 6.0), ((110, 150, 255), 6.0)), exp=0.18, areas=0.9, mundo=1.0),
     "cuarto_n": dict(clave=((214, 222, 255), 0.85), relleno=0.55, contra=(((140, 170, 255), 6.0), ((255, 200, 150), 3.0)), exp=0.12, areas=0.85, mundo=0.9),
+    "cuarto": dict(clave=((255, 242, 228), 0.85), relleno=0.50, contra=(((255, 206, 130), 4.6), ((170, 210, 255), 3.8)), exp=0.08, areas=0.74, mundo=0.7),
+    "pasillo": dict(clave=((255, 240, 222), 0.85), relleno=0.50, contra=(((255, 206, 130), 4.8), ((170, 220, 255), 3.8)), exp=0.08, areas=0.74, mundo=0.7),
     "volcan": dict(clave=((236, 240, 255), 1.35), relleno=0.85, contra=(((255, 120, 40), 10.0), ((255, 70, 60), 7.0)), exp=0.02, areas=0.55, mundo=0.7),
 }
 
@@ -1358,6 +1520,27 @@ def luz(sc):
         cl.data.color, cl.data.energy = _col(p["clave"][0]), p["clave"][1]
     fondos.contraluces(sc, p["contra"], p["relleno"])
     sc.view_settings.view_transform, sc.view_settings.look, sc.view_settings.exposure = "Khronos PBR Neutral", "None", p["exp"]
+    _apagon(sc)
+
+
+def _apagon(sc):
+    """Si el guion enciende o apaga la habitación (anima el fondo), las luces añadidas a los personajes van con ella."""
+    nt = sc.world.node_tree
+    if nt.animation_data is None or nt.animation_data.action is None:
+        return
+    fu = [fc for fc in all_fcurves(nt) if "inputs[1]" in fc.data_path and len(fc.keyframe_points) >= 2]
+    if not fu:
+        return
+    kp = [(k.co.x, k.co.y) for k in fu[0].keyframe_points]
+    top = max(v for _, v in kp)
+    for n in ("vinilo_clave", "relleno", "contra0", "contra1"):
+        o = bpy.data.objects.get(n)
+        if o is None or top <= 0:
+            continue
+        e = o.data.energy
+        for f, v in kp:
+            o.data.energy = e * (1.0 if v >= 0.95 * top else 0.30)
+            o.data.keyframe_insert("energy", frame=f)
 
 
 def _aire_libre(sc, s):

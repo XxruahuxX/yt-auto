@@ -250,6 +250,10 @@ def s_bano(sc, dur):
     rng = random.Random(8)
     vapor = mat("vapor", srgb(250, 252, 255), 0.95, emit=0.25)
     vapor.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.3
+    from . import fondos, fx
+    blando = fondos.activo() and fx.activos()
+    if blando:
+        vapor = fx._mat("fx_vapor_b", (250, 252, 255), 0.45, blando=True)
     for i in range(34):                                   # vapor: sale por debajo y, al abrir, a bocanadas
         o = sphere(f"vapor{i}", (0, 0, 0), (0.001,) * 3, vapor, None, seg=24, rings=14)
         f0 = 1 + 3 * i if i < 12 else fb - 2 + (i - 12) // 2
@@ -258,6 +262,14 @@ def s_bano(sc, dur):
         r = rng.uniform(0.12, 0.2) if i < 12 else rng.uniform(0.25, 0.45)
         key(o, max(1, f0 - 1), location=Vector((x0, yp - 0.1, 0.06)), scale=(0.001,) * 3)
         key(o, f0 + 7, location=Vector((x0 * 1.5, yp + sal * 0.6, alto * 0.55)), scale=(r, r, r * 0.85))
+        if blando:                                        # vapor de verdad: crece y se deshace
+            r *= 1.5
+            key(o, f0 + 7, scale=(r, r, r * 0.85))
+            key(o, f0 + 22, location=Vector((x0 * 2.4, yp + sal, alto + 0.35)), scale=(r * 1.7,) * 3)
+            for ff, a in ((f0 - 1, 0.0), (f0 + 4, 0.5), (f0 + 22, 0.0)):
+                o.color = (1, 1, 1, a)
+                o.keyframe_insert("color", frame=max(1, ff))
+            continue
         key(o, f0 + 22, location=Vector((x0 * 2.4, yp + sal, alto + 0.35)), scale=(0.001,) * 3)
     _area((1.6, -1.4, 4.6), 230, 3.0, rot=(math.radians(-52), 0, math.radians(-14)))
     _area((-2.2, -2.2, 3.6), 70, 2.4, (0.86, 0.93, 1.0), rot=(math.radians(-55), 0, math.radians(30)))
@@ -570,6 +582,8 @@ def s_cierre(sc, dur):
 
 ESCENAS = {"gancho": s_gancho, "bano": s_bano, "oro": s_oro, "platos": s_platos, "mama": s_mama, "cierre": s_cierre}
 ALTO_ROTULO = {"gancho": 0.5, "cierre": 0.5}        # en la litera, entre los dos: no tapa ninguna cara
+TOMAS = {"gancho": [(1.0, 1.78, "corto", "cr7"), (1.78, 9.0, "base")],
+         "oro": [(0.0, 1.95, "base"), (1.95, 9.0, "punch", "messi")]}    # la balda y los ocho balones, a la vista
 ROTULOS = {
     "gancho": [("HERMANOS", "amarillo", T["gancho"]["hermanos"], None)],
     "bano": [("2 HORAS", "blanco", T["bano"]["dos"], T["bano"]["bano"] - 0.12), ("¡OCUPADO!", "rojo", T["bano"]["bano"], None)],

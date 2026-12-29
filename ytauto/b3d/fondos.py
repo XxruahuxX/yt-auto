@@ -77,6 +77,7 @@ POR_MODULO = {
     "video_madrid": {"oferta": "tarde", "falta": "noche", "goles": "rosa", "cierre": "noche", "": "dia"},
     "video_neymar": {"partidos": "tormenta", "goles": "noche", "rodar": "tarde", "cierre": "rosa", "": "dia"},
     "video_argentino": {"asado": "tarde", "penalti": "noche", "goles": "dia", "copa": "rosa", "cierre": "tarde", "": "dia"},
+    "video_cr7portero": {"salto": "tarde", "penalti": "noche", "corner": "rosa", "cierre": "tarde", "": "dia"},
     "video_roma": {"harpastum": "retro", "messi": "tarde", "cristiano": "tarde", "": "dia"},
     "video_up151": {"penaltis": "noche", "quita": "noche", "cierre": "rosa", "": "tarde"},
 }
