@@ -244,7 +244,7 @@ def s_andador(sc, dur):
         key(b, f, location=q, rotation_euler=(0.4 * f, 0, 0.1 * f))
     a.expresion(1, "picaro")
     a.expresion(F(t["andador"]), "grito")
-    for i, (x, y) in enumerate(((0.75, Y - 1.15), (-0.8, Y + 0.05))):
+    for i, (x, y) in enumerate(((0.98, Y - 1.2), (-0.95, Y + 0.05))):
         r = abuelo_rival(i)
         s = 1 if x > 0 else -1
         de_pie(r, (x, y, 0), math.pi + 0.25 * s)

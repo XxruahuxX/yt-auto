@@ -58,3 +58,14 @@ def test_faltan_avisa_de_huecos(tmp_path):
 
 def test_numero():
     assert nube.numero("guiones/134_brasil_argentina.yaml") == "134"
+
+
+def test_plan_dice_cuantas_partes_hay(tmp_path, monkeypatch, capsys):
+    """La última parte en acabar monta el vídeo: necesita saber cuántas son."""
+    import json
+    f = tmp_path / "pedido.json"
+    f.write_text(json.dumps(dict(guion="guiones/195_x.yaml", version="v2", escenas=_escenas(100, 60, 80))))
+    monkeypatch.setattr(nube, "PEDIDO", f)
+    nube.plan()
+    d = dict(x.split("=", 1) for x in capsys.readouterr().out.strip().splitlines())
+    assert int(d["partes"]) == len(json.loads(d["matriz"])["include"]) and d["num"] == "195-v2"

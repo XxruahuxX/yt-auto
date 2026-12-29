@@ -153,7 +153,7 @@ def mbappe():
 
 def escondidos(ne, mb, n, f0=1, z=-0.5):
     """Los dos detrás del cesto: solo asoman las cabezas."""
-    for p, x, y in ((ne, XB - 0.36, 0.06), (mb, XB + 0.4, -0.06)):
+    for p, x, y in ((ne, XB - 0.48, 0.06), (mb, XB + 0.5, -0.06)):
         p.place((x, YC - 0.72, z), math.pi + y, f0)
         p.pose(f0, shoulders=((-1.5, 0.2), (-1.5, -0.2)), elbows=(-0.9, -0.9))
 
@@ -212,7 +212,7 @@ def s_esconden(sc, dur):
     n = F(dur)
     ne, mb = neymar(), mbappe()
     fe, fm = F(t["esconde"]) + 3, F(t["mbappe"])
-    for p, x, a, f0 in ((ne, XB - 0.36, 0.06, fe), (mb, XB + 0.4, -0.06, fm)):
+    for p, x, a, f0 in ((ne, XB - 0.48, 0.06, fe), (mb, XB + 0.5, -0.06, fm)):
         p.pose(1, shoulders=((-1.5, 0.2), (-1.5, -0.2)), elbows=(-0.9, -0.9))
         for f, z in ((1, -1.7), (f0, -1.7), (f0 + 5, -0.42), (f0 + 8, -0.52), (n + 2, -0.52)):
             p.place((x, YC - 0.72, z), math.pi + a, f)
@@ -352,16 +352,27 @@ def s_boom(sc, dur):
 
     def sitio(f):
         f = max(1, min(f, cl[-1][0]))
-        for (fa, a), (fb_, b) in zip(cl, cl[1:]):
-            if fa <= f <= fb_:
-                return Vector(a).lerp(Vector(b), (f - fa) / (fb_ - fa))
+        for i, ((fa, a), (fb_, b)) in enumerate(zip(cl, cl[1:])):
+            if fa <= f <= fb_:                                      # curva que pasa por todos los puntos, sin esquinas
+                z, y_ = Vector(cl[max(0, i - 1)][1]), Vector(cl[min(len(cl) - 1, i + 2)][1])
+                a, b, u = Vector(a), Vector(b), (f - fa) / (fb_ - fa)
+                return 0.5 * (2 * a + (b - z) * u + (2 * z - 5 * a + 4 * b - y_) * u * u + (3 * a - z - 3 * b + y_) * u ** 3)
         return Vector(cl[-1][1])
 
+    ang = [math.pi / 9]                                             # hacia dónde tira, sin giros bruscos: si no, los dos se cruzan
+    for f in range(-7, n + 12):
+        v = sitio(f + 1) - sitio(f - 1)
+        a = math.atan2(v.x, v.z) if v.length > 1e-3 else ang[-1]
+        a += 2 * math.pi * round((ang[-1] - a) / (2 * math.pi))
+        ang.append(ang[-1] + max(-0.42, min(0.42, 0.45 * (a - ang[-1]))))
+
     def rumbo(f):
-        d = sitio(f + 1.5) - sitio(f - 1.5)
-        return d.normalized() if d.length > 1e-4 else Vector((0, 0, 1))
-    g, c = botella(s=1.3)
-    hincha(c, ((1, 1.8), (n, 1.0)))
+        g_ = max(0.0, min(len(ang) - 1.001, f + 8))
+        i = int(g_)
+        a = ang[i] + (ang[i + 1] - ang[i]) * (g_ - i)
+        return Vector((math.sin(a), 0.0, math.cos(a)))
+    g, c = botella(s=1.75)                                          # la botella tira: va delante de las dos cabezas
+    hincha(c, ((1, 1.7), (n, 1.0)))
     g.rotation_mode = ne.root.rotation_mode = mb.root.rotation_mode = "QUATERNION"
     for f in range(1, n + 3):                                       # el culo de la botella va delante; ellos, colgando detrás
         q, d = sitio(f), rumbo(f)
@@ -371,7 +382,7 @@ def s_boom(sc, dur):
         for p, lado in ((ne, 1), (mb, -1)):
             kk = p.root.scale.x
             fr = d.cross(Vector((0, 1, 0)))
-            e = q + fr * 0.33 * lado - d * 1.55 * kk + Vector((0, 0.12, 0))
+            e = q + fr * 0.49 * lado - d * 2.45 * kk + Vector((0, 0.12, 0))
             p.root.location, p.root.rotation_quaternion = e, _hacia(d)
             p.root.keyframe_insert("location", frame=f)
             p.root.keyframe_insert("rotation_quaternion", frame=f)
@@ -381,7 +392,7 @@ def s_boom(sc, dur):
         for i, f in enumerate(range(1, n + 5, 4)):                  # un brazo a la botella y las piernas al viento
             s = (-1) ** i
             p.pose(f, hips=(0.3 * s, -0.3 * s), knees=(0.5, 0.5), shoulders=((-0.2, 2.75), (-0.2, -2.75)), elbows=(-0.1, -0.1))
-    espuma("chorro", lambda f: sitio(f) - rumbo(f) * 0.45, lambda f: -rumbo(f), 1, n, 4, 0.22, 0.3, 5, 0.1)
+    espuma("chorro", lambda f: sitio(f) - rumbo(f) * 0.8, lambda f: -rumbo(f), 1, n, 4, 0.22, 0.3, 5, 0.1)
     cesto()
     vestuario()
     _planos(sc, [(28, [(1, (0.05, -0.6, 1.8), (0.0, Y, 1.75)), (n, (0.0, -0.3, 1.8), (0.0, Y, 1.8))])])

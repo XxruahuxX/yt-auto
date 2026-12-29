@@ -21,6 +21,7 @@ jobs:
       matriz: ${{ steps.p.outputs.matriz }}
       num: ${{ steps.p.outputs.num }}
       origen: ${{ steps.p.outputs.origen }}
+      partes: ${{ steps.p.outputs.partes }}
     steps:
       - uses: actions/checkout@v4
       - run: pip install --break-system-packages PyYAML
@@ -32,6 +33,9 @@ jobs:
     if: needs.plan.outputs.num != '' && needs.plan.outputs.origen == ''
     runs-on: ubuntu-24.04
     timeout-minutes: 150
+    permissions:
+      contents: write
+      actions: read
     strategy:
       fail-fast: true
       matrix: ${{ fromJSON(needs.plan.outputs.matriz) }}
@@ -55,6 +59,14 @@ jobs:
           path: render/x_3d_*
           retention-days: 1
           compression-level: 0
+      # la última parte en acabar junta el vídeo aquí mismo: un trabajo nuevo se pondría a la cola detrás de los demás vídeos
+      - name: Montar si es la última parte
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUM: ${{ needs.plan.outputs.num }}
+          PARTES: ${{ needs.plan.outputs.partes }}
+        run: bash ytauto/nube_montar.sh
 
   montar:
     needs: [plan, render]
@@ -70,26 +82,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq fonts-inter fonts-noto-color-emoji ffmpeg libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
-          pip install -q bpy==5.3.1 pillow PyYAML requests numpy   # algunos módulos 3D importan bpy también para los rótulos
-      - uses: actions/download-artifact@v4
-        with:
-          path: partes
-          pattern: f-*
-          run-id: ${{ needs.plan.outputs.origen || github.run_id }}
-          github-token: ${{ github.token }}
-      - name: Montar con la voz Orus del pedido
-        run: |
-          mkdir -p render
-          for d in partes/*/; do cp -r "$d". render/; done
-          python -m ytauto.nube montar render "salida/${{ needs.plan.outputs.num }}.mp4"
-          ffprobe -v error -show_entries format=duration,size -of default=nw=1 salida/*.mp4
-      - name: Guardar como borrador (no es público)
+      - name: Montar con la voz Orus del pedido y guardar como borrador (no es público)
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: render-${{ needs.plan.outputs.num }}
-        run: |
-          gh release delete "$TAG" --yes 2>/dev/null || true
-          gh release create "$TAG" salida/*.mp4 --draft --target "$GITHUB_SHA" --title "$TAG" --notes "Render en la nube. Sin publicar en YouTube."
+          NUM: ${{ needs.plan.outputs.num }}
+          PARTES: ${{ needs.plan.outputs.partes }}
+          ORIGEN: ${{ needs.plan.outputs.origen }}
+        run: bash ytauto/nube_montar.sh

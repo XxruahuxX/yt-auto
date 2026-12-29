@@ -47,6 +47,7 @@ if bpy is not None:
     from .video_temblor import _alto, _cilindro
 
 OUT = "/tmp"
+TOMAS = {"messi": []}
 CIELO = (132, 208, 255)
 Y = -6.0                                 # carril por el que juega Cristiano
 XM = -0.45                               # cara del muro que mira a Cristiano
@@ -232,7 +233,7 @@ def s_gancho(sc, dur):
     n = F(dur)
     c = cristiano()
     k = c.root.scale.x
-    x0, fs = XM + 0.72, F(t["siu"])
+    x0, fs = XM + 0.94, F(t["siu"])                                # las manos tocan el muro sin meterse
     for i, f in enumerate(range(1, F(t["salta"]) + 4, 4)):          # empuja el muro
         c.place((x0 - 0.03 * (i % 2), Y, 0), DER, f)
         c.pose(f, hips=(-0.55 + 0.3 * (i % 2), 0.55 - 0.3 * (i % 2)), knees=(0.6, 0.35), shoulders=((-1.45, -0.05), (-1.45, 0.05)), elbows=(-0.25 - 0.2 * (i % 2),) * 2, lean=0.3)
@@ -240,12 +241,12 @@ def s_gancho(sc, dur):
     c.cabeza(1, 0.0, 0.0)
     c.cabeza(F(t["salta"]) + 2, 0.0, 0.0)
     fm = F(t["gritas"])
-    listo(c, fm - 3, (x0 + 0.1, Y, 0))
+    listo(c, fm - 3, (x0 + 0.22, Y, 0))
     c.cabeza(fm - 2, -1.15, 0.0)                                    # se vuelve a cámara: te toca
     c.expresion(fm - 2, "sorpresa")
     c.cabeza(fs - 1, -1.15, 0.0)
     f1 = fs + 13
-    siu(c, fs + 1, f1, (x0 + 0.1, Y, 0), (XM - 0.68, Y + 0.1, HM + 0.1), 0.85)
+    siu(c, fs + 1, f1, (x0 + 0.22, Y, 0), (XM - 0.68, Y + 0.1, HM + 0.135), 0.85)
     polvo((XM - 0.68, Y + 0.1, HM + 0.1), f1)
     muro(-3.2, XM, Y - 1.0, Y + 0.9, HM)
     medidor(1.1, Y - 0.6, 1.75, [(1, 0), (fm - 4, 1), (fm, 0), (fm + 4, 2), (fm + 7, 1), (fs - 2, 3), (fs, 5), (fs + 2, 8), (fs + 9, 7), (fs + 11, 8), (n - 2, 6)], 0.95)
@@ -271,21 +272,22 @@ def s_flojo(sc, dur):
     c.pose(f0 - 1, hips=(-0.9, -0.9), knees=(1.4, 1.4), shoulders=((0.7, 0.2), (0.7, -0.2)), elbows=(-0.3, -0.3), lean=0.45, pelvis_z=-0.2)
     c.place((x0, Y, 0), DER, f0)
     c.place((x0 - 0.35, Y, 0.2), DER, f0 + 4)
-    c.place((XM + 0.52, Y, 0.12), DER, fg)
-    c.pose(fg, hips=(-0.1, 0.1), knees=(0.2, 0.3), shoulders=((-1.5, 1.0), (-1.5, -1.0)), elbows=(-0.2, -0.2), lean=0.0)
+    c.place((XM + 0.42, Y, 0.12), DER, fg)                          # la nariz y las palmas, justo en la cara del muro
+    c.pose(fg, hips=(0.1, 0.25), knees=(0.2, 0.3), shoulders=((-0.75, 1.2), (-0.75, -1.2)), elbows=(-1.75, -1.75), lean=0.0)
     c.expresion(fg - 1, "sorpresa")
     c.expresion(fg + 1, "dolor")
     c.cabeza(1, -0.5, 0.0)
     c.cabeza(fg - 1, 0.0, 0.0)
     c.cabeza(fg + 1, 0.0, -0.25)
-    c.place((XM + 0.52, Y, 0.0), DER, fg + 5)                       # resbala por el muro
-    c.pose(fg + 5, hips=(-0.3, -0.3), knees=(0.7, 0.7), shoulders=((-1.7, 1.0), (-1.7, -1.0)), elbows=(-0.2, -0.2), lean=0.0, pelvis_z=-0.1)
+    c.place((XM + 0.44, Y, 0.0), DER, fg + 5)                       # resbala por el muro
+    c.pose(fg + 5, hips=(0.15, 0.2), knees=(0.6, 0.7), shoulders=((-0.9, 1.2), (-0.9, -1.2)), elbows=(-1.75, -1.75), lean=0.0, pelvis_z=-0.1)
+    piernas(c, fg + 5, 0.0)
+    c.place((XM + 0.95, Y, -0.12), -0.56 * math.pi, fg + 8)         # rebota hacia atrás antes de levantar los pies
     fc = fg + 11
     for f, x, z, y in ((fc, XM + 1.0, -0.45 * k, -0.62 * math.pi), (n + 2, XM + 1.0, -0.45 * k, -0.62 * math.pi)):
         c.place((x, Y, z), y, f)
         c.pose(f, hips=(-1.5, -1.4), knees=(0.15, 0.35), shoulders=((0.35, 0.35), (0.35, -0.35)), elbows=(-0.1, -0.1), lean=-0.12)
         piernas(c, f, 0.2)
-    piernas(c, fg + 5, 0.0)
     c.cabeza(fc, -0.5, 0.1, 0.1)
     for i, f in enumerate(range(fc + 4, n + 6, 6)):                 # mareado
         c.cabeza(f, -0.55, 0.05, 0.16 * (-1) ** i)
@@ -339,7 +341,7 @@ def s_messi(sc, dur):
     t = T["messi"]
     n = F(dur)
     c, m = cristiano(), messi()
-    ya, yb, hp = Y - 0.1, Y + 1.0, 1.98
+    ya, yb, hp = Y - 0.1, Y + 1.0, 2.32
     fa = F(t["abre"])
     # Messi, por el carril de delante, con las manos en los bolsillos
     ym = (ya + yb) / 2

@@ -95,12 +95,12 @@ def _ejercitos(n, saltos_m, saltos_c):
     """Capitanes en el centro, de perfil, y diez clones detrás de cada uno. saltos_*: fotogramas en que saltan los clones."""
     a, b = messi(), cristiano()
     for p, s in ((a, 1), (b, -1)):
-        de_pie(p, (0.56 * s, Y + 0.7, 0), math.pi + 0.6 * s)
+        de_pie(p, (0.68 * s, Y + 0.7, 0), math.pi + 0.6 * s)
         p.pose(1, lean=0.12, **JARRAS)
         p.expresion(1, "enfadado")
         p.cabeza(1, 0.4 * s, 0.05)
         for i, f in enumerate(range(1, n + 8, 8)):                   # se empujan con la mirada
-            key(p.root, f, location=(0.56 * s - 0.05 * s * (i % 2), Y + 0.7, 0))
+            key(p.root, f, location=(0.68 * s - 0.05 * s * (i % 2), Y + 0.7, 0))
     tropas = []
     for quien, s, saltos in ((messi, 1, saltos_m), (cristiano, -1, saltos_c)):
         p = quien()

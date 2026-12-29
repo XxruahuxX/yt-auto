@@ -179,7 +179,9 @@ def plan() -> None:
         print("num=")
         return
     p = _pedido()
-    print("matriz=" + json.dumps({"include": trozos(p["escenas"])}))
+    ts = trozos(p["escenas"])
+    print("matriz=" + json.dumps({"include": ts}))
+    print(f"partes={len(ts)}")
     print("num=" + numero(p["guion"]) + (f"-{p['version']}" if p.get("version") else ""))
     print("origen=" + str(p.get("fotogramas_de", "")))
 

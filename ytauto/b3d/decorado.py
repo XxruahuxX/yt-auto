@@ -817,7 +817,7 @@ def _volcan(sc):
     c = k.rampa(k.suave(h, -0.5, 12.0), [(0.0, _col((255, 210, 90))), (0.16, _col((255, 128, 36))), (0.42, _col((206, 48, 40))), (0.75, _col((92, 26, 62))), (1.0, _col((34, 14, 44)))])
     k.n("ShaderNodeOutputMaterial", k.n("ShaderNodeEmission", c, 1.15).outputs[0])
     m["vinilo"] = m["pulido"] = m["detalle"] = True
-    caja("brasa", (0, -19, 7), (24, 0.05, 9), m)
+    caja("brasa", (0, -19, 21), (30, 0.05, 23), m)
     # coladas de lava que bajan entre las columnas
     ml = bpy.data.materials.new("de_colada")
     ml.use_nodes = True
@@ -980,7 +980,7 @@ LUZ = {
     "maternidad": dict(clave=((255, 244, 232), 0.75), relleno=0.40, contra=(((255, 226, 170), 4.4), ((170, 210, 255), 3.4)), exp=0.05, areas=0.70, mundo=0.7),
     "noche_c": dict(clave=((255, 236, 214), 1.05), relleno=0.75, contra=(((255, 170, 90), 6.0), ((110, 150, 255), 6.0)), exp=0.18, areas=0.9, mundo=1.0),
     "cuarto_n": dict(clave=((214, 222, 255), 0.85), relleno=0.55, contra=(((140, 170, 255), 6.0), ((255, 200, 150), 3.0)), exp=0.12, areas=0.85, mundo=0.9),
-    "volcan": dict(clave=((255, 226, 204), 0.95), relleno=0.60, contra=(((255, 120, 40), 9.0), ((255, 70, 60), 6.0)), exp=0.10, areas=0.85, mundo=1.0),
+    "volcan": dict(clave=((236, 240, 255), 1.35), relleno=0.85, contra=(((255, 120, 40), 10.0), ((255, 70, 60), 7.0)), exp=0.02, areas=0.55, mundo=0.7),
 }
 
 

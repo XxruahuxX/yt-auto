@@ -19,7 +19,7 @@ import sys
 
 try:
     import bpy
-    from mathutils import Vector
+    from mathutils import Euler, Vector
 except ImportError:
     bpy = None
 
@@ -218,7 +218,14 @@ def s_patada(sc, dur):
     k = c.root.scale.x
     v = Vector((-1, 0, 0))
     b0 = Vector((xk, Y, 0))
-    for df, av, z, g in ((1, 0.05, 0.15, 0.1), (4, -0.1, 0.9, 1.2), (8, 0.0, 1.6, 3.3), (12, 0.0, 1.1, 5.6), (16, 0.0, 0.3, 7.85), (19, 0.06, 0.4, 7.8), (22, 0.1, 0.3, 7.85)):
+    hc = 0.95 * k                                                   # la voltereta gira sobre la cintura: ni la cabeza bajo el césped ni a través del defensa
+    for df in range(1, 17):
+        u = df / 16
+        g = 0.1 + 7.754 * (0.75 * u + 0.25 * u * u * (3 - 2 * u))
+        cz = hc + (0.3 - hc) * u + 4 * 1.25 * u * (1 - u)
+        centro = Vector((xk - hc * u, Y, cz))
+        key(c.root, fk + df, location=centro - Euler((g, 0, DER)).to_matrix() @ Vector((0, 0, hc)), rotation_euler=(g, 0, DER))
+    for df, av, z, g in ((19, 0.06, 0.4, 7.8), (22, 0.1, 0.3, 7.854)):
         key(c.root, fk + df, location=b0 + v * av * 0.9 + Vector((0, 0, z)), rotation_euler=(g, 0, DER))
     for f, h, r, s in ((fk + 4, (0.9, 0.4), (1.3, 0.8), 1.9), (fk + 9, (0.3, 0.9), (0.8, 1.4), 2.4), (fk + 16, (0.1, 0.1), (0.3, 0.5), 2.0), (fk + 20, (0.0, 0.0), (0.9, 0.6), 1.7), (n + 2, (0.0, 0.0), (0.5, 0.9), 1.7)):
         c.pose(f, hips=h, knees=r, shoulders=((-0.3, s), (-0.3, -s)), elbows=(-0.3, -0.3))

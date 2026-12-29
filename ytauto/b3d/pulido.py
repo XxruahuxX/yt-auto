@@ -681,6 +681,25 @@ def _raiz_de(o):
 
 
 # ------------------------------------------------------------------ todo junto
+def cuaterniones():
+    """Un giro y su opuesto son el mismo, pero al interpolar entre los dos el objeto da un latigazo: se dejan todos del mismo lado."""
+    from .core import all_fcurves
+    for o in bpy.data.objects:
+        cs = sorted((c for c in all_fcurves(o) if c.data_path == "rotation_quaternion"), key=lambda c: c.array_index)
+        if len(cs) != 4 or len({len(c.keyframe_points) for c in cs}) != 1:
+            continue
+        antes = None
+        for i in range(len(cs[0].keyframe_points)):
+            q = [c.keyframe_points[i].co.y for c in cs]
+            if antes and sum(a * b for a, b in zip(antes, q)) < 0:
+                q = [-a for a in q]
+                for c, a in zip(cs, q):
+                    c.keyframe_points[i].co.y = a
+            antes = q
+        for c in cs:
+            c.update()
+
+
 def finalizar(sc, fps, n, rw, rh, muestras_antiguas=14, pro=None, hierba_en=None, contacto=None,
               encuadre_auto=True):
     """Sustituye el bloque «interpolación + setup_render» de los main() de cada escena.
@@ -692,6 +711,7 @@ def finalizar(sc, fps, n, rw, rh, muestras_antiguas=14, pro=None, hierba_en=None
     vivo = pro and vida.activa()                # B3D_VIDA=0: movimiento y 24 fps de antes
     if vivo:
         decorado.montar(sc, n)                  # interiores y exteriores que no son estadio: objetos, haces de luz, paredes
+    cuaterniones()
     estilo.si_toca(sc, look=False)              # vinilo por defecto: proporciones antes de colisiones y encuadre
     interpolar(sc)
     if pro and not vivo:                        # con vida, el retraso de brazos y cabeza lo ponen los muelles

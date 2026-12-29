@@ -47,6 +47,9 @@ if bpy is not None:
     from .video_temblor import _alto, _cilindro
 
 OUT = "/tmp"
+TOMAS = {"gancho": [(1.42, 2.47, "corto", "cr7"), (2.47, 9.0, "bajo", "cr7")],
+         "salva": [(1.85, 9.0, "bajo", "messi")],
+         "cierre": [(1.28, 2.10, "bajo", "cr7")]}
 Y = -6.0
 XL = 1.3                                 # roca de Messi en +XL (izquierda de la pantalla); la de la copa, en −XL
 H = 1.0                                  # altura de las rocas sobre la lava
@@ -354,7 +357,7 @@ def s_salva(sc, dur):
     roca("rc", 0.0, 0.86, semilla=2)
     fa = F(t["messi"])
     fl = fa + 10                                                    # Messi aterriza
-    xm, xc = 0.45, -0.38
+    xm, xc = 0.53, -0.47
     # Messi vuela
     km = [(1, H - 0.35), (fa, H - 0.4), (fl, -1.2)]
     hunde(roca("rm", XL, 0.34, semilla=3), XL, km)
@@ -427,7 +430,7 @@ def s_cierre(sc, dur):
     n = F(dur)
     c, m = cristiano(), messi()
     roca("rc", 0.0, 0.86, semilla=2)
-    xm, xc = 0.45, -0.38
+    xm, xc = 0.53, -0.47
     fe = F(t["escribelo"])
     k = copa_mundo("copa", (0, 0, 0), 1.2)
     for i, f in enumerate(range(1, fe + 1, 6)):                     # saltitos con la copa en medio

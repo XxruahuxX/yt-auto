@@ -237,6 +237,23 @@ def mundo(o, cache, i):
     return m
 
 
+def _a_euler(o, n):
+    """Deja el objeto en giros XYZ sin perder los que tuviera animados de otra forma (los que vuelan van en cuaterniones)."""
+    if o.rotation_mode == "XYZ":
+        return
+    path = "rotation_quaternion" if o.rotation_mode == "QUATERNION" else "rotation_euler"
+    v, e, out = _lee(o, path, n), None, []
+    for r in v:
+        q = Quaternion(r).normalized() if path == "rotation_quaternion" else Euler(r, o.rotation_mode).to_quaternion()
+        e = q.to_euler("XYZ") if e is None else q.to_euler("XYZ", e)
+        out.append(tuple(e))
+    movido = any(fc.data_path == path for fc in all_fcurves(o))
+    o.rotation_mode = "XYZ"
+    o.rotation_euler = out[0]
+    if movido:
+        _escribe(o, "rotation_euler", out, [])
+
+
 # ------------------------------------------------------------------ personajes
 def personajes():
     return sorted({o.name[:-len("_codoL")] for o in bpy.data.objects if o.name.endswith("_codoL")})
@@ -259,7 +276,7 @@ class Rig:
         self.boca = [o for o in (g("_boca"), g("_lengua"), g("_dientes")) if o is not None and o.data.shape_keys]
         self.cache = {"n": n}
         for o in [self.root, self.torso, self.neck, *self.hom.values(), *self.cod.values()]:
-            o.rotation_mode = "XYZ"
+            _a_euler(o, n)
         M = [mundo(self.root, self.cache, i) for i in range(n)]
         self.pos = np.array([m.translation for m in M])
         self.yaw = np.unwrap([m.to_euler("XYZ").z for m in M])

@@ -46,6 +46,9 @@ if bpy is not None:
     from .video_temblor import _alto, _cilindro
 
 OUT = "/tmp"
+TOMAS = {"gancho": [(0.60, 1.08, "corto", "ney"), (1.08, 1.56, "corto", "cr7"), (1.56, 9.0, "lateral", "mbappe")],
+         "canon": [(0.0, 0.50, "corto", "haaland"), (0.50, 9.0, "base")],
+         "cierre": [(0.64, 1.22, "corto", "cr7"), (1.22, 9.0, "corto", "messi")]}
 YB = -7.6                                # eje del barco
 CUB = 1.2                                # altura de la cubierta
 CAS = 0.55                               # el castillo de popa, sobre la cubierta
@@ -209,6 +212,16 @@ def panuelo(p, col):
     """Pañuelo anudado a un lado, con lunares."""
     m = _mat("panuelo_" + p.n, col, 0.85, 0.0)
     dome(p.n + "_pan", (0, 0.01, HEAD_C.z + 0.13), (HEAD_R + 0.05, HEAD_R + 0.06, HEAD_R + 0.02), m, p.neck, "top")
+    bpy.context.view_layer.update()                       # el pelo de arriba se queda debajo del pañuelo
+    inv = bpy.data.objects[p.n + "_pan"].matrix_world.inverted()
+    for o in p.neck.children_recursive:
+        if o.type == "MESH" and any(k in o.name for k in ("_flequillo", "_rizo", "_pelo", "_tupe")):
+            ida = inv @ o.matrix_world
+            vuelta = ida.inverted()
+            for v in o.data.vertices:
+                q = ida @ v.co
+                if q.z > -0.12 and q.length > 0.94:
+                    v.co = vuelta @ (q * (0.94 / q.length))
     sphere(p.n + "_nudo", (HEAD_R + 0.04, 0.05, HEAD_C.z + 0.16), (0.07,) * 3, m, p.neck, seg=16, rings=10)
     for k in (-1, 1):
         o = sphere(f"{p.n}_cola{k}", (HEAD_R + 0.12, 0.08 + 0.06 * k, HEAD_C.z + 0.04), (0.045, 0.03, 0.14), m, p.neck, seg=16, rings=10)
@@ -270,6 +283,11 @@ def vaiven(claves, amp=0.07, per=34):
 
 def salpicon(nombre, q, f0, n=16, r=1.0, semilla=1):
     m = _mat("espuma_g", (236, 246, 252), 0.5, 0.2)
+    from . import fx
+    if fx.activos():                                      # espuma blanda, gotas y aro en el agua
+        fx.algodon("espuma_g", (252, 254, 255), (168, 204, 236), 0.28, 0.45, 6.0)
+        fx.onda((q[0], q[1], 0.06), f0, r * 1.5, 16, (236, 248, 255), 0.85)
+        fx.gotas((q[0], q[1], q[2] + 0.1), f0, 26, 1.7 * r, (196, 230, 252), 24, semilla, 0.045)
     rng = random.Random(semilla)
     for i in range(n):
         o = sphere(f"{nombre}{i}", (0, 0, -9), (0.08,) * 3, m, None, seg=12, rings=8)
@@ -329,7 +347,7 @@ def s_capitan(sc, dur):
         c.cabeza(f, 0.12 if u else -0.12, 0.0)
     c.expresion(1, "picaro")
     c.expresion(F(t["cuarenta"]), "feliz")
-    x0, x1 = xt - 1.95, xt - 0.88
+    x0, x1 = xt - 1.95, xt - 1.04
     zk = CUB
     k.expresion(1, "picaro")
     ya = 0.62 * math.pi                                   # mira hacia Cristiano (izquierda de la pantalla)
@@ -405,6 +423,9 @@ def s_canon(sc, dur):
         key(e, f, location=Vector((-5.5, -16.0, dz)), rotation_euler=(0, a, 0))
     salpicon("sal", (-5.4, -14.8, 0.2), fi, 22, 2.2, 4)
     m = _mat("humo_b", (240, 236, 226), 0.95, 0.0)
+    from . import fx
+    if fx.activos():
+        fx.algodon("humo_b", (255, 250, 242), (190, 184, 182), 0.18, 0.5, 5.0)
     for i in range(9):                                    # fogonazo de humo en el golpeo
         o = sphere(f"humo{i}", (0, 0, -9), (0.1,) * 3, m, None, seg=16, rings=10)
         a = i * 0.7

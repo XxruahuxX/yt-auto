@@ -293,10 +293,10 @@ def s_carretilla(sc, dur):
         key(g, f, location=q + Vector((0, 0, bz)), rotation_euler=(0.05, 0, a))
         key(ru, f, rotation_euler=(6 * u, 0, 0))
         h.place(tuple(q - d * 0.12 + Vector((0, 0, bz + 0.47 - 0.47 * 1.14 + 0.02))), a, f)
-        h.pose(f, hips=(-1.75, -1.6), knees=(0.25, 0.7), shoulders=((-0.3, 1.35), (-0.3 - 0.3 * math.sin(f), -2.3)), elbows=(-0.3, -0.3), lean=-0.35)
+        h.pose(f, hips=(-1.75, -1.6), knees=(0.25, 0.7), shoulders=((-0.3, 1.35), (-0.3 - 0.3 * math.sin(f), -2.3)), elbows=(-0.3, -0.3), lean=-0.1)
         s = math.sin((f - fx) * 0.75)
-        m.place(tuple(q - d * 1.55), a, f)
-        m.pose(f, hips=(0.55 * s, -0.55 * s), knees=(0.45 + 0.3 * s, 0.45 - 0.3 * s), shoulders=((-0.75, 0.1), (-0.75, -0.1)), elbows=(-0.25, -0.25), lean=0.3)
+        m.place(tuple(q - d * 1.66), a, f)
+        m.pose(f, hips=(0.55 * s, -0.55 * s), knees=(0.45 + 0.3 * s, 0.45 - 0.3 * s), shoulders=((-0.75, 0.1), (-0.75, -0.1)), elbows=(-0.25, -0.25), lean=0.14)
     h.expresion(fx, "grito")
     h.expresion(n, "feliz")
     h.cabeza(fx, -0.55, 0.0)
@@ -399,7 +399,7 @@ def s_cierre(sc, dur):
         h.pose(f, hips=(amp * s, -amp * s), knees=(0.35 + 0.5 * amp * max(0, s), 0.35 + 0.5 * amp * max(0, -s)), shoulders=((-0.85, 0.12), (-0.85, -0.12)), elbows=(-0.75, -0.75), lean=0.02)
         d = Vector((math.sin(yaw), -math.cos(yaw), 0))    # hacia delante
         lado = Vector((math.cos(yaw), math.sin(yaw), 0)) * -1      # hacia su izquierda (izquierda de la pantalla si mira a cámara)
-        base = Vector((q[0], q[1], 0)) + d * 0.55 + lado * 0.62 + Vector((0, 0, 1.02 + z))
+        base = Vector((q[0], q[1], 0)) + d * 0.63 + lado * 0.62 + Vector((0, 0, 1.02 + z))
         key(m.root, f, location=base, rotation_euler=(-1.3, 0, yaw - math.pi / 2))
     ff = list(range(1, fs + 1, 4))
     if ff[-1] != fs:

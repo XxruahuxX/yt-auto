@@ -49,6 +49,7 @@ if bpy is not None:
     from .video_temblor import _alto
 
 OUT = "/tmp"
+TOMAS = {"gancho": [], "messi": [], "haaland": [], "cierre": []}      # es un juego: ningún plano puede dar la respuesta
 FILAS, COLS = 5, 5
 Y0, DY, DZ = -7.0, 0.78, 0.98            # primera fila; cada fila, más atrás y más alta
 PASO = 0.86                              # entre asientos
