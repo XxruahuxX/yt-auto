@@ -507,7 +507,7 @@ def _tobillo(r, k):
 
 def _pies(r, n, cortes):
     """La suela, plana cuando pisa; y nadie hundido en el suelo: al agacharse sube el cuerpo, sentado sube la pierna."""
-    if r.root.parent is not None or abs(bpy.data.objects[r.n + "_rodillaL"].scale.z - 1) > 0.01:
+    if r.root.parent is not None:
         return
     suelo = _suelo(r, n, cortes)
     if np.isnan(suelo).all():
@@ -529,6 +529,8 @@ def _pies(r, n, cortes):
                 peso[i] = (1 - _liso(alto, 0.16, 0.34)) * (1 - _liso(alza.angle(arriba), 0.8, 1.2))
         for a, b in _tramos(list(cortes), n):
             peso[a:b] = _gauss(peso[a:b], 1.0)
+        estira = np.abs(_lee(bpy.data.objects[f"{r.n}_cadera{k}"], "scale", n)[:, 2] - 1)
+        peso *= 1 - _liso(estira, 0.02, 0.15)                       # con las piernas estiradas (194), girar el pie lo deformaría
         e, eu = [], None
         for i in range(n):
             q = Quaternion().slerp(giro[i], float(peso[i]))
