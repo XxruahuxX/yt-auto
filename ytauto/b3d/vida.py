@@ -506,7 +506,7 @@ def _tobillo(r, k):
 
 
 def _pies(r, n, cortes):
-    """La suela, plana cuando pisa; y nadie hundido en el suelo al agacharse o al caer: sube lo que le falte."""
+    """La suela, plana cuando pisa; y nadie hundido en el suelo: al agacharse sube el cuerpo, sentado sube la pierna."""
     if r.root.parent is not None or abs(bpy.data.objects[r.n + "_rodillaL"].scale.z - 1) > 0.01:
         return
     suelo = _suelo(r, n, cortes)
@@ -536,13 +536,29 @@ def _pies(r, n, cortes):
             e.append(tuple(eu))
         _escribe(pv, "rotation_euler", e, cortes)
     cache = {"n": n}
-    piezas = [o for k in "LR" for o in (bpy.data.objects.get(f"{r.n}_{q}{k}") for q in ("bota", "suela")) if o is not None]
-    falta = np.zeros(n)
-    for i in range(n):
-        if np.isnan(suelo[i]) or r.pos[i, 2] < suelo[i] - 0.06:
-            continue
-        bajo = min(m.translation.z - Vector(m[2][:3]).length for m in (mundo(o, cache, i) for o in piezas))
-        falta[i] = max(0.0, suelo[i] - 0.012 - bajo)
+    hunde = np.zeros((n, 2))
+    lejos = np.zeros((n, 2))                                        # de la cadera a la bota, en horizontal
+    for j, k in enumerate("LR"):
+        piezas = [o for o in (bpy.data.objects.get(f"{r.n}_{q}{k}") for q in ("bota", "suela")) if o is not None]
+        cad = bpy.data.objects[f"{r.n}_cadera{k}"]
+        for i in range(n):
+            if not np.isnan(suelo[i]):
+                ms = [mundo(o, cache, i) for o in piezas]
+                hunde[i, j] = max(0.0, suelo[i] - 0.012 - min(m.translation.z - Vector(m[2][:3]).length for m in ms))
+                lejos[i, j] = (ms[0].translation - mundo(cad, cache, i).translation).xy.length
+    # con el cuerpo bajado a mano (sentado, escondido) no se mueve el cuerpo: sube la pierna que se mete en el suelo
+    bajado = ~np.isnan(suelo) & (r.pos[:, 2] < np.nan_to_num(suelo) - 0.06)
+    for j, k in enumerate("LR"):
+        d = np.where(bajado & (lejos[:, j] > 0.2), hunde[:, j] * (1 - _liso(hunde[:, j], 0.2, 0.34)), 0.0)
+        if d.max() > 0.02:
+            alza = np.arctan2(d, np.maximum(lejos[:, j], 0.2))
+            for a, b in _tramos(list(cortes), n):
+                alza[a:b] = _gauss(alza[a:b], 1.0)
+            cad = bpy.data.objects[f"{r.n}_cadera{k}"]
+            h = _lee(cad, "rotation_euler", n)
+            h[:, 0] -= alza
+            _escribe(cad, "rotation_euler", h, cortes)
+    falta = np.where(bajado, 0.0, hunde.max(axis=1))
     if falta.max() > 0.01:
         for a, b in _tramos(list(cortes), n):
             falta[a:b] = np.maximum(falta[a:b], _gauss(falta[a:b], 1.2))
