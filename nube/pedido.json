@@ -1,6 +1,6 @@
 {
- "guion": "guiones/177_cristiano_argentino.yaml",
- "modulo": "video_argentino",
+ "guion": "guiones/172_hermanos.yaml",
+ "modulo": "video_hermanos",
  "version": "v2",
  "ancho": 1080,
  "alto": 1920,
@@ -9,34 +9,34 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 1.448,
-   "n": 46
+   "dur": 2.455,
+   "n": 76
   },
   {
-   "anim": "x_3d_asado",
-   "dur": 2.963,
-   "n": 91
+   "anim": "x_3d_bano",
+   "dur": 2.202,
+   "n": 69
   },
   {
-   "anim": "x_3d_penalti",
-   "dur": 2.515,
-   "n": 77
+   "anim": "x_3d_oro",
+   "dur": 2.068,
+   "n": 65
   },
   {
-   "anim": "x_3d_goles",
-   "dur": 2.05,
-   "n": 64
+   "anim": "x_3d_platos",
+   "dur": 2.429,
+   "n": 75
   },
   {
-   "anim": "x_3d_copa",
-   "dur": 2.125,
-   "n": 66
+   "anim": "x_3d_mama",
+   "dur": 1.625,
+   "n": 51
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 2.145,
-   "n": 66
+   "dur": 2.836,
+   "n": 87
   }
  ],
- "pedido_en": "2026-12-29T20:24:34+00:00"
+ "pedido_en": "2026-12-29T20:24:36+00:00"
 }
