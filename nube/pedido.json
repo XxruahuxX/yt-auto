@@ -1,6 +1,6 @@
 {
- "guion": "guiones/181_haaland_se_cae.yaml",
- "modulo": "video_caida",
+ "guion": "guiones/194_messi_dos_metros.yaml",
+ "modulo": "video_dosmetros",
  "version": "v2",
  "ancho": 1080,
  "alto": 1920,
@@ -9,34 +9,34 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 2.463,
-   "n": 76
+   "dur": 2.141,
+   "n": 66
   },
   {
-   "anim": "x_3d_menos",
-   "dur": 1.721,
-   "n": 54
+   "anim": "x_3d_cabeza",
+   "dur": 2.106,
+   "n": 66
   },
   {
-   "anim": "x_3d_carretilla",
-   "dur": 3.002,
-   "n": 92
+   "anim": "x_3d_cano",
+   "dur": 2.567,
+   "n": 80
   },
   {
-   "anim": "x_3d_vuelta",
-   "dur": 2.735,
-   "n": 85
+   "anim": "x_3d_cama",
+   "dur": 1.824,
+   "n": 57
   },
   {
-   "anim": "x_3d_heroe",
-   "dur": 1.318,
-   "n": 42
+   "anim": "x_3d_real",
+   "dur": 3.537,
+   "n": 109
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 3.103,
-   "n": 95
+   "dur": 2.05,
+   "n": 64
   }
  ],
- "pedido_en": "2026-12-29T12:29:22+00:00"
+ "pedido_en": "2026-12-29T12:38:27+00:00"
 }
