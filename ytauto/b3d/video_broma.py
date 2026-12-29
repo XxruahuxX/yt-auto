@@ -47,6 +47,7 @@ if bpy is not None:
     from .video_temblor import _alto, _cilindro
 
 OUT = "/tmp"
+TOMAS = {"cordones": [(0.0, 0.62, "base"), (0.62, 1.13, "corto", "lodi")]}    # después, el plano general: se levanta y cae
 YN = -6.9                                # fondo útil: por aquí andan los personajes
 
 

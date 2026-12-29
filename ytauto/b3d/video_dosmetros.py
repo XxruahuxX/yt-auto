@@ -53,6 +53,11 @@ if bpy is not None:
     from .video_vecinos import _nino
 
 OUT = "/tmp"
+TOMAS = {"gancho": [(1.13, 9.0, "bajo", "messi")],                          # el segundo estirón, desde abajo
+         "cabeza": [(1.0, 9.0, "bajo", "messi")],
+         "cama": [],                                                         # la cámara de la escena acaba en los pies: que se vean
+         "real": [(1.85, 2.6, "corto", "messi")],
+         "cierre": [(0.90, 9.0, "bajo", "messi")]}
 Y = -6.0
 S = 2.2                                  # cuánto se estiran las piernas
 PATA = 0.615                             # de la cadera a la suela, sin estirar

@@ -47,6 +47,8 @@ if bpy is not None:
     from .video_temblor import _alto, _cilindro
 
 OUT = "/tmp"
+TOMAS = {"esconden": [(1.0, 9.0, "punch", "ney")],
+         "regala": [(0.68, 9.0, "corto", "cr7")]}
 Y = -5.9
 YC = -7.0                                # cesto de la ropa
 XB = 0.62
@@ -65,6 +67,9 @@ def vestuario():
     for o in bpy.data.objects:
         if o.type == "LIGHT":
             o.data.energy *= 0.5
+    from . import fx
+    if fx.activos():
+        fx.algodon("espuma", (255, 250, 255), (214, 204, 232), 0.22, 0.34, 7.0)
 
 
 def botella(nombre="botella", s=1.0):
@@ -153,7 +158,7 @@ def escondidos(ne, mb, n, f0=1, z=-0.5):
         p.pose(f0, shoulders=((-1.5, 0.2), (-1.5, -0.2)), elbows=(-0.9, -0.9))
 
 
-def empapado(p, n=16, semilla=3):
+def empapado(p, n=24, semilla=3):
     """Gorro y barba de espuma."""
     from .personaje import HEAD_C, HEAD_R
     m = _mat("espuma", (255, 246, 252), 0.8, 0.1)
@@ -161,7 +166,7 @@ def empapado(p, n=16, semilla=3):
     for i in range(n):
         a, e = rng.uniform(0, 6.28), rng.uniform(0.55, 1.5)
         d = Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e)))
-        sphere(f"esp_{p.n}{i}", tuple(HEAD_C + d * (HEAD_R + 0.05)), (rng.uniform(0.09, 0.15),) * 3, m, p.neck, seg=18, rings=12)
+        sphere(f"esp_{p.n}{i}", tuple(HEAD_C + d * (HEAD_R + 0.09)), (rng.uniform(0.12, 0.18),) * 3, m, p.neck, seg=18, rings=12)
     for i, (x, y, z, r) in enumerate(((0.24, -0.16, 1.4, 0.11), (-0.26, -0.12, 1.38, 0.12), (0.05, -0.28, 1.2, 0.09), (-0.12, -0.27, 1.05, 0.08), (0.2, -0.24, 1.0, 0.07))):
         sphere(f"esp_t{p.n}{i}", (x, y, z), (r,) * 3, m, p.torso, seg=18, rings=12)
 

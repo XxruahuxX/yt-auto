@@ -58,6 +58,10 @@ if bpy is not None:
     from .video_vecinos import _nino, mini_cr7, mini_messi
 
 OUT = "/tmp"
+TOMAS = {"gancho": [(1.38, 2.10, "corto", "messi"), (2.10, 9.0, "corto", "cr7")],
+         "maleta": [(1.05, 1.55, "corto", "mama"), (1.55, 9.0, "base")],
+         "copa": [(1.15, 1.72, "corto", "messi"), (1.72, 9.0, "contra", "messi")],
+         "cierre": [(1.0, 9.0, "bajo", "messi")]}
 Y = -6.0
 XC = 0.78                                # cunas: Messi en +XC (izquierda de la pantalla) y Cristiano en −XC
 

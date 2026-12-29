@@ -363,6 +363,7 @@ def render(sc, muestras=28, mblur=True, shutter=0.45):
     except (TypeError, AttributeError):
         pass
     c.max_bounces, c.diffuse_bounces, c.glossy_bounces = 6, 3, 3
+    c.transparent_max_bounces = 64                # polvo, humo y haces se apilan: con 8 salían manchas negras
     c.sample_clamp_indirect = 6.0
     c.blur_glossy = 1.0
     if hasattr(c, "use_light_tree"):
