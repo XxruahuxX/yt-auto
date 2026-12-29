@@ -1,6 +1,6 @@
 {
- "guion": "guiones/184_piratas.yaml",
- "modulo": "video_piratas",
+ "guion": "guiones/186_grita_siuuu.yaml",
+ "modulo": "video_siu",
  "version": "v2",
  "ancho": 1080,
  "alto": 1920,
@@ -9,34 +9,34 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 2.189,
-   "n": 69
+   "dur": 3.811,
+   "n": 116
   },
   {
-   "anim": "x_3d_capitan",
-   "dur": 3.477,
-   "n": 106
+   "anim": "x_3d_flojo",
+   "dur": 1.74,
+   "n": 55
   },
   {
-   "anim": "x_3d_canon",
-   "dur": 1.999,
-   "n": 62
+   "anim": "x_3d_bus",
+   "dur": 2.021,
+   "n": 64
   },
   {
-   "anim": "x_3d_agua",
-   "dur": 2.184,
-   "n": 67
+   "anim": "x_3d_messi",
+   "dur": 2.463,
+   "n": 76
   },
   {
-   "anim": "x_3d_tesoro",
-   "dur": 2.707,
-   "n": 84
+   "anim": "x_3d_luna",
+   "dur": 2.095,
+   "n": 65
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 1.829,
-   "n": 57
+   "dur": 2.563,
+   "n": 80
   }
  ],
- "pedido_en": "2026-12-29T14:58:44+00:00"
+ "pedido_en": "2026-12-29T14:58:50+00:00"
 }
