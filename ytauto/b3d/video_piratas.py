@@ -423,10 +423,11 @@ def s_canon(sc, dur):
         key(e, f, location=Vector((-5.5, -16.0, dz)), rotation_euler=(0, a, 0))
     salpicon("sal", (-5.4, -14.8, 0.2), fi, 22, 2.2, 4)
     m = _mat("humo_b", (240, 236, 226), 0.95, 0.0)
-    from . import fx
-    if fx.activos():
-        fx.algodon("humo_b", (255, 250, 242), (190, 184, 182), 0.18, 0.5, 5.0)
-    for i in range(9):                                    # fogonazo de humo en el golpeo
+    from . import fx, vida
+    nube = vida.activa() and fx.activos()
+    if nube:                                              # humareda que se deshace en vez de bolas sueltas
+        fx.polvo(q0 + Vector((0.1, 0.25, -0.1)), fk, n=13, r=0.62, talla=0.24, fps=FPS, semilla=5, a_mano=True)
+    for i in range(0 if nube else 9):                     # fogonazo de humo en el golpeo
         o = sphere(f"humo{i}", (0, 0, -9), (0.1,) * 3, m, None, seg=16, rings=10)
         a = i * 0.7
         for df, r, k in ((0, 0.05, 0.6), (3, 0.35, 1.4), (8, 0.6, 1.1), (13, 0.75, 0.05)):
