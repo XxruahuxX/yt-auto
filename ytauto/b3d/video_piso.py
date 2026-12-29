@@ -507,7 +507,8 @@ def s_cinta(sc, dur):
             p.place((x, yb - 0.2, zr + 0.2), math.pi, f + 8)
             p.place((x, yb - 0.2, zr), math.pi, f + 11)
             p.expresion(f + 6, "sorpresa" if i % 2 else "dolor")
-        p.cabeza(F(t["boca"]) + 4, -0.7 * s, 0.05)
+        p.cabeza(F(t["boca"]) - 2, 0.0, 0.1)
+        p.cabeza(F(t["boca"]) + 4, 0.55 * s, 0.05)              # los dos miran a Haaland, que está en medio
     h.expresion(1, "neutral")
     dormido(h)
     h.cabeza(1, 0.0, 0.12)

@@ -44,7 +44,7 @@ if bpy is not None:
     from .unpais_arreglos import _planos
     from .video_iberia import _mat, de_pie, numero, oro_m
     from .video_maldicion import _torno, aparecer, temblor
-    from .video_penalti import FPS, F, chute
+    from .video_penalti import FPS, F, chute, chute_d
     from .video_temblor import _alto, jarras
 
 OUT = "/tmp"
@@ -518,9 +518,10 @@ def s_cierre(sc, dur):
                    lean=0.22 if i % 2 else 0.12, pelvis_z=-0.05)
         p.place((x0, Y - 0.25, 0), math.pi + s * 0.35, fa)
         p.expresion(fa + 3, "grito")
-        chute(p, fk - 3, (s * 0.36, Y - 0.1, 0), math.pi + s * 0.2)
+        (chute if s > 0 else chute_d)(p, fk - 3, (s * 0.35, Y - 0.1, 0), math.pi + s * 0.2)      # cada uno con la pierna de dentro
         p.cabeza(fa + 4, 0.0, 0.2)
-    bola([(1, (0.0, Y + 0.45, R_BAL)), (fk, (0.0, Y + 0.45, R_BAL)), (fk + 4, (0.02, -3.2, 0.75)), (fk + 8, (0.0, -2.05, 1.0)), (fk + 11, (0.0, -1.0, 1.05))])
+    b0 = bola([(1, (0.0, Y + 0.45, R_BAL)), (fk, (0.0, Y + 0.45, R_BAL)), (fk + 4, (0.02, -3.2, 0.75)), (fk + 8, (0.0, -2.05, 1.0)), (fk + 11, (0.0, -1.0, 1.05))])
+    b0["a_mano"] = True                                      # le dan los dos: si se recoloca a uno, se mete dentro del otro
     barrio(noche=True)
     cm = _planos(sc, [(28, [(1, (0.3, -1.5, 0.85), (0.0, Y, 1.25)), (F(t["quien"]), (0.1, -1.8, 0.9), (0.0, Y, 1.3)), (F(dur), (0.0, -1.6, 0.95), (0.0, Y, 1.22))])])
     temblor(cm, fk + 1, 7, 0.04, 71)

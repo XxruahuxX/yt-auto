@@ -148,34 +148,80 @@ def duelo(a, b, f, y, x=0.62):
         p.cabeza(f, 0.0, 0.0)
 
 
+def _pedestal(n, xy, h, r=0.23):
+    """Columna blanca con remates de oro y cojín rojo. Devuelve la raíz (en el suelo)."""
+    raiz = bpy.data.objects.new(n, None)
+    bpy.context.collection.objects.link(raiz)
+    raiz.location = (xy[0], xy[1], 0)
+    bl, om, ro = _mat("marmol_p", (240, 238, 246), 0.35, 0.2), oro_m(), _mat("cojin_p", (196, 24, 44), 0.8, 0.0)
+    for k, (rr, zz, hh, m) in enumerate(((r * 1.25, 0.05, 0.10, bl), (r * 0.82, h / 2, h - 0.12, bl), (r * 0.98, 0.13, 0.05, om), (r * 0.98, h - 0.11, 0.05, om), (r * 1.2, h - 0.04, 0.08, bl))):
+        bpy.ops.mesh.primitive_cylinder_add(radius=rr, depth=hh, location=(0, 0, zz), vertices=40)
+        o = bpy.context.active_object
+        o.name = f"{n}_{k}"
+        o.data.materials.append(m)
+        o.parent = raiz
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=1.0, location=(0, 0, h + 0.04), segments=32, ring_count=16)
+    o = bpy.context.active_object
+    o.name = f"{n}_cojin"
+    o.scale = (r * 1.08, r * 1.08, 0.085)
+    o.data.materials.append(ro)
+    o.parent = raiz
+    return raiz
+
+
 # ------------------------------------------------------------------ escenas
 def s_gancho(sc, dur):
-    """Fotograma 0: corren el uno contra el otro; chocan las frentes, caen las cuatro pruebas y se encaran a la cámara."""
+    """Fotograma 0: corren el uno contra el otro; chocan las frentes, caen las cuatro pruebas y sube la corona que se juegan."""
     t = T["gancho"]
     fc, f4, fq = F(0.50), F(t["cuatro"]), F(t["quien"])
     a, b = messi(), cr7()
     for p, s, yaw in ((a, 1, DER), (b, -1, IZQ)):
         p.expresion(1, "enfadado")
-        p.correr(1, fc - 1, (1.42 * s, Y - 0.1, 0), (0.72 * s, Y, 0), yaw - 0.52 * s, pasos_s=3.8)
+        p.correr(1, fc - 1, (1.46 * s, Y - 0.1, 0), (0.78 * s, Y, 0), yaw - 0.52 * s, pasos_s=3.8)
         for i, f in enumerate(range(fc, f4 - 3, 4)):                       # frente contra frente, empujan
             e = 0.035 * (1 if i % 2 else -1)
-            p.place((0.655 * s + e, Y, 0), yaw - 0.52 * s, f)
+            p.place((0.715 * s + e, Y, 0), yaw - 0.52 * s, f)
             p.pose(f, hips=(-0.55, 0.45), knees=(0.55, 0.35), shoulders=((0.75, 0.4), (0.75, -0.4)), elbows=(-0.5, -0.5), lean=0.17, pelvis_z=-0.05)
         p.cabeza(fc, 0.0, 0.0)
         p.place((0.70 * s, Y, 0), math.pi - 0.1 * s, f4 + 2)
         p.reposo(f4 + 2)
         p.cabeza(f4 + 3, 0.0, -0.45)                                        # miran las pruebas
         p.expresion(f4 + 1, "sorpresa")
+        # sube la corona del ganador: se lanzan los dos a la vez y se dan un cabezazo
+        x0, yw = 0.70 * s, math.pi - 0.1 * s
         p.cabeza(fq - 4, 0.0, -0.35)
-        p.cabeza(fq + 1, 0.0, 0.0)
-        jarras(p, fq + 1)
-        p.expresion(fq, "picaro")
-        p.cabeza(F(dur), -0.35 * s, 0.0)
+        p.cabeza(fq + 2, 0.62 * s, 0.12)
+        p.expresion(fq + 2, "feliz")
+        p.place((x0, Y, 0), yw, fq + 5)
+        p.place((0.79 * s, Y, 0), yw, fq + 9)                               # coge impulso
+        p.pose(fq + 9, hips=(-0.2, -0.2), knees=(0.4, 0.4), shoulders=((0.5, 0.4), (0.5, -0.4)), elbows=(-0.6, -0.6), pelvis_z=-0.05)
+        p.place((0.665 * s, Y + 0.02, 0.05), yw + 0.35 * s, fq + 13)
+        p.pose(fq + 13, hips=(0.1, 0.1), knees=(0.2, 0.2), shoulders=((0.3, 0.3), (-0.7, -1.0)) if s > 0 else ((-0.7, 1.0), (0.3, -0.3)), elbows=(-0.15, -0.15))
+        p.expresion(fq + 13, "dolor")
+        p.place((0.84 * s, Y - 0.05, 0.07), yw - 0.1 * s, fq + 17)
+        p.place((0.80 * s, Y - 0.05, 0), yw, fq + 21)
+        p.pose(fq + 17, hips=(0.2, 0.2), knees=(0.3, 0.3), shoulders=((-1.9, 0.5), (-1.9, -0.5)), elbows=(-1.6, -1.6), lean=-0.16)
+        p.cabeza(fq + 17, 0.1 * s, -0.25)
+        p.cabeza(fq + 21, 0.35 * s, -0.40)                                  # miran la corona, que ha salido volando
+        p.expresion(fq + 21, "sorpresa")
+        p.cabeza(fq + 29, 0.55 * s, 0.0)
+        jarras(p, fq + 30)
+        p.expresion(fq + 29, "enfadado")
+        p.cabeza(F(dur), 0.68 * s, 0.0)
     for k in range(4):
         n = numero(f"prueba{k}", str(k + 1), (1.02 - 0.68 * k, Y + 0.1, 3.08), 0.70, oro_vivo())
         fk = f4 + 3 * k
         for f, z in ((1, 7.5), (fk - 3, 7.5), (fk + 2, 2.96), (fk + 5, 3.25), (fk + 8, 3.08)):
             key(n, f, location=Vector((1.02 - 0.68 * k, Y + 0.1, z)))
+    hp = 1.12                                                               # el pedestal, con su cojín y su corona
+    pd = _pedestal("pedestal", (0, Y + 0.08), hp)
+    for f, z in ((1, -2.2), (fq - 5, -2.2), (fq + 2, 0.07), (fq + 5, -0.02), (fq + 7, 0.0)):
+        key(pd, f, location=Vector((0, Y + 0.08, z)))
+    k = corona("corona_g", (0, Y + 0.08, 0), 1.05)
+    zc = hp + 0.13
+    for f, z, g in ((1, zc - 2.2, 0.0), (fq - 5, zc - 2.2, 0.0), (fq + 2, zc + 0.12, 0.9), (fq + 5, zc, 1.3), (fq + 12, zc, 2.1), (fq + 16, zc + 0.75, 5.0),
+                    (fq + 20, zc + 1.0, 8.0), (fq + 24, zc + 0.72, 10.5), (fq + 28, zc, 12.6), (fq + 31, zc + 0.09, 13.2), (fq + 34, zc, 13.6), (F(dur) + 4, zc, 14.4)):
+        key(k, f, location=Vector((0, Y + 0.08, z)), rotation_euler=(0.16 * math.sin(g) if fq + 12 < f < fq + 28 else 0.0, 0, g))
     b_ = balon((0, 0, 0), R_BAL)
     b_.name = "pelota"
     for f, y, z in ((1, 0.5, R_BAL), (fc, 0.5, R_BAL), (fc + 5, 0.55, 0.75), (fc + 10, 0.6, R_BAL), (fc + 13, 0.6, 0.34), (fc + 16, 0.6, R_BAL)):
@@ -186,6 +232,8 @@ def s_gancho(sc, dur):
     temblor(cm, fc, 8, 0.06, 11)
     for k in range(4):
         temblor(cm, f4 + 3 * k + 2, 3, 0.02, 12 + k)
+    temblor(cm, fq - 3, 6, 0.03, 17)
+    temblor(cm, fq + 13, 6, 0.06, 18)
 
 
 def s_cabeza(sc, dur):
@@ -272,7 +320,7 @@ def s_cabeza(sc, dur):
     key(c.root, fg - 1, location=Vector((-0.72, y, -12)))
     c.expresion(fg, "feliz")
     m.expresion(fg, "enfadado")
-    m.cabeza(fg + 6, -0.55, -0.05)
+    m.cabeza(fg + 6, 0.6, -0.05)
     jarras(m, fg + 5)
     for i, f in enumerate(range(fg + 3, F(dur) + 8, 5)):
         c.place((-0.72, y, 0.30 if i % 2 else 0.0), math.pi + 0.12, f)
@@ -352,7 +400,7 @@ def s_lejos(sc, dur):
     fch = fe + 8
     for p, s, i in ((m, 1, 1), (c, -1, 0)):
         p.expresion(fe, "picaro")
-        p.cabeza(fe + 4, -0.45 * s, 0.0)
+        p.cabeza(fe + 4, 0.5 * s, 0.0)
         sh, el = [(0.1, 0.2), (0.1, -0.2)], [-0.2, -0.2]
         sh[i], el[i] = (-1.2, -0.9 if i == 0 else 0.9), -0.4
         p.pose(fch, shoulders=tuple(sh), elbows=tuple(el))
@@ -413,15 +461,50 @@ def s_mala(sc, dur):
     c.pose(fs - 2, hips=(0.1, -0.1), knees=(0.7, 0.7), shoulders=((-0.3, 2.3), (-0.3, -2.3)), elbows=(-0.4, -0.4))
     c.place((0.0, yc, 0), math.pi, fs + 3)
     c.pose(fs + 3, hips=(-0.1, -0.1), knees=(0.15, 0.15), shoulders=((0.3, 0.8), (0.3, -0.8)), elbows=(-0.05, -0.05), lean=-0.08)
-    c.place((0.0, yc, 0), math.pi, F(dur) + 3)
     n = numero("izq150", "+150", (0.0, yc - 1.2, 3.72), 0.86, oro_vivo())
     aparecer(n, f150)
     visible(n, f150 - 1)
+    # y ahora a ráfagas: los balones le llegan rodando y los va clavando todos con la bota de oro
+    fm = f150 + 14
+    for ff, q, e in ((fm - 1, (0.0, yc - 1.2, 3.72), 1.0), (fm, (0.55, -9.4, 4.30), 1.25)):
+        key(n, ff, location=Vector(q), scale=(e, e, e))
+    c.place((0.0, yc, 0), math.pi, fm - 1)
+    c.place((x - 0.16, yb + 0.52, 0), 0.0, fm)
+    c.cabeza(fm - 1, 0.0, 0.0)
+    c.cabeza(fm, 0.0, 0.1)
+    atras = dict(hips=(-0.12, 0.95), knees=(0.2, 1.45), shoulders=((-0.3, 0.9), (0.4, -1.0)), elbows=(-0.4, -0.4), lean=0.03)
+    dale = dict(hips=(0.12, -0.75), knees=(0.15, 0.05), shoulders=((0.45, 1.0), (-0.5, -0.8)), elbows=(-0.3, -0.3), lean=-0.1)
+    donde = ((-1.5, 2.2), (0.5, 2.3), (-0.6, 0.6), (-1.6, 1.0), (1.5, 2.35), (-0.9, 1.7), (-0.1, 1.3), (-1.4, 2.4), (0.8, 2.2), (-0.4, 2.0))
+    c.pose(fm, **atras)
+    tiros = list(range(fm + 3, F(dur) + 5, 5))
+    for i, f in enumerate(tiros):
+        c.pose(f, **dale)
+        c.pose(f + 2, **atras)
+        c.place((x - 0.16, yb + 0.52, 0.0), 0.0, f)
+        c.place((x - 0.16, yb + 0.52, 0.035), 0.0, f + 2)
+        b = balon((0, 0, 0), R_BAL)
+        b.name = f"pelota_r{i}"
+        b["a_mano"] = True                                                  # la bota ya le da: que no recoloquen al muñeco cinco veces por segundo
+        tx, tz = donde[i % len(donde)]
+        llega = max(fm, f - 7)
+        for ff, q in ((1, (x + 2.2, yb + 0.1, -9)), (llega - 1, (x + 2.2, yb + 0.1, -9)), (llega, (x + 0.27 * (f - llega), yb + 0.08, R_BAL)), (f, (x, yb, R_BAL)),
+                      (f + 7, (tx, YG - 0.55, tz)), (f + 9, (tx * 0.95, YG - 0.85, tz * 0.93)), (f + 17, (tx * 0.9, YG - 0.55 - 0.05 * i, R_BAL)), (f + 21, (tx * 0.88, YG - 0.5 - 0.05 * i, 0.3)),
+                      (f + 25, (tx * 0.86, YG - 0.45 - 0.05 * i, R_BAL))):
+            if ff >= 1:
+                key(b, ff, location=Vector(q), rotation_euler=(-0.55 * ff, 0.2 * i, -0.2 * ff))
+    red = bpy.data.objects.get("red_fondo")
+    if red is not None:
+        for i, f in enumerate(tiros):
+            key(red, f + 7, location=Vector((0, -0.02, 0)))
+            key(red, f + 9, location=Vector((0, -0.24, 0.02)))
     campo(botes=[(t["gana"], 99, 0.35)])
     confeti_desde((0.0, yc - 0.6, 0), 1.8, 4.2, 50, f150, F(dur) + 24, 1523)
     cm = _planos(sc, [(30, [(1, (-0.55, -0.75, 0.55), (-0.05, yb + 1.0, 0.95)), (f_pie, (-0.35, -1.0, 0.6), (0.0, yb + 1.0, 1.10))]),
                       (33, [(f_pie + 1, (2.9, 0.4, 1.6), (-1.3, -8.0, 0.95)), (fk, (2.75, 0.0, 1.6), (-1.2, -8.6, 1.15)), (fs - 8, (2.2, -1.6, 1.8), (-0.15, -10.4, 1.75))]),
-                      (28, [(fs - 7, (0.0, -0.45, 1.2), (0.0, yc, 1.7)), (F(dur), (0.0, -0.75, 1.3), (0.0, yc, 1.75))])])
+                      (28, [(fs - 7, (0.0, -0.45, 1.2), (0.0, yc, 1.7)), (fm - 1, (0.0, -0.75, 1.3), (0.0, yc, 1.75))]),
+                      (30, [(fm, (1.5, -0.8, 1.05), (-0.5, -8.0, 1.35)), (F(dur), (1.35, -1.25, 1.15), (-0.5, -8.0, 1.4))])])
+    for i, f in enumerate(tiros):
+        temblor(cm, f, 3, 0.025, 43 + i)
     temblor(cm, fk, 5, 0.05, 41)
     temblor(cm, fs + 3, 6, 0.05, 42)
 
@@ -496,13 +579,15 @@ def s_cierre(sc, dur):
     pasos = [q for i, q in enumerate(pasos) if q[0] < fa - 6 or i >= 7]
     for f, xx, z in pasos:
         key(k, f, location=Vector((xx, Y, z)))
-    for f in range(fa, F(dur) + 6, 4):                                      # y se queda dando vueltas entre los dos
-        key(k, f, location=Vector((0.10 * math.sin(f / 5.0), Y - 0.05, 3.02 + 0.07 * math.sin(f / 4.0))), rotation_euler=(0.18, 0, (f - fa) * 0.22))
+    fj = fb + 13
+    for f in range(fa, F(dur) + 6, 2):                                      # se queda dando vueltas entre los dos y, cuando saltan a por ella, se les escapa
+        z = 3.02 + 0.07 * math.sin(f / 4.0) + (0.16 * max(0.0, math.sin((f - fj) * math.pi / 4.5)) if f > fj else 0.0)
+        key(k, f, location=Vector((0.10 * math.sin(f / 5.0), Y - 0.05, z)), rotation_euler=(0.18, 0, (f - fa) * 0.22))
     for f, q in ((6, 1), (17, -1), (33, 1)):
         if f < fa - 6:
             for p, s in ((a, 1), (b, -1)):
                 p.expresion(f, "grito" if s == q else "enfadado")
-                p.cabeza(f + 2, 0.0 if s == q else -0.45 * s, 0.0 if s == q else -0.25)
+                p.cabeza(f + 2, 0.0 if s == q else 0.55 * s, 0.0 if s == q else -0.25)
                 p.pose(f + 1, shoulders=((-0.2, 2.35), (-0.2, -2.35)) if s == q else ((0.25, 0.75), (0.25, -0.75)), elbows=(-0.2, -0.2) if s == q else (-1.5, -1.5))
     for p, s, f in ((a, 1, fa), (b, -1, fb)):
         p.cabeza(f, 0.0, 0.0)
@@ -511,7 +596,15 @@ def s_cierre(sc, dur):
         p.place((x * s, Y, 0), math.pi - 0.1 * s, f)
         p.place((x * s, Y + 0.12, 0.14), math.pi - 0.1 * s, f + 3)
         p.place((x * s, Y + 0.12, 0), math.pi - 0.1 * s, f + 6)
-        p.cabeza(max(f + 14, fb + 12), -0.5 * s, -0.05)
+        p.cabeza(fj, 0.45 * s, -0.4)
+        p.expresion(fj, "grito")
+        yw, arriba = math.pi - 0.1 * s, ((0.2, 0.4), (-0.3, -2.75)) if s > 0 else ((-0.3, 2.75), (0.2, -0.4))
+        for f0 in range(fj + (0 if s > 0 else 4), F(dur) + 4, 9):                # saltan por turnos a cogerla
+            p.place((x * s, Y + 0.12, 0), yw, f0)
+            p.pose(f0, hips=(-0.35, -0.35), knees=(0.7, 0.7), shoulders=((0.4, 0.3), (0.4, -0.3)), elbows=(-0.5, -0.5), pelvis_z=-0.07)
+            p.place((0.63 * s, Y + 0.12, 0.32), yw, f0 + 4)
+            p.pose(f0 + 4, hips=(0.1, 0.25), knees=(0.2, 0.7), shoulders=arriba, elbows=(-0.05, -0.05))
+            p.place((x * s, Y + 0.12, 0), yw, f0 + 8)
     campo(botes=[(t["yo_a"], 99, 0.25)])
     cm = _planos(sc, [(28, [(1, (0.3, -2.0, 1.4), (0.0, Y, 1.80)), (F(dur), (-0.1, -1.7, 1.35), (0.0, Y, 1.85))])])
     temblor(cm, fa, 4, 0.02, 61)
@@ -538,7 +631,7 @@ def _tiras(e, *filas):
 
 
 ROTULOS = {
-    "gancho": _tiras("gancho", ("MESSI VS CRISTIANO", "amarillo", 0.15), ("4 PRUEBAS", "blanco", "cuatro"), ("¿QUIÉN GANA?", "amarillo", "quien")),
+    "gancho": _tiras("gancho", ("MESSI VS CRISTIANO", "amarillo", 0.15), ("4 PRUEBAS", "blanco", "cuatro"), ("¿QUIÉN SE LA LLEVA?", "amarillo", "quien")),
     "cabeza": _tiras("cabeza", ("DE CABEZA", "amarillo", 0.15), ("CRISTIANO: +150", "rojo", "cris"), ("MESSI: UNOS 30", "blanco", "messi"), ("1-0 CRISTIANO", "rojo", "gana")),
     "lejos": _tiras("lejos", ("DESDE FUERA DEL ÁREA", "amarillo", 0.15), ("MESSI: UNOS 100", "blanco", "messi"), ("CRISTIANO: UNOS 70", "rojo", "cris"), ("EMPATE 1-1", "amarillo", "empate")),
     "mala": _tiras("mala", ("PIERNA MALA", "amarillo", 0.15), ("GANA CRISTIANO", "rojo", "gana"), ("+150 CON LA IZQUIERDA", "rojo", "cifra")),

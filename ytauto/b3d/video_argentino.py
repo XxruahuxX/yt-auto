@@ -138,7 +138,7 @@ def s_gancho(sc, dur):
     c.place((0.0, Y, 0), y2, fg + 11)
     c.pose(fg + 12, hips=(-0.1, -0.1), knees=(0.15, 0.15), shoulders=((0.3, 0.75), (0.3, -0.75)), elbows=(-0.05, -0.05), lean=-0.08)
     c.expresion(fg + 9, "grito")
-    c.place((-0.42, Y, 0), y2, fa + 14)
+    c.place((-0.52, Y, 0), y2, fa + 14)
     c.pose(F(dur) + 2, shoulders=((-0.2, 1.9), (0.3, -0.75)), elbows=(-0.1, -0.05))
     c.expresion(fa + 14, "feliz")
     c.cabeza(fg + 11, 0.0, 0.0)
@@ -147,7 +147,7 @@ def s_gancho(sc, dur):
     m.expresion(1, "feliz")
     m.correr(1, fa + 6, (3.6, Y - 0.1, 0), (1.18, Y - 0.05, 0), math.pi / 2 + 0.35, pasos_s=3.2)
     for i, f in enumerate(range(fa + 8, F(dur) + 8, 5)):
-        m.place((0.64, Y, 0.38 if i % 2 == 0 else 0.0), math.pi, f + 2)
+        m.place((0.72, Y, 0.38 if i % 2 == 0 else 0.0), math.pi, f + 2)
         m.pose(f + 2, hips=(-0.2, -0.2), knees=(0.5, 0.5), shoulders=((-0.2, 2.4), (-0.2, -2.4)), elbows=(-0.2, -0.2))
     m.expresion(fa + 6, "grito")
     m.cabeza(fa + 10, 0.2, 0.0)

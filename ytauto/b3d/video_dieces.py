@@ -156,7 +156,7 @@ def s_diez(sc, dur):
     a, b = con_numero("messi", "1"), con_numero("diego", "0")
     for p, s, w in ((a, 1, "uno"), (b, -1, "cero")):
         fw = F(t[w])
-        x0, x1 = 0.82 * s, 0.42 * s
+        x0, x1 = 0.82 * s, 0.46 * s
         de_pie(p, (x0, Y, 0), 0.0)
         p.cabeza(1, 0.0, 0.0)
         p.place((x0, Y, 0), 0.0, fw - 6)
@@ -168,7 +168,7 @@ def s_diez(sc, dur):
         p.reposo(fw + 5)
         p.cabeza(fj, 0.0, 0.0)
         p.cabeza(fj + 6, 1.25 * s, 0.0)
-        p.pose(fj + 9, shoulders=((0.05, 0.12), (-0.2, -2.3)) if s < 0 else ((-0.2, 2.3), (0.05, -0.12)), elbows=(-0.2, -0.2))
+        p.pose(fj + 9, shoulders=((0.05, 0.12), (0.5, -1.7)) if s < 0 else ((0.5, 1.7), (0.05, -0.12)), elbows=(-0.2, -0.2))
     campo(botes=[(t["cero"], 99, 0.3)])
     cm = _planos(sc, [(30, [(1, (0.25, -2.4, 1.2), (0.0, Y, 1.4)), (fj, (0.0, -2.75, 1.2), (0.0, Y, 1.35)), (F(dur), (0.0, -2.9, 1.2), (0.0, Y, 1.35))])])
     temblor(cm, fj - 1, 5, 0.03, 21)

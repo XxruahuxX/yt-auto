@@ -451,7 +451,9 @@ def s_rodar(sc, dur):
         p.expresion(1, "picaro")
         p.cabeza(1, 0.35 * s, 0.0)
         p.cabeza(fs - 13, 0.35 * s, 0.0)
-        p.cabeza(fs - 8, -1.1 * s, 0.1)                   # miran hacia atrás
+        p.place((x, yp, 0), math.pi, fs - 13)
+        p.place((x, yp, 0), math.pi + 0.75 * s, fs - 8)   # se giran hacia dentro, que es por donde viene rodando
+        p.cabeza(fs - 8, 1.15 * s, 0.12)
         p.expresion(fs - 8, "sorpresa")
         p.place((x, yp, 0), math.pi, fs - 5)
         p.pose(fs - 4, hips=(-0.6, -0.6), knees=(1.1, 1.1), shoulders=((0.6, 0.35), (0.6, -0.35)), elbows=(-0.5, -0.5), lean=0.25, pelvis_z=-0.14)

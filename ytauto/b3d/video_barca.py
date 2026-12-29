@@ -367,8 +367,8 @@ def s_banda(sc, dur):
         x = 0.47 * s                                      # hombro con hombro: se empujan, no se atraviesan
         p.correr(1, fb, (x, y0, 0), (x, y1, 0), math.pi)
         p.expresion(1, "enfadado")
-        for i, f in enumerate(range(1, fb - 2, 6)):       # se empujan con el hombro
-            p.cabeza(f, 0.7 * s, 0.0, roll=(0.1 if i % 2 else -0.12) * s)
+        for f in range(1, fb - 2):                        # se empujan con el hombro (clave en cada fotograma: correr() ya mueve el cuello)
+            p.cabeza(f, 0.7 * s, 0.0, roll=(-0.01 - 0.11 * math.cos(math.pi * (f - 1) / 6)) * s)
         p.expresion(fb, "dolor")
         zs = -0.48 if s > 0 else -0.51                     # acaban sentados en el césped
         for df, dx, z, giro in ((1, 0.0, 0.0, 0.0), (5, 0.17, 0.3, -0.3), (9, 0.26, 0.15, -0.2), (13, 0.32, zs, 0.0), (16, 0.32, zs + 0.08, 0.0), (19, 0.32, zs, 0.0)):

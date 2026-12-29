@@ -27,7 +27,7 @@ except ImportError:
 # segundos dentro de la escena en que empieza cada palabra clave (Whisper + 0,15)
 T = {
     "gancho": dict(espana=0.15, y=1.35, dijo=1.63),
-    "partido": dict(dosmil=0.41, amistoso=1.83, escapara=3.25),
+    "partido": dict(dosmil=0.41, amistoso=1.83, escapara=2.77),
     "gol": dict(ocho=0.65, paraguay=1.30, messi=2.00, marco=2.39),
     "final": dict(anios=0.15, ultima=2.47, quien=3.83, espana=5.01),
     "derrota": dict(gana=0.41, uno=0.99),
@@ -398,7 +398,7 @@ ESCENAS = {"gancho": s_gancho, "partido": s_partido, "gol": s_gol, "final": s_fi
            "cierre": s_cierre}
 
 TOMAS = {"gancho": [(T["gancho"]["y"] - 0.55, T["gancho"]["y"] + 0.25, "punch", "messi_g")],                       # la manga le tapaba la boca
-         "partido": [(T["partido"]["escapara"] - 0.95, T["partido"]["escapara"] - 0.25, "corto", "messi_p")],     # la cara de Messi, de un lado a otro
+         "partido": [(T["partido"]["amistoso"] + 0.42, T["partido"]["escapara"] - 0.14, "corto", "messi_p")],     # la cara de Messi, de un lado a otro
          "final": [], "derrota": [(T["derrota"]["uno"] + 0.21, 9.0, "punch", "messi_d")], "cierre": [(T["cierre"]["comenta"] + 0.11, 9.0, "bajo", "messi_c")]}
 
 
