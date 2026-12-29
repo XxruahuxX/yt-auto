@@ -433,21 +433,22 @@ def s_harpastum(sc, dur):
             p.pose(f + d + 5, shoulders=((-1.75, 0.1), (-1.75, -0.1)), elbows=(-0.2, -0.2))
     b.pose(fe - 2, shoulders=((-1.2, 0.05), (-1.2, -0.05)), elbows=(-0.9, -0.9))
     c.expresion(1, "enfadado")
-    c.correr(max(1, fe - 16), fe, (-4.6, Y - 0.3, 0), tuple(pb + Vector((-0.55, -0.05, 0))), math.pi / 2, pasos_s=3.6, amp=1.1)
+    c.correr(max(1, fe - 16), fe, (-4.6, Y - 0.3, 0), tuple(pb + Vector((-0.98, -0.08, 0))), math.pi / 2, pasos_s=3.6, amp=1.1)
     c.place((-4.6, Y - 0.3, 0), math.pi / 2, 1)
-    c.place(pb + Vector((0.05, 0, 0)), math.pi / 2 + 0.4, fe + 8)
-    c.place(pb + Vector((0.1, 0, 0)), math.pi, fe + 16)
+    c.place(pb + Vector((-0.80, -0.14, 0)), math.pi / 2 + 0.1, fe + 4)        # choca y el otro sale despedido: no lo atraviesa
+    c.place(pb + Vector((-0.10, -0.15, 0)), math.pi / 2 + 0.4, fe + 10)
+    c.place(pb + Vector((0.05, -0.15, 0)), math.pi, fe + 17)
     c.reposo(fe + 9)
     jarras(c, fe + 17)
     c.expresion(fe + 12, "feliz")
     b.expresion(fe, "dolor")
-    for df, dx, z, r in ((0, 0.0, 0.0, 0.0), (4, -0.05, 0.5, -0.9), (9, -0.3, 0.45, -1.45), (13, -0.42, 0.28, -1.57), (30, -0.4, 0.28, -1.57)):
-        key(b.root, fe + df, location=pb + Vector((dx, 0.9 * min(1, df / 9), z)), rotation_euler=(0, r, math.pi))
+    for df, dx, dy, z, r in ((0, 0.0, 0.0, 0.0, 0.0), (2, 0.02, 0.60, 0.30, -0.35), (4, 0.0, 0.98, 0.5, -0.9), (9, -0.2, 1.0, 0.45, -1.45), (13, -0.42, 1.0, 0.28, -1.57), (30, -0.4, 1.0, 0.28, -1.57)):
+        key(b.root, fe + df, location=pb + Vector((dx, dy, z)), rotation_euler=(0, r, math.pi))
     b.pose(fe + 5, shoulders=((-2.2, 1.0), (-2.2, -1.0)), elbows=(-0.3, -0.3), hips=(-0.7, 0.3), knees=(0.8, 0.6))
     a.expresion(fe + 2, "sorpresa")
     a.cabeza(fe + 4, 0.0, 0.25)
     manos_cabeza(a, fe + 7)
-    a.place(pa + Vector((0.25, -0.3, 0)), math.pi + 0.3, fe + 8)
+    a.place(pa + Vector((0.22, -0.3, 0)), math.pi + 0.3, fe + 4)
     for df, q in ((4, (-0.1, -4.0, 2.4)), (10, (0.35, -3.2, 1.2)), (15, (0.5, -2.9, 0.17)), (20, (0.7, -2.6, 0.45)), (26, (0.9, -2.4, 0.17))):
         key(pel, fe + df, location=Vector(q), rotation_euler=(df * 0.4, 0, 0))
     coliseo(brazos=0.4, botes=[(t["empujones"], 99, 0.2)], palco=False)
