@@ -746,6 +746,116 @@ def arbol(nombre, c, h=2.6, cols=((86, 168, 80), (120, 196, 92), (64, 142, 74)),
     return g
 
 
+def mat_arena(nombre="arena_v", oscuro=(222, 162, 88), claro=(248, 208, 134)):
+    """Arena con ondas del viento y manchas."""
+    def monta(k):
+        p = k.n("ShaderNodeNewGeometry").outputs["Position"]
+        on = k.n("ShaderNodeTexWave", k.v("MULTIPLY", p, (0.35, 1.0, 1.0)))
+        on.bands_direction = "Y"
+        on.inputs["Scale"].default_value, on.inputs["Distortion"].default_value, on.inputs["Detail"].default_value = 1.1, 5.0, 2.0
+        no = k.n("ShaderNodeTexNoise", p)
+        no.inputs["Scale"].default_value, no.inputs["Detail"].default_value = 0.25, 3.0
+        f = k.m("ADD", k.m("MULTIPLY", on.outputs["Fac"], 0.35), k.m("MULTIPLY", k.suave(no.outputs[0], 0.35, 0.68), 0.65))
+        return k.mezcla(f, _col(oscuro), _col(claro)), 0.95, None
+    return fondos._material(nombre, monta)
+
+
+def mat_bloques(nombre, c1=(236, 186, 108), c2=(214, 158, 82), junta=(150, 100, 52), ancho=1.5, alto=0.62, centro=None, radio=1.0, fina=0.035):
+    """Sillares en hiladas. Con `centro` (x, y), las hiladas dan la vuelta a un muro redondo de ese radio."""
+    def monta(k):
+        p = k.sep(k.n("ShaderNodeNewGeometry").outputs["Position"])
+        if centro is None:
+            u = k.m("ADD", p[0], k.m("MULTIPLY", p[1], 0.83))
+        else:
+            u = k.m("MULTIPLY", k.m("ARCTAN2", k.m("SUBTRACT", p[1], centro[1]), k.m("SUBTRACT", p[0], centro[0])), radio)
+        br = k.n("ShaderNodeTexBrick", k.xyz(u, p[2], 0.0))
+        for q, v in (("Color1", (*_col(c1), 1)), ("Color2", (*_col(c2), 1)), ("Mortar", (*_col(junta), 1)), ("Scale", 1.0),
+                     ("Mortar Size", fina), ("Brick Width", ancho), ("Row Height", alto)):
+            br.inputs[q].default_value = v
+        no = k.n("ShaderNodeTexNoise", k.n("ShaderNodeNewGeometry").outputs["Position"])
+        no.inputs["Scale"].default_value, no.inputs["Detail"].default_value = 0.8, 4.0
+        return k.mezcla(1.0, br.outputs["Color"], k.rampa(no.outputs[0], [(0.32, (0.80, 0.76, 0.72)), (0.66, (1.08, 1.05, 1.0))]), "MULTIPLY"), 0.9, None
+    return fondos._material(nombre, monta)
+
+
+def palmera(nombre, c, h=5.0, ladeo=0.6, semilla=0):
+    """Tronco curvo con anillos y nueve hojas que caen y se mecen. ladeo: metros que se inclina hacia +x."""
+    g = bpy.data.objects.new("de_" + nombre, None)
+    _coleccion().objects.link(g)
+    g.location = c
+    m1, m2 = _m("tronco_p1", (166, 118, 74), 0.9), _m("tronco_p2", (128, 86, 54), 0.9)
+    pts = [Vector((ladeo * (i / 9) ** 1.7, 0, h * i / 9)) for i in range(10)]
+    for i, (a, b) in enumerate(zip(pts, pts[1:])):
+        r = 0.045 * h * (1 - 0.45 * i / 9)
+        tubo(f"{nombre}_t{i}", a, b + (b - a) * 0.10, r * 0.86, (m1, m2)[i % 2], r * 1.12, g)
+    rng = random.Random(semilla)
+    mo = [_m("hoja_p%d" % i, q, 0.55) for i, q in enumerate(((60, 150, 66), (94, 178, 74), (40, 122, 60)))]
+    for i in range(9):
+        cu = bpy.data.objects.new(f"de_{nombre}_h{i}", None)
+        _coleccion().objects.link(cu)
+        cu.parent, cu.location = g, pts[-1]
+        cu.rotation_euler = (0, 0, 2 * math.pi * i / 9 + rng.uniform(-0.2, 0.2))
+        L, w, cae = h * rng.uniform(0.36, 0.46), h * 0.050, rng.uniform(0.62, 0.95)
+        v, f = [], []
+        for j in range(9):                                            # la hoja sube, dobla y cuelga; en V a lo ancho
+            u = j / 8
+            x, z, a = L * u, L * (0.42 * u - cae * u * u), w * math.sin(math.pi * min(1, u * 0.93 + 0.07)) ** 0.6
+            v += [(x, -a, z - a * 0.55), (x, 0, z), (x, a, z - a * 0.55)]
+            if j:
+                k = 3 * j
+                f += [(k - 3, k - 2, k + 1, k), (k - 2, k - 1, k + 2, k + 1)]
+        me = bpy.data.meshes.new("hoja")
+        me.from_pydata(v, [], f)
+        me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+        _obj(f"{nombre}_ho{i}", me, mo[i % 3], padre=cu)
+        _mece(cu, 1, 0.05, 2.6, i * 0.9)
+    for i in range(3):
+        bola(f"{nombre}_co{i}", pts[-1] + Vector((0.055 * h * math.cos(2.1 * i), 0.055 * h * math.sin(2.1 * i), -0.03 * h)), 0.030 * h, _m("coco_p", (112, 70, 42), 0.7), g, 14)
+    return g
+
+
+def camello(c, giro=0.0, s=1.0):
+    """Camello con cara de aburrido: rumia y parpadea despacio. Mira hacia su +x."""
+    g = bpy.data.objects.new("de_camello", None)
+    _coleccion().objects.link(g)
+    g.location, g.rotation_euler, g.scale = c, (0, 0, giro), (s, s, s)
+    m, cl, os_ = _m("camello", (208, 150, 90), 0.85), _m("camello_c", (238, 198, 142), 0.85), _m("camello_o", (120, 78, 46), 0.9)
+    bl, ng = _m("camello_b", (252, 250, 244), 0.25), _m("camello_n", (26, 18, 16), 0.2)
+    bola("cam_cuerpo", (0, 0, 1.28), (0.78, 0.40, 0.42), m, g, 28)
+    for x in (-0.30, 0.30):
+        bola(f"cam_joroba{x}", (x, 0, 1.66), (0.25, 0.23, 0.32), m, g, 24)
+        bola(f"cam_mechon{x}", (x, 0, 1.92), (0.13, 0.12, 0.08), os_, g, 16)
+    for i, (x, y) in enumerate(((0.48, 0.2), (0.48, -0.2), (-0.48, 0.2), (-0.48, -0.2))):
+        tubo(f"cam_pata{i}", (x, y, 1.12), (x, y, 0.06), 0.115, m, 0.070, g)
+        bola(f"cam_rodilla{i}", (x, y, 0.60), 0.098, os_, g, 14)
+        bola(f"cam_pie{i}", (x + 0.03, y, 0.06), (0.13, 0.11, 0.07), os_, g, 14)
+    tubo("cam_cola", (-0.74, 0, 1.38), (-0.92, 0, 0.92), 0.035, m, 0.025, g)
+    bola("cam_borla", (-0.93, 0, 0.88), (0.06, 0.06, 0.09), os_, g, 12)
+    k = bpy.data.objects.new("de_cam_cuello", None)
+    _coleccion().objects.link(k)
+    k.parent, k.location = g, (0.60, 0, 1.36)
+    tubo("cam_cuello", (0, 0, 0), (0.42, 0, 0.72), 0.19, m, 0.13, k)
+    bola("cam_cabeza", (0.52, 0, 0.84), (0.29, 0.19, 0.20), m, k, 24)
+    bola("cam_flequillo", (0.42, 0, 1.03), (0.15, 0.13, 0.08), os_, k, 16)
+    for sy in (-1, 1):
+        bola(f"cam_ojo{sy}", (0.60, 0.13 * sy, 0.95), 0.085, bl, k, 18)
+        bola(f"cam_pupila{sy}", (0.655, 0.155 * sy, 0.945), 0.045, ng, k, 14)
+        bola(f"cam_parpado{sy}", (0.592, 0.132 * sy, 0.975), (0.094, 0.090, 0.066), m, k, 16)
+        bola(f"cam_oreja{sy}", (0.34, 0.20 * sy, 0.98), (0.05, 0.10, 0.06), m, k, 12)
+        bola(f"cam_nariz{sy}", (0.985, 0.045 * sy, 0.83), (0.015, 0.022, 0.014), ng, k, 10)
+    bola("cam_morro", (0.82, 0, 0.79), (0.19, 0.155, 0.125), cl, k, 20)
+    j = bpy.data.objects.new("de_cam_mandibula", None)
+    _coleccion().objects.link(j)
+    j.parent, j.location = k, (0.70, 0, 0.72)
+    bola("cam_labio", (0.10, 0, -0.03), (0.15, 0.12, 0.065), cl, j, 18)
+    for f in range(1, 145, 3):                                        # rumia de lado a lado
+        t = f / 24
+        j.location = (0.70, 0.035 * math.sin(2 * math.pi * t / 0.7), 0.715 + 0.022 * math.cos(4 * math.pi * t / 0.7))
+        j.keyframe_insert("location", frame=f)
+    _mece(k, 2, 0.05, 3.1, 0.4)
+    return g
+
+
 def _barrio(sc):
     """Calle de casas de colores: puertas, balcones con flores, toldos, farola, árboles y baldosas."""
     for i in range(6):
@@ -794,6 +904,188 @@ def _barrio(sc):
     tubo("faro_t", (x, -11.75, 3.48), (x, -11.75, 3.66), 0.2, vb, 0.02)
     guirnalda("calle_g", (4.6, -11.2, 4.5), (-4.6, -11.2, 4.7), 0.5, 26, ((236, 60, 66), (255, 206, 50), (50, 130, 236), (250, 250, 250)), "banderines")
     return dict(motas=None)
+
+
+def _lamas(alto=0.21, sombra=0.66):
+    """Tablas horizontales: cada una con su canto en sombra."""
+    def d(k, x, z, c):
+        f = k.m("FRACT", k.m("DIVIDE", z, alto))
+        v = k.m("SUBTRACT", k.m("ADD", sombra, k.m("MULTIPLY", k.suave(f, 0.0, 0.14), 1.05 - sombra)), k.m("MULTIPLY", f, 0.09))
+        return k.mezcla(1.0, (*c, 1), k.xyz(v, v, v), "MULTIPLY")
+    return d
+
+
+def _cristal(nombre, cortina):
+    """Vidrio con cortinas a los lados y un reflejo en diagonal (en coordenadas de cada ventana)."""
+    m = bpy.data.materials.get(nombre)
+    b = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None) if m is not None and m.use_nodes else None
+    if b is None or b.inputs["Base Color"].is_linked:
+        return
+    k = Nodos(m.node_tree)
+    c = tuple(b.inputs["Base Color"].default_value)[:3]
+    gx, _, gz = k.sep(k.n("ShaderNodeTexCoord").outputs["Generated"])[:3]
+    lado = k.m("ABSOLUTE", k.m("SUBTRACT", gx, 0.5))
+    tela = k.m("GREATER_THAN", lado, k.m("ADD", 0.24, k.m("MULTIPLY", k.m("POWER", k.m("ABSOLUTE", k.m("SUBTRACT", gz, 0.35)), 1.5), -0.22)))
+    pliegue = k.m("ADD", 0.86, k.m("MULTIPLY", k.m("SINE", k.m("MULTIPLY", gx, 75.0)), 0.14))
+    r = k.m("ADD", gx, k.m("MULTIPLY", gz, 0.7))
+    brillo = k.m("MULTIPLY", k.suave(r, 0.70, 0.74), k.m("SUBTRACT", 1.0, k.suave(r, 0.90, 0.94)))
+    v = k.mezcla(k.m("MULTIPLY", brillo, 0.45), k.mezcla(k.suave(gz, 0.0, 1.0), tuple(q * 0.72 for q in c), c), (1.0, 1.0, 1.0))
+    col = k.mezcla(tela, v, k.mezcla(1.0, (*_col(cortina), 1), k.xyz(pliegue, pliegue, pliegue), "MULTIPLY"))
+    k.pon(b, "Base Color", col)
+    if b.inputs["Emission Strength"].default_value > 0:
+        k.pon(b, "Emission Color", col)
+    m["vinilo"] = m["pulido"] = True
+
+
+def _jardin(sc):
+    """Las dos casas vecinas: tablas y ladrillo, tejas, contraventanas, setos con flores, buzones, tendedero y árboles que se mecen."""
+    YF, noche = -10.6, bpy.data.objects.get("luna_b") is not None
+    pared("casa_m0", _lamas(), arriba=0.92, z0=0.0, z1=6.0, grano=0.05, rincon=0.0)
+    pared("casa_m1", _bloques(0.34, 0.135, 0.014, 0.84), arriba=0.92, z0=0.0, z1=6.0, grano=0.08, rincon=0.0)
+    for i in (0, 1):
+        pared(f"tejado_m{i}", _bloques(0.40, 0.19, 0.022, 0.78), arriba=1.0, z0=0.0, z1=9.0, grano=0.08, rincon=0.0)
+    _cristal("vidrio_dia", (255, 240, 214))
+    _cristal("vidrio_noche", (255, 170, 84))
+    bl = _m("vent_b", (250, 246, 240), 0.6)
+    ho, ho2 = _m("hoja1", (84, 184, 96), 0.7), _m("hoja2", (56, 146, 80), 0.7)
+    fl = [_m(f"flor{i}_j", c, 0.8) for i, c in enumerate(((236, 70, 90), (255, 206, 70), (250, 250, 250), (226, 110, 190)))]
+    rng = random.Random(21)
+    ang = math.atan2(1.9, 2.75)
+    for i, (x, cv, num, cp) in enumerate(((2.75, (255, 202, 74), "10", (120, 190, 240)), (-2.75, (74, 160, 108), "7", (214, 40, 50)))):
+        d = 1 if i == 0 else -1
+        for s in (-1, 1):                                             # remate blanco del tejado, contraventanas y esquinas
+            caja(f"remate{i}{s}", (x + 1.375 * s, YF + 0.42, 4.33), (1.72, 0.05, 0.10), bl, (0, ang * s, 0), bisel=0.02)
+            xv = x - d * 0.55
+            caja(f"contrav{i}{s}", (xv + s * 0.86, YF + 0.06, 1.75), (0.20, 0.035, 0.66), _m(f"contrav{i}", cv, 0.55, barniz=0.3), bisel=0.02)
+            for q in range(7):
+                caja(f"lama{i}{s}{q}", (xv + s * 0.86, YF + 0.10, 1.27 + 0.16 * q), (0.145, 0.012, 0.028), _m(f"contrav_o{i}", tuple(int(v * 0.72) for v in cv), 0.6), (0.5, 0, 0))
+            caja(f"esquina{i}{s}", (x + 2.33 * s, YF + 0.02, 1.7), (0.08, 0.05, 1.7), bl, bisel=0.02)
+        caja(f"pico{i}", (x, YF + 0.42, 5.27), (0.11, 0.055, 0.11), bl, (0, math.pi / 4, 0), bisel=0.02)
+        caja(f"alero{i}", (x, YF + 0.22, 3.36), (2.45, 0.16, 0.06), bl, bisel=0.02)
+        caja(f"zocalo_j{i}", (x, YF + 0.03, 0.16), (2.36, 0.05, 0.16), _m("piedra_z", (168, 160, 158), 0.85), bisel=0.02)
+        px = x + d * 1.35                                             # puerta: marco, cuarterones, felpudo y farolillo
+        caja(f"marco_p{i}", (px, YF + 0.02, 1.0), (0.57, 0.05, 1.03), bl, bisel=0.02)
+        for s in (-1, 1):
+            for z in (0.55, 1.3):
+                caja(f"cuarteron{i}{s}{z}", (px + 0.21 * s, YF + 0.10, z), (0.15, 0.02, 0.27), _m(f"puerta_c{i}", cp, 0.45, barniz=0.3), bisel=0.015)
+        caja(f"felpudo{i}", (px, YF + 0.55, 0.03), (0.5, 0.26, 0.02), _m("felpudo", (150, 108, 66), 0.95), bisel=0.01)
+        # número de la casa: el dorsal de cada uno
+        tubo(f"placa{i}", (xv, YF + 0.02, 2.88), (xv, YF + 0.10, 2.88), 0.27, _m(f"placa{i}", cp, 0.4, barniz=0.4), lados=36)
+        tubo(f"placa_b{i}", (xv, YF + 0.01, 2.88), (xv, YF + 0.07, 2.88), 0.32, bl, lados=36)
+        letra(f"num{i}", num, (xv, YF + 0.115, 2.88), 0.30, _m("num_b", (255, 255, 255), 0.5), 0.02)
+        z = 3.52                                                      # jardinera de la ventana de arriba
+        caja(f"jard_a{i}", (x, YF + 0.50, z), (0.46, 0.11, 0.08), _m("tiesto", (224, 120, 84), 0.7), bisel=0.02)
+        for q in range(11):
+            bola(f"jfa{i}{q}", (x - 0.40 + 0.08 * q, YF + 0.52 + 0.05 * (-1) ** q, z + 0.12 + rng.uniform(0, 0.06)), rng.uniform(0.05, 0.075), fl[(q + i) % 4] if q % 2 else ho, seg=10)
+        for q in range(8):                                            # seto con flores al pie de la fachada
+            sx = d * (0.62 + 0.40 * q)
+            if abs(sx - px) < 0.62:
+                continue
+            r = rng.uniform(0.25, 0.33)
+            g = bola(f"seto{i}{q}", (sx, YF + 0.55 + rng.uniform(-0.05, 0.05), r * 0.80), (r * 1.12, r, r), ho if q % 2 else ho2, seg=18)
+            for w in range(5):
+                a, b = rng.uniform(0.5, 2.6), rng.uniform(0.35, 1.2)
+                n = Vector((math.cos(a) * math.cos(b), math.sin(a) * math.cos(b), math.sin(b)))
+                bola(f"sflor{i}{q}{w}", g.location + Vector((n.x * r * 1.12, n.y * r, n.z * r)), rng.uniform(0.032, 0.05), fl[(q + w) % 4], seg=10)
+        bx = d * 0.40                                                 # buzón
+        by = -8.75 if bpy.data.objects.get("tabla10") is not None else -9.4
+        tubo(f"buzon_p{i}", (bx, by, 0), (bx, by, 0.72), 0.035, _m("tronco", (136, 86, 54), 0.85))
+        caja(f"buzon{i}", (bx, by, 0.84), (0.13, 0.20, 0.11), _m(f"placa{i}", cp, 0.4, barniz=0.4), bisel=0.05)
+        caja(f"buzon_b{i}", (bx + 0.145 * d, by, 0.98), (0.012, 0.012, 0.10), _m("rojo_b", (236, 60, 60), 0.5))
+    # tendedero de casa a casa, con las dos camisetas
+    a, b = Vector((1.15, YF + 0.30, 3.18)), Vector((-1.15, YF + 0.30, 3.18))
+    cable("tendedero", [a.lerp(b, t) - Vector((0, 0, 0.16 * 4 * t * (1 - t))) for t in (0, 0.25, 0.5, 0.75, 1)], 0.010, _m("cuerda", (240, 236, 226), 0.8))
+    for j, (x, c, v, n) in enumerate(((0.62, (130, 196, 240), (255, 255, 255), "10"), (0.0, (250, 250, 250), (250, 250, 250), None), (-0.62, (214, 34, 46), (40, 130, 70), "7"))):
+        camiseta(f"tendida{j}", (x, YF + 0.32, 2.72), c, v, n, 0.62)
+    for o in bpy.data.objects:                                        # árboles de antes: fuera
+        if o.name.startswith(("copa", "tronco", "estrella")) and o.type == "MESH":
+            o.hide_render = True
+    for i, (x, y, h) in enumerate(((6.6, -11.8, 5.6), (-6.8, -12.2, 6.0), (0.15, -16.0, 5.6), (9.8, -15.5, 7.0), (-10.2, -16.0, 7.2), (1.7, -19.0, 7.0), (-1.7, -19.5, 7.4))):
+        arbol(f"arbolj{i}", (x, y, 0), h, semilla=i + 3)
+    for i, (x, y, sx, sz) in enumerate(((15, -52, 22, 9), (-17, -56, 26, 11), (0, -64, 30, 8))):
+        bola(f"colina{i}", (x, y, -1.5), (sx, 12, sz), _m(f"colina{i}", ((92, 178, 104), (78, 164, 100), (104, 188, 120))[i], 0.95), seg=48)
+    pi = _m("losa", (206, 200, 192), 0.9)                             # losas que van hacia el fondo y margaritas
+    for q in range(9):
+        o = bola(f"losa{q}", (0.10 * math.sin(q * 1.7), -8.2 - 0.62 * q, 0.0), (0.26 + rng.uniform(-0.03, 0.05), 0.20, 0.035), pi, seg=20)
+        o.rotation_euler = (0, 0, rng.uniform(-0.5, 0.5))
+    am = _m("marg_c", (255, 200, 50), 0.7)
+    for q in range(70):
+        x, y = rng.uniform(-4.4, 4.4), rng.uniform(-9.0, -5.7)
+        if abs(x) < 1.7 and y > -7.4:
+            continue
+        z = rng.uniform(0.05, 0.09)
+        bola(f"marg{q}", (x, y, z), (0.050, 0.050, 0.014), fl[2], seg=10)
+        bola(f"margc{q}", (x, y, z + 0.012), (0.018, 0.018, 0.014), am, seg=8)
+    if noche:
+        halo("luna_h", (-7.5, -45.4, 21), 5.2, (255, 240, 200), 0.55)
+        return dict(motas=((0, -6.4, 1.3), (255, 226, 110), 34))      # luciérnagas
+    return dict(motas=None)
+
+
+def _veta(alto=0.55):
+    """Madera de tabla en vertical: vetas finas y cada tabla con su tono."""
+    def d(k, x, z, c):
+        no = k.n("ShaderNodeTexNoise", k.v("MULTIPLY", k.n("ShaderNodeNewGeometry").outputs["Position"], (16.0, 16.0, 0.9)))
+        no.inputs["Scale"].default_value, no.inputs["Detail"].default_value = 1.0, 4.0
+        w = k.n("ShaderNodeObjectInfo").outputs["Random"]
+        v = k.m("ADD", k.m("ADD", alto, k.m("MULTIPLY", no.outputs[0], 0.62)), k.m("MULTIPLY", w, 0.26))
+        return k.mezcla(1.0, (*c, 1), k.xyz(v, v, v), "MULTIPLY")
+    return d
+
+
+def _patio(sc):
+    """Jardín de domingo: valla de madera con seto, árboles que se mecen, bombillas, banderines y la mesa puesta."""
+    YV = bpy.data.objects["tabla0"].location.y                        # la valla
+    pared("valla", _veta(), arriba=1.0, z0=0.0, z1=9.0, grano=0.05, rincon=0.0)
+    for o in bpy.data.objects:                                        # los árboles de bolas, fuera
+        if o.name.startswith(("copa", "tronco")) and o.type == "MESH":
+            o.hide_render = True
+    rng = random.Random(31)
+    for i, (x, y, h) in enumerate(((-4.4, -2.0, 4.6), (-1.7, -3.4, 5.4), (1.3, -2.2, 4.9), (4.1, -2.8, 5.6), (6.8, -2.4, 5.0), (-7.0, -3.2, 5.6))):
+        arbol(f"arbolp{i}", (x, YV + y, 0), h, semilla=i + 11)
+    for i, (x, sx, sz) in enumerate(((13, 20, 7.5), (-15, 24, 9), (0, 30, 6))):
+        bola(f"colinap{i}", (x, YV - 40 - 3 * i, -1.0), (sx, 11, sz), _m(f"colina{i}", ((92, 178, 104), (78, 164, 100), (104, 188, 120))[i], 0.95), seg=48)
+    ho, ho2 = _m("hoja1", (84, 184, 96), 0.7), _m("hoja2", (56, 146, 80), 0.7)
+    fl = [_m(f"flor{i}_j", c, 0.8) for i, c in enumerate(((236, 70, 90), (255, 206, 70), (250, 250, 250), (226, 110, 190)))]
+    for q in range(17):
+        r = rng.uniform(0.24, 0.36)
+        c = Vector((-5.2 + 0.64 * q, YV + 0.42 + rng.uniform(-0.05, 0.05), r * 0.8))
+        bola(f"setop{q}", c, (r * 1.15, r, r), ho if q % 2 else ho2, seg=18)
+        for w in range(5):
+            a, b = rng.uniform(0.5, 2.6), rng.uniform(0.35, 1.2)
+            bola(f"sflorp{q}{w}", c + Vector((math.cos(a) * math.cos(b) * r * 1.15, math.sin(a) * math.cos(b) * r, math.sin(b) * r)), rng.uniform(0.032, 0.05), fl[(q + w) % 4], seg=10)
+    pos = _m("poste_m", (150, 100, 62), 0.8)
+    for x in (-4.0, 4.0):
+        tubo(f"poste_p{x}", (x, YV + 0.2, 0), (x, YV + 0.2, 3.35), 0.06, pos)
+    guirnalda("patio_g", (4.0, YV + 0.2, 3.3), (-4.0, YV + 0.2, 3.3), 0.55, 21, ((255, 214, 120), (255, 190, 90), (255, 230, 170)), "bombillas", 8.0)
+    guirnalda("patio_b", (4.0, YV + 0.24, 2.75), (-4.0, YV + 0.24, 2.75), 0.40, 25, ((122, 190, 236), (250, 250, 252), (122, 190, 236), (255, 206, 70)), "banderines")
+    # la mesa, con mantel de cuadros, jarra, vasos y pan
+    mx, my = -1.95, YV + 1.15
+    caja("mesa_p", (mx, my, 0.74), (0.86, 0.42, 0.035), _m("mesa_m", (176, 120, 74), 0.6), bisel=0.02)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            tubo(f"mesa_t{sx}{sy}", (mx + 0.74 * sx, my + 0.32 * sy, 0), (mx + 0.74 * sx, my + 0.32 * sy, 0.72), 0.045, _m("mesa_m", (176, 120, 74), 0.6))
+    ro, bl = _m("mantel_r", (222, 60, 60), 0.85), _m("mantel_b", (250, 248, 244), 0.85)
+    for i in range(11):
+        for j in range(5):
+            caja(f"mantel{i}{j}", (mx - 0.75 + 0.15 * i, my - 0.32 + 0.16 * j, 0.785), (0.075, 0.08, 0.006), ro if (i + j) % 2 else bl)
+        caja(f"mantel_c{i}", (mx - 0.75 + 0.15 * i, my + 0.425, 0.70), (0.075, 0.006, 0.085), bl if i % 2 else ro)
+    vi, ag = _m("jarra_v", (176, 224, 246), 0.08, barniz=1.0), _m("zumo", (255, 170, 40), 0.25, 0.10)
+    tubo("jarra", (mx - 0.35, my + 0.05, 0.79), (mx - 0.35, my + 0.05, 1.08), 0.095, ag, 0.08)
+    tubo("jarra_c", (mx - 0.35, my + 0.05, 1.08), (mx - 0.35, my + 0.05, 1.15), 0.082, vi, 0.09)
+    for i, x in enumerate((-0.08, 0.14, 0.34)):
+        tubo(f"vaso{i}", (mx + x, my + 0.16 * (-1) ** i, 0.79), (mx + x, my + 0.16 * (-1) ** i, 0.93), 0.045, ag if i != 1 else vi, 0.055)
+    for i in range(3):
+        bola(f"pan{i}", (mx + 0.58 + 0.09 * (i - 1), my - 0.08 + 0.09 * i, 0.85), (0.13, 0.075, 0.06), _m("pan_m", (226, 160, 84), 0.7), seg=18)
+    am = _m("marg_c", (255, 200, 50), 0.7)
+    for q in range(46):
+        x, y = rng.uniform(-4.2, 4.2), rng.uniform(YV + 0.9, YV + 4.6)
+        if abs(x) < 1.7 and y > YV + 1.9:
+            continue
+        z = rng.uniform(0.05, 0.09)
+        bola(f"marg{q}", (x, y, z), (0.050, 0.050, 0.014), fl[2], seg=10)
+        bola(f"margc{q}", (x, y, z + 0.012), (0.018, 0.018, 0.014), am, seg=8)
+    return dict(motas=((0, YV + 2.4, 1.3), (255, 232, 170), 26))
 
 
 def _cuarto(sc):
@@ -992,7 +1284,7 @@ CLAVE = "decorado"
 def sitio(sc):
     if bpy.data.objects.get("publico_vivo") is not None:
         return None
-    for o, s in (("mar", "mar"), ("calle_acera", "barrio")):
+    for o, s in (("mar", "mar"), ("calle_acera", "barrio"), ("tejado0", "jardin"), ("liston0.5", "patio")):
         if bpy.data.objects.get(o) is not None:
             return s
     w = sc.world
@@ -1008,7 +1300,7 @@ def montar(sc, n):
     if s is None:
         return None
     try:
-        d = ({"mar": _mar, "barrio": _barrio}.get(s) or SITIOS[s])(sc) or {}
+        d = ({"mar": _mar, "barrio": _barrio, "jardin": _jardin, "patio": _patio}.get(s) or SITIOS[s])(sc) or {}
     except Exception as e:  # noqa: BLE001
         import traceback
         traceback.print_exc()
@@ -1052,7 +1344,7 @@ def luz(sc):
     s = sc.get(CLAVE)
     if s is None:
         return
-    if s in ("mar", "cielo_j", "barrio"):
+    if s in ("mar", "cielo_j", "barrio", "jardin", "patio"):
         return _aire_libre(sc, s)
     p = LUZ[s]
     for o in bpy.data.objects:
@@ -1070,7 +1362,7 @@ def luz(sc):
 
 def _aire_libre(sc, s):
     """Mar y mundo de juego: los cielos del estadio."""
-    amb = dict(fondos.AMBIENTES["dia" if s == "cielo_j" else "tarde"])
+    amb = dict(fondos.AMBIENTES[{"cielo_j": "dia", "jardin": fondos.ambiente(), "patio": fondos.ambiente()}.get(s, "tarde")])
     anim = sc.world.node_tree.animation_data is not None and sc.world.node_tree.animation_data.action is not None
     if not anim:                                                      # la escena de la luna anima el suyo (del día a la noche)
         w = fondos.cielo(sc, amb)

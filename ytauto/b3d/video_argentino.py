@@ -222,7 +222,13 @@ def s_asado(sc, dur):
     q0 = Vector((xg - 0.02, Y + 0.6, 0.81))
     for f, h, a in ((1, 0, 0), (f1 - 5, 0, 0), (f1 + 1, 0.6, math.pi * 0.9), (f1 + 7, 0, math.pi * 2), (F(dur) + 3, 0, math.pi * 2)):
         key(filete, f, location=q0 + Vector((0, 0, h)), rotation_euler=(a, 0, 0))
-    humo(xg + 0.42, Y + 0.5, 0.85, 1, F(dur) + 4)
+    from . import decorado, fondos
+    if fondos.activo():                                   # llamas de verdad entre las brasas y humo que se deshace
+        from .video_elementos import llamas
+        llamas("fuego_p", None, [((xg - 0.36 + 0.103 * i, Y + 0.80 + 0.07 * (-1) ** i, 0.42), 0.20 + 0.05 * ((i * 5) % 4)) for i in range(8)], F(dur), semilla=5)
+        decorado.vapor("humo_p", (xg + 0.16, Y + 0.62, 0.95), 9, (236, 238, 244), 2.3, 0.26, 0.30, 0.34, 2.6, 4)
+    else:
+        humo(xg + 0.42, Y + 0.5, 0.85, 1, F(dur) + 4)
     pal = pivot("paleta", (0, 0, 0))
     limb("paleta_m", (0, 0, 0.05), (0, 0, -0.3), 0.016, ac, pal, verts=10)
     cube("paleta_h", (0, 0, -0.38), (0.07, 0.008, 0.08), ac, pal, bevel=0.005)
@@ -467,6 +473,7 @@ def s_cierre(sc, dur):
 
 
 ESCENAS = {"gancho": s_gancho, "asado": s_asado, "penalti": s_penalti, "goles": s_goles, "copa": s_copa, "cierre": s_cierre}
+TOMAS = {"copa": [(1.0, 1.72, "corto", "cr7")]}                          # luego, abierto: la levanta por encima de la cabeza
 ROTULOS = {
     "gancho": [("¿ARGENTINO?", "amarillo", T["gancho"]["argentino"], None)],
     "asado": [("¡ASADO!", "amarillo", T["asado"]["asado"], T["asado"]["cristiano"] - 0.05), ("¿ENSALADA?", "rojo", T["asado"]["ensalada"], None)],

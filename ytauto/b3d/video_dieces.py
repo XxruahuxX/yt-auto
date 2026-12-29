@@ -326,6 +326,7 @@ def s_cierre(sc, dur):
 
 
 ESCENAS = {"gancho": s_gancho, "diez": s_diez, "guarda": s_guarda, "bus": s_bus, "cierre": s_cierre}
+TOMAS = {"diez": []}                                                      # el 1 y el 0 se leen juntos
 ROTULOS = {
     "gancho": [("DOS DIECES", "amarillo", T["gancho"]["mismo"], None)],
     "diez": [("1 + 0 = 10", "amarillo", T["diez"]["cero"] + 0.15, None)],

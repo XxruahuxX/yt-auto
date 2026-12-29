@@ -377,6 +377,7 @@ def s_cierre(sc, dur):
 
 ESCENAS = {"gancho": s_gancho, "neymar": s_neymar, "cristiano": s_cristiano, "messi": s_messi, "juntos": s_juntos,
            "cierre": s_cierre}
+TOMAS = {"neymar": [(0.35, 1.05, "corto", "ney")], "juntos": []}                                                    # de espaldas: un primer plano sería una nuca
 ROTULOS = {
     "gancho": [("MESSI", "blanco", 0.1, 0.6), ("CRISTIANO", "blanco", 0.75, 1.17), ("NEYMAR", "blanco", 1.31, 1.84),
                ("¡EL MISMO AÑO!", "amarillo", 3.2, None)],

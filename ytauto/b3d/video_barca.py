@@ -427,6 +427,7 @@ def s_cierre(sc, dur):
 
 
 ESCENAS = {"gancho": s_gancho, "cancelado": s_cancelado, "goles": s_goles, "diez": s_diez, "banda": s_banda, "cierre": s_cierre}
+TOMAS = {"cancelado": [(1.35, 2.25, "corto", "messi")]}                  # después del aspa de la primera camiseta
 ROTULOS = {
     "gancho": [("¡ME QUEDO!", "amarillo", T["gancho"]["barca"], None)],
     "cancelado": [("PARÍS: NO", "rojo", T["cancelado"]["no1"], T["cancelado"]["miami"] - 0.12), ("MIAMI: NO", "rojo", T["cancelado"]["no2"], None)],

@@ -431,6 +431,8 @@ def s_cierre(sc, dur):
 
 ESCENAS = {"gancho": s_gancho, "messi": s_messi, "final": s_final, "cristiano": s_cristiano, "klose": s_klose,
            "cinco": s_cinco, "cierre": s_cierre}
+TOMAS = {"final": [(0.55, 1.45, "lateral", "messi")],                    # el cabezazo, de lado
+         "cinco": [(1.62, 2.95, "lateral", "klose")]}
 ROTULOS = {
     "gancho": [("¡NO VALE!", "rojo", T["gancho"]["solo"], T["gancho"]["cabeza"] - 0.35),
                ("SOLO DE CABEZA", "amarillo", T["gancho"]["cabeza"] - 0.25, None)],

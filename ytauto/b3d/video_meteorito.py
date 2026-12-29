@@ -53,7 +53,7 @@ FILA = (("ney", 1.22, -5.9), ("messi", 0.5, -5.0), ("cr7", -0.5, -5.0), ("mbappe
 CAIDA = (-0.45, 0.25, -1.0)            # hacia dónde cae (la cola, al revés: arriba a la izquierda)
 LEJOS = (0.8, -22.0, 14.6)            # dónde está el meteorito en el primer fotograma del vídeo
 CAM0 = ((0.25, -0.5, 0.95), (0.0, -5.0, 2.55))
-SOL_EGIPTO = Vector((0, 90, 0))
+SOL_EGIPTO = Vector((0, 150, 0))         # lejos: la grada nueva llega hasta y = 54
 LUNA = Vector((0, 150, 300))
 
 
@@ -308,21 +308,34 @@ def s_neymar(sc, dur):
 
 
 def egipto():
-    """Arena y tres pirámides (tapan el estadio, que queda detrás)."""
-    arena = _mat("arena", (232, 196, 128), 0.9, 0.0)
-    bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 62, 0.03))
+    """Arena con ondas, dunas altas que tapan el estadio, tres pirámides de bloques, palmeras y un camello que lo mira."""
+    from . import decorado
+
+    def sin_sombra(o):
+        o.visible_shadow = False
+
+    ar, pi = decorado.mat_arena(), decorado.mat_bloques("piramide_v")
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 122, 0.03))
     o = bpy.context.active_object
-    o.name, o.scale = "arena", (260, 74, 1)
-    o.data.materials.append(arena)
-    piedra = _mat("piramide", (222, 178, 104), 0.85, 0.0)
-    for i, (x, y, b, h) in enumerate(((8.5, 66, 15, 14), (-10.5, 58, 17, 17), (0.5, 46, 9, 8.5))):
+    o.name, o.scale = "arena", (300, 80, 1)
+    o.data.materials.append(ar)
+    for i, (x, y, b, h) in enumerate(((8.5, 126, 15, 14), (-10.5, 118, 17, 17), (0.5, 106, 9, 8.5))):
         capas = 15
         for k in range(capas):
             u = k / capas
-            cube(f"pir{i}_{k}", (x, y, h * (u + 0.5 / capas)), (b / 2 * (1 - u), b / 2 * (1 - u), h / capas / 2), piedra)
+            sin_sombra(cube(f"pir{i}_{k}", (x, y, h * (u + 0.5 / capas)), (b / 2 * (1 - u), b / 2 * (1 - u), h / capas / 2), pi))
+        q = decorado.bola(f"pir_oro{i}", (x, y, h), (0.42, 0.42, 0.55), decorado._m("oro_pir", (255, 206, 70), 0.25, 0.5))
+        sin_sombra(q)
     rng = random.Random(4)
-    for i in range(16):
-        sphere(f"duna{i}", (-60 + 8 * i + rng.uniform(-2, 2), 34 + rng.uniform(-2, 2), -1.0), (9, 5, rng.uniform(5.5, 7.5)), arena)
+    for i in range(9):                                       # dunas del fondo: más altas que la grada
+        sin_sombra(decorado.bola(f"duna{i}", (-64 + 16 * i + rng.uniform(-3, 3), 92 + rng.uniform(-2, 2), -4), (19, 6, rng.uniform(21.5, 25.0)), ar, None, 32))
+    for i in range(7):                                       # y otras bajas entre las pirámides
+        sin_sombra(decorado.bola(f"dunita{i}", (-21 + 7 * i + rng.uniform(-2, 2), 130 + rng.uniform(-4, 4), -0.7), (6.5, 3.2, rng.uniform(1.3, 2.0)), ar, None, 24))
+    q = SOL_EGIPTO
+    decorado.palmera("palm1", q + Vector((3.5, -7.5, 0)), 5.4, -0.9, 1)
+    decorado.palmera("palm2", q + Vector((4.6, -9.5, 0)), 4.2, 0.7, 2)
+    decorado.palmera("palm3", q + Vector((-5.0, -13.0, 0)), 5.8, 0.9, 3)
+    decorado.camello(q + Vector((-2.05, -7.2, 0)), 0.45, 0.95)
 
 
 def s_mbappe(sc, dur):
@@ -520,15 +533,9 @@ def s_arbitro(sc, dur):
     c.expresion(ff + 6, "grito")
     c.cabeza(F(dur), -0.8, 0.05)
     c.place(pc, math.pi + 0.1, F(dur) + 3)
-    humo = _mat("humo", (120, 120, 126), 1.0, 0.0)
-    rng = random.Random(6)
-    for i in range(16):
-        f0 = -18 + i * 6
-        x, y = pa.x + rng.uniform(-0.2, 0.2), pa.y + rng.uniform(-0.15, 0.1)
-        o = sphere(f"humo{i}", (x, y, 2.3), (0.001,) * 3, humo, seg=14, rings=8)
-        for k, (df, dz, e) in enumerate(((0, 0.0, 0.03), (10, 0.45, 0.13), (22, 0.95, 0.17), (32, 1.4, 0.001))):
-            if f0 + df >= 1 or k == 3 or f0 + (10, 22, 32, 40)[k] >= 1:
-                key(o, f0 + df, scale=(e,) * 3, location=Vector((x + 0.1 * math.sin(i + k), y, 2.35 + dz)))
+    from .decorado import vapor
+    for sx in (-1, 1):                                                # echa humo por las orejas
+        vapor(f"rabia{sx}", (pa.x + 0.30 * sx, pa.y, 1.62), 7, (232, 232, 240), 1.15, 0.16, 0.20, 0.75, 1.1, 6 + sx)
     campo(brazos=0.4, botes=[(t["fuera"], 99, 0.12)], porteria=False)
     cm = _planos(sc, [(28, [(1, (0.7, -1.7, 1.4), (0.2, -5.0, 1.85)), (ff - 1, (0.45, -1.5, 1.45), (0.1, -5.0, 1.95))]),
                       (28, [(ff, (0.25, -0.3, 1.4), (0.22, -5.0, 2.15)), (F(dur), (0.15, 0.0, 1.45), (0.2, -5.0, 2.2))])])

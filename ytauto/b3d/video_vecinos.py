@@ -527,6 +527,7 @@ def s_cierre(sc, dur):
 
 
 ESCENAS = {"gancho": s_gancho, "edad": s_edad, "perro": s_perro, "ventana": s_ventana, "vecina": s_vecina, "noche": s_noche, "cierre": s_cierre}
+TOMAS = {"perro": []}                                                     # el quiebro se ve con el perro entero
 ROTULOS = {
     "gancho": [("VECINOS", "amarillo", T["gancho"]["vecinos"], None)],
     "edad": [("2 AÑOS MÁS", "blanco", T["edad"]["dos"], T["edad"]["cabeza"] - 0.12), ("Y UNA CABEZA", "amarillo", T["edad"]["cabeza"], None)],

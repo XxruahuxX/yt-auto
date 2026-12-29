@@ -75,6 +75,12 @@ def coliseo(brazos=0.35, botes=(), reja=(), palco=True):
     bpy.context.active_object.name = "arena"
     piedra, claro = _mat("travertino", (214, 190, 152), 0.9, 0.0), _mat("travertino2", (236, 216, 180), 0.85, 0.0)
     osc = _mat("hueco", (64, 42, 32), 0.95, 0.0)
+    from . import decorado, fondos
+    if fondos.activo():                              # arena con ondas y muros de sillares
+        arena = decorado.mat_arena("arena_roma", (206, 154, 88), (240, 202, 134))
+        bpy.data.objects["arena"].data.materials[0] = arena
+        piedra = decorado.mat_bloques("travertino_v", (232, 208, 168), (212, 184, 142), (150, 118, 82), 1.25, 0.5, (CENTRO.x, CENTRO.y), R0, 0.022)
+        claro = decorado.mat_bloques("travertino_c", (250, 236, 206), (238, 218, 182), (186, 156, 116), 0.9, 0.42, (CENTRO.x, CENTRO.y), R0 + 9.0, 0.02)
     perfil = [(R0, 0), (R0, MURO), (R0 + 0.35, MURO), (R0 + 0.35, MURO - 0.35)]
     for k in range(FILAS):
         r, z = R0 + 0.35 + HUELLA * k, MURO - 0.35 + CONTRA * k
@@ -118,9 +124,22 @@ def coliseo(brazos=0.35, botes=(), reja=(), palco=True):
 
 
 def _publico(brazos, botes, palco):
+    from . import fondos
+    togas = [(244, 236, 216), (250, 248, 240), (190, 52, 40), (228, 206, 160), (206, 150, 70), (244, 236, 216), (120, 52, 92), (236, 226, 200)]
+    if fondos.activo():                              # los aficionados nuevos, en túnica y sin gorras
+        rng, pts = random.Random(12), []
+        for k in range(FILAS):
+            r, z = R0 + 0.35 + HUELLA * (k + 0.55), MURO - 0.35 + CONTRA * k
+            n = int(2 * math.pi * r / 0.60)
+            for i in range(n):
+                a = 2 * math.pi * i / n + rng.uniform(-0.01, 0.01)
+                if math.sin(a) > 0.1 or rng.random() > 0.93 or (palco and k < 5 and abs(math.cos(a) * r) < 2.0 and math.sin(a) < 0):
+                    continue
+                pts.append((CENTRO.x + math.cos(a) * r, CENTRO.y + math.sin(a) * r, z - 0.12, a + math.pi / 2 + rng.uniform(-0.25, 0.25)))
+        fondos.publico_en(pts, togas, brazos, botes, 12, (0, 1, 0, 1))
+        return
     fans = _fan_meshes()
     ramp = next(n for n in bpy.data.materials["afic_camiseta"].node_tree.nodes if n.type == "VALTORGB")
-    togas = [(244, 236, 216), (250, 248, 240), (190, 52, 40), (228, 206, 160), (206, 150, 70), (244, 236, 216), (120, 52, 92), (236, 226, 200)]
     for e, c in zip(ramp.color_ramp.elements, togas):
         e.color = (*srgb(*c), 1)
     rng = random.Random(12)
@@ -591,6 +610,7 @@ def s_cesar(sc, dur):
 
 
 ESCENAS = {"gancho": s_gancho, "coliseo": s_coliseo, "harpastum": s_harpastum, "messi": s_messi, "cristiano": s_cristiano, "cesar": s_cesar}
+TOMAS = {"cristiano": [(0.95, 2.35, "punch", "cr7")]}                    # de frente lo tapa el león
 ROTULOS = {
     "gancho": [("GLADIADORES", "amarillo", T["gancho"]["gladiadores"], None)],
     "coliseo": [("EL COLISEO", "blanco", T["coliseo"]["coliseo"], T["coliseo"]["cincuenta"] - 0.12), ("50.000", "amarillo", T["coliseo"]["cincuenta"], None)],

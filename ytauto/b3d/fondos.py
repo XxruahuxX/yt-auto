@@ -68,6 +68,16 @@ POR_MODULO = {
     "video_guantes_delanteros": {"kane": "noche", "falta": "noche", "giroud": "tarde", "semana": "tarde", "pele": "retro", "": "dia"},
     "video_robots": {"cristiano": "tarde", "paradas": "tarde", "esquina": "tarde", "": "noche"},
     "video_olimpicos": {"neymar": "rosa", "mundial": "retro", "rey": "noche", "": "dia"},
+    "video_leyendas": {"gancho": "rosa", "neymar": "dia", "messi": "rosa", "juntos": "noche", "": "tarde"},
+    "video_cabeza": {"final": "noche", "cristiano": "tarde", "klose": "rosa", "cierre": "tarde", "": "dia"},
+    "video_vecinos": {"vecina": "tarde", "noche": "noche", "cierre": "noche", "": "dia"},
+    "video_dieces": {"diez": "tarde", "guarda": "retro", "bus": "noche", "cierre": "rosa", "": "dia"},
+    "video_airlines": {"embarque": "tarde", "genova": "noche", "larguero": "noche", "madrid": "rosa", "cierre": "tarde", "": "dia"},
+    "video_barca": {"cancelado": "tarde", "goles": "noche", "banda": "tarde", "cierre": "rosa", "": "dia"},
+    "video_madrid": {"oferta": "tarde", "falta": "noche", "goles": "rosa", "cierre": "noche", "": "dia"},
+    "video_neymar": {"partidos": "tormenta", "goles": "noche", "rodar": "tarde", "cierre": "rosa", "": "dia"},
+    "video_argentino": {"asado": "tarde", "penalti": "noche", "goles": "dia", "copa": "rosa", "cierre": "tarde", "": "dia"},
+    "video_roma": {"harpastum": "retro", "messi": "tarde", "cristiano": "tarde", "": "dia"},
     "video_up151": {"penaltis": "noche", "quita": "noche", "cierre": "rosa", "": "tarde"},
 }
 
@@ -963,6 +973,31 @@ def contraluces(sc, luces, relleno=0.9):
         o.rotation_euler = (math.radians(-10), math.radians(12), 0)
         o.visible_glossy = False
         o.light_linking.receiver_collection = col
+
+
+def publico_en(puntos, cols, brazos=0.45, botes=(), semilla=7, variantes=(0, 1, 2, 3)):
+    """Los mismos aficionados, en sitios dados [(x, y, z, giro)]: para gradas que no son las del estadio (un coliseo, una plaza).
+    Con esto la escena cuenta como «de estadio» y final() le pone el cielo y la luz de su ambiente."""
+    P = np.asarray(puntos, dtype=float)
+    k = len(P)
+    rng = np.random.default_rng(semilla)
+    me = bpy.data.meshes.new("publico_puntos")
+    me.vertices.add(k)
+    me.vertices.foreach_set("co", P[:, :3].astype(np.float32).ravel())
+    for nm, v in (("giro", P[:, 3]), ("fase", rng.random(k)), ("tam", rng.uniform(0.9, 1.1, k)), ("ola", np.arctan2(P[:, 1], P[:, 0]) / (2 * math.pi)),
+                  ("gana", rng.random(k)), ("bando", np.zeros(k))):
+        _atributo(me, nm, v)
+    me.update()
+    mats = _materiales_fans(cols)
+    molde = bpy.data.collections.new("fans")
+    for i, v in enumerate(variantes):
+        for q in range(6):
+            molde.objects.link(bpy.data.objects.new(f"fan_{i}{q}", _aficionado(v, q, mats)))
+    o = _objeto("publico_vivo", me)
+    _anima_publico(o, molde, brazos, list(botes), 0.0)
+    for x in (o, *molde.objects):
+        x.visible_shadow = False
+    return o
 
 
 # ------------------------------------------------------------------ entrada

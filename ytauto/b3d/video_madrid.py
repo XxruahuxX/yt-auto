@@ -366,6 +366,8 @@ def s_cierre(sc, dur):
 
 
 ESCENAS = {"gancho": s_gancho, "oferta": s_oferta, "falta": s_falta, "goles": s_goles, "cierre": s_cierre}
+TOMAS = {"oferta": [(2.35, 3.25, "corto", "messi")], "falta": [(0.35, 1.15, "corto", "cr7")],
+         "goles": [(2.25, 2.95, "punch", "gk")], "cierre": [(0.5, 1.12, "corto", "messi")]}
 ROTULOS = {
     "gancho": [("¿DE BLANCO?", "amarillo", T["gancho"]["madrid"], None)],
     "oferta": [("AÑO 2013", "blanco", T["oferta"]["ano"], T["oferta"]["spiegel"] - 0.12), ("DIJO QUE NO", "rojo", T["oferta"]["spiegel"], None)],

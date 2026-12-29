@@ -336,6 +336,23 @@ def playa():
         o = bpy.context.active_object
         o.name, o.scale = nom, esc
         o.data.materials.append(m)
+    from . import decorado, fondos
+    if fondos.activo():                              # arena con ondas, palmeras nuevas y cosas de playa
+        bpy.data.objects["arena"].data.materials[0] = decorado.mat_arena("arena_playa", (232, 190, 122), (252, 224, 164))
+        for i, (x, y, h, l) in enumerate(((-1.55, Y - 1.7, 4.3, 1.0), (3.3, -9.2, 4.8, -0.8), (-4.2, -9.8, 5.2, 0.5), (5.6, -10.2, 4.4, 0.6))):
+            decorado.palmera(f"palma{i}", (x, y, 0), h, l, i + 2)
+        roja, blanca = _mat("nevera_r", (226, 60, 52), 0.4, 0.4), _mat("nevera_b", (250, 250, 250), 0.45, 0.3)
+        cube("nevera", (-0.95, Y + 0.05, 0.20), (0.30, 0.20, 0.20), roja, bevel=0.03)
+        cube("nevera_t", (-0.95, Y + 0.05, 0.43), (0.32, 0.22, 0.05), blanca, bevel=0.03)
+        toalla = cube("toalla", (2.0, Y - 1.3, 0.02), (0.42, 0.85, 0.012), _mat("toalla_m", (60, 170, 210), 0.95, 0.0), bevel=0.01)
+        toalla.rotation_euler = (0, 0, 0.35)
+        est = _mat("estrella_mar", (250, 130, 90), 0.8, 0.0)
+        for k, (ex, ey) in enumerate(((0.55, Y + 1.15), (-1.35, Y + 0.95), (1.75, Y + 0.35))):
+            for q in range(5):
+                a = 2 * math.pi * q / 5 + k
+                o = sphere(f"estrella_mar{k}{q}", (ex + 0.075 * math.cos(a), ey + 0.075 * math.sin(a), 0.03), (0.085, 0.034, 0.024), est, seg=14, rings=8)
+                o.rotation_euler = (0, 0, a)
+        return
     tr, ho = _mat("tronco", (150, 104, 62), 0.8, 0.0), _mat("hoja", (50, 160, 74), 0.5, 0.2)
     pts = [Vector((-1.55 + 0.05 * i * i * 0.35, Y - 1.7, 0.5 * i)) for i in range(9)]
     for i, (a, b) in enumerate(zip(pts, pts[1:])):
@@ -506,6 +523,7 @@ def s_cierre(sc, dur):
 
 
 ESCENAS = {"gancho": s_gancho, "partidos": s_partidos, "goles": s_goles, "medico": s_medico, "rodar": s_rodar, "cierre": s_cierre}
+TOMAS = {"partidos": [(0.05, 0.62, "corto", "ney"), (0.62, 9.0, "base")]}     # el contador no se tapa
 ROTULOS = {
     "gancho": [("¿SIN LESIONES?", "amarillo", T["gancho"]["nunca"], None)],
     "partidos": [("240 PARTIDOS FUERA", "rojo", T["partidos"]["doscientos"] + 0.4, None)],
