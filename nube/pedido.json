@@ -1,6 +1,6 @@
 {
- "guion": "guiones/185_cristiano_hamburguesas.yaml",
- "modulo": "video_hamburguesa",
+ "guion": "guiones/187_cristiano_1990.yaml",
+ "modulo": "video_noventa",
  "version": "v2",
  "ancho": 1080,
  "alto": 1920,
@@ -9,34 +9,34 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 3.354,
-   "n": 102
+   "dur": 2.5,
+   "n": 77
   },
   {
-   "anim": "x_3d_madre",
-   "dur": 2.62,
-   "n": 81
+   "anim": "x_3d_patada",
+   "dur": 3.105,
+   "n": 96
   },
   {
-   "anim": "x_3d_regalo",
-   "dur": 1.966,
-   "n": 61
+   "anim": "x_3d_var",
+   "dur": 2.01,
+   "n": 62
   },
   {
-   "anim": "x_3d_hoy",
-   "dur": 2.19,
-   "n": 69
+   "anim": "x_3d_portero",
+   "dur": 2.539,
+   "n": 79
   },
   {
-   "anim": "x_3d_cena",
-   "dur": 3.246,
+   "anim": "x_3d_gol",
+   "dur": 3.255,
    "n": 100
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 2.755,
-   "n": 85
+   "dur": 2.415,
+   "n": 75
   }
  ],
- "pedido_en": "2026-12-29T12:43:35+00:00"
+ "pedido_en": "2026-12-29T12:43:39+00:00"
 }
