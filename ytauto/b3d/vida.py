@@ -462,6 +462,95 @@ def _cuerpo(r, fps, n, cortes, semilla, ocupadas, fuerza=1.0):
     return dict(tramos=trs, vel=vel, acc=acc, golpes=gol, sq=sq, quieto=quieto, hx=hx, hy=hy, tarde=tarde)
 
 
+# ------------------------------------------------------------------ pies
+TOBILLO = -0.24                                                     # altura del tobillo respecto a la rodilla
+DEL_PIE = -0.17                                                     # lo que cuelga de la rodilla por debajo de aquí va con el pie
+
+
+def _liso(x, a, b):
+    t = np.clip((x - a) / (b - a), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def _suelo(r, n, cortes):
+    """Altura de lo que pisa en cada fotograma; nan si no pisa nada (tumbado, sentado, dentro de algo)."""
+    out = np.full(n, np.nan)
+    z = r.pos[:, 2]
+    for a, b in _tramos(list(cortes), n):
+        if b > a:
+            out[a:b] = 0.0 if (np.abs(z[a:b]) < 0.06).any() else z[a:b].min() if z[a:b].min() > 0 else np.nan
+    return out
+
+
+def _tobillo(r, k):
+    """Articulación nueva entre la espinilla y la bota: todo lo que va con el pie pasa a colgar de ella."""
+    rod = bpy.data.objects.get(f"{r.n}_rodilla{k}")
+    if rod is None or bpy.data.objects.get(f"{r.n}_bota{k}") is None or bpy.data.objects[f"{r.n}_bota{k}"].parent is not rod:
+        return None
+    pies = []
+    for o in rod.children:
+        if o.type != "MESH" or o.name.startswith((f"{r.n}_media", f"{r.n}_banda", f"{r.n}_rodillaesf")):
+            continue
+        c = sum((Vector(q) for q in o.bound_box), Vector()) / 8
+        if (o.matrix_parent_inverse @ o.matrix_basis @ c).z < DEL_PIE:
+            pies.append(o)
+    pv = bpy.data.objects.new(f"{r.n}_tobillo{k}", None)
+    pv.empty_display_size = 0.05
+    rod.users_collection[0].objects.link(pv)
+    pv.parent, pv.location, pv.rotation_mode = rod, (0, 0, TOBILLO), "XYZ"
+    for o in pies:
+        inv = Matrix.Translation((0, 0, -TOBILLO)) @ o.matrix_parent_inverse
+        o.parent = pv
+        o.matrix_parent_inverse = inv
+    return pv
+
+
+def _pies(r, n, cortes):
+    """La suela, plana cuando pisa; y nadie hundido en el suelo al agacharse o al caer: sube lo que le falte."""
+    if r.root.parent is not None or abs(bpy.data.objects[r.n + "_rodillaL"].scale.z - 1) > 0.01:
+        return
+    suelo = _suelo(r, n, cortes)
+    if np.isnan(suelo).all():
+        return
+    cache = {"n": n}
+    arriba = Vector((0, 0, 1))
+    for k in "LR":
+        pv = _tobillo(r, k)
+        if pv is None:
+            return
+        giro, peso = [], np.zeros(n)
+        for i in range(n):
+            m = mundo(pv.parent, cache, i)
+            q = m.to_quaternion()
+            alza = q @ arriba
+            giro.append(q.inverted() @ alza.rotation_difference(arriba) @ q)
+            if not np.isnan(suelo[i]):
+                alto = ((m @ Vector((0, 0, TOBILLO))).z - suelo[i]) / r.talla
+                peso[i] = (1 - _liso(alto, 0.16, 0.34)) * (1 - _liso(alza.angle(arriba), 0.8, 1.2))
+        for a, b in _tramos(list(cortes), n):
+            peso[a:b] = _gauss(peso[a:b], 1.0)
+        e, eu = [], None
+        for i in range(n):
+            q = Quaternion().slerp(giro[i], float(peso[i]))
+            eu = q.to_euler("XYZ") if eu is None else q.to_euler("XYZ", eu)
+            e.append(tuple(eu))
+        _escribe(pv, "rotation_euler", e, cortes)
+    cache = {"n": n}
+    piezas = [o for k in "LR" for o in (bpy.data.objects.get(f"{r.n}_{q}{k}") for q in ("bota", "suela")) if o is not None]
+    falta = np.zeros(n)
+    for i in range(n):
+        if np.isnan(suelo[i]) or r.pos[i, 2] < suelo[i] - 0.06:
+            continue
+        bajo = min(m.translation.z - Vector(m[2][:3]).length for m in (mundo(o, cache, i) for o in piezas))
+        falta[i] = max(0.0, suelo[i] - 0.012 - bajo)
+    if falta.max() > 0.01:
+        for a, b in _tramos(list(cortes), n):
+            falta[a:b] = np.maximum(falta[a:b], _gauss(falta[a:b], 1.2))
+        dl = _lee(r.root, "delta_location", n)
+        dl[:, 2] += np.minimum(falta, 0.45)
+        _escribe(r.root, "delta_location", dl, cortes)
+
+
 # ------------------------------------------------------------------ pelo
 CEJA_Z = HEAD_C.z + 0.17                                            # altura de la ceja en reposo
 NO_PELO = ("_barba", "_bigote", "_perilla", "_ceja", "_patilla")
@@ -694,6 +783,7 @@ def animar(sc, fps, n):
     eventos, infos = [], {}
     for j, r in enumerate(rigs):
         info = _cuerpo(r, fps, n, cortes, 101 + 17 * j, ocup)
+        _pies(r, n, cortes)
         _pelo(r, info, fps, n, cortes)
         _cara(r, info, fps, n, cortes, 11 + 5 * j)
         infos[r.n] = info
