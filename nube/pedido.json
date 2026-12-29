@@ -1,6 +1,6 @@
 {
- "guion": "guiones/177_cristiano_argentino.yaml",
- "modulo": "video_argentino",
+ "guion": "guiones/175_cristiano_portero.yaml",
+ "modulo": "video_cr7portero",
  "version": "v2",
  "ancho": 1080,
  "alto": 1920,
@@ -9,34 +9,29 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 1.448,
-   "n": 46
+   "dur": 1.859,
+   "n": 59
   },
   {
-   "anim": "x_3d_asado",
-   "dur": 2.963,
-   "n": 91
+   "anim": "x_3d_salto",
+   "dur": 4.139,
+   "n": 126
   },
   {
    "anim": "x_3d_penalti",
-   "dur": 2.515,
-   "n": 77
+   "dur": 2.288,
+   "n": 71
   },
   {
-   "anim": "x_3d_goles",
-   "dur": 2.05,
-   "n": 64
-  },
-  {
-   "anim": "x_3d_copa",
-   "dur": 2.125,
-   "n": 66
+   "anim": "x_3d_corner",
+   "dur": 2.096,
+   "n": 65
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 2.145,
-   "n": 66
+   "dur": 1.885,
+   "n": 59
   }
  ],
- "pedido_en": "2026-12-29T17:51:45+00:00"
+ "pedido_en": "2026-12-29T17:59:57+00:00"
 }
