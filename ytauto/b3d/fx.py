@@ -267,7 +267,7 @@ def polvo(pos, f, n=12, r=0.75, talla=0.2, col=(255, 250, 240), fps=30, semilla=
         _vive(o, f + rng.choice((0, 0, 1)), dura,
               lambda u, d=d, sube=sube, s=s: p + d * (0.2 + 0.8 * _frena(u)) + Vector((0, 0, s * 0.55 + sube * u)),
               lambda u, s=s, z=achata: (s * (0.5 + 0.75 * _frena(u, 2.5)),) * 2 + (s * z * (0.5 + 0.75 * _frena(u, 2.5)),),
-              lambda u: 1.0 if u < 0.18 else ((1 - u) / 0.82) ** 1.3)
+              lambda u: 0.88 * (1 - u) ** 1.15)                      # se deshila desde el principio: opaco parecían palomitas
 
 
 def briznas(pos, f, n=24, fuerza=1.0, cols=((86, 168, 62), (128, 205, 88), (60, 130, 50)), fps=30, semilla=0, rumbo=None):

@@ -162,10 +162,12 @@ def dome(name, loc, scale, m, parent=None, keep="top", seg=32, rings=16):
     return o
 
 
-def decal(name, shapes: dict[str, list[tuple[float, float]]], center, radius, lift, m, parent, base=None):
+def decal(name, shapes: dict[str, list[tuple[float, float]]], center, radius, lift, m, parent, base=None, arriba=0):
     """Calcomanía con forma de polígono sobre la superficie frontal (-Y) de una esfera.
     shapes: {nombre: [(x, z), ...]} todas con el mismo nº de puntos (perímetro, en coordenadas de cara relativas
-    al centro de la esfera). La primera es la forma base; el resto se convierten en shape keys."""
+    al centro de la esfera). La primera es la forma base; el resto se convierten en shape keys.
+    arriba: cuántos puntos son del borde de arriba, de izquierda a derecha (el resto, el de abajo de vuelta). Con él la malla
+    va en franjas de arriba abajo: en abanico, una forma cóncava como la fila de dientes se pisa a sí misma."""
     names = list(shapes)
     base = base or names[0]
     cx, cy, cz = center
@@ -175,9 +177,16 @@ def decal(name, shapes: dict[str, list[tuple[float, float]]], center, radius, li
         h = max(R * R - x * x - z * z, 1e-6)
         return Vector((cx + x, cy - math.sqrt(h), cz + z))
 
-    K = 5
+    K = 8
+
+    def medios(pts):
+        return [q for a, b in zip(pts, pts[1:]) for q in (a, ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2))] + [pts[-1]]
 
     def ring(pts):
+        if arriba:
+            sup, inf = medios(pts[:arriba]), medios([pts[0]] + pts[:arriba - 1:-1] + [pts[arriba - 1]])
+            return [proj(a[0] + (b[0] - a[0]) * j / K, a[1] + (b[1] - a[1]) * j / K) for j in range(K + 1) for a, b in zip(sup, inf)]
+        pts = medios(pts + pts[:1])[:-1]
         mx = sum(p[0] for p in pts) / len(pts)
         mz = sum(p[1] for p in pts) / len(pts)
         out = [proj(mx, mz)]
@@ -187,12 +196,16 @@ def decal(name, shapes: dict[str, list[tuple[float, float]]], center, radius, li
         return out
 
     pts0 = ring(shapes[base])
-    n = len(shapes[base])
+    n = 2 * len(shapes[base])
     me = bpy.data.meshes.new(name)
-    faces = [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)]
-    for r in range(1, K):
-        a0, a1 = 1 + (r - 1) * n, 1 + r * n
-        faces += [(a0 + i, a1 + i, a1 + (i + 1) % n, a0 + (i + 1) % n) for i in range(n)]
+    if arriba:
+        w = 2 * arriba - 1
+        faces = [(j * w + i, (j + 1) * w + i, (j + 1) * w + i + 1, j * w + i + 1) for j in range(K) for i in range(w - 1)]
+    else:
+        faces = [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)]
+        for r in range(1, K):
+            a0, a1 = 1 + (r - 1) * n, 1 + r * n
+            faces += [(a0 + i, a1 + i, a1 + (i + 1) % n, a0 + (i + 1) % n) for i in range(n)]
     me.from_pydata([tuple(p) for p in pts0], [], faces)
     me.update()
     o = bpy.data.objects.new(name, me)

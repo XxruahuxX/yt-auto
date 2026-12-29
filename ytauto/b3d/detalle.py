@@ -10,6 +10,9 @@ import numpy as np
 from .fondos import Nodos
 
 
+PELOS = ("_pelo", "_tupe_m", "_coleta_m", "_melena", "_coronilla", "_barba_m")
+
+
 def _bsdf(m):
     return next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None) if m.use_nodes else None
 
@@ -70,7 +73,69 @@ def _tela(m, b, escala=4.2, fuerza=0.38):
     k.pon(b, "Normal", bu.outputs[0])
 
 
+def _en_metros(k):
+    """Coordenadas del objeto sin deformar por su escala: el mechón mide lo mismo en un rizo que en un flequillo."""
+    t = k.n("ShaderNodeAttribute", attribute_type="OBJECT", attribute_name="talla")
+    return k.v("MULTIPLY", k.n("ShaderNodeTexCoord").outputs["Object"], t.outputs["Vector"])
+
+
+def _peinado(m, b, fuerza=0.55):
+    """Mechones peinados de delante atrás. Los anillos de antes, de cerca, parecían huellas dactilares."""
+    k = Nodos(m.node_tree)
+    co = k.v("MULTIPLY", _en_metros(k), (38.0, 4.0, 26.0))
+    no = k.n("ShaderNodeTexNoise", co)
+    no.inputs["Scale"].default_value, no.inputs["Detail"].default_value, no.inputs["Distortion"].default_value = 1.0, 1.0, 0.5
+    bu = k.n("ShaderNodeBump")
+    bu.inputs["Strength"].default_value, bu.inputs["Distance"].default_value = fuerza, 0.03
+    k.pon(bu, "Height", no.outputs[0])
+    k.pon(b, "Normal", bu.outputs[0])
+    b.inputs["Roughness"].default_value, b.inputs["Coat Weight"].default_value = 0.46, 0.12
+
+
+def _barba(m, b):
+    """Pelo corto que cae: sombras finas de arriba abajo y tono que cambia un poco."""
+    k = Nodos(m.node_tree)
+    c = _color_de(b)
+    co = k.v("MULTIPLY", _en_metros(k), (42.0, 42.0, 13.0))
+    no = k.n("ShaderNodeTexNoise", co)
+    no.inputs["Scale"].default_value, no.inputs["Detail"].default_value, no.inputs["Distortion"].default_value = 1.0, 2.0, 0.7
+    if isinstance(c, tuple):
+        k.pon(b, "Base Color", k.mezcla(k.suave(no.outputs[0], 0.3, 0.7), tuple(v * 0.72 for v in c), tuple(min(1.0, v * 1.22) for v in c)))
+    bu = k.n("ShaderNodeBump")
+    bu.inputs["Strength"].default_value, bu.inputs["Distance"].default_value = 0.5, 0.02
+    k.pon(bu, "Height", no.outputs[0])
+    k.pon(b, "Normal", bu.outputs[0])
+
+
+def _cejas():
+    """Las cejas, un tono más oscuro que el pelo: en una sorpresa suben hasta el flequillo y, del mismo color, se perdían."""
+    for o in bpy.data.objects:
+        if o.type != "CURVE" or "_ceja" not in o.name or not o.data.materials or o.data.materials[0] is None:
+            continue
+        m = o.data.materials[0]
+        n = m.name.split(".")[0]
+        if not n.endswith("_pelo") or _bsdf(m) is None:
+            continue
+        q = bpy.data.materials.get(n[:-5] + "_cejas_m")
+        if q is None:
+            q = m.copy()
+            q.name = n[:-5] + "_cejas_m"
+            b = _bsdf(q)
+            for c in ("Normal", "Base Color"):
+                for e in list(b.inputs[c].links):
+                    q.node_tree.links.remove(e)
+            r, g, a = tuple(_bsdf(m).inputs["Base Color"].default_value)[:3]
+            k = 0.5 if 0.3 * r + 0.6 * g + 0.1 * a > 0.03 else 0.8
+            b.inputs["Base Color"].default_value = (r * k, g * k, a * k, 1)
+            b.inputs["Roughness"].default_value, b.inputs["Coat Weight"].default_value = 0.55, 0.0
+        o.data.materials[0] = q
+
+
 def materiales():
+    _cejas()
+    for o in bpy.data.objects:
+        if o.type in ("MESH", "CURVE") and any(s.material and s.material.name.split(".")[0].endswith(PELOS) for s in o.material_slots):
+            o["talla"] = [float(v) for v in o.scale]
     for m in list(bpy.data.materials):
         if m.get("detalle"):
             continue
@@ -84,6 +149,13 @@ def materiales():
             _colorete(m, b)
         elif n.endswith(("_cam", "_pant")):
             _tela(m, b)
+        elif n.endswith(PELOS[:-1]):
+            _peinado(m, b)
+        elif n.endswith("_barba_m"):
+            _barba(m, b)
+        elif n.endswith("_dientes"):                                  # blancos aunque les rebote el verde del césped
+            b.inputs["Emission Color"].default_value = (1.0, 0.97, 0.92, 1)
+            b.inputs["Emission Strength"].default_value = 0.3
         m["detalle"] = True
 
 

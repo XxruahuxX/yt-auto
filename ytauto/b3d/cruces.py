@@ -5,7 +5,8 @@
 
 Monta cada escena con el movimiento definitivo (30 por segundo, con vida y colisiones) y mira cabeza y cuerpo de todos los
 personajes en uno de cada tres fotogramas. Escribe «limpio» o, por pareja: (veces, primer fotograma, último, hondura de 0 a 1).
-Por debajo de 0,15 es un roce que no se ve. También avisa de las cabezas que quedan bajo el suelo.
+Por debajo de 0,15 es un roce que no se ve. También avisa de las cabezas que quedan bajo el suelo y de las botas hundidas
+en él: (veces, primer fotograma, último, centímetros). Solo vale si el suelo de la escena está en z = 0.
 Los que esperan fuera de plano en el mismo sitio salen como cruce: comprueba esos fotogramas antes de tocar nada."""
 import contextlib
 import importlib
@@ -18,6 +19,7 @@ import tempfile
 
 CADA = 3
 HONDO = 0.1
+HUNDIDA = 0.06
 PIEZAS = ("_cabeza", "_cuerpo")
 
 
@@ -42,13 +44,14 @@ def _pieza(o, dg):
     return w, (np.linalg.inv(m), (a + b) / 2, np.maximum((b - a) / 2, 1e-4)), w.mean(0), np.linalg.norm(w - w.mean(0), axis=1).max()
 
 
-def medir(sc) -> tuple[list, dict, dict]:
-    """(personajes, cruces por pareja, cabezas bajo el suelo) de la escena ya montada."""
+def medir(sc) -> tuple[list, dict, dict, dict]:
+    """(personajes, cruces por pareja, cabezas bajo el suelo, botas hundidas) de la escena ya montada."""
     import bpy
     import numpy as np
     quien = sorted(o.name[:-7] for o in bpy.data.objects if o.type == "MESH" and o.name.endswith("_cabeza"))
     piezas = {q: [bpy.data.objects[q + s] for s in PIEZAS if q + s in bpy.data.objects and not bpy.data.objects[q + s].hide_render] for q in quien}
-    cruces, suelo = {}, {}
+    suelas = {q: [o for o in bpy.data.objects if o.type == "MESH" and o.name.startswith(q + "_suela") and not o.hide_render] for q in quien}
+    cruces, suelo, botas = {}, {}, {}
     for f in range(sc.frame_start, sc.frame_end + 1, CADA):
         sc.frame_set(f)
         dg = bpy.context.evaluated_depsgraph_get()
@@ -56,6 +59,9 @@ def medir(sc) -> tuple[list, dict, dict]:
         for i, p in enumerate(quien):
             if dat[p] and dat[p][0][2][2] < 0.12 and dat[p][0][0][:, 2].max() > 0.05:
                 suelo.setdefault(p, []).append(f)
+            bajo = min((x[0][:, 2].min() for x in (_pieza(o, dg) for o in suelas[p]) if x), default=0.0)
+            if bajo < -HUNDIDA:
+                botas.setdefault(p, []).append((f, round(-100 * float(bajo))))
             for q in quien[i + 1:]:
                 peor = 0.0
                 for a in dat[p]:
@@ -64,7 +70,10 @@ def medir(sc) -> tuple[list, dict, dict]:
                             peor = max(peor, dentro(a[0], b[1]), dentro(b[0], a[1]))
                 if peor > HONDO:
                     cruces.setdefault((p, q), []).append((f, round(peor, 2)))
-    return quien, {k: (len(v), v[0][0], v[-1][0], max(x[1] for x in v)) for k, v in cruces.items()}, suelo
+    def resumen(d):
+        return {k: (len(v), v[0][0], v[-1][0], max(x[1] for x in v)) for k, v in d.items()}
+
+    return quien, resumen(cruces), suelo, resumen(botas)
 
 
 def main() -> None:
@@ -86,8 +95,9 @@ def main() -> None:
             with contextlib.redirect_stdout(io.StringIO()):
                 m.ESCENAS[n](sc, dur)
                 finalizar(sc, m.FPS, m.F(dur), 216, 384, 1, encuadre_auto=False)
-            quien, cruces, suelo = medir(sc)
-        print(n, f"{len(quien)} personajes:", cruces or "limpio", f"| cabeza bajo el suelo: {suelo}" if suelo else "", flush=True)
+            quien, cruces, suelo, botas = medir(sc)
+        print(n, f"{len(quien)} personajes:", cruces or "limpio", f"| cabeza bajo el suelo: {suelo}" if suelo else "",
+              f"| botas hundidas: {botas}" if botas else "", flush=True)
 
 
 if __name__ == "__main__":

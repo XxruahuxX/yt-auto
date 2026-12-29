@@ -30,6 +30,7 @@ from mathutils import Euler, Matrix, Quaternion, Vector
 from ..fps3d import ultimo
 from . import detalle
 from .core import all_fcurves
+from .personaje import HEAD_C
 
 FPS_SALIDA = 30
 CONST, LINEAL = 0, 1
@@ -462,6 +463,7 @@ def _cuerpo(r, fps, n, cortes, semilla, ocupadas, fuerza=1.0):
 
 
 # ------------------------------------------------------------------ pelo
+CEJA_Z = HEAD_C.z + 0.17                                            # altura de la ceja en reposo
 NO_PELO = ("_barba", "_bigote", "_perilla", "_ceja", "_patilla")
 COLETAS = ("_coleta", "_mono", "_goma", "_melena_nuca")
 
@@ -562,6 +564,9 @@ def _cara(r, info, fps, n, cortes, semilla, parpadeos=True):
                 v = muelle(v, fps, w, z, trs)
                 if path == "location" and idx == 2:
                     sube = v - v.min()
+                    alto = v - CEJA_Z
+                    if abs(np.median(alto)) < 0.12:                 # sin meterse en el pelo por mucho que se asombre
+                        v = CEJA_Z + np.where(alto > 0, 0.036 * np.tanh(alto / 0.036), alto)
                 _vuelca(_curva(o, path, idx), v, cortes)
     # sustos: las cejas suben de golpe (los usa fx.asombro)
     dsube = _deriva(sube, fps, trs)

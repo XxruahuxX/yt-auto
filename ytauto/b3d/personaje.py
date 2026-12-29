@@ -237,18 +237,19 @@ class Personaje:
             cu = bpy.data.curves.new(n + f"_ceja{sx}", "CURVE")
             cu.dimensions = "3D"
             cu.bevel_depth = 0.027
-            cu.bevel_resolution = 4
+            cu.bevel_resolution = 6
             cu.use_fill_caps = True
             sp = cu.splines.new("POLY")
-            k = 7
+            k = 19
             sp.points.add(k - 1)
+            sp.use_smooth = True
             for i in range(k):
-                t = -1 + 2 * i / (k - 1)
+                t = -math.cos(math.pi * i / (k - 1))                # más puntos en las puntas, que acaban redondas
                 x = bc.x + t * 0.08
                 z = bc.z + 0.022 * (1 - t * t) - 0.008 * t * sx
                 y = c.y - math.sqrt(max((R + 0.022) ** 2 - x * x - (z - c.z) ** 2, 1e-6))
                 sp.points[i].co = (x - bc.x, y - (c.y - 0.31), z - bc.z, 1)
-                sp.points[i].radius = 1.0 - 0.45 * abs(t) ** 2 + (0.15 if t * sx < 0 else 0)
+                sp.points[i].radius = max(0.04, (1.0 - 0.45 * t * t + (0.15 if t * sx < 0 else 0)) * math.sqrt(max(0.0, 1 - abs(t) ** 7)))
             co = bpy.data.objects.new(cu.name, cu)
             bpy.context.collection.objects.link(co)
             co.data.materials.append(self.m_hair)
@@ -263,9 +264,9 @@ class Personaje:
             shapes_m[nm] = pts
             shapes_t[nm] = _teeth(w, upper, lower, td)
             shapes_l[nm] = _tongue(w, lower, op)
-        self.mouth = [decal(n + "_boca", shapes_m, tuple(c), R, 0.003, self.m_mouth, neck),
-                      decal(n + "_lengua", shapes_l, tuple(c), R, 0.0045, self.m_tongue, neck),
-                      decal(n + "_dientes", shapes_t, tuple(c), R, 0.0055, self.m_teeth, neck)]
+        self.mouth = [decal(n + "_boca", shapes_m, tuple(c), R, 0.003, self.m_mouth, neck, arriba=NM),
+                      decal(n + "_lengua", shapes_l, tuple(c), R, 0.005, self.m_tongue, neck),
+                      decal(n + "_dientes", shapes_t, tuple(c), R, 0.007, self.m_teeth, neck, arriba=NM)]
 
     def _hair(self, neck):
         n, c, R, m = self.n, HEAD_C, HEAD_R, self.m_hair
