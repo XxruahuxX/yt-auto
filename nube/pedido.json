@@ -1,6 +1,6 @@
 {
- "guion": "guiones/176_neymar_sin_lesiones.yaml",
- "modulo": "video_neymar",
+ "guion": "guiones/172_hermanos.yaml",
+ "modulo": "video_hermanos",
  "version": "v2",
  "ancho": 1080,
  "alto": 1920,
@@ -9,34 +9,34 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 2.404,
-   "n": 75
+   "dur": 2.455,
+   "n": 76
   },
   {
-   "anim": "x_3d_partidos",
-   "dur": 2.322,
-   "n": 72
+   "anim": "x_3d_bano",
+   "dur": 2.202,
+   "n": 69
   },
   {
-   "anim": "x_3d_goles",
-   "dur": 2.072,
+   "anim": "x_3d_oro",
+   "dur": 2.068,
    "n": 65
   },
   {
-   "anim": "x_3d_medico",
-   "dur": 1.675,
-   "n": 52
+   "anim": "x_3d_platos",
+   "dur": 2.429,
+   "n": 75
   },
   {
-   "anim": "x_3d_rodar",
-   "dur": 2.142,
-   "n": 66
+   "anim": "x_3d_mama",
+   "dur": 1.625,
+   "n": 51
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 2.247,
-   "n": 70
+   "dur": 2.836,
+   "n": 87
   }
  ],
- "pedido_en": "2026-12-29T17:45:25+00:00"
+ "pedido_en": "2026-12-29T17:50:40+00:00"
 }
