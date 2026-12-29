@@ -1,6 +1,6 @@
 {
- "guion": "guiones/165_solo_cabeza.yaml",
- "modulo": "video_cabeza",
+ "guion": "guiones/170_vecinos.yaml",
+ "modulo": "video_vecinos",
  "version": "v2",
  "ancho": 1080,
  "alto": 1920,
@@ -9,39 +9,39 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 2.135,
-   "n": 66
-  },
-  {
-   "anim": "x_3d_messi",
-   "dur": 3.403,
-   "n": 105
-  },
-  {
-   "anim": "x_3d_final",
-   "dur": 2.612,
-   "n": 81
-  },
-  {
-   "anim": "x_3d_cristiano",
-   "dur": 2.599,
+   "dur": 2.582,
    "n": 80
   },
   {
-   "anim": "x_3d_klose",
-   "dur": 3.219,
-   "n": 99
+   "anim": "x_3d_edad",
+   "dur": 2.693,
+   "n": 84
   },
   {
-   "anim": "x_3d_cinco",
-   "dur": 3.429,
-   "n": 105
+   "anim": "x_3d_perro",
+   "dur": 1.541,
+   "n": 49
+  },
+  {
+   "anim": "x_3d_ventana",
+   "dur": 2.418,
+   "n": 75
+  },
+  {
+   "anim": "x_3d_vecina",
+   "dur": 1.986,
+   "n": 62
+  },
+  {
+   "anim": "x_3d_noche",
+   "dur": 2.964,
+   "n": 91
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 2.037,
-   "n": 64
+   "dur": 2.511,
+   "n": 77
   }
  ],
- "pedido_en": "2026-12-29T17:31:04+00:00"
+ "pedido_en": "2026-12-29T17:31:10+00:00"
 }
