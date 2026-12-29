@@ -20,6 +20,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -205,9 +206,11 @@ def montar(carpeta: str, salida: str) -> None:
     huecos = faltan(Path(carpeta), p["escenas"])
     if huecos:
         raise RuntimeError(f"Faltan {len(huecos)} fotogramas: {huecos[:5]}")
-    for e in p["escenas"]:
+    def rotula(e: dict) -> None:
         subprocess.run([sys.executable, "-m", f"ytauto.b3d.{p['modulo']}", "--rotulos", carpeta,
                         e["anim"].removeprefix("x_3d_")], check=True)
+    with ThreadPoolExecutor(os.cpu_count() or 2) as ex:        # una escena por núcleo: en serie eran 8 minutos
+        list(ex.map(rotula, p["escenas"]))
     # la clave es un relleno: todas las frases salen de nube/voces y, si faltara una, el montaje falla
     env = dict(os.environ, B3D_DIR=carpeta, B3D_FPS=str(p.get("fps", 24)), GEMINI_CACHE=str(VOCES), GEMINI_API_KEY="solo-cache")
     env.pop("TTS_ALLOW_FALLBACK", None)

@@ -5,6 +5,7 @@ caption_y: 250
 mascot: false
 experiment: juego_3d
 sigueme: "Sígueme y busca"
+sigueme_y: 500   # es un juego de buscar: el botón arriba, donde estaba; a media altura taparía las filas
 title: "¿Dónde está CRISTIANO? 👀 El último casi nadie lo ve #shorts"
 description: |
   Tres niveles: Cristiano, Messi y Haaland. 👇 Escribe en qué fila está Haaland. Pista: tiene hambre.

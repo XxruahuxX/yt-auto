@@ -730,7 +730,8 @@ def render(script_path: str | Path, out_path: str | Path) -> float:
                 if k > 0.05:
                     b = boton if abs(k - 1) < 0.01 else boton.resize(
                         (max(1, int(boton.width * k)), max(1, int(boton.height * k))), Image.BILINEAR)
-                    img.paste(b, (int(W / 2 - b.width / 2), int(500 - b.height / 2)), b)
+                    # a la altura del pecho, encima del rótulo: arriba tapaba los ojos en los primeros planos
+                    img.paste(b, (int(W / 2 - b.width / 2), int(spec.get("sigueme_y", 1110) - b.height / 2)), b)
             if punches:
                 lp = max([p for p in punches if p <= now] or [-9])
                 a = now - lp
