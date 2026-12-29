@@ -583,6 +583,7 @@ def s_cierre(sc, dur):
 ESCENAS = {"gancho": s_gancho, "bano": s_bano, "oro": s_oro, "platos": s_platos, "mama": s_mama, "cierre": s_cierre}
 ALTO_ROTULO = {"gancho": 0.5, "cierre": 0.5}        # en la litera, entre los dos: no tapa ninguna cara
 TOMAS = {"gancho": [(1.0, 1.78, "corto", "cr7"), (1.78, 9.0, "base")],
+         "mama": [],                                                      # las croquetas cayendo en cada plato
          "oro": [(0.0, 1.95, "base"), (1.95, 9.0, "punch", "messi")]}    # la balda y los ocho balones, a la vista
 ROTULOS = {
     "gancho": [("HERMANOS", "amarillo", T["gancho"]["hermanos"], None)],

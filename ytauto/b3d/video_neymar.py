@@ -526,6 +526,8 @@ def s_cierre(sc, dur):
 
 ESCENAS = {"gancho": s_gancho, "partidos": s_partidos, "goles": s_goles, "medico": s_medico, "rodar": s_rodar, "cierre": s_cierre}
 TOMAS = {"partidos": [(0.0, 0.62, "corto", "ney"), (0.62, 9.0, "base")],     # el contador no se tapa
+         "rodar": [(0.0, 0.42, "base"), (0.42, 1.0, "picado", "ney"), (1.0, 1.36, "bajo", "ney"), (1.36, 9.0, "base")],   # se le ve venir
+         "goles": [],                                                      # la montaña y el contador, siempre a la vista
          "cierre": []}                                                     # el Balón de Oro le cae en el pie: se tiene que ver
 ROTULOS = {
     "gancho": [("¿SIN LESIONES?", "amarillo", T["gancho"]["nunca"], None)],

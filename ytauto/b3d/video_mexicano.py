@@ -485,7 +485,8 @@ def s_cierre(sc, dur):
 
 
 ESCENAS = {"gancho": s_gancho, "muro": s_muro, "culpable": s_culpable, "salsa": s_salsa, "adios": s_adios, "cierre": s_cierre}
-TOMAS = {"culpable": []}                                                 # de espaldas: un primer plano sería una nuca
+TOMAS = {"culpable": [],                                                  # de espaldas: un primer plano sería una nuca
+         "cierre": [(0.8, 1.55, "corto", "messi"), (1.55, 9.0, "base")]}   # se pone la máscara: de frente y entero
 ROTULOS = {
     "gancho": [("¿QUIÉN ES?", "blanco", 0.1, T["gancho"]["fuera"] - 0.02), ("¿MEXICANO?", "amarillo", T["gancho"]["mexicano"], None)],
     "muro": [("8 MUNDIALES", "rojo", T["muro"]["ocho"], None)],

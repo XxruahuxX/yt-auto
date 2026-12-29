@@ -303,7 +303,7 @@ def s_gancho(sc, dur):
 def s_cero(sc, dur):
     """La cámara va del banderín a la escuadra detrás del balón; después, un 0 de oro para cada uno."""
     t = T["cero"]
-    fd, fz = F(t["dos"] - 0.08), F(t["cero"])
+    fd, fz = F(t["dos"] - 0.08), F(t["cero"] - 0.2)        # el 0 aterriza con la palabra
     f0, fg = F(t["corner"] - 0.1), F(t["olimpico"] + 0.2)
     vuelo("pelota", CURVA, f0, fg, f_fin=fd - 1, n=60)
     g = portero(L(6.7, 0.35), YAW_G)
@@ -329,7 +329,7 @@ def s_cero(sc, dur):
     for i, (x, y) in enumerate(DUO):
         z = 2.95 if i == 0 else 3.12
         o = numero(f"cero{i}", "0", (x, y, z), 0.75, m)
-        fi = fz + 3 * i
+        fi = fz + 2 * i
         for f, dz in ((fi - 1, 2.6), (fi + 4, 0.0), (fi + 6, 0.12), (fi + 8, 0.0)):
             _clave(o, f, (x, y, z + dz))
         fuera(o, fi - 1, 9999)
@@ -497,7 +497,8 @@ def s_cierre(sc, dur):
 
 
 ESCENAS = {"gancho": s_gancho, "cero": s_cero, "neymar": s_neymar, "mundial": s_mundial, "rey": s_rey, "cierre": s_cierre}
-TOMAS = {"neymar": [(0.0, 0.53, "pie", "ney"), (0.53, 9.0, "base")],       # el golpeo, de cerca
+TOMAS = {"rey": [(1.2, 2.0, "corto", "gulesin"), (2.0, 9.0, "base")],     # el 32, entero
+         "neymar": [(0.0, 0.53, "pie", "ney"), (0.53, 9.0, "base")],       # el golpeo, de cerca
          "mundial": [(0.0, 0.97, "corto", "coll"), (0.97, 1.70, "base"), (1.70, 2.10, "pie", "coll", {"giro": 0.2}), (2.10, 2.33, "base"), (2.33, 3.43, "contra", "yashin"), (3.43, 9.0, "base")]}
 ROTULOS = {
     "gancho": [("NUNCA", "rojo", T["gancho"]["nunca"], None)],
