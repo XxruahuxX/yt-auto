@@ -48,6 +48,7 @@ if bpy is not None:
     from .video_temblor import _alto, _cilindro
 
 OUT = "/tmp"
+TOMAS = {"vuelta": [(0.0, 0.90, "corto", "vini"), (0.90, 2.02, "base"), (2.02, 9.0, "picado", "mbappe")]}    # el mismo picado que cuando se cae Haaland
 Y = -5.4                                 # línea por la que corren
 XP = 0.35                                # dónde está el plátano
 DER = -0.6 * math.pi                     # de perfil hacia la derecha de la pantalla, algo vuelto a cámara

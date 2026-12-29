@@ -10,7 +10,7 @@ deja todo en una sola cámara («camara_viva») con una clave por fotograma:
 - enfoque en la cara del que manda, con el fondo desenfocado sin que se emborrone ninguna otra cara del plano.
 
 Para mandar a mano, la escena define en su módulo TOMAS = {"escena": [(t0, t1, tipo, quien, ajustes), ...]}, con tipo
-«base», «corto», «contra», «lateral», «picado» o «punch». Lo que no se nombra se decide solo. TOMAS = {"escena": []} deja
+«base», «corto», «contra», «lateral», «picado», «bajo» (contrapicado del grupo) o «punch». Lo que no se nombra se decide solo. TOMAS = {"escena": []} deja
 la cámara de la escena sin cortes nuevos. B3D_DIRECCION=0 lo apaga entero."""
 from __future__ import annotations
 
@@ -28,6 +28,7 @@ from .vida import _escribe, _gauss, _lee, _vuelca, _curva, _crea_curva, cortes_d
 
 ALTO, ANCHO = 1920, 1080
 SENSOR = 36.0
+GRUPO = ("lateral", "picado", "bajo")                 # planos que miran a lo mismo que la escena, no a un personaje
 ARRIBA = Vector((0, 0, 1))
 
 
@@ -172,13 +173,14 @@ def _nota(E, i, C, M, L, sujeto, actores=()):
             s -= 2.5 if nm in actores else 0.0
             continue
         dentro = x - rx > 0.02 and x + rx < 0.98 and y - ry > 0.135 and y + ry < 0.80
-        frente = max(0.0, float(Vector(E.dir[nm][i]).dot((Vector(C) - Vector(E.cab[nm][i])).normalized())))
+        cara = float(Vector(E.dir[nm][i]).dot((Vector(C) - Vector(E.cab[nm][i])).normalized()))
+        frente = max(0.0, cara)
         vistos[nm] = (x, y, ry)
         if nm == sujeto:
             s += (3.0 if dentro else -3.5) + 2.0 * frente
             s -= 2.0 * max(0.0, abs(x - 0.5) - 0.2)
         elif dentro:
-            s += 0.5 + 0.4 * frente
+            s += 0.5 + 0.4 * frente - (1.5 if cara < -0.2 and ry > 0.05 else 0.0)     # una nuca grande no aporta nada
         else:
             fuera = max(rx - x, x + rx - 1, 0.135 + ry - y, y + ry - 0.80) / (2 * rx)
             s -= (1.6 * min(1.0, max(0.25, fuera)) if ry > 0.05 else 0.3) + (1.6 if nm in actores else 0.0)
@@ -231,12 +233,14 @@ def _candidatos(E, i, C, M, L, nm):
     if v.length > 1e-3:
         v.normalize()
         out.append(("picado", M + v * dist * 0.72 + ARRIBA * dist * 0.62, M - ARRIBA * 0.1, L * 1.1))
+        suelo = min(float(E.pie[q][i][2]) for q in E.rigs)
+        out.append(("bajo", Vector((M.x, M.y, suelo)) + v * dist * 0.97 + ARRIBA * 0.40, M + ARRIBA * 0.22, L * 0.98))
     T = M.lerp(H - ARRIBA * 0.2 * k, 0.85)
     out.append(("punch", C.copy(), T, L * 1.55))
     return out
 
 
-SESGO = {"corto": 1.0, "contra": 0.7, "lateral": 0.2, "picado": 0.0, "punch": 0.15}
+SESGO = {"corto": 1.0, "contra": 0.7, "lateral": 0.2, "picado": 0.0, "punch": 0.15, "bajo": 0.45}
 
 
 def _elige(E, a, b, C, M, L, previo, usados, sorteo, tipo=None, quien=None):
@@ -257,13 +261,13 @@ def _elige(E, a, b, C, M, L, previo, usados, sorteo, tipo=None, quien=None):
             if tipo and t != tipo:
                 continue
             dc, do = c - Vector(E.cab[nm][m]), o - Vector(E.cab[nm][m])
-            if t in ("lateral", "picado"):
+            if t in GRUPO:
                 dc, do = c - Vector(M[m]), o - Vector(M[m])
             nota = SESGO[t] - 0.35 * j - 0.8 * usados.count(t) + sorteo.uniform(0, 0.35)
             if np.ptp(E.pie[nm][a:b, 2]) > 0.14 * E.talla[nm]:        # si salta, se tiene que ver el salto entero
                 nota += {"corto": -4.0, "punch": -3.0, "contra": 1.6, "lateral": 0.8}.get(t, 0.0)
             for i in muestras:
-                ancla = Vector(M[i]) if t in ("lateral", "picado") else Vector(E.cab[nm][i])
+                ancla = Vector(M[i]) if t in GRUPO else Vector(E.cab[nm][i])
                 if t == "punch":
                     s, _ = _nota(E, i, C[i], ancla + do, l, nm, actores)
                 else:
@@ -278,7 +282,7 @@ def _elige(E, a, b, C, M, L, previo, usados, sorteo, tipo=None, quien=None):
                 if giro < math.radians(22) and 0.74 < tam < 1.35:
                     nota -= 4
             if mejor is None or nota > mejor[0] - 6:
-                mal = max(_tapado(E, i, (Vector(E.cab[nm][i]) if t not in ("lateral", "picado") else Vector(M[i])) + dc
+                mal = max(_tapado(E, i, (Vector(E.cab[nm][i]) if t not in GRUPO else Vector(M[i])) + dc
                                   if t != "punch" else Vector(C[i]), nm) for i in (muestras[0], muestras[2]))
                 nota -= 7 * mal
             if mejor is None or nota > mejor[0]:
@@ -353,7 +357,7 @@ def planificar(sc, fps, n, vivo):
                 m = _elige(E, x, y, C, M, L, ref, usados, sorteo, tipo, quien)
                 if m is not None and (m[0] > 2.2 or tipo):
                     nota, t, nm, dc, do, l = m
-                    H = _gauss(E.cab[nm][x:y], 2.2) if t not in ("lateral", "picado") else M[x:y]
+                    H = _gauss(E.cab[nm][x:y], 2.2) if t not in GRUPO else M[x:y]
                     if t == "punch":
                         c = C[x:y].copy()
                     else:
@@ -408,11 +412,79 @@ def _recoloca(E, p):
         p["L"][j] = p["L"][j] / (1 + abre[j])
 
 
+FUERA = ("publico", "estadio", "decorado_v", "fx", "con_borde")
+
+
+def _atrezo(sc):
+    """Objetos de la escena que cuentan para encuadrar: ni fondo, ni efectos, ni cosas enormes."""
+    fuera = {o for c in FUERA if (q := bpy.data.collections.get(c)) is not None and c != "con_borde" for o in q.all_objects}
+    return [o for o in sc.objects if o.type in ("MESH", "FONT", "CURVE") and o not in fuera and not o.name.startswith(("fx", "cesped", "hierba"))
+            and max(o.dimensions) < 3.2]
+
+
+def _aprieta(E, p, cosas):
+    """Plano de la escena con aire de sobra: se acerca hasta un 35 % y recentra, sin sacar nada de lo que se ve cerca de los personajes."""
+    a, k = p["a"], p["b"] - p["a"]
+    if k < 8 or not E.rigs:
+        return
+    x0, x1, y0, y1 = 1.0, 0.0, 1.0, 0.0
+    for j in sorted({round(q * (k - 1) / 7) for q in range(8)}):
+        i = a + j
+        E.en(i)
+        ej = _ejes(p["C"][j], p["M"][j])
+        zs = []
+        for nm in E.rigs:                                             # cabeza (con pelo) y pies de cada uno
+            q = _proy(p["C"][j], p["M"][j], p["L"][j], E.cab[nm][i], ej)
+            if q is None or not (-0.1 < q[0] < 1.1 and -0.1 < q[1] < 1.1):
+                continue
+            zs.append(float((Vector(E.cab[nm][i]) - Vector(p["C"][j])).dot(ej[0])))
+        if not zs:
+            return
+        for o in cosas:
+            if o.hide_render:
+                continue
+            m = o.evaluated_get(E.dg).matrix_world
+            c = m.translation
+            z = float((c - Vector(p["C"][j])).dot(ej[0]))
+            if z < 0.3 or z > max(zs) + 1.6:
+                continue
+            q = _proy(p["C"][j], p["M"][j], p["L"][j], c, ej)
+            if q is None or not (-0.02 < q[0] < 1.02 and -0.02 < q[1] < 1.02):
+                continue
+            for e in o.bound_box:
+                w = _proy(p["C"][j], p["M"][j], p["L"][j], m @ Vector(e), ej)
+                if w is not None:
+                    x0, x1, y0, y1 = min(x0, w[0]), max(x1, w[0]), min(y0, w[1]), max(y1, w[1])
+    x0, x1, y0, y1 = max(0.0, x0), min(1.0, x1), max(0.0, y0), min(1.0, y1)
+    if x1 <= x0 or y1 <= y0:
+        return
+    z = min(0.93 / (x1 - x0), 0.66 / (y1 - y0), 1.35)
+    if z < 1.04:
+        return
+    # en horizontal, centrado; en vertical, algo por encima del medio y con la cabeza por debajo del subtítulo (0,19)
+    dx = (x0 + x1) / 2 - 0.5
+    dy = (y0 - 0.5) + (0.5 - max(0.19, 0.47 - (y1 - y0) * z / 2)) / z
+    tope = 0.5 * (1 - 1 / z) + 0.06                                   # que no se vaya a buscar cielo o césped de más
+    dx, dy = max(-tope, min(tope, dx)), max(-tope, min(tope, dy))
+    for j in range(k):
+        f, r, u = _ejes(p["C"][j], p["M"][j])
+        d = float((Vector(p["M"][j]) - Vector(p["C"][j])).length)
+        alto = SENSOR / p["L"][j] * d
+        p["M"][j] = np.array(Vector(p["M"][j]) + r * dx * alto * ANCHO / ALTO - u * dy * alto)
+        p["L"][j] *= z
+    p["aprieta"] = round(z, 2)
+
+
 def aplicar(sc, fps, n, vivo):
     """Decide los planos, crea la cámara viva y la deja como única cámara de la escena. Devuelve los planos."""
     publico = _oculta_publico(True)
     try:
         E, planos = planificar(sc, fps, n, vivo)
+        cosas = _atrezo(sc)
+        for p in planos:
+            if p["tipo"] == "base":
+                p["C"], p["M"], p["L"] = p["C"].copy(), p["M"].copy(), p["L"].copy()
+                _aprieta(E, p, cosas)
     finally:
         _oculta_publico(False, publico)
     _, esc = _de_la_escena("T")
@@ -423,7 +495,6 @@ def aplicar(sc, fps, n, vivo):
         a, b = p["a"], p["b"]
         k = b - a
         if p["tipo"] == "base":
-            p["C"], p["M"], p["L"] = p["C"].copy(), p["M"].copy(), p["L"].copy()
             _recoloca(E, p)
         u = np.linspace(0, 1, k) if k > 1 else np.zeros(1)
         d = np.linalg.norm(p["C"] - p["M"], axis=1)
@@ -494,7 +565,7 @@ def aplicar(sc, fps, n, vivo):
                 nn = max(nn, l * l * abs(1 / d - 1 / (z * 1000)) / 0.045)
         N[a:b] = min(8.0, max(0.35, nn))
     cam = _camara_viva(sc, C, M, L, giro, foco, N, planos, n)
-    print("planos:", [(p["a"] + 1, p["tipo"], p["quien"], round(p["nota"], 1)) for p in planos], flush=True)
+    print("planos:", [(p["a"] + 1, p["tipo"], p["quien"] or p.get("aprieta"), round(float(p["nota"]), 1)) for p in planos], flush=True)
     return dict(planos=planos, camara=cam, C=C, M=M, L=L)
 
 

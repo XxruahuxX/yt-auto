@@ -49,6 +49,9 @@ if bpy is not None:
     from .video_temblor import _alto, _cilindro
 
 OUT = "/tmp"
+TOMAS = {"gancho": [(0.36, 0.83, "corto", "messi"), (0.83, 1.47, "corto", "cr7")],
+         "pesas": [(1.42, 2.13, "corto", "cr7"), (2.13, 9.0, "contra", "cr7")],
+         "cierre": [(1.27, 9.0, "bajo", "messi")]}
 Y = -6.0
 CANAS, BLANCAS = (196, 198, 206), (238, 238, 242)
 MANO = -0.46                             # del codo a la palma

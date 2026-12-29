@@ -87,6 +87,39 @@ def _mat(nombre, col, emite=0.0, rugoso=0.9, blando=False):
     return m
 
 
+def algodon(nombre, claro=(255, 255, 255), oscuro=(176, 190, 222), brillo=0.22, borde=0.55, grano=2.6):
+    """Convierte un material liso de «nube de bolas» en nube de verdad: bordes que se deshacen, bultos y sombra por debajo."""
+    m = bpy.data.materials.get(nombre)
+    if m is None or not m.use_nodes or m.get("algodon"):
+        return m
+    from .fondos import Nodos, _col
+    nt = m.node_tree
+    nt.nodes.clear()
+    k = Nodos(nt)
+    g = k.n("ShaderNodeNewGeometry")
+    no = k.n("ShaderNodeTexNoise", g.outputs["Position"])
+    no.inputs["Scale"].default_value, no.inputs["Detail"].default_value = grano, 3.0
+    lw = k.n("ShaderNodeLayerWeight")
+    lw.inputs["Blend"].default_value = 0.5
+    cara = k.m("SUBTRACT", 1.0, lw.outputs["Facing"])                 # 1 de frente, 0 en el borde
+    a = k.suave(k.m("ADD", cara, k.m("MULTIPLY", k.m("SUBTRACT", no.outputs[0], 0.5), 0.55)), 0.03, borde)
+    z = k.sep(g.outputs["Normal"])[2]
+    c = k.mezcla(k.suave(k.m("ADD", z, k.m("MULTIPLY", k.m("SUBTRACT", no.outputs[0], 0.5), 0.9)), -0.75, 0.65), _col(oscuro), _col(claro))
+    b = k.n("ShaderNodeBsdfPrincipled")
+    b.inputs["Roughness"].default_value, b.inputs["Specular IOR Level"].default_value = 1.0, 0.0
+    b.inputs["Emission Strength"].default_value = brillo
+    n2 = k.n("ShaderNodeTexNoise", g.outputs["Position"])
+    n2.inputs["Scale"].default_value, n2.inputs["Detail"].default_value = grano * 2.2, 2.0
+    bu = k.n("ShaderNodeBump")
+    bu.inputs["Strength"].default_value, bu.inputs["Distance"].default_value = 0.55, 0.16
+    k.pon(bu, "Height", n2.outputs[0])
+    for q, v in (("Base Color", c), ("Emission Color", c), ("Alpha", a), ("Normal", bu.outputs[0])):
+        k.pon(b, q, v)
+    k.n("ShaderNodeOutputMaterial", b.outputs[0])
+    m["algodon"] = m["vinilo"] = m["pulido"] = m["detalle"] = True
+    return m
+
+
 def _malla(nombre, verts, caras, m, suave=False):
     me = bpy.data.meshes.new(nombre)
     me.from_pydata(verts, [], caras)
@@ -288,6 +321,14 @@ def chispas(pos, f, n=12, r=0.55, col=(255, 236, 150), dura=6, hacia=None, semil
         _vive(o, f, dura, lambda u, d=d, k=k: p + d * r * k * (0.18 + 0.85 * _frena(u)),
               lambda u, la=la: (grueso * (1 - 0.7 * u), grueso * (1 - 0.7 * u), la * (0.5 + 0.7 * math.sin(math.pi * min(1, u + 0.15))) + 0.001),
               lambda u: 1.0 if u < 0.55 else (1 - u) / 0.45)
+
+
+def explosion(pos, f, r=1.6, cols=((255, 236, 150),), normal=(0, 1, 0), dura=9, semilla=0):
+    """Golpe de cómic: dos aros de cara a cámara y un abanico de rayas de cada color."""
+    onda(pos, f, r * 1.25, dura, (255, 255, 255), 0.95, normal)
+    onda(pos, f + 2, r * 0.85, dura, cols[-1], 0.8, normal)
+    for i, c in enumerate(cols):
+        chispas(pos, f + i % 2, 20, r, c, dura, normal, semilla + i, 0.03)
 
 
 def destello(pos, f, talla=0.32, dura=9, col=(255, 250, 225), giro=0.5, camara=None):

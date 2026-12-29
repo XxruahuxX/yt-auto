@@ -32,6 +32,7 @@ T = {
 }
 
 if bpy is not None:
+    from . import fx as efectos
     from . import video_goles as vg
     from .core import attach, cube, key, limb, mat, pivot, smooth, sphere, srgb
     from .escenario import balon
@@ -49,6 +50,11 @@ if bpy is not None:
     from .video_temblor import _alto, _cilindro
 
 OUT = "/tmp"
+TOMAS = {"gancho": [(0.55, 1.50, "corto", "messi"), (1.50, 2.35, "corto", "cr7"), (2.35, 9.0, "bajo", "cr7")],
+         "hielo": [(0.0, 0.98, "base"), (0.98, 1.72, "corto", "port")],
+         "choque": [(0.0, 0.42, "corto", "messi"), (0.42, 0.80, "corto", "cr7")],
+         "lluvia": [(1.02, 9.0, "bajo", "port")],
+         "cierre": [(0.45, 1.13, "corto", "messi"), (1.13, 1.85, "corto", "cr7"), (1.85, 9.0, "bajo", "cr7")]}
 Y = -6.0
 YG = -9.6                                # portería
 R_BAL = 0.17
@@ -288,14 +294,14 @@ def s_hielo(sc, dur):
     g.pose(fl + 3, shoulders=((-1.0, 0.4), (-1.0, -0.4)), elbows=(-0.7, -0.7), lean=0.0)
     ic = mat("cubito", srgb(110, 186, 242), 0.04, coat=1.0, emit=0.05)
     ic.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.42
-    o = cube("cubito", (0, 0, 0), (0.72, 0.62, 1.12), ic, bevel=0.09)
+    o = cube("cubito", (0, 0, 0), (0.72, 0.62, 1.24), ic, bevel=0.09)
     e = o.scale.copy()
     fc = max(fl + 2, F(t["congela"]))
     for f, s in ((1, 0.001), (fc - 1, 0.001), (fc + 3, 1.08), (fc + 5, 1.0)):
-        key(o, f, location=(xg, YG + 0.35, 1.13 * s), scale=e * s)
+        key(o, f, location=(xg, YG + 0.35, 1.25 * s), scale=e * s)
     ni = _mat("nieve_c", (250, 252, 255), 0.9, 0.0)
     for i in range(7):
-        q = sphere(f"nieve{i}", (xg - 0.55 + 0.18 * i, YG + 0.35 + 0.1 * (-1) ** i, 2.26), (0.2, 0.3, 0.09), ni, None, seg=20, rings=12)
+        q = sphere(f"nieve{i}", (xg - 0.55 + 0.18 * i, YG + 0.35 + 0.1 * (-1) ** i, 2.50), (0.2, 0.3, 0.09), ni, None, seg=20, rings=12)
         visible(q, fc + 4)
     porteria(YG - 0.3)
     cube("s_hielo", (0, -7, 0.006), (8, 8, 0.006), mat("s_hielo", srgb(150, 204, 236), 0.1, coat=1.0))
@@ -392,6 +398,9 @@ def s_choque(sc, dur):
             q = Vector((0, Y + 0.05, 1.05)) + d * r * u + Vector((0, 0, 0.035 * max(0, df)))
             key(o, f0 + df, location=(q.x, q.y, max(0.12, q.z)), scale=(s * k,) * 3)
         visible(o, f0)
+    if efectos.activos():
+        efectos.algodon("vapor", (250, 252, 255), (150, 176, 226), 0.30)
+        efectos.explosion((0, Y + 0.35, 1.05), fx, 1.9, ((150, 226, 255), (255, 170, 60)))
     suelos(n)
     campo()
     _planos(sc, [(28, [(1, (0.0, 0.1, 1.6), (0.0, Y, 1.35)), (fx, (0.0, -0.2, 1.55), (0.0, Y, 1.35)), (n, (0.0, 0.3, 1.65), (0.0, Y, 1.5))])])
@@ -505,8 +514,12 @@ def s_lluvia(sc, dur):
             f0 += 12
         key(o, 1, location=(x, y, 9.0))
     nu = _mat("nube_g", (150, 158, 176), 0.95, 0.0)
-    for i in range(20):
-        sphere(f"nubg{i}", (-2.7 + 0.29 * i, -7.6 + 0.5 * (i % 3), 5.0 + 0.24 * math.sin(2.3 * i)), (0.62, 0.5, 0.42), nu, None, seg=24, rings=14)
+    for i in range(46):
+        s = rng.uniform(0.34, 0.78)
+        sphere(f"nubg{i}", (rng.uniform(-3.1, 3.1), -7.6 + rng.uniform(-0.4, 1.2), 5.05 + rng.uniform(-0.28, 0.42)), (s * 1.25, s, s * 0.8), nu, None, seg=24, rings=14)
+    if efectos.activos():
+        efectos.algodon("nube_g", (206, 214, 234), (74, 84, 118), 0.10, 0.6, 1.7)
+        efectos.algodon("humo_g", (240, 242, 248), (150, 156, 176), 0.2)
     suelos(n)
     campo(brazos=1.9)
     for o in bpy.data.objects:                                      # se nubla
