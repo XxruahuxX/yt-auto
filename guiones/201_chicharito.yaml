@@ -21,22 +21,29 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Quién metió más goles en el United? ¿Seis estrellas juntas... o Chicharito?"
     highlight: ""
+    sfx: ["boom@0.1", "pop@1.7", "pop@2.85"]
   - anim: x_3d_dos
     say: "Di María, cuatro. Falcao, cuatro. Ocho entre los dos."
     highlight: ""
+    sfx: ["pop@0.42", "pop@1.44", "ding@1.97"]
   - anim: x_3d_tres
     say: "Alexis, cinco. Depay, siete. Ya van veinte."
     highlight: ""
+    sfx: ["pop@0.4", "pop@1.3", "ding@1.93"]
   - anim: x_3d_cuatro
     say: "Antony, doce. Sancho, doce. Total: cuarenta y cuatro."
     highlight: ""
+    sfx: ["pop@0.6", "pop@1.42", "boom@2.06"]
   - anim: x_3d_raro
     say: "Y aquí viene lo raro. Las estrellas costaron más de doscientos cincuenta millones. Chicharito, ocho."
     highlight: ""
+    sfx: ["ding@2.7", "glup@3.4", "tick@4.2"]
   - anim: x_3d_chicha
     say: "En su primera temporada ya mete veinte. ¡Él solo!"
     highlight: ""
+    sfx: ["whoosh@0.12", "ding@1.22"]
   - anim: x_3d_cierre
     say: "Las seis estrellas, cuarenta y cuatro. Chicharito... ¡cincuenta y nueve!"
     pause: 0.7
     highlight: ""
+    sfx: ["whoosh@0.15", "tick@1.4", "boom@2.3", "ding@2.6"]

@@ -21,22 +21,29 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Quién fue más veces máximo goleador de la Liga? ¿Cristiano, Mbappé... o el de la máscara?"
     highlight: ""
+    sfx: ["whoosh@0.05", "ding@0.45", "pop@2.42", "pop@3.1", "boom@3.95"]
   - anim: x_3d_cero
     say: "Benzema, una. Luis Suárez, una. Ronaldinho y Neymar... ¡ninguna!"
     highlight: ""
+    sfx: ["whoosh@0.12", "ding@0.45", "ding@1.4", "glup@3.05"]
   - anim: x_3d_mbappe
     say: "Mbappé ya lleva dos, en solo dos temporadas."
     highlight: ""
+    sfx: ["whoosh@0.15", "ding@0.7", "tick@1.65"]
   - anim: x_3d_cris
     say: "Cristiano, tres. ¡Y se cree que ha ganado!"
     highlight: ""
+    sfx: ["whoosh@0.05", "ding@0.45", "pop@1.5"]
   - anim: x_3d_raro
     say: "Y aquí viene lo raro. El de la máscara metió treinta y ocho goles en una sola Liga... ¡y todos al primer toque!"
     highlight: ""
+    sfx: ["pop@1.8", "hit@2.2", "hit@2.7", "ding@3.3", "boom@4.45"]
   - anim: x_3d_quien
     say: "Es Hugo Sánchez, el mexicano de las volteretas. ¡Cinco!"
     highlight: ""
+    sfx: ["whoosh@0.12", "pop@0.55", "whoosh@1.4", "ding@2.5"]
   - anim: x_3d_cierre
     say: "Cristiano, tres. Hugo Sánchez, cinco. Solo lo superan Zarra, con seis, y Messi, con ocho."
     pause: 0.7
     highlight: ""
+    sfx: ["pop@0.47", "ding@1.45", "whoosh@2.4", "ding@3.13", "boom@4.25"]

@@ -145,7 +145,7 @@ if bpy is not None:
         ps = [(e.cr, -1, 0)] + [(p, 1, i) for i, p in enumerate(e.ar)]
         for p, sg, i in ps:
             p.root["fisica"] = True
-            p.sg, p.off = sg, sg * (R + .38 + i * 1.0)
+            p.sg, p.off = sg, sg * (R + .38 + i * 1.12)
             p.yw = 2.15 if sg < 0 else -2.15
             p.yy = .12 - .1 * (i % 2)
             fase, a0 = i * 1.3, xb(0)
@@ -185,7 +185,7 @@ if bpy is not None:
         s = 1 if x0 > 0 else -1
         for k in range(0, 24, 1):
             u = k / FPS
-            x = x0 + s * (1.4 * u)
+            x = x0 + s * ((.7 + 1.15 * (sem - 40)) * u * 1.3)
             z = -4.9 * max(0, u - .1) ** 2 * 1.3
             key(p.root, fr(t) + 1 + k, location=(x, p.yy, max(-3.9, z)), rotation_euler=(0, s * min(.9, u * 1.5), p.yw))
         for k in range(4):
@@ -193,7 +193,7 @@ if bpy is not None:
             p.pose(fr(t + .08 + k * .12), hips=(.6 * a, -.6 * a), knees=(.8, .8), shoulders=((-.4, 1.9 + a * .5), (-.4, -1.9 + a * .5)), elbows=(-.3, -.3))
         p.expresion(fr(t + .05), "sorpresa")
         ts = t + .1 + math.sqrt(3.0 / (4.9 * 1.3))
-        salpicon(ts, x0 + s * 1.1, p.yy, 24, sem)
+        salpicon(ts, x0 + s * (.65 + 1.05 * (sem - 40)), p.yy, 24, sem)
         return ts
 
     # --- tomas
@@ -387,7 +387,7 @@ if bpy is not None:
         e.cifra(3.55, 9, "38", "CRISTIANO, ÉL SOLO", "rojo", y=1130)
         e.fx("golpe", t0=3.6, dur=.35)
         print("caen al agua en", [round(u, 2) for u in ult])
-        e.planos([bajo(0, e.sc_, 1.0), general(.7, e.sb, 7.6), pp(1.4, e.s0, -1), borde(1.95, None, 1), pp(3.0, e.sc_, 1), borde(3.5, None, 1),
+        e.planos([bajo(0, e.sc_, 1.0), general(.7, e.sb, 7.6), pp(1.4, e.s0, -1), borde(1.95, None, 1), pp(2.4, e.sc_, 1), borde(2.9, None, 1),
                   medio(4.6, e.sc_, .8, 5.2)], latigos=[0], temblores=[(.6, 8, .05), (3.6, 9, .08)])
         return e
 

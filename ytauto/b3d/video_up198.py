@@ -354,7 +354,7 @@ if bpy is not None:
         t1 = caer(a, 4.7, 3)
         e.chapa(.05, 1.0, "RONALDO", a.root, 2.5, ORO)
         e.grito(4.4, 9, "¡NUNCA!", "rojo", 400)
-        e.planos([medio(0, -.8), dict(t=1.0, de=((1.2, 5.4, 2.4), (.9, 4.9, 2.2)), mira=((.5, 0, 1.4), (.6, 0, 1.4)), lente=34),
+        e.planos([medio(0, -.8), dict(t=1.0, de=((.55, 3.7, 2.2), (.75, 3.3, 2.1)), mira=((1.15, .5, 1.35), (1.15, .5, 1.4)), lente=30),
                   trofeo(1.72, 0), trofeo(2.45, 2), pp(3.15, -.3), trofeo(4.2, 1), desde_abajo(4.8, -.25), chapuzon(t1 - .06, .6)],
                  latigos=[0, 1.72, 2.45], temblores=[(4.7, 7, .05), (t1, 9, .09)])
         return e
