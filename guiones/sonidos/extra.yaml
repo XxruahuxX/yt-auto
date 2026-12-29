@@ -33,8 +33,10 @@
   luna: {mas: [[0.59, escape, 0.7], [1.58, boom, 0.4]]}
 187:
   gancho: {mas: [[1.29, caida, 0.6]]}
-  var: {mas: [[0.33, corte, 0.9], [0.45, corte, 0.9], [0.58, corte, 0.9], [0.70, corte, 0.9], [1.38, silbato, 0.6]]}
-  gol: {mas: [[2.02, grillos, 1.0]]}
+  patada: {mas: [[0.52, choque, 0.9]]}
+  var: {sin: [toc], mas: [[0.33, corte, 0.9], [0.45, corte, 0.9], [0.58, corte, 0.9], [0.70, corte, 0.9], [1.38, silbato, 0.6]]}
+  portero: {mas: [[1.06, toc, 0.8]]}
+  gol: {mas: [[0.43, chut, 1.0], [2.02, grillos, 1.0]]}
 188:
   gancho: {mas: [[0.0, alarma, 0.9]]}
   queso: {mas: [[0.42, clang, 0.45]]}
@@ -57,12 +59,13 @@
   gancho: {mas: [[0.87, hielo, 0.9], [2.45, fuego, 0.9]]}
   hielo: {mas: [[1.05, hielo, 1.0]]}
   fuego: {mas: [[1.13, fuego, 1.0]]}
-  choque: {mas: [[1.27, boom, 0.7]]}
-  lluvia: {mas: [[0.15, lluvia, 0.9]]}
+  choque: {mas: [[0.80, chut, 1.0], [1.27, boom, 0.7]]}
+  lluvia: {sin: [toc], mas: [[0.15, lluvia, 0.9]]}
   cierre: {mas: [[0.51, hielo, 0.6], [1.17, fuego, 0.7]]}
 193:
   gancho: {mas: [[1.85, silbato, 0.8]]}
   excusa: {mas: [[1.10, papel, 1.0]]}
+  examen: {mas: [[1.35, chut, 0.9]]}
   nota: {mas: [[1.33, papel, 0.4], [2.03, ding, 0.6]]}
 194:
   gancho: {mas: [[0.73, salto, 1.0], [1.31, salto, 1.0]]}

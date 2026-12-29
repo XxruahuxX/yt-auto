@@ -269,7 +269,9 @@ def escenas(ruta: Path) -> list:
     a_mano = (yaml.safe_load(extra.read_text(encoding="utf-8")) or {}).get(int(ruta.stem), {}) if extra.exists() else {}
     for e in es:
         x = a_mano.get(e["escena"]) or {}
-        e["sonidos"] = sorted([q for q in e["sonidos"] if q[1] not in x.get("sin", [])] + [list(q) for q in x.get("mas", [])], key=lambda q: q[0])
+        primero = next((q for q in e["sonidos"] if q[1] == "susto"), None)              # un susto por escena: más, cansa
+        suyos = [q for q in e["sonidos"] if q[1] not in x.get("sin", []) and (q[1] != "susto" or q is primero)]
+        e["sonidos"] = sorted(suyos + [list(q) for q in x.get("mas", [])], key=lambda q: q[0])
     return es
 
 
