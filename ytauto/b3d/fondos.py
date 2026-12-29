@@ -80,6 +80,7 @@ POR_MODULO = {
     "video_cr7portero": {"salto": "tarde", "penalti": "noche", "corner": "rosa", "cierre": "tarde", "": "dia"},
     "video_mexicano": {"muro": "tarde", "culpable": "retro", "salsa": "noche", "adios": "tarde", "cierre": "rosa", "": "dia"},
     "video_roma": {"harpastum": "retro", "messi": "tarde", "cristiano": "tarde", "": "dia"},
+    "video_pruebas": {"gancho": "noche", "cabeza": "tarde", "lejos": "rosa", "falta": "noche", "": "dia"},
     "video_up151": {"penaltis": "noche", "quita": "noche", "cierre": "rosa", "": "tarde"},
 }
 
