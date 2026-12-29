@@ -31,6 +31,7 @@ T = {
 }
 
 if bpy is not None:
+    from . import fx
     from . import video_goles as vg
     from .core import cube, key, limb, pivot, sphere, srgb
     from .famosos import BELLINGHAM, LAMINE, MBAPPE, VINI
@@ -43,6 +44,7 @@ if bpy is not None:
     from .video_neymar import con_muletas, escayola, muleta
     from .video_penalti import FPS, F, brazos_cruzados, jarras
     from .video_piso import haaland as _haaland
+    from .video_siu import polvo
     from .video_temblor import _alto, _cilindro
 
 OUT = "/tmp"
@@ -364,7 +366,9 @@ def s_heroe(sc, dur):
     h.cabeza(1, 0.0, 0.0)
     h.cabeza(fa + 10, 0.0, 0.0)
     h.cabeza(fa + 16, -0.45, 0.2)
-    for i in range(12):                                   # polvo del aterrizaje
+    if fx.activos():                                      # polvo del aterrizaje
+        polvo((-0.4, yh + 0.15, 0), fa, 16, 1.7, 9)
+    for i in range(0 if fx.activos() else 12):
         a = i * math.pi / 6
         o = sphere(f"polvo{i}", (0, 0, -9), (0.17,) * 3, _mat("polvo_m", (222, 208, 170), 0.95, 0.0), seg=16, rings=10)
         for df, r, e in ((0, 0.35, 0.3), (4, 1.0, 1.0), (9, 1.45, 0.75), (14, 1.7, 0.01)):

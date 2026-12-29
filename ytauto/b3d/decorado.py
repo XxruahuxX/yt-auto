@@ -1,0 +1,954 @@
+"""Decorados con más detalle para lo que no es estadio: vestuario, casa, garaje, sala de trofeos, gimnasio, habitación, calle,
+volcán, mar y mundo de juego. Cada sitio se reconoce por el nombre de su mundo (_mundo("casa", ...)) y recibe:
+
+- objetos pegados a la pared del fondo o al techo, nunca donde se mueven los personajes (y solo si hay hueco libre);
+- luz con volumen: haces que entran por la ventana, focos con su cono, neones con resplandor y motas en el aire;
+- paredes y suelos con textura y degradado, y luz de borde a juego en los personajes.
+
+Lo llama pulido.finalizar(): montar() al empezar (para que la cámara y las sombras cuenten con ello) y luz() al final.
+B3D_FONDOS=0 lo apaga junto con el estadio nuevo."""
+from __future__ import annotations
+
+import math
+import random
+
+import bmesh
+import bpy
+from mathutils import Euler, Vector
+
+from . import fondos
+from .core import all_fcurves
+from .fondos import Nodos, _col
+
+COL = "decorado_v"
+
+
+# ------------------------------------------------------------------ piezas
+def _coleccion():
+    c = bpy.data.collections.get(COL)
+    if c is None:
+        c = bpy.data.collections.new(COL)
+        bpy.context.scene.collection.children.link(c)
+    return c
+
+
+def _m(nombre, col, rug=0.6, emite=0.0, barniz=0.0):
+    nombre = "de_" + nombre
+    m = bpy.data.materials.get(nombre)
+    if m is not None:
+        return m
+    m = bpy.data.materials.new(nombre)
+    m.use_nodes = True
+    b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (*_col(col), 1)
+    b.inputs["Roughness"].default_value = rug
+    b.inputs["Coat Weight"].default_value = barniz
+    if emite:
+        b.inputs["Emission Color"].default_value = (*_col(col), 1)
+        b.inputs["Emission Strength"].default_value = emite
+    m["vinilo"] = m["pulido"] = m["detalle"] = True
+    return m
+
+
+def _obj(nombre, me, m, loc=(0, 0, 0), rot=(0, 0, 0), padre=None):
+    if m is not None:
+        me.materials.append(m)
+    o = bpy.data.objects.new("de_" + nombre, me)
+    _coleccion().objects.link(o)
+    o.location, o.rotation_euler = loc, rot
+    o.parent = padre
+    return o
+
+
+def _bm(nombre, bm, suave=False):
+    me = bpy.data.meshes.new(nombre)
+    bm.to_mesh(me)
+    bm.free()
+    if suave:
+        me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+    return me
+
+
+def caja(nombre, c, medio, m, rot=(0, 0, 0), bisel=0.0, padre=None):
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=2.0)
+    bmesh.ops.scale(bm, vec=medio, verts=bm.verts)
+    if bisel:
+        bmesh.ops.bevel(bm, geom=bm.edges[:], offset=min(bisel, 0.9 * min(medio)), segments=3, affect="EDGES")
+    return _obj(nombre, _bm(nombre, bm, bool(bisel)), m, c, rot, padre)
+
+
+def bola(nombre, c, r, m, padre=None, seg=20):
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=max(6, seg // 2 + 2), radius=1.0)
+    bmesh.ops.scale(bm, vec=(r,) * 3 if isinstance(r, (int, float)) else r, verts=bm.verts)
+    return _obj(nombre, _bm(nombre, bm, True), m, c, padre=padre)
+
+
+def tubo(nombre, a, b, r, m, r2=None, padre=None, lados=16):
+    a, b = Vector(a), Vector(b)
+    d = b - a
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, segments=lados, radius1=r, radius2=r if r2 is None else r2, depth=d.length, cap_ends=True)
+    o = _obj(nombre, _bm(nombre, bm, True), m, (a + b) / 2, d.to_track_quat("Z", "Y").to_euler(), padre)
+    md = o.modifiers.new("cantos", "EDGE_SPLIT")
+    md.split_angle = math.radians(40)
+    return o
+
+
+def cable(nombre, puntos, r, m):
+    cu = bpy.data.curves.new("de_" + nombre, "CURVE")
+    cu.dimensions, cu.bevel_depth, cu.bevel_resolution = "3D", r, 2
+    s = cu.splines.new("NURBS")
+    s.points.add(len(puntos) - 1)
+    for p, q in zip(s.points, puntos):
+        p.co = (*q, 1)
+    s.use_endpoint_u, s.order_u = True, min(4, len(puntos))
+    cu.materials.append(m)
+    o = bpy.data.objects.new("de_" + nombre, cu)
+    _coleccion().objects.link(o)
+    return o
+
+
+def letra(nombre, texto, loc, alto, m, grosor=0.02, tubo_r=0.0):
+    """Texto de pie, de cara a la cámara (+y). tubo_r: solo el contorno, como un neón."""
+    cu = bpy.data.curves.new("de_" + nombre, "FONT")
+    cu.body, cu.align_x, cu.align_y, cu.size = texto, "CENTER", "CENTER", alto
+    if tubo_r:
+        cu.fill_mode, cu.bevel_depth, cu.bevel_resolution = "NONE", tubo_r, 2
+    else:
+        cu.extrude = grosor
+    from .video_iberia import _inter
+    if (f := _inter()):
+        cu.font = f
+    cu.materials.append(m)
+    o = bpy.data.objects.new("de_" + nombre, cu)
+    _coleccion().objects.link(o)
+    o.location, o.rotation_euler = loc, (math.pi / 2, 0, math.pi)
+    return o
+
+
+def cabe(c, medio, margen=0.03):
+    """¿Está libre esa caja? No cuenta paredes ni suelos (piezas enormes) ni lo que pone este módulo."""
+    bpy.context.view_layer.update()
+    c, h = Vector(c), Vector(medio)
+    for o in bpy.data.objects:
+        if o.type not in ("MESH", "FONT") or o.name.startswith("de_") or o.hide_render:
+            continue
+        ps = [o.matrix_world @ Vector(q) for q in o.bound_box]
+        lo = Vector((min(p[i] for p in ps) for i in range(3)))
+        hi = Vector((max(p[i] for p in ps) for i in range(3)))
+        if max(hi - lo) > 5.0 or max(hi - lo) < 0.02:
+            continue
+        if all(lo[i] - margen < c[i] + h[i] and hi[i] + margen > c[i] - h[i] for i in range(3)):
+            return False
+    return True
+
+
+# ------------------------------------------------------------------ luz con cuerpo
+def _mat_haz(nombre, col, fuerza, cono=False):
+    """Luz visible en el aire: solo suma brillo, no tapa nada y solo la ve la cámara."""
+    nombre = f"de_haz_{nombre}"
+    m = bpy.data.materials.get(nombre)
+    if m is not None:
+        return m
+    m = bpy.data.materials.new(nombre)
+    m.use_nodes = True
+    m.node_tree.nodes.clear()
+    k = Nodos(m.node_tree)
+    uv = k.sep(k.n("ShaderNodeUVMap").outputs[0])
+    largo = k.m("POWER", k.m("SUBTRACT", 1.0, uv[1]), 1.35)           # v: 0 en el foco, 1 al final
+    if cono:
+        fa = k.n("ShaderNodeLayerWeight")
+        fa.inputs["Blend"].default_value = 0.5
+        borde = k.m("POWER", k.m("SUBTRACT", 1.0, fa.outputs["Facing"]), 1.6)
+    else:
+        borde = k.m("MULTIPLY", k.suave(uv[0], 0.0, 0.22), k.m("SUBTRACT", 1.0, k.suave(uv[0], 0.78, 1.0)))
+    no = k.n("ShaderNodeTexNoise", k.v("MULTIPLY", k.n("ShaderNodeNewGeometry").outputs["Position"], (1.0, 1.0, 1.0)))
+    no.inputs["Scale"].default_value, no.inputs["Detail"].default_value = 1.1, 2.0
+    f = k.m("MULTIPLY", k.m("MULTIPLY", largo, borde), k.m("ADD", 0.55, k.m("MULTIPLY", no.outputs[0], 0.9)))
+    f = k.m("MULTIPLY", f, k.n("ShaderNodeLightPath").outputs["Is Camera Ray"])
+    e = k.n("ShaderNodeEmission", (*_col(col), 1), k.m("MULTIPLY", f, fuerza)).outputs[0]
+    k.n("ShaderNodeOutputMaterial", k.n("ShaderNodeAddShader", k.n("ShaderNodeBsdfTransparent").outputs[0], e).outputs[0])
+    m["vinilo"] = m["pulido"] = m["detalle"] = True
+    return m
+
+
+def _sin_sombra(o):
+    o.visible_shadow = o.visible_diffuse = o.visible_glossy = o.visible_transmission = False
+    return o
+
+
+def haz(nombre, c, ancho, alto, hacia, largo, col=(255, 236, 200), fuerza=0.10, laminas=7):
+    """Rayos que entran por una ventana de ancho x alto centrada en c (pared del fondo) y caen en la dirección `hacia`."""
+    c, d = Vector(c), Vector(hacia).normalized()
+    m = _mat_haz("%02x%02x%02x%d" % (*col, round(fuerza * 1000)), col, fuerza)
+    vs, cs, uv = [], [], []
+    for i in range(laminas):
+        x = c.x + ancho * ((i + 0.5) / laminas - 0.5)
+        a0, a1 = Vector((x, c.y, c.z - alto / 2)), Vector((x, c.y, c.z + alto / 2))
+        q = len(vs)
+        vs += [a0, a1, a1 + d * largo, a0 + d * largo]
+        cs.append((q, q + 1, q + 2, q + 3))
+        uv += [(0, 0), (1, 0), (1, 1), (0, 1)]
+    me = bpy.data.meshes.new(nombre)
+    me.from_pydata([tuple(v) for v in vs], [], cs)
+    lay = me.uv_layers.new(name="UVMap")
+    for i, q in enumerate(uv):
+        lay.data[i].uv = q
+    return _sin_sombra(_obj(nombre, me, m))
+
+
+def cono(nombre, a, b, r0, r1, col=(255, 240, 210), fuerza=0.16):
+    """Cono de luz de un foco, de a (foco) a b."""
+    a, b = Vector(a), Vector(b)
+    m = _mat_haz("c%02x%02x%02x%d" % (*col, round(fuerza * 1000)), col, fuerza, cono=True)
+    N, vs, cs, uv = 40, [], [], []
+    q = (b - a).to_track_quat("Z", "Y").to_matrix()
+    L = (b - a).length
+    for i in range(N):
+        g = 2 * math.pi * i / N
+        e = Vector((math.cos(g), math.sin(g), 0))
+        vs += [a + q @ (e * r0), a + q @ (e * r1 + Vector((0, 0, L)))]
+    for i in range(N):
+        j = (i + 1) % N
+        cs.append((2 * i, 2 * j, 2 * j + 1, 2 * i + 1))
+        uv += [(0, 0), (0, 0), (0, 1), (0, 1)]
+    me = bpy.data.meshes.new(nombre)
+    me.from_pydata([tuple(v) for v in vs], [], cs)
+    lay = me.uv_layers.new(name="UVMap")
+    for i, w in enumerate(uv):
+        lay.data[i].uv = w
+    me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+    return _sin_sombra(_obj(nombre, me, m))
+
+
+def halo(nombre, c, r, col, fuerza=0.8, normal=(0, 1, 0.12)):
+    """Resplandor alrededor de una luz, plano y de cara a la cámara."""
+    nm = "de_halo_%02x%02x%02x%d" % (*col, round(fuerza * 100))
+    m = bpy.data.materials.get(nm)
+    if m is None:
+        m = fondos._halo(col, fuerza)
+        m.name = nm
+    me = bpy.data.meshes.new(nombre)
+    me.from_pydata([(-r, -r, 0), (r, -r, 0), (r, r, 0), (-r, r, 0)], [], [(0, 1, 2, 3)])
+    lay = me.uv_layers.new(name="UVMap")
+    for i, w in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))):
+        lay.data[i].uv = w
+    return _sin_sombra(_obj(nombre, me, m, c, Vector(normal).to_track_quat("Z", "Y").to_euler()))
+
+
+def neon(nombre, puntos, col, r=0.022, brillo=7.0, resplandor=0.5):
+    o = cable(nombre, puntos, r, _m("neon_%02x%02x%02x" % tuple(col), col, 0.4, brillo))
+    if resplandor:
+        for i, (a, b) in enumerate(zip(puntos, puntos[1:])):
+            a, b = Vector(a), Vector(b)
+            c, h = (a + b) / 2 + Vector((0, -0.01, 0)), halo(f"{nombre}_h{i}", (0, 0, 0), 1.0, col, resplandor)
+            d = b - a
+            h.location, h.rotation_euler = c + Vector((0, 0.03, 0)), (math.pi / 2, math.atan2(-d.z, d.x) if abs(d.x) > 1e-6 else math.pi / 2, 0)
+            h.scale = (d.length / 2 + 0.35, 0.42, 1)
+    return o
+
+
+def foco_area(nombre, loc, hacia, energia, ancho, alto, col=(255, 236, 206), abertura=40):
+    L = bpy.data.lights.new("de_" + nombre, "AREA")
+    L.shape, L.size, L.size_y, L.energy, L.color, L.spread = "RECTANGLE", ancho, alto, energia, _col(col), math.radians(abertura)
+    o = bpy.data.objects.new("de_" + nombre, L)
+    _coleccion().objects.link(o)
+    o.location, o.rotation_euler = loc, Vector(hacia).to_track_quat("-Z", "Y").to_euler()
+    return o
+
+
+# ------------------------------------------------------------------ paredes y suelos
+def pared(nombre, dibujo=None, arriba=0.62, z0=0.3, z1=4.6, grano=0.10):
+    """Degradado (más oscura arriba y en los rincones), manchas suaves y, si se pide, un dibujo: dibujo(k, x, z, color) -> color."""
+    m = bpy.data.materials.get(nombre)
+    if m is None or not m.use_nodes:
+        return
+    b = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+    if b is None or b.inputs["Base Color"].is_linked:
+        return
+    k = Nodos(m.node_tree)
+    c = tuple(b.inputs["Base Color"].default_value)[:3]
+    p = k.n("ShaderNodeNewGeometry").outputs["Position"]
+    x, y, z = k.sep(p)[:3]
+    col = dibujo(k, x, z, c) if dibujo else (*c, 1)
+    no = k.n("ShaderNodeTexNoise", p)
+    no.inputs["Scale"].default_value, no.inputs["Detail"].default_value = 0.9, 4.0
+    lej = k.suave(k.m("ABSOLUTE", x), 1.4, 4.2)
+    f = k.m("MULTIPLY", k.m("SUBTRACT", 1.0, k.m("MULTIPLY", k.suave(z, z0 + 1.6, z1), 1.0 - arriba)), k.m("SUBTRACT", 1.0, k.m("MULTIPLY", lej, 0.32)))
+    f = k.m("MULTIPLY", f, k.m("ADD", 1.0 - grano, k.m("MULTIPLY", no.outputs[0], 2 * grano)))
+    col = k.mezcla(1.0, col, k.xyz(f, f, f), "MULTIPLY")
+    k.pon(b, "Base Color", col)
+    n2 = k.n("ShaderNodeTexNoise", p)
+    n2.inputs["Scale"].default_value, n2.inputs["Detail"].default_value = 26.0, 3.0
+    bu = k.n("ShaderNodeBump")
+    bu.inputs["Strength"].default_value, bu.inputs["Distance"].default_value = 0.10, 0.02
+    k.pon(bu, "Height", n2.outputs[0])
+    if not b.inputs["Normal"].is_linked:
+        k.pon(b, "Normal", bu.outputs[0])
+    m["vinilo"] = m["pulido"] = True
+
+
+def suelo(nombre, rug0=0.12, rug1=0.42, oscuro=0.90, tablas=0.0):
+    """Brillo irregular: el suelo refleja a ratos, como si lo acabaran de fregar. tablas: ancho de los listones de madera."""
+    m = bpy.data.materials.get(nombre)
+    if m is None or not m.use_nodes:
+        return
+    b = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+    if b is None or b.inputs["Roughness"].is_linked:
+        return
+    k = Nodos(m.node_tree)
+    p = k.n("ShaderNodeNewGeometry").outputs["Position"]
+    no = k.n("ShaderNodeTexNoise", p)
+    no.inputs["Scale"].default_value, no.inputs["Detail"].default_value = 0.75, 3.0
+    k.pon(b, "Roughness", k.m("ADD", rug0, k.m("MULTIPLY", k.suave(no.outputs[0], 0.38, 0.62), rug1 - rug0)))
+    if not b.inputs["Base Color"].is_linked:
+        c = tuple(b.inputs["Base Color"].default_value)[:3]
+        col = k.mezcla(k.suave(no.outputs[0], 0.35, 0.7), tuple(v * oscuro for v in c), c)
+        if tablas:                                                    # listones hacia el fondo, cada uno con su tono y su junta
+            x, y = k.sep(p)[:2]
+            i = k.m("FLOOR", k.m("DIVIDE", x, tablas))
+            yy = k.m("ADD", y, k.m("MULTIPLY", k.n("ShaderNodeTexWhiteNoise", k.xyz(i, 7.0, 0.0)).outputs["Value"], 1.7))
+            w = k.n("ShaderNodeTexWhiteNoise", k.xyz(i, k.m("FLOOR", k.m("DIVIDE", yy, 1.7)), 1.0)).outputs["Value"]
+            v = k.m("ADD", 0.80, k.m("MULTIPLY", w, 0.32))
+            veta = k.n("ShaderNodeTexNoise", k.v("MULTIPLY", p, (26.0, 1.6, 1.0)))
+            veta.inputs["Scale"].default_value, veta.inputs["Detail"].default_value = 1.0, 3.0
+            v = k.m("MULTIPLY", v, k.m("ADD", 0.90, k.m("MULTIPLY", veta.outputs[0], 0.2)))
+            j = k.m("MAXIMUM", k.m("LESS_THAN", k.m("FLOORED_MODULO", x, tablas), 0.010), k.m("LESS_THAN", k.m("FLOORED_MODULO", yy, 1.7), 0.010))
+            v = k.m("MULTIPLY", v, k.m("SUBTRACT", 1.0, k.m("MULTIPLY", j, 0.5)))
+            col = k.mezcla(1.0, col, k.xyz(v, v, v), "MULTIPLY")
+        k.pon(b, "Base Color", col)
+    b.inputs["Coat Weight"].default_value = 0.0
+    m["vinilo"] = m["pulido"] = True
+
+
+def _rayas_papel(ancho, claro=1.10):
+    def d(k, x, z, c):
+        f = k.m("LESS_THAN", k.m("FLOORED_MODULO", x, 2 * ancho), ancho)
+        return k.mezcla(f, c, tuple(min(1.0, v * claro) for v in c))
+    return d
+
+
+def _bloques(w, h, junta=0.018, tono=0.80):
+    """Ladrillo o bloque: hiladas a matajunta."""
+    def d(k, x, z, c):
+        fila = k.m("FLOOR", k.m("DIVIDE", z, h))
+        xx = k.m("ADD", x, k.m("MULTIPLY", k.m("FLOORED_MODULO", fila, 2.0), w / 2))
+        jx = k.m("LESS_THAN", k.m("FLOORED_MODULO", xx, w), junta)
+        jz = k.m("LESS_THAN", k.m("FLOORED_MODULO", z, h), junta)
+        wn = k.n("ShaderNodeTexWhiteNoise", k.xyz(k.m("FLOOR", k.m("DIVIDE", xx, w)), fila, 0.0))
+        c2 = k.mezcla(k.m("MULTIPLY", wn.outputs["Value"], 0.35), c, tuple(v * 0.72 for v in c))
+        return k.mezcla(k.m("MAXIMUM", jx, jz), c2, tuple(v * tono * 0.8 for v in c))
+    return d
+
+
+# ------------------------------------------------------------------ objetos
+def camiseta(nombre, c, col, vivo, num=None, s=1.0, rot=0.0):
+    """Camiseta plana colgada o enmarcada, sin escudo."""
+    g = bpy.data.objects.new("de_" + nombre, None)
+    _coleccion().objects.link(g)
+    g.location, g.scale, g.rotation_euler = c, (s,) * 3, (0, 0, rot)
+    m, v = _m("cam_%02x%02x%02x" % tuple(col), col, 0.75), _m("cam_%02x%02x%02x" % tuple(vivo), vivo, 0.75)
+    caja(nombre + "_c", (0, 0, 0), (0.21, 0.035, 0.28), m, bisel=0.03, padre=g)
+    for sx in (-1, 1):
+        caja(f"{nombre}_m{sx}", (0.265 * sx, 0, 0.17), (0.09, 0.033, 0.075), m, (0, 0.55 * sx, 0), 0.025, g)
+        caja(f"{nombre}_p{sx}", (0.335 * sx, 0, 0.125), (0.014, 0.036, 0.078), v, (0, 0.55 * sx, 0), 0.008, g)
+    caja(nombre + "_v", (0, 0, 0.275), (0.075, 0.037, 0.018), v, bisel=0.01, padre=g)
+    if num:
+        o = letra(nombre + "_n", num, (0, 0.04, 0.02), 0.26, v, 0.006)
+        o.parent = g
+    return g
+
+
+def balon_deco(nombre, c, r, padre=None):
+    from .escenario import balon
+    b = balon((0, 0, 0), r)
+    b.name = "de_" + nombre
+    for q in list(b.users_collection):
+        q.objects.unlink(b)
+    _coleccion().objects.link(b)
+    b.location, b.rotation_euler, b.parent = c, (random.Random(nombre).uniform(0, 6), 0.7, 0.3), padre
+    return b
+
+
+def guirnalda(nombre, a, b, caida, n, cols, tipo="bombillas", brillo=9.0):
+    """Cuerda entre a y b con bombillas (con halo) o banderines."""
+    a, b = Vector(a), Vector(b)
+    p = [a.lerp(b, i / 24) - Vector((0, 0, caida * 4 * (i / 24) * (1 - i / 24))) for i in range(25)]
+    cable(nombre, p, 0.008, _m("cuerda", (60, 52, 58), 0.8))
+    for i in range(n):
+        u = (i + 0.5) / n
+        q = a.lerp(b, u) - Vector((0, 0, caida * 4 * u * (1 - u)))
+        c = cols[i % len(cols)]
+        if tipo == "bombillas":
+            bola(f"{nombre}{i}", q - Vector((0, 0, 0.06)), (0.042, 0.042, 0.055), _m("bombi_%02x%02x%02x" % tuple(c), c, 0.3, brillo), seg=12)
+            halo(f"{nombre}h{i}", q + Vector((0, 0.05, -0.06)), 0.27, c, 0.42)
+        else:
+            me = bpy.data.meshes.new(nombre)
+            me.from_pydata([(-0.13, 0, 0), (0.13, 0, 0), (0, 0.01, -0.30)], [], [(0, 1, 2)])
+            o = _obj(f"{nombre}{i}", me, _m("band_%02x%02x%02x" % tuple(c), c, 0.8), q)
+            _mece(o, 1, 0.16, 1.4 + 0.3 * (i % 3), i * 0.9)
+
+
+def _mece(o, eje, amp, per, fase, n=140):
+    """Balanceo continuo (claves a 24 por segundo; vida.a_fps las estira)."""
+    base = o.rotation_euler[eje if eje else 0]
+    o.rotation_mode = "XYZ"
+    e = 0 if eje == 1 else eje
+    for f in range(1, n, 6):
+        r = list(o.rotation_euler)
+        r[e] = base + amp * math.sin(2 * math.pi * (f / 24) / per + fase)
+        o.rotation_euler = r
+        o.keyframe_insert("rotation_euler", index=e, frame=f)
+
+
+def cuadro(nombre, c, w, h, col, marco=(120, 76, 44), pinta=None):
+    caja(nombre + "_m", c, (w / 2 + 0.05, 0.03, h / 2 + 0.05), _m("marco_%02x%02x%02x" % tuple(marco), marco, 0.45, barniz=0.3), bisel=0.02)
+    f = (c[0], c[1] + 0.032, c[2])
+    caja(nombre + "_f", f, (w / 2, 0.006, h / 2), _m("lienzo_%02x%02x%02x" % tuple(col), col, 0.7))
+    if pinta:
+        pinta(nombre, (f[0], f[1] + 0.012, f[2]), w, h)
+
+
+def _pinta_campo(nombre, c, w, h):
+    """Pizarra táctica: líneas del campo, fichas de dos colores y una flecha."""
+    bl = _m("tiza", (250, 250, 250), 0.6, 0.15)
+    x, y, z = c
+    for a, b in (((0, -h / 2 + 0.03), (0, h / 2 - 0.03)),):
+        tubo(nombre + "_l", (x + a[0], y, z + a[1]), (x + b[0], y, z + b[1]), 0.006, bl)
+    for sx in (-1, 1):
+        q = [(x + sx * (w / 2 - 0.02), y, z - h * 0.24), (x + sx * (w / 2 - 0.2), y, z - h * 0.24), (x + sx * (w / 2 - 0.2), y, z + h * 0.24), (x + sx * (w / 2 - 0.02), y, z + h * 0.24)]
+        for i in range(3):
+            tubo(f"{nombre}_a{sx}{i}", q[i], q[i + 1], 0.006, bl)
+    N = 28
+    ps = [(x + 0.12 * math.cos(2 * math.pi * i / N), y, z + 0.12 * math.sin(2 * math.pi * i / N)) for i in range(N + 1)]
+    cable(nombre + "_o", ps, 0.006, bl)
+    rng = random.Random(4)
+    for i in range(10):
+        s = 1 if i < 5 else -1
+        bola(f"{nombre}_j{i}", (x + s * rng.uniform(0.12, w / 2 - 0.08), y + 0.01, z + rng.uniform(-h / 2 + 0.07, h / 2 - 0.07)), (0.036, 0.016, 0.036), _m("ficha_r", (236, 44, 54), 0.3, 0.2) if s > 0 else _m("ficha_a", (40, 110, 240), 0.3, 0.2), seg=14)
+    am = _m("flecha", (255, 220, 60), 0.5, 0.6)
+    cable(nombre + "_f", [(x + w * 0.30, y + 0.01, z - h * 0.30), (x + w * 0.05, y + 0.01, z - h * 0.05), (x - w * 0.10, y + 0.01, z + h * 0.28), (x - w * 0.32, y + 0.01, z + h * 0.12)], 0.011, am)
+    tubo(nombre + "_p", (x - w * 0.31, y + 0.01, z + h * 0.125), (x - w * 0.37, y + 0.01, z + h * 0.075), 0.035, am, 0.001, lados=12)
+
+
+def planta(nombre, c, s=1.0):
+    g = bpy.data.objects.new("de_" + nombre, None)
+    _coleccion().objects.link(g)
+    g.location, g.scale = c, (s,) * 3
+    tubo(nombre + "_t", (0, 0, 0), (0, 0, 0.34), 0.15, _m("tiesto", (224, 120, 84), 0.7), 0.2, g, 28)
+    v = [_m(f"hoja{i}", q, 0.55) for i, q in enumerate(((52, 150, 84), (84, 184, 96), (36, 122, 74)))]
+    rng = random.Random(nombre)
+    for i in range(13):
+        a, e, L = 2.4 * i, rng.uniform(0.55, 1.35), rng.uniform(0.45, 0.8)
+        d = Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e) * 0.7, math.sin(e)))
+        o = bola(f"{nombre}_h{i}", Vector((0, 0, 0.36)) + d * L * 0.62, (0.085, 0.02, L * 0.52), v[i % 3], g, 14)
+        o.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
+        _mece(o, 1, 0.03, 2.4, i)
+    return g
+
+
+def vapor(nombre, c, n, col=(255, 255, 255), sube=1.6, ancho=0.35, talla=0.32, fuerza=0.35, per=3.0, semilla=1):
+    """Volutas que suben despacio en bucle: usa el humo de fx, con menos cuerpo."""
+    from . import fx
+    if not fx.activos():
+        return
+    m = fx._mat("fx_vapor_%02x%02x%02x" % tuple(col), col, 0.5, blando=True)
+    rng = random.Random(semilla)
+    for i in range(n):
+        o = fx._pieza(fx._bola(m))
+        f0, x0, y0, s0 = i / n, rng.uniform(-ancho, ancho), rng.uniform(-0.15, 0.15), talla * rng.uniform(0.75, 1.3)
+        for f in range(1, 150, 4):
+            u = (f0 + f / 24 / per) % 1.0
+            o.location = Vector(c) + Vector((x0 + 0.16 * math.sin(3.1 * u + i), y0, sube * u))
+            q = s0 * (0.45 + 0.9 * u)
+            o.scale = (q, q, q)
+            o.color = (1, 1, 1, fuerza * min(1.0, u / 0.2) * max(0.0, 1 - u) ** 0.8 * 2)
+            for path in ("location", "scale", "color"):
+                o.keyframe_insert(path, frame=f)
+        for fc in all_fcurves(o):                                     # al volver a empezar no cruza la pantalla
+            ks = fc.keyframe_points
+            for a, b in zip(ks, ks[1:]):
+                a.interpolation = "CONSTANT" if (f0 + b.co.x / 24 / per) % 1.0 < (f0 + a.co.x / 24 / per) % 1.0 else "LINEAR"
+
+
+# ------------------------------------------------------------------ sitios
+def _vestuario(sc):
+    pared("pared_v", _bloques(0.62, 0.31), arriba=0.60, z1=5.0)
+    suelo("baldosa", 0.10, 0.34, 0.93)
+    yb = -8.80
+    caja("franja_v", (0, yb, 2.98), (5, 0.012, 0.075), _m("franja_v", (250, 196, 50), 0.5))
+    caja("franja_v2", (0, yb, 2.84), (5, 0.012, 0.03), _m("franja_v2", (30, 74, 168), 0.5))
+    cuadro("pizarra", (-0.95, yb + 0.02, 3.62), 1.35, 0.78, (44, 140, 84), (226, 230, 238), _pinta_campo)
+    for i, x in enumerate((-1.2, 1.2)):                               # fluorescentes
+        caja(f"tubo_s{i}", (x, -7.7, 4.62), (0.62, 0.09, 0.03), _m("chapa", (210, 216, 226), 0.4))
+        tubo(f"tubo{i}", (x - 0.56, -7.7, 4.55), (x + 0.56, -7.7, 4.55), 0.032, _m("fluor", (232, 244, 255), 0.3, 9.0))
+        h = halo(f"tubo_h{i}", (x, -7.6, 4.55), 1.0, (206, 228, 255), 0.5)
+        h.scale = (1.15, 0.55, 1)
+    cable("tuberia", [(-5, yb + 0.1, 4.25), (0, yb + 0.1, 4.25), (5, yb + 0.1, 4.25)], 0.055, _m("tuberia", (214, 104, 60), 0.35, barniz=0.4))
+    for x in (-2.6, -0.2, 2.2):
+        tubo(f"abraz{x}", (x - 0.05, yb + 0.1, 4.25), (x + 0.05, yb + 0.1, 4.25), 0.075, _m("abraz", (150, 158, 172), 0.35))
+    # percha con camisetas en la segunda y la penúltima taquilla
+    for i, (x, c, v, nu) in enumerate(((2.52, (250, 214, 40), (24, 120, 60), "9"), (-2.52, (214, 40, 54), (250, 250, 250), "4"), (0.9, (250, 250, 252), (40, 100, 220), "11"))):
+        if cabe((x, -8.02, 1.72), (0.36, 0.05, 0.32)):
+            tubo(f"gancho{i}", (x, -8.18, 2.09), (x, -8.0, 2.09), 0.014, _m("abraz", (150, 158, 172), 0.35))
+            camiseta(f"camv{i}", (x, -8.03, 1.74), c, v, nu, 0.98, 0.05 * (-1) ** i)
+    # sobre el banco y debajo
+    for i, x in enumerate((1.35, 1.12)):
+        if cabe((x, -7.6, 0.57), (0.12, 0.14, 0.08)):
+            tubo(f"toalla{i}", (x, -7.78, 0.56), (x, -7.42, 0.56), 0.085, _m("toalla", ((255, 255, 255), (120, 196, 240))[i], 0.95) if i == 0 else _m("toalla2", (120, 196, 240), 0.95))
+    for i, x in enumerate((-1.30, -1.50)):
+        if cabe((x, -7.6, 0.6), (0.06, 0.06, 0.14)):
+            tubo(f"bote{i}", (x, -7.6, 0.48), (x, -7.6, 0.70), 0.05, _m("bote", (60, 170, 250), 0.15, barniz=0.8))
+            tubo(f"bote_t{i}", (x, -7.6, 0.70), (x, -7.6, 0.755), 0.034, _m("bote_t", (255, 120, 40), 0.4), 0.02)
+    for i, q in enumerate(((-2.75, -7.75, 0.19), (-2.42, -7.62, 0.19), (-2.6, -7.45, 0.19), (-2.6, -7.62, 0.47))):
+        if cabe(q, (0.19,) * 3):
+            balon_deco(f"bv{i}", q, 0.19)
+    foco_area("taq_l", (0, -7.35, 4.4), (0, -0.62, -1), 95, 3.4, 0.2, (226, 240, 255), 120)
+    vapor("ducha", (2.7, -8.0, 0.4), 7, (236, 244, 255), 2.4, 0.5, 0.5, 0.20, 4.2)
+    return dict(motas=((0, -6.6, 1.6), (232, 244, 255), 26))
+
+
+def _garaje(sc):
+    pared("hormigon", _bloques(1.7, 1.05, 0.014, 0.9), arriba=0.42, z1=4.4, grano=0.16)
+    suelo("asfalto", 0.06, 0.42, 0.72)
+    y = -9.47
+    ro, ce = (255, 60, 170), (50, 214, 255)
+    neon("neon_a", [(5.0, y, 2.62), (1.6, y, 2.62)], ro, 0.026)
+    neon("neon_b", [(0.20, y, 2.62), (-5.0, y, 2.62)], ro, 0.026)
+    neon("neon_c", [(5.0, y, 2.86), (1.6, y, 2.86)], ce, 0.026)
+    neon("neon_d", [(0.20, y, 2.86), (-5.0, y, 2.86)], ce, 0.026)
+    for i, x in enumerate((-1.35, 1.35)):                             # campanas con su cono
+        cable(f"cab_l{i}", [(x, -7.6, 6.2), (x, -7.6, 4.5)], 0.012, _m("cuerda", (60, 52, 58), 0.8))
+        tubo(f"camp{i}", (x, -7.6, 4.28), (x, -7.6, 4.55), 0.34, _m("campana", (36, 44, 60), 0.4, barniz=0.5), 0.07, lados=32)
+        bola(f"camp_b{i}", (x, -7.6, 4.27), (0.15, 0.15, 0.07), _m("camp_luz", (255, 226, 170), 0.3, 14.0), seg=16)
+        cono(f"camp_c{i}", (x, -7.6, 4.26), (x, -7.6, 0.02), 0.22, 1.5, (255, 224, 170), 0.22)
+        halo(f"camp_h{i}", (x, -7.4, 4.27), 0.75, (255, 224, 170), 0.8)
+        foco_area(f"camp_f{i}", (x, -7.6, 4.2), (0, 0, -1), 130, 0.5, 0.5, (255, 222, 168), 100)
+    go = _m("goma", (28, 28, 34), 0.75)
+    for i in range(4):
+        c = (3.15 + 0.03 * (i % 2), -8.75, 0.13 + 0.25 * i)
+        if cabe(c, (0.4, 0.4, 0.12)):
+            bm = bmesh.new()
+            N, K, R, r = 32, 12, 0.29, 0.125
+            for a in range(N):
+                for b in range(K):
+                    A, B = 2 * math.pi * a / N, 2 * math.pi * b / K
+                    bm.verts.new(((R + r * math.cos(B)) * math.cos(A), (R + r * math.cos(B)) * math.sin(A), r * math.sin(B)))
+            bm.verts.ensure_lookup_table()
+            for a in range(N):
+                for b in range(K):
+                    bm.faces.new([bm.verts[q] for q in (a * K + b, ((a + 1) % N) * K + b, ((a + 1) % N) * K + (b + 1) % K, a * K + (b + 1) % K)])
+            _obj(f"rueda{i}", _bm("rueda", bm, True), go, c)
+    for i, x in enumerate((-3.1, -2.75)):
+        if cabe((x, -8.6, 0.28), (0.2, 0.2, 0.28)):
+            tubo(f"cono{i}", (x, -8.6, 0.03), (x, -8.6, 0.55), 0.16, _m("cono_t", (255, 110, 30), 0.5), 0.03, lados=28)
+            tubo(f"cono_b{i}", (x, -8.6, 0.24), (x, -8.6, 0.35), 0.118, _m("cono_b", (250, 250, 250), 0.5), 0.092, lados=28)
+            caja(f"cono_p{i}", (x, -8.6, 0.02), (0.2, 0.2, 0.02), _m("cono_t", (255, 110, 30), 0.5), bisel=0.01)
+    for z, r, c in ((5.0, 0.09, (200, 70, 60)), (5.28, 0.06, (150, 160, 176))):
+        cable(f"tub{z}", [(-6, -9.3, z), (0, -9.3, z), (6, -9.3, z)], r, _m("tub_%d" % c[0], c, 0.4))
+    foco_area("neon_l", (1.0, -9.0, 2.75), (0.05, 1, -0.25), 75, 7.0, 0.3, (214, 120, 240), 160)
+    return dict(motas=((0, -6.8, 1.8), (255, 226, 180), 24))
+
+
+def _ventana_oscura():
+    m = bpy.data.materials.get("ventana_c")
+    if m is None or not m.use_nodes:
+        return False
+    b = m.node_tree.nodes.get("Principled BSDF")
+    c = b.inputs["Base Color"].default_value
+    return c[0] + c[1] + c[2] < 0.55
+
+
+def _casa(sc):
+    pared("pared_casa", _rayas_papel(0.34, 1.16), arriba=0.58, z1=4.6)
+    suelo("tarima", 0.16, 0.42, 0.92, 0.24)
+    noche = _ventana_oscura()
+    dentro = bpy.data.objects.get("casa_fondo") is not None
+    if not dentro:
+        return {}
+    y = -8.69
+    # cuadros a la izquierda de la pantalla (x > 0)
+    cuadro("cuadro_a", (2.35, y, 3.18), 0.62, 0.78, (238, 230, 214), (110, 66, 38))
+    camiseta("cam_marco", (2.35, y + 0.05, 3.18), (206, 30, 46), (250, 250, 250), "7", 0.86)
+    if cabe((1.62, y + 0.02, 3.62), (0.22, 0.03, 0.18)):
+        cuadro("cuadro_b", (1.62, y, 3.66), 0.36, 0.28, (120, 190, 240), (250, 246, 238))
+        bola("cuadro_bola", (1.62, y + 0.05, 3.64), (0.075, 0.02, 0.075), _m("tiza", (250, 250, 250), 0.6, 0.15), seg=18)
+    guirnalda("luces", (3.4, y + 0.08, 4.35), (-3.4, y + 0.08, 4.35), 0.24, 13, ((255, 214, 140), (255, 190, 110)), brillo=10.0)
+    if cabe((-3.05, -8.2, 0.7), (0.3, 0.3, 0.7)):
+        planta("ficus", (-3.05, -8.2, 0), 1.45)
+    for i, (x, c) in enumerate(((0.92, (250, 186, 60)), (-0.92, (240, 112, 92)))):
+        if cabe((x, -8.12, 0.78), (0.2, 0.06, 0.2), 0.0) or bpy.data.objects.get("sofa_base") is not None:
+            caja(f"cojin{i}", (x, -8.13, 0.72), (0.2, 0.075, 0.2), _m(f"cojin{i}", c, 0.9), (0.25, 0.12 * (-1) ** i, 0.1), 0.07)
+    # cortinas de la ventana y luz que entra
+    te = _m("cortina", (250, 240, 226), 0.9)
+    for sx in (-1, 1):
+        x0 = -2.15 + sx * 0.92
+        for i in range(5):
+            tubo(f"cort{sx}{i}", (x0 + 0.075 * (i - 2), -8.58 + 0.035 * (i % 2), 1.35), (x0 + 0.060 * (i - 2), -8.58 + 0.035 * (i % 2), 3.45), 0.055, te, 0.045)
+    tubo("cort_b", (-3.35, -8.58, 3.47), (-0.95, -8.58, 3.47), 0.022, _m("cort_b", (120, 76, 44), 0.4))
+    if noche:
+        haz("luna_h", (-2.15, -8.62, 2.45), 1.4, 1.5, (0.55, 1.0, -0.62), 3.6, (130, 160, 255), 0.09)
+    else:
+        haz("sol_h", (-2.15, -8.62, 2.45), 1.4, 1.5, (0.55, 1.0, -0.62), 4.2, (255, 222, 160), 0.15)
+        foco_area("sol_v", (-2.15, -8.5, 2.5), (0.55, 1.0, -0.62), 90, 1.3, 1.4, (255, 220, 160), 24)
+        m = bpy.data.materials["ventana_c"]
+        b = m.node_tree.nodes["Principled BSDF"]
+        k = Nodos(m.node_tree)
+        z = k.sep(k.n("ShaderNodeNewGeometry").outputs["Position"])[2]
+        c = k.rampa(k.suave(z, 1.65, 3.25), [(0.0, _col((255, 224, 170))), (0.45, _col((190, 226, 255))), (1.0, _col((96, 176, 250)))])
+        k.pon(b, "Emission Color", c)
+        b.inputs["Emission Strength"].default_value = 1.15
+    halo("lamp_h", (2.35, -7.85, 1.93), 0.95, (255, 214, 140), 0.55)
+    return dict(motas=((-0.6, -6.6, 1.7), (255, 232, 190), 34))
+
+
+def _sala(sc):
+    def tablero(k, x, z, c):
+        jx = k.m("LESS_THAN", k.m("FLOORED_MODULO", k.m("ADD", x, 0.45), 0.9), 0.02)
+        zo = k.m("LESS_THAN", k.m("ABSOLUTE", k.m("SUBTRACT", z, 1.25)), 0.02)
+        return k.mezcla(k.m("MAXIMUM", jx, zo), c, tuple(v * 0.45 for v in c))
+    pared("s_pared", tablero, arriba=0.50, z1=5.0)
+    suelo("s_suelo", 0.07, 0.24, 0.80)
+    from .video_robo import YV
+    oro = _m("oro_d", (250, 190, 70), 0.25, 0.15, 0.6)
+    yb = YV - 0.48
+    caja("moldura", (0, yb, 4.55), (6, 0.03, 0.035), oro)
+    caja("moldura2", (0, yb, 4.72), (6, 0.03, 0.018), oro)
+    for i, x in enumerate((-1.25, -0.42, 0.42, 1.25)):                # focos con su cono sobre la vitrina
+        tubo(f"foco_s{i}", (x, YV + 0.95, 4.86), (x, YV + 0.80, 4.62), 0.07, _m("campana", (36, 44, 60), 0.4, barniz=0.5), 0.09, lados=20)
+        bola(f"foco_b{i}", (x, YV + 0.795, 4.61), (0.06, 0.06, 0.03), _m("camp_luz", (255, 226, 170), 0.3, 14.0), seg=12)
+        cono(f"foco_c{i}", (x, YV + 0.79, 4.6), (x * 1.05, YV + 0.05, 1.0), 0.07, 0.62, (255, 220, 150), 0.26)
+        halo(f"foco_h{i}", (x, YV + 0.9, 4.6), 0.42, (255, 224, 170), 0.8)
+    for i, (x, c, v, nu) in enumerate(((2.62, (120, 185, 235), (250, 250, 252), "10"), (-2.62, (250, 250, 252), (40, 100, 220), "8"))):
+        cuadro(f"marco{i}", (x, yb, 2.55), 0.92, 1.12, (240, 234, 222), (212, 158, 60))
+        camiseta(f"cam_s{i}", (x, yb + 0.07, 2.55), c, v, nu, 1.18)
+        foco_area(f"marco_l{i}", (x, yb + 0.9, 3.9), (0, -0.55, -1), 22, 0.4, 0.2, (255, 226, 180), 60)
+    te = _m("terciopelo", (170, 24, 48), 0.85)
+    for sx in (-1, 1):                                                # postes con cordón a los lados
+        ps = [(sx * 2.05, YV + 0.75), (sx * 2.95, YV + 0.95)]
+        for i, (x, y) in enumerate(ps):
+            if cabe((x, y, 0.45), (0.13, 0.13, 0.45)):
+                tubo(f"poste{sx}{i}", (x, y, 0.0), (x, y, 0.86), 0.028, oro)
+                tubo(f"poste_b{sx}{i}", (x, y, 0.0), (x, y, 0.035), 0.14, oro, 0.12, lados=28)
+                bola(f"poste_c{sx}{i}", (x, y, 0.9), 0.05, oro, seg=16)
+        (x0, y0), (x1, y1) = ps
+        if cabe(((x0 + x1) / 2, (y0 + y1) / 2, 0.6), (0.4, 0.12, 0.2)):
+            cable(f"cordon{sx}", [(x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, 0.80 - 0.9 * u * (1 - u)) for u in [i / 10 for i in range(11)]], 0.032, te)
+    from . import fx
+    if fx.activos():                                                  # destellos en el oro
+        rng = random.Random(2)
+        bs = [o for o in bpy.data.objects if o.name.startswith("bo") and o.name[2:3].isdigit() and o.parent is None and not o.name.startswith("bo_")]
+        for j in range(7):
+            if bs:
+                o = rng.choice(bs)
+                fx.destello(o.matrix_world.translation + Vector((rng.uniform(-0.1, 0.1), 0.24, rng.uniform(0.02, 0.14))), 5 + 10 * j + rng.randrange(5), 0.20, 8)
+    return dict(motas=((0, YV + 1.6, 1.9), (255, 226, 170), 34))
+
+
+def _gimnasio(sc):
+    pared("g_pared", _bloques(0.72, 0.36, 0.012, 0.92), arriba=0.66, z1=6.0, grano=0.08)
+    suelo("g_suelo", 0.08, 0.30, 0.93, 0.21)
+    from .video_profe import FONDO
+    y = FONDO + 0.04
+    m = bpy.data.materials.get("ven_c")
+    if m is not None:
+        b = m.node_tree.nodes["Principled BSDF"]
+        b.inputs["Emission Color"].default_value = (*_col((214, 238, 255)), 1)
+        b.inputs["Emission Strength"].default_value = 1.5
+    for j, x0 in enumerate((-2.15, 0.0, 2.15)):
+        haz(f"gh{j}", (x0, FONDO + 0.12, 4.35), 1.6, 1.25, (0.30, 1.0, -0.98), 5.4, (255, 240, 206), 0.12, 6)
+    foco_area("gsol", (0.0, FONDO + 0.4, 4.5), (0.30, 1.0, -0.98), 150, 6.0, 1.2, (255, 236, 200), 30)
+    guirnalda("bander", (3.6, y + 0.12, 3.52), (-3.6, y + 0.12, 3.52), 0.16, 22, ((236, 60, 66), (255, 206, 50), (50, 130, 236), (250, 250, 250)), "banderines")
+    if cabe((2.95, FONDO + 0.42, 3.2), (0.3, 0.3, 0.45)):             # canasta
+        caja("tablero", (2.95, FONDO + 0.12, 3.25), (0.46, 0.03, 0.32), _m("tablero", (250, 250, 252), 0.3, barniz=0.5), bisel=0.02)
+        for a, b_ in (((-0.16, -0.12), (0.16, -0.12)), ((-0.16, 0.12), (0.16, 0.12)), ((-0.16, -0.12), (-0.16, 0.12)), ((0.16, -0.12), (0.16, 0.12))):
+            tubo(f"tab{a}{b_}", (2.95 + a[0], FONDO + 0.16, 3.2 + a[1]), (2.95 + b_[0], FONDO + 0.16, 3.2 + b_[1]), 0.012, _m("aro", (240, 80, 40), 0.4))
+        N = 26
+        cable("aro", [(2.95 + 0.21 * math.cos(2 * math.pi * i / N), FONDO + 0.38 + 0.21 * math.sin(2 * math.pi * i / N), 3.05) for i in range(N + 1)], 0.017, _m("aro", (240, 80, 40), 0.4))
+        for i in range(10):
+            g = 2 * math.pi * i / 10
+            tubo(f"red{i}", (2.95 + 0.2 * math.cos(g), FONDO + 0.38 + 0.2 * math.sin(g), 3.04), (2.95 + 0.11 * math.cos(g + 0.5), FONDO + 0.38 + 0.11 * math.sin(g + 0.5), 2.68), 0.007, _m("tiza", (250, 250, 250), 0.6, 0.15), lados=6)
+    for i, x in enumerate((-1.08, 1.08)):                             # cuerdas de trepar
+        cable(f"soga{i}", [(x, FONDO + 0.55, 6.5), (x, FONDO + 0.55, 3.2), (x + 0.03, FONDO + 0.55, 1.1)], 0.030, _m("soga", (216, 178, 120), 0.95))
+        bola(f"nudo{i}", (x + 0.03, FONDO + 0.55, 1.05), (0.06, 0.06, 0.085), _m("soga", (216, 178, 120), 0.95), seg=14)
+    for i, q in enumerate(((2.95, FONDO + 0.45, 0.17), (2.62, FONDO + 0.52, 0.17), (2.8, FONDO + 0.42, 0.45))):
+        if cabe(q, (0.17,) * 3):
+            balon_deco(f"bg{i}", q, 0.17)
+    return dict(motas=((0.2, -6.6, 2.0), (255, 244, 214), 44))
+
+
+def _maternidad(sc):
+    pared("m_pared", None, arriba=0.66, z1=4.8)
+    suelo("m_suelo", 0.16, 0.36, 0.95, 0.27)
+    y = -8.42
+    guirnalda("ban_m", (3.5, y, 3.35), (-3.5, y, 3.35), 0.30, 17, ((120, 186, 240), (250, 250, 250), (232, 70, 80), (255, 206, 90)), "banderines")
+    rng = random.Random(3)
+    for sx, cs in ((1, ((96, 170, 240), (180, 218, 250), (250, 250, 252))), (-1, ((230, 60, 72), (250, 150, 150), (60, 160, 90)))):
+        for i in range(4):                                            # globos, a los lados
+            x, z = sx * (2.35 + 0.30 * (i % 2) + 0.12 * i), 2.35 + 0.34 * i
+            o = bola(f"globo{sx}{i}", (x, -8.0 + 0.1 * (i % 2), z), (0.21, 0.21, 0.26), _m("globo_%02x%02x%02x" % cs[i % 3], cs[i % 3], 0.12, barniz=1.0), seg=28)
+            cable(f"hilo{sx}{i}", [(x, -8.0, z - 0.25), (x + 0.05, -8.0, z - 0.8), (sx * 2.5, -8.0, 0.5)], 0.005, _m("tiza", (250, 250, 250), 0.6, 0.15))
+            _mece(o, 1, 0.10, 2.6, i)
+    for i, (c, l) in enumerate((((240, 90, 80), "A"), ((70, 150, 230), "B"), ((255, 200, 60), "C"))):
+        q = (0.22 - 0.22 * i, -7.9, 0.13) if i < 2 else (0.11, -7.9, 0.39)
+        if cabe(q, (0.12,) * 3):
+            caja(f"cubo{i}", q, (0.12,) * 3, _m(f"cubo{i}", c, 0.5, barniz=0.3), (0, 0, 0.12 * (i - 1)), 0.02)
+            letra(f"cubo_l{i}", l, (q[0], q[1] + 0.125, q[2]), 0.17, _m("tiza", (250, 250, 250), 0.6, 0.15), 0.004)
+    haz("mh", (-2.6, y, 3.7), 1.6, 1.6, (0.62, 1.0, -0.86), 5.0, (255, 232, 180), 0.13)
+    return dict(motas=((0, -6.6, 2.0), (255, 240, 200), 40))
+
+
+def _calle(sc):
+    pared("pared_h", _bloques(0.46, 0.21, 0.014, 0.94), arriba=0.72, z1=3.6)
+    suelo("acera_n", 0.05, 0.38, 0.62)
+    # ciudad al fondo: bloques con ventanas encendidas
+    def fachada(k):
+        p = k.n("ShaderNodeNewGeometry").outputs["Position"]
+        x, _, z = k.sep(p)[:3]
+        fx_, fz = k.m("FLOORED_MODULO", x, 0.62), k.m("FLOORED_MODULO", z, 0.80)
+        v = k.m("MULTIPLY", k.m("MULTIPLY", k.m("GREATER_THAN", fx_, 0.16), k.m("LESS_THAN", fx_, 0.46)), k.m("MULTIPLY", k.m("GREATER_THAN", fz, 0.22), k.m("LESS_THAN", fz, 0.62)))
+        w = k.n("ShaderNodeTexWhiteNoise", k.xyz(k.m("FLOOR", k.m("DIVIDE", x, 0.62)), k.m("FLOOR", k.m("DIVIDE", z, 0.80)), 3.0))
+        on = k.m("MULTIPLY", v, k.m("GREATER_THAN", w.outputs["Value"], 0.52))
+        tono = k.mezcla(k.m("GREATER_THAN", k.sep(w.outputs["Color"])[1], 0.75), _col((255, 206, 120)), _col((150, 214, 255)))
+        return _col((38, 46, 92)), 0.8, (tono, k.m("MULTIPLY", on, 1.5))
+    fa = fondos._material("de_fachada", fachada, bruma=False)
+    rng = random.Random(6)
+    for i in range(13):
+        x, w, h = -10.5 + 1.75 * i, rng.uniform(0.7, 1.05), rng.uniform(4.6, 9.8)
+        caja(f"torre{i}", (x, -15.5 - rng.uniform(0, 2.5), h / 2), (w, 0.6, h / 2), fa)
+    bola("luna", (3.4, -30, 13.8), (1.55, 0.3, 1.55), _m("luna_c", (255, 246, 214), 0.9, 2.4), seg=40)
+    halo("luna_h", (3.4, -29, 13.8), 6.4, (170, 180, 255), 0.5)
+    try:
+        from .video_hamburguesa import XV, YF
+    except ImportError:
+        return {}
+    neon("neo_c", [(XV + 1.06, YF + 0.2, 3.18), (XV - 1.06, YF + 0.2, 3.18)], (255, 70, 130), 0.02, resplandor=0.42)
+    guirnalda("bomb_c", (3.1, YF + 0.55, 3.42), (-1.4, YF + 0.9, 3.55), 0.32, 13, ((255, 210, 130), (255, 180, 100)), brillo=12.0)
+    cono("farola_c", (1.2, -7.05, 3.7), (1.2, -7.05, 0.02), 0.10, 1.25, (255, 222, 150), 0.24)
+    halo("farola_h", (1.2, -6.85, 3.76), 0.95, (255, 224, 160), 0.8)
+    vapor("humo_h", (XV + 0.3, YF - 0.35, 4.4), 6, (226, 226, 246), 1.8, 0.22, 0.30, 0.24, 3.4)
+    return dict(motas=((0, -6.6, 1.9), (255, 220, 160), 22))
+
+
+def _cuarto(sc):
+    y = min((o.location.y for o in bpy.data.objects if o.type == "MESH" and max(o.dimensions) > 5 and o.location.y < -7), default=-8.6) + 0.16
+    guirnalda("luces", (3.4, y, 3.5), (-3.4, y, 3.5), 0.3, 14, ((255, 214, 140), (170, 200, 255), (255, 150, 190)), brillo=9.0)
+    cuadro("poster", (1.55, y, 2.35), 0.62, 0.84, (40, 120, 70), (240, 240, 246), _pinta_campo)
+    return dict(motas=((0, -6.4, 1.8), (190, 206, 255), 26))
+
+
+def _volcan(sc):
+    # resplandor detrás de las columnas: el fondo deja de ser un muro negro
+    m = bpy.data.materials.new("de_brasa")
+    m.use_nodes = True
+    m.node_tree.nodes.clear()
+    k = Nodos(m.node_tree)
+    p = k.n("ShaderNodeNewGeometry").outputs["Position"]
+    x, _, z = k.sep(p)[:3]
+    no = k.n("ShaderNodeTexNoise", k.v("MULTIPLY", p, (0.35, 0.35, 0.9)))
+    no.inputs["Scale"].default_value, no.inputs["Detail"].default_value = 1.0, 4.0
+    h = k.m("ADD", z, k.m("MULTIPLY", k.m("SUBTRACT", no.outputs[0], 0.5), 4.0))
+    c = k.rampa(k.suave(h, -0.5, 12.0), [(0.0, _col((255, 210, 90))), (0.16, _col((255, 128, 36))), (0.42, _col((206, 48, 40))), (0.75, _col((92, 26, 62))), (1.0, _col((34, 14, 44)))])
+    k.n("ShaderNodeOutputMaterial", k.n("ShaderNodeEmission", c, 1.15).outputs[0])
+    m["vinilo"] = m["pulido"] = m["detalle"] = True
+    caja("brasa", (0, -19, 7), (24, 0.05, 9), m)
+    # coladas de lava que bajan entre las columnas
+    ml = bpy.data.materials.new("de_colada")
+    ml.use_nodes = True
+    ml.node_tree.nodes.clear()
+    k = Nodos(ml.node_tree)
+    q = k.sep(k.n("ShaderNodeTexCoord").outputs["Object"])
+    nd = k.n("ShaderNodeValue")
+    nd.name = "corre"
+    no = k.n("ShaderNodeTexNoise", k.xyz(k.m("MULTIPLY", q[0], 7.0), 0.0, k.m("ADD", k.m("MULTIPLY", q[2], 0.9), nd.outputs[0])))
+    no.inputs["Scale"].default_value, no.inputs["Detail"].default_value = 1.3, 3.0
+    c = k.rampa(no.outputs[0], [(0.30, _col((190, 40, 14))), (0.48, _col((255, 112, 24))), (0.62, _col((255, 226, 110)))])
+    k.n("ShaderNodeOutputMaterial", k.n("ShaderNodeEmission", c, 2.2).outputs[0])
+    s = nd.outputs[0]
+    for f, v in ((1, 0.0), (241, 11.0)):
+        s.default_value = v
+        s.keyframe_insert("default_value", frame=f)
+    fondos._lineal(ml.node_tree)
+    ml["vinilo"] = ml["pulido"] = ml["detalle"] = True
+    for i, (x, y, w, h) in enumerate(((2.35, -13.05, 0.42, 5.4), (-2.9, -13.1, 0.55, 6.4), (-0.3, -14.4, 0.34, 7.2))):
+        bola(f"colada{i}", (x, y, h / 2), (w, 0.16, h / 2 + 0.6), ml, seg=26)
+        halo(f"colada_h{i}", (x, y + 0.5, h * 0.42), 1.0, (255, 130, 50), 0.35).scale = (w * 4.2, h * 0.75, 1)
+    halo("horno", (0, -10.5, 0.5), 1.0, (255, 120, 40), 0.30).scale = (8.0, 2.6, 1)
+    vapor("humo_v", (1.6, -11.5, 0.3), 5, (110, 50, 52), 4.2, 0.9, 0.9, 0.24, 5.0, 3)
+    return dict(motas=((0, -6.4, 1.6), (255, 176, 80), 34))
+
+
+def _mar(sc):
+    """Islas lejanas, gaviotas y espuma alrededor del barco."""
+    ve = fondos._material("de_isla", lambda k: (_col((70, 120, 96)), 0.9, None))
+    for i, (x, y, r, h) in enumerate(((19, -62, 11, 5.0), (-24, -72, 15, 7.5), (4, -95, 20, 6.0))):
+        bola(f"isla{i}", (x, y, -0.4), (r, 4.0, h), ve, seg=32)
+        bola(f"isla_b{i}", (x + r * 0.55, y - 1, -0.4), (r * 0.7, 3.5, h * 0.62), ve, seg=32)
+    bl = _m("gaviota", (250, 250, 252), 0.7)
+    rng = random.Random(8)
+    for i in range(7):
+        g = bpy.data.objects.new(f"de_gav{i}", None)
+        _coleccion().objects.link(g)
+        x0, y0, z0, v = rng.uniform(-9, 9), rng.uniform(-26, -13), rng.uniform(5.5, 9.5), rng.uniform(0.9, 1.6) * rng.choice((-1, 1))
+        bola(f"gav_c{i}", (0, 0, 0), (0.24, 0.085, 0.085), bl, g, 14)
+        for sx in (-1, 1):
+            a = bpy.data.objects.new(f"de_gav_a{i}{sx}", None)
+            _coleccion().objects.link(a)
+            a.parent = g
+            me = bpy.data.meshes.new("ala")
+            me.from_pydata([(0.10, 0, 0), (-0.10, 0, 0), (-0.05, sx * 0.34, 0.07), (0.07, sx * 0.34, 0.07), (-0.10, sx * 0.66, 0.0)], [], [(0, 1, 2, 3), (3, 2, 4)])
+            _obj(f"gav_m{i}{sx}", me, bl, padre=a)
+            for f in range(1, 150, 3):
+                a.rotation_euler = (sx * (0.12 + 0.5 * math.sin(2 * math.pi * f / 15 + i)), 0, 0)
+                a.keyframe_insert("rotation_euler", index=0, frame=f)
+        for f in (1, 145):
+            g.location = (x0 + v * f / 24, y0, z0 + 0.25 * math.sin(f + i))
+            g.keyframe_insert("location", frame=f)
+        g.rotation_euler = (0, 0, 0 if v > 0 else math.pi)
+    return dict(motas=None)
+
+
+def _mundo_juego(sc):
+    """Más capas: islas flotantes con árboles, flores y un castillo lejano con banderas."""
+    ce, ti = _m("cesped_f", (112, 208, 92), 0.75), _m("tierra_f", (170, 112, 70), 0.9)
+    co = [_m(f"copa{i}", c, 0.8) for i, c in enumerate(((64, 176, 86), (92, 200, 92), (255, 150, 176)))]
+    tr = _m("tronco", (136, 86, 54), 0.85)
+    for i, (x, y, z, r) in enumerate(((4.4, -17, 7.6, 1.5), (-4.6, -18, 9.8, 1.7), (-1.0, -23, 13.0, 1.9), (6.8, -24, 12.2, 1.6))):
+        g = bpy.data.objects.new(f"de_iflo{i}", None)
+        _coleccion().objects.link(g)
+        bola(f"if_c{i}", (0, 0, 0), (r, r * 0.7, 0.24), ce, g, 32)
+        tubo(f"if_t{i}", (0, 0, -0.06), (0, 0, -1.15 * r), r * 0.93, ti, 0.08, g, 26).scale[1] = 0.7
+        for j, (dx, h) in enumerate(((-0.42 * r, 0.9), (0.38 * r, 0.66))):
+            tubo(f"if_tr{i}{j}", (dx, 0, 0.1), (dx, 0, 0.1 + h * 0.6), 0.07, tr, 0.05, g)
+            for q, (a, b, s) in enumerate(((0, 0.75, 0.42), (-0.24, 0.55, 0.30), (0.24, 0.56, 0.30))):
+                bola(f"if_co{i}{j}{q}", (dx + a * h, 0, 0.1 + h * (0.45 + b * 0.75)), s * h, co[(i + j) % 3], g, 20)
+        for f in range(1, 150, 12):
+            g.location = (x, y, z + 0.14 * math.sin(2 * math.pi * f / 24 / 3.4 + i))
+            g.keyframe_insert("location", frame=f)
+    # castillo
+    pi, te = fondos._material("de_castillo", lambda k: (_col((244, 226, 236)), 0.85, None)), fondos._material("de_tejado", lambda k: (_col((236, 84, 110)), 0.7, None))
+    cx, cy = 3.2, -26.0
+    for i, (dx, w, h) in enumerate(((0, 1.0, 6.4), (-1.5, 0.62, 5.0), (1.5, 0.62, 5.4), (-2.5, 0.46, 3.9), (2.5, 0.46, 3.9))):
+        tubo(f"cas{i}", (cx + dx, cy, -1.0), (cx + dx, cy, h), w * 0.62, pi, lados=24)
+        tubo(f"cas_t{i}", (cx + dx, cy, h), (cx + dx, cy, h + 1.7 * w + 0.4), w * 0.86, te, 0.01, lados=24)
+        me = bpy.data.meshes.new("ban")
+        me.from_pydata([(0, 0, 0), (0, 0, 0.42), (-0.7, 0, 0.21)], [], [(0, 1, 2)])
+        o = _obj(f"cas_b{i}", me, _m("band_ffd23c", (255, 210, 60), 0.8), (cx + dx, cy, h + 1.7 * w + 0.4))
+        _mece(o, 2, 0.35, 1.2, i)
+    # flores en la isla de los personajes, pegadas al borde del fondo
+    try:
+        from .video_siu import Y
+    except ImportError:
+        return {}
+    rng = random.Random(5)
+    for i in range(26):
+        x, y = rng.uniform(-3.6, 3.6), Y - rng.uniform(1.35, 2.2)
+        if not cabe((x, y, 0.1), (0.08, 0.08, 0.1)):
+            continue
+        h = rng.uniform(0.14, 0.26)
+        tubo(f"flor_t{i}", (x, y, 0), (x, y, h), 0.010, co[0], lados=6)
+        c = ((255, 255, 255), (255, 214, 70), (255, 130, 170))[i % 3]
+        for q in range(5):
+            a = 2 * math.pi * q / 5
+            bola(f"flor{i}{q}", (x + 0.042 * math.cos(a), y + 0.012, h + 0.042 * math.sin(a)), (0.032, 0.014, 0.032), _m("petalo%d" % (i % 3), c, 0.8), seg=8)
+        bola(f"flor_c{i}", (x, y + 0.022, h), 0.022, _m("petalo_c", (255, 170, 40), 0.7), seg=8)
+    return dict(motas=((0, Y, 1.7), (255, 255, 220), 22))
+
+
+SITIOS = {"vest": _vestuario, "garaje": _garaje, "casa": _casa, "sala": _sala, "gimnasio": _gimnasio, "maternidad": _maternidad, "noche_c": _calle,
+          "cuarto_n": _cuarto, "volcan": _volcan, "cielo_j": _mundo_juego}
+CLAVE = "decorado"
+
+
+def sitio(sc):
+    if bpy.data.objects.get("publico_vivo") is not None:
+        return None
+    if bpy.data.objects.get("mar") is not None:
+        return "mar"
+    w = sc.world
+    n = w.name.split(".")[0] if w else ""
+    return n if n in SITIOS else None
+
+
+def montar(sc, n):
+    """Al empezar finalizar(), todavía a 24 por segundo. Un adorno que falle no puede tirar un render de horas: se avisa y sigue."""
+    if not fondos.activo():
+        return None
+    s = sitio(sc)
+    if s is None:
+        return None
+    try:
+        d = (_mar if s == "mar" else SITIOS[s])(sc) or {}
+    except Exception as e:  # noqa: BLE001
+        import traceback
+        traceback.print_exc()
+        print("decorado incompleto:", s, e, flush=True)
+        d = {}
+    sc[CLAVE] = s
+    mo = d.get("motas")
+    if mo:
+        from . import fx
+        if fx.activos():
+            c, col, cuantas = mo
+            fx.motas(int(n * 1.25) + 4, c, (2.6, 1.7, 1.9), cuantas, col, 4, (0.006, 0.016), 3.0)
+            for o in bpy.data.collections["fx"].objects:              # las motas nacen a 30: se pasan a 24, que luego se estira
+                if o.data and o.data.name.startswith("fx_bola_m_fx_mota") and not o.get("a24"):
+                    o["a24"] = True
+                    for fc in all_fcurves(o):
+                        for kp in fc.keyframe_points:
+                            kp.co.x = 1 + (kp.co.x - 1) * 0.8
+                        fc.update()
+    print("decorado:", s, flush=True)
+    return s
+
+
+# ------------------------------------------------------------------ luz de cada sitio
+#   clave, relleno: luz de frente; contra: dos luces de borde; exp: exposición; areas: cuánto bajan las luces del guion
+LUZ = {
+    "vest": dict(clave=((255, 246, 236), 0.75), relleno=0.45, contra=(((150, 206, 255), 5.0), ((255, 214, 150), 3.4)), exp=0.10, areas=0.60, mundo=0.7),
+    "garaje": dict(clave=((255, 240, 226), 0.85), relleno=0.55, contra=(((255, 90, 190), 7.0), ((70, 210, 255), 7.0)), exp=0.12, areas=0.42, mundo=0.55),
+    "casa": dict(clave=((255, 238, 218), 0.80), relleno=0.45, contra=(((255, 206, 130), 5.0), ((170, 210, 255), 3.2)), exp=0.10, areas=0.72, mundo=0.7),
+    "sala": dict(clave=((255, 238, 220), 0.95), relleno=0.60, contra=(((255, 200, 110), 6.0), ((130, 150, 255), 5.0)), exp=0.12, areas=0.72, mundo=0.7),
+    "gimnasio": dict(clave=((255, 244, 230), 0.75), relleno=0.45, contra=(((255, 236, 190), 5.0), ((150, 210, 255), 4.0)), exp=0.05, areas=0.66, mundo=0.7),
+    "maternidad": dict(clave=((255, 244, 232), 0.75), relleno=0.40, contra=(((255, 226, 170), 4.4), ((170, 210, 255), 3.4)), exp=0.05, areas=0.70, mundo=0.7),
+    "noche_c": dict(clave=((255, 236, 214), 1.05), relleno=0.75, contra=(((255, 170, 90), 6.0), ((110, 150, 255), 6.0)), exp=0.18, areas=0.9, mundo=1.0),
+    "cuarto_n": dict(clave=((214, 222, 255), 0.85), relleno=0.55, contra=(((140, 170, 255), 6.0), ((255, 200, 150), 3.0)), exp=0.12, areas=0.85, mundo=0.9),
+    "volcan": dict(clave=((255, 226, 204), 0.95), relleno=0.60, contra=(((255, 120, 40), 9.0), ((255, 70, 60), 6.0)), exp=0.10, areas=0.85, mundo=1.0),
+}
+
+
+def luz(sc):
+    """Al final, con la cámara viva puesta: misma receta de color que el estadio y luz de borde a juego."""
+    s = sc.get(CLAVE)
+    if s is None:
+        return
+    if s in ("mar", "cielo_j"):
+        return _aire_libre(sc, s)
+    p = LUZ[s]
+    for o in bpy.data.objects:
+        if o.type == "LIGHT" and o.data.type == "AREA" and not o.name.startswith("de_"):
+            o.data.energy *= p["areas"]
+    w = sc.world.node_tree.nodes.get("Background")
+    if w is not None and not w.inputs[1].is_linked:
+        w.inputs[1].default_value *= p["mundo"] * 2.0                 # estilo.luz() lo había dejado a la mitad
+    cl = bpy.data.objects.get("vinilo_clave")
+    if cl is not None:
+        cl.data.color, cl.data.energy = _col(p["clave"][0]), p["clave"][1]
+    fondos.contraluces(sc, p["contra"], p["relleno"])
+    sc.view_settings.view_transform, sc.view_settings.look, sc.view_settings.exposure = "Khronos PBR Neutral", "None", p["exp"]
+
+
+def _aire_libre(sc, s):
+    """Mar y mundo de juego: los cielos del estadio."""
+    amb = dict(fondos.AMBIENTES["tarde" if s == "mar" else "dia"])
+    anim = sc.world.node_tree.animation_data is not None and sc.world.node_tree.animation_data.action is not None
+    if not anim:                                                      # la escena de la luna anima el suyo (del día a la noche)
+        w = fondos.cielo(sc, amb)
+        fondos._viento(w, sc.render.fps, sc.frame_end)
+    if s == "cielo_j":
+        for o in bpy.data.objects:
+            if o.type == "LIGHT" and o.data.type == "SUN" and not o.name.startswith(("vinilo", "contra", "relleno")) and o.name != "sol":
+                o.data.energy *= 1.15
+    fondos.luz(sc, amb)

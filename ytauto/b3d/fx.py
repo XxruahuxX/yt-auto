@@ -330,10 +330,12 @@ def estela(o, n, fps, minimo=5.0, cola=7, col=(255, 255, 255), radio=None):
     """Cola de cometa detrás de un balón que va fuerte: fantasmas cada vez más pequeños y transparentes."""
     m = _mat("fx_estela", col, 1.0)
     sc = bpy.context.scene
-    ps, rs = [], []
+    ps, rs, cerca = [], [], np.ones(n)
     for f in range(1, n + 1):
         sc.frame_set(f)
         ps.append(np.array(o.matrix_world.translation))
+        if sc.camera is not None:                             # pegado a la cámara, la cola taparía media pantalla
+            cerca[f - 1] = min(1.0, max(0.0, ((sc.camera.matrix_world.translation - o.matrix_world.translation).length - 1.6) / 2.6))
         rs.append(max(o.dimensions) / 2 if radio is None else radio)
     ps = np.array(ps)
     v = np.zeros(n)
@@ -353,7 +355,7 @@ def estela(o, n, fps, minimo=5.0, cola=7, col=(255, 255, 255), radio=None):
             loc[i] = ps[i] if roto else ps[a] + (ps[b] - ps[a]) * (x - a)
             g = max(act[max(0, i - 1):i + 1]) if i else act[0]
             esc[i] = rs[i] * (1 - 0.8 * j / (cola + 1)) if g and not roto else 0.0001
-            alf[i] = 0.42 * (1 - j / (cola + 1)) if g and not roto else 0.0
+            alf[i] = 0.36 * cerca[i] * (1 - j / (cola + 1)) if g and not roto else 0.0
         q = _pieza(_bola(m, "fx_bola_e"))
         _clava(q, "location", 1, loc)
         _clava(q, "scale", 1, np.repeat(esc[:, None], 3, axis=1))

@@ -685,10 +685,12 @@ def finalizar(sc, fps, n, rw, rh, muestras_antiguas=14, pro=None, hierba_en=None
     """Sustituye el bloque «interpolación + setup_render» de los main() de cada escena.
     contacto: función opcional que ajusta apoyos con el suelo; se llama con la animación ya definitiva
     (después del follow-through), para que lo que se mide sea lo que se renderiza."""
-    from . import detalle, direccion, estilo, fondos, fx, vida
+    from . import decorado, detalle, direccion, estilo, fondos, fx, vida
     from .core import setup_render
     pro = PRO if pro is None else pro
     vivo = pro and vida.activa()                # B3D_VIDA=0: movimiento y 24 fps de antes
+    if vivo:
+        decorado.montar(sc, n)                  # interiores y exteriores que no son estadio: objetos, haces de luz, paredes
     estilo.si_toca(sc, look=False)              # vinilo por defecto: proporciones antes de colisiones y encuadre
     interpolar(sc)
     if pro and not vivo:                        # con vida, el retraso de brazos y cabeza lo ponen los muelles
@@ -729,6 +731,7 @@ def finalizar(sc, fps, n, rw, rh, muestras_antiguas=14, pro=None, hierba_en=None
     estilo.si_toca(sc, formas=False)            # luz, materiales y color al final, con la cámara ya puesta
     if vivo:
         fondos.final(sc, fps, n)                # cielo, césped y luz del ambiente de la escena
+        decorado.luz(sc)                        # y la de los demás sitios
         detalle.materiales()                    # ojos, colorete y pliegues
     vida.apunta_fps(sc, fps)                    # deja fps.txt junto a los fotogramas: rótulos y montaje lo leen
     if os.environ.get("B3D_GUARDA"):            # B3D_GUARDA=x.blend: guarda la escena montada, para probar luz y fondos

@@ -571,14 +571,14 @@ def _cara(r, info, fps, n, cortes, semilla, parpadeos=True):
         base = np.full(n, r.lids[0].rotation_euler[0]) if base is None else base
         hechos = [i for i in range(n) if base[i] > math.radians(35)]
         env = np.zeros(n)
-        f = rng.uniform(0.35, 1.1)
+        f = rng.uniform(0.5, 2.6)
         while f < n / fps - 0.2:
             i = int(f * fps)
             if not any(abs(i - h) < 0.7 * fps for h in hechos) and base[min(i, n - 1)] < math.radians(-8):
                 for q, a in enumerate((0.55, 1.0, 1.0, 0.6, 0.2)):
                     if i + q < n:
                         env[i + q] = max(env[i + q], a)
-            f += rng.uniform(1.1, 2.6)
+            f += rng.uniform(1.8, 3.8)
         for o in r.lids:
             v = abierto.get((o, 0))
             v = np.full(n, o.rotation_euler[0]) if v is None else v
