@@ -1,6 +1,6 @@
 {
- "guion": "guiones/182_donde_esta_cristiano.yaml",
- "modulo": "video_busca",
+ "guion": "guiones/183_neymar_broma.yaml",
+ "modulo": "video_broma",
  "version": "v2",
  "ancho": 1080,
  "alto": 1920,
@@ -9,34 +9,34 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 3.125,
-   "n": 96
+   "dur": 2.101,
+   "n": 65
   },
   {
-   "anim": "x_3d_aqui",
-   "dur": 1.974,
-   "n": 61
+   "anim": "x_3d_cordones",
+   "dur": 2.112,
+   "n": 66
   },
   {
-   "anim": "x_3d_messi",
-   "dur": 2.765,
-   "n": 85
+   "anim": "x_3d_venganza",
+   "dur": 2.676,
+   "n": 82
   },
   {
-   "anim": "x_3d_arbitro",
-   "dur": 1.134,
-   "n": 36
+   "anim": "x_3d_ruedas",
+   "dur": 1.478,
+   "n": 46
   },
   {
-   "anim": "x_3d_haaland",
-   "dur": 3.159,
-   "n": 97
+   "anim": "x_3d_foto",
+   "dur": 3.257,
+   "n": 100
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 3.205,
-   "n": 99
+   "dur": 3.269,
+   "n": 100
   }
  ],
- "pedido_en": "2026-12-29T14:41:30+00:00"
+ "pedido_en": "2026-12-29T14:41:36+00:00"
 }
