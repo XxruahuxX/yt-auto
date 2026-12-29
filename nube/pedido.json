@@ -1,6 +1,6 @@
 {
- "guion": "guiones/188_balon_de_oro_robado.yaml",
- "modulo": "video_robo",
+ "guion": "guiones/189_naces_messi_o_cristiano.yaml",
+ "modulo": "video_nacer",
  "version": "v2",
  "ancho": 1080,
  "alto": 1920,
@@ -9,34 +9,34 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 2.047,
-   "n": 64
+   "dur": 2.853,
+   "n": 87
   },
   {
-   "anim": "x_3d_huella",
-   "dur": 2.583,
-   "n": 80
+   "anim": "x_3d_crecer",
+   "dur": 2.423,
+   "n": 75
   },
   {
-   "anim": "x_3d_sospechosos",
-   "dur": 3.141,
-   "n": 96
-  },
-  {
-   "anim": "x_3d_queso",
-   "dur": 1.043,
-   "n": 34
-  },
-  {
-   "anim": "x_3d_otro",
-   "dur": 2.308,
+   "anim": "x_3d_maleta",
+   "dur": 2.286,
    "n": 71
   },
   {
+   "anim": "x_3d_copa",
+   "dur": 2.368,
+   "n": 74
+  },
+  {
+   "anim": "x_3d_goles",
+   "dur": 2.26,
+   "n": 70
+  },
+  {
    "anim": "x_3d_cierre",
-   "dur": 2.191,
-   "n": 69
+   "dur": 2.233,
+   "n": 70
   }
  ],
- "pedido_en": "2026-12-29T14:41:50+00:00"
+ "pedido_en": "2026-12-29T14:49:39+00:00"
 }
