@@ -1,6 +1,6 @@
 {
- "guion": "guiones/194_messi_dos_metros.yaml",
- "modulo": "video_dosmetros",
+ "guion": "guiones/183_neymar_broma.yaml",
+ "modulo": "video_broma",
  "version": "v2",
  "ancho": 1080,
  "alto": 1920,
@@ -9,34 +9,34 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 2.141,
+   "dur": 2.101,
+   "n": 65
+  },
+  {
+   "anim": "x_3d_cordones",
+   "dur": 2.112,
    "n": 66
   },
   {
-   "anim": "x_3d_cabeza",
-   "dur": 2.106,
-   "n": 66
+   "anim": "x_3d_venganza",
+   "dur": 2.676,
+   "n": 82
   },
   {
-   "anim": "x_3d_cano",
-   "dur": 2.567,
-   "n": 80
+   "anim": "x_3d_ruedas",
+   "dur": 1.478,
+   "n": 46
   },
   {
-   "anim": "x_3d_cama",
-   "dur": 1.824,
-   "n": 57
-  },
-  {
-   "anim": "x_3d_real",
-   "dur": 3.537,
-   "n": 109
+   "anim": "x_3d_foto",
+   "dur": 3.257,
+   "n": 100
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 2.05,
-   "n": 64
+   "dur": 3.269,
+   "n": 100
   }
  ],
- "pedido_en": "2026-12-29T12:38:27+00:00"
+ "pedido_en": "2026-12-29T12:38:31+00:00"
 }
