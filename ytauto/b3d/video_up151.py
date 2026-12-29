@@ -309,6 +309,10 @@ CFG = dict(
 )
 
 
+TOMAS = {"total": [(2.70, 9.0, "base")],                              # las cifras salen en las columnas: nada de primeros planos ahí
+         "penaltis": [(0.0, 2.55, "base"), (2.55, 3.80, "corto", "cr7"), (3.80, 9.0, "base")]}
+
+
 def main():
     _main(CFG)
 

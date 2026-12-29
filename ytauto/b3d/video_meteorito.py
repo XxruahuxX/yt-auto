@@ -93,12 +93,13 @@ def _roca():
     tc = nt.nodes.new("ShaderNodeTexCoord")
     ramp = nt.nodes.new("ShaderNodeValToRGB")
     e = ramp.color_ramp.elements
-    e[0].position, e[0].color = 0.0, (1.0, 0.42, 0.05, 1)
-    e[1].position, e[1].color = 0.055, (0, 0, 0, 1)
+    e[0].position, e[0].color = 0.0, (1.0, 0.52, 0.06, 1)
+    e[1].position, e[1].color = 0.066, (0, 0, 0, 1)
+    ramp.color_ramp.elements.new(0.026).color = (0.95, 0.10, 0.008, 1)          # la veta: amarilla dentro, roja en el borde
     nt.links.new(tc.outputs["Object"], vo.inputs["Vector"])
     nt.links.new(vo.outputs["Distance"], ramp.inputs["Fac"])
     nt.links.new(ramp.outputs["Color"], b.inputs["Emission Color"])
-    b.inputs["Emission Strength"].default_value = 5.0
+    b.inputs["Emission Strength"].default_value = 1.0
     b.inputs["Base Color"].default_value = (*srgb(96, 62, 48), 1)
     m["vinilo"] = True
     return m
@@ -567,6 +568,7 @@ def s_cierre(sc, dur):
 
 ESCENAS = {"gancho": s_gancho, "neymar": s_neymar, "mbappe": s_mbappe, "messi": s_messi, "cristiano": s_cristiano,
            "arbitro": s_arbitro, "cierre": s_cierre}
+TOMAS = {"gancho": [(1.45, 9.0, "bajo", None)], "cierre": []}          # el meteorito, siempre a la vista
 ROTULOS = {
     "gancho": [("¿QUIÉN LO PARA?", "amarillo", T["gancho"]["quien"], None)],
     "neymar": [("¡PISCINAZO!", "amarillo", T["neymar"]["antes"], None)],

@@ -3,6 +3,7 @@ piel con zonas más rosadas y párpado de abajo que solo sale cuando la cara lo 
 from __future__ import annotations
 
 import math
+import re
 
 import bpy
 import numpy as np
@@ -132,6 +133,7 @@ def _cejas():
 
 
 def materiales():
+    from . import fx                                                  # aquí y no arriba: fx importa vida, y vida importa esto
     _cejas()
     for o in bpy.data.objects:
         if o.type in ("MESH", "CURVE") and any(s.material and s.material.name.split(".")[0].endswith(PELOS) for s in o.material_slots):
@@ -143,7 +145,9 @@ def materiales():
         if b is None:
             continue
         n = m.name.split(".")[0]
-        if n.endswith("_iris"):
+        if re.fullmatch(r"(llama|fuego)\d", n):                       # los tres tonos lisos de antes salían rosas
+            fx.llama(m, int(n[-1]))
+        elif n.endswith("_iris"):
             _iris(m, b)
         elif n.endswith("_colorete"):
             _colorete(m, b)

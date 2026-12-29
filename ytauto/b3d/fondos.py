@@ -65,6 +65,10 @@ POR_MODULO = {
     "video_noventa": {"": "retro"},
     "video_nacer": {"": "tarde"},
     "video_elementos": {"gancho": "tormenta", "hielo": "noche", "fuego": "tarde", "choque": "tormenta", "lluvia": "tormenta", "": "rosa"},
+    "video_guantes_delanteros": {"kane": "noche", "falta": "noche", "giroud": "tarde", "semana": "tarde", "pele": "retro", "": "dia"},
+    "video_robots": {"cristiano": "tarde", "paradas": "tarde", "esquina": "tarde", "": "noche"},
+    "video_olimpicos": {"neymar": "rosa", "mundial": "retro", "rey": "noche", "": "dia"},
+    "video_up151": {"penaltis": "noche", "quita": "noche", "cierre": "rosa", "": "tarde"},
 }
 
 

@@ -120,6 +120,36 @@ def algodon(nombre, claro=(255, 255, 255), oscuro=(176, 190, 222), brillo=0.22, 
     return m
 
 
+def llama(m, capa=0):
+    """Fuego de dibujo para cualquier malla alargada en Z: corazón amarillo, cuerpo naranja y borde rojo que se deshace en lenguas
+    que suben. capa: 0 la de fuera, 2 la de dentro. La emisión no pasa de 1: con este revelado, un rojo más fuerte sale rosa."""
+    from .fondos import Nodos, _col, _lineal
+    nt = m.node_tree
+    nt.nodes.clear()
+    k = Nodos(nt)
+    g = k.sep(k.n("ShaderNodeTexCoord").outputs["Generated"])
+    azar = k.m("MULTIPLY", k.n("ShaderNodeObjectInfo").outputs["Random"], 40.0)
+    t = k.n("ShaderNodeValue")
+    t.name = "sube"
+    v = k.xyz(k.m("ADD", k.m("MULTIPLY", g[0], 2.6), azar), k.m("MULTIPLY", g[1], 2.6), k.m("SUBTRACT", k.m("MULTIPLY", g[2], 2.4), t.outputs[0]))
+    no = k.n("ShaderNodeTexNoise", v)
+    no.inputs["Scale"].default_value, no.inputs["Detail"].default_value, no.inputs["Roughness"].default_value = 1.25, 2.0, 0.5
+    lw = k.n("ShaderNodeLayerWeight")
+    lw.inputs["Blend"].default_value = 0.5
+    cara = k.m("SUBTRACT", 1.0, lw.outputs["Facing"])
+    q = k.m("ADD", k.m("MULTIPLY", cara, 0.72), k.m("MULTIPLY", k.m("SUBTRACT", 0.62, g[2]), 0.62))
+    q = k.m("ADD", q, k.m("ADD", k.m("MULTIPLY", k.m("SUBTRACT", no.outputs[0], 0.5), 1.05), 0.17 * capa))
+    c = k.rampa(q, [(0.08, _col((176, 14, 4))), (0.32, _col((238, 58, 6))), (0.56, _col((255, 128, 12))), (0.80, _col((255, 204, 52))), (1.0, _col((255, 244, 176)))])
+    e = k.n("ShaderNodeEmission", c, 0.98).outputs[0]
+    k.n("ShaderNodeOutputMaterial", k.n("ShaderNodeMixShader", k.suave(q, 0.02, 0.24), k.n("ShaderNodeBsdfTransparent").outputs[0], e).outputs[0])
+    for f, z in ((1, 0.0), (241, 13.0)):
+        t.outputs[0].default_value = z
+        t.outputs[0].keyframe_insert("default_value", frame=f)
+    _lineal(nt)
+    m["vinilo"] = m["pulido"] = m["detalle"] = True
+    return m
+
+
 def _malla(nombre, verts, caras, m, suave=False):
     me = bpy.data.meshes.new(nombre)
     me.from_pydata(verts, [], caras)
