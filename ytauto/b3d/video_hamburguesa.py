@@ -50,7 +50,8 @@ if bpy is not None:
     from .video_vecinos import _nino
 
 OUT = "/tmp"
-TOMAS = {"regalo": [(1.35, 9.0, "punch", "nino")]}                        # primero se ve quién se la da
+TOMAS = {"regalo": [(1.35, 9.0, "punch", "nino")],                         # primero se ve quién se la da
+         "hoy": [(0.0, 0.85, "corto", "cr7")]}                             # y luego, de lejos, los lingotes que caen
 YF = -8.4                                # fachada
 XV = -0.55                               # centro de la ventanilla
 ZM = 1.08                                # mostrador
@@ -112,6 +113,32 @@ def hamburguesa(n, loc=(0, 0, 0), s=1.0):
         o.rotation_euler = (0, 0, a)
     g.location, g.scale = loc, (s,) * 3
     return g
+
+
+def _palmas(sc, p, f):
+    sc.frame_set(f)
+    bpy.context.view_layer.update()
+    return [bpy.data.objects[f"{p.n}_mano{k}"].matrix_world.translation.copy() for k in "LR"]
+
+
+def sujeta(sc, p, f, s, x=-1.0, codo=-1.0, **kw):
+    """Brazos al frente con las palmas pegadas a los lados de una hamburguesa de escala s."""
+    p.pose(f, shoulders=((x, 0), (x, 0)), elbows=(codo, codo), **kw)
+    hueco = 2 * (0.158 * s + 0.045 * p.root.scale.x)
+    a, b = 0.0, 0.7
+    for _ in range(7):
+        g = (a + b) / 2
+        key(p.sh["L"], f, rotation_euler=(x, 0, g))
+        key(p.sh["R"], f, rotation_euler=(x, 0, -g))
+        i, d = _palmas(sc, p, f)
+        a, b = (g, b) if (i - d).length > hueco else (a, g)
+
+
+def lleva(sc, h, p, f0, f1, s):
+    """La hamburguesa va entre las dos palmas, fotograma a fotograma (tras poner todas las poses)."""
+    for f in range(f0, f1 + 1, 2):
+        i, d = _palmas(sc, p, f)
+        key(h, f, location=(i + d) / 2 + Vector((0, 0, -0.10 * s)))
 
 
 def en_manos(g, p, lado="R"):
@@ -268,23 +295,25 @@ def s_regalo(sc, dur):
     k.pose(fd, shoulders=((-1.4, -0.12), (-1.4, 0.12)), elbows=(-0.3, -0.3), lean=0.12)
     k.place((xk, YF + 0.95, 0), -0.36 * math.pi, fd + 2)
     k.place((xk - 0.05, YF + 1.25, 0), -math.pi + 0.25, fd + 11)      # se vuelve a cámara con ella
-    k.pose(fd + 10, shoulders=((-0.95, -0.3), (-0.95, 0.3)), elbows=(-1.05, -1.05))
-    k.pose(n + 2, shoulders=((-1.0, -0.3), (-1.0, 0.3)), elbows=(-1.15, -1.15))
+    sujeta(sc, k, fd + 10, 1.25, -1.0, -1.0)
+    sujeta(sc, k, n + 2, 1.25, -1.05, -1.1)
     k.expresion(fd + 6, "feliz")
     k.cabeza(fd + 4, 0.0, 0.0)
     k.cabeza(fd + 12, 0.0, 0.12)
     de_pie(e, (XV - 0.12, YF - 0.5, 0), math.pi)
     e.expresion(1, "feliz")
     e.cabeza(1, 0.3, 0.3)
-    e.pose(1, shoulders=((-0.8, 0.1), (-0.3, -0.1)), elbows=(-0.9, -0.5), lean=0.05)
-    e.pose(fd - 6, shoulders=((-1.0, 0.5), (-0.5, -0.1)), elbows=(-0.4, -0.7), lean=0.3)
-    e.pose(fd, shoulders=((-1.05, 0.65), (-0.5, -0.1)), elbows=(-0.25, -0.7), lean=0.38)
-    e.pose(fd + 9, shoulders=((-0.5, 0.2), (-0.5, -0.2)), elbows=(-1.3, -1.3), lean=0.12)
+    sujeta(sc, e, 1, 1.25, -1.25, -1.0, lean=0.05)                    # la da con las dos manos, por encima del mostrador
+    sujeta(sc, e, fd - 6, 1.25, -1.55, -0.6, lean=0.2)
+    sujeta(sc, e, fd, 1.25, -1.75, -0.35, lean=0.3)
+    e.pose(fd + 9, shoulders=((-0.5, 0.2), (-0.5, -0.2)), elbows=(-1.6, -1.6), lean=0.12)
     h = hamburguesa("dada", s=1.25)
-    a, b = Vector((XV + 0.25, YF + 0.02, ZM + 0.3)), Vector((XV + 0.52, YF + 0.5, ZM + 0.28))
-    c = Vector((xk + 0.0, YF + 1.68, 1.12))
-    for f, q in ((1, a), (fd - 5, a.lerp(b, 0.6) + Vector((0, 0, 0.08))), (fd, b), (fd + 3, b), (fd + 7, b.lerp(c, 0.5) + Vector((0.28, 0, 0.02))), (fd + 11, c), (n + 2, c + Vector((0, 0, 0.05)))):
-        key(h, f, location=q)
+    lleva(sc, h, e, 1, fd, 1.25)
+    a = h.location.copy()
+    c = sum(_palmas(sc, k, fd + 5), Vector()) / 2 + Vector((0, 0, -0.125))
+    for f, u in ((fd, 0.0), (fd + 1, 0.12), (fd + 3, 0.62), (fd + 5, 1.0)):
+        key(h, f, location=a.lerp(c, u))
+    lleva(sc, h, k, fd + 5, n + 2, 1.25)
     calle()
     _planos(sc, [(28, [(1, (-0.35, -4.1, 1.75), (XV + 0.5, YF, 1.5)), (fd, (-0.2, -4.1, 1.7), (XV + 0.52, YF, 1.5)), (n, (0.2, -3.6, 1.6), (XV + 0.62, YF + 0.6, 1.42))])])
 
@@ -295,15 +324,14 @@ def s_hoy(sc, dur):
     n = F(dur)
     c = cristiano()
     de_pie(c, (0.1, -6.6, 0), math.pi)
-    c.pose(1, shoulders=((-0.95, -0.3), (-0.95, 0.3)), elbows=(-1.05, -1.05))
-    c.pose(n + 2, shoulders=((-1.0, -0.3), (-1.0, 0.3)), elbows=(-1.15, -1.15))
+    sujeta(sc, c, 1, 1.25, -1.0, -1.0)
+    sujeta(sc, c, n + 2, 1.25, -1.05, -1.1)
     c.expresion(1, "feliz")
     c.cabeza(1, 0.0, 0.3)
     c.cabeza(F(t["millones"]), 0.0, 0.25)
     c.cabeza(F(t["millones"]) + 7, 0.0, 0.0)
     h = hamburguesa("dada", s=1.25)
-    k = c.root.scale.x
-    h.location = (0.1, -6.6 + 0.47 * k, 1.18 * k)
+    lleva(sc, h, c, 1, n + 2, 1.25)
     oro = _mat("lingote", (250, 190, 50), 0.22, 0.8)
     rng = random.Random(6)
     fm = F(t["mil"]) - 2
@@ -386,7 +414,6 @@ def s_cierre(sc, dur):
     e.expresion(1, "feliz")
     e.pose(1, shoulders=((-0.6, -0.1), (-0.6, 0.1)), elbows=(-1.4, -1.4))
     hk, hc = hamburguesa("hk", s=1.15), hamburguesa("hc", s=1.15)
-    sk, sc_ = k.root.scale.x, c.root.scale.x
     k.expresion(1, "feliz")
     c.expresion(1, "feliz")
     k.cabeza(1, 0.6, -0.3)
@@ -398,10 +425,10 @@ def s_cierre(sc, dur):
     c.cabeza(fa + 5, 0.0, 0.05)
     for i, f in enumerate(range(1, n + 8, 8)):            # bocados por turnos
         u, w = (0.22 if i % 2 else 0.0), (0.0 if i % 2 else 0.22)
-        k.pose(f, shoulders=((-0.95 - u, -0.3), (-0.95 - u, 0.3)), elbows=(-1.15 - 0.4 * u, -1.15 - 0.4 * u))
-        c.pose(f, shoulders=((-0.95 - w, -0.3), (-0.95 - w, 0.3)), elbows=(-1.15 - 0.4 * w, -1.15 - 0.4 * w))
-        key(hk, f, location=Vector((xk + 0.03, y + 0.47 * sk - 0.1 * u, (1.2 + 0.75 * u) * sk)))
-        key(hc, f, location=Vector((xc - 0.04, y - 0.15 + 0.47 * sc_ - 0.1 * w, (1.2 + 0.75 * w) * sc_)))
+        sujeta(sc, k, f, 1.15, -1.0 - u, -1.1 - 0.4 * u)
+        sujeta(sc, c, f, 1.15, -1.0 - w, -1.1 - 0.4 * w)
+    lleva(sc, hk, k, 1, n + 2, 1.15)
+    lleva(sc, hc, c, 1, n + 2, 1.15)
     # al final, el niño vuelve a la postura del gancho
     k.expresion(n - 6, "feliz")
     calle()

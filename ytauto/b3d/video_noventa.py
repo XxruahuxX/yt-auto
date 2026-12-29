@@ -53,7 +53,8 @@ if bpy is not None:
     from .video_temblor import _alto, _cilindro
 
 OUT = "/tmp"
-TOMAS = {"gancho": [(1.22, 1.95, "corto", "cr7"), (1.95, 9.0, "contra", "cr7")]}    # le cae encima el uniforme de 1990: se ve de cerca
+TOMAS = {"gancho": [(1.22, 1.95, "corto", "cr7"), (1.95, 9.0, "contra", "cr7")],    # le cae encima el uniforme de 1990: se ve de cerca
+         "var": [(1.3, 9.0, "contra", "arb")]}                                      # la pantalla entera y, después, la amarilla
 Y = -6.0
 R_BAL = 0.17
 DER, IZQ = -0.5 * math.pi, 0.5 * math.pi

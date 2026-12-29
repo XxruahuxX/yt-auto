@@ -803,6 +803,41 @@ def _cuarto(sc):
     return dict(motas=((0, -6.4, 1.8), (190, 206, 255), 26))
 
 
+def _colada(i, x, y, w, h, m):
+    """Lava que rebosa de una columna de basalto y cae por delante de ella hasta el mar."""
+    ro = [_m(f"basalto{q}", c, 0.9) for q, c in enumerate(((82, 54, 66), (66, 44, 56), (98, 66, 74)))]
+    rng = random.Random(40 + i)
+    r = w * 1.55
+    for q, (dx, dy, k, e) in enumerate(((0, -0.9, 1.0, 1.0), (-1.55, -0.75, 0.86, 0.80), (1.5, -0.85, 0.9, 1.12), (-2.3, -0.2, 0.62, 0.34),
+                                        (2.25, -0.3, 0.6, 0.46), (-1.25, 0.05, 0.42, 0.13), (1.3, 0.1, 0.4, 0.09), (-3.1, -0.9, 0.8, 0.62), (3.0, -1.0, 0.8, 0.72))):
+        o = tubo(f"colada_r{i}{q}", (x + dx * r * 0.62, y + dy * r, -0.4), (x + dx * r * 0.62, y + dy * r, h * e), r * k, ro[q % 3], r * k * 0.94, lados=6)
+        o.rotation_euler.z += rng.uniform(-0.25, 0.25) if q else 0.0
+    camino = [(-1.5 * r, h + 0.10), (-0.5 * r, h + 0.10), (-0.12 * r, h + 0.08), (0.02, h - 0.02), (0.08, h - 0.22), (0.11, h - 0.6), (0.12, h * 0.72),
+              (0.13, h * 0.5), (0.15, h * 0.28), (0.18, h * 0.10), (0.22, 0.0), (0.24, -0.3)]
+    ancho = [0.8, 0.8, 0.82, 0.86, 0.9, 0.86, 0.84, 0.88, 0.96, 1.12, 1.35, 1.5]
+    K, vs, fs = 14, [], []
+    for (d, z), a in zip(camino, ancho):
+        for j in range(K + 1):
+            u = 2 * j / K - 1
+            panza = 0.16 * w / 0.42 * math.sqrt(max(0.0, 1 - u * u)) + rng.uniform(-0.008, 0.008)
+            arriba = z > h
+            vs.append((x + u * w * a, y + d + (0 if arriba else panza), z + (panza * 0.6 if arriba else 0)))
+    for q in range(len(camino) - 1):
+        for j in range(K):
+            b = q * (K + 1) + j
+            fs.append((b, b + K + 1, b + K + 2, b + 1))
+    me = bpy.data.meshes.new(f"colada{i}")
+    me.from_pydata(vs, [], fs)
+    me.update()
+    me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+    o = _obj(f"colada{i}", me, m)
+    sb = o.modifiers.new("suave", "SUBSURF")
+    sb.levels = sb.render_levels = 2
+    halo(f"colada_h{i}", (x, y + 0.5, h * 0.42), 1.0, (255, 130, 50), 0.35).scale = (w * 4.2, h * 0.75, 1)
+    halo(f"colada_b{i}", (x, y + 0.6, 0.12), 1.0, (255, 190, 90), 0.55).scale = (w * 3.0, 0.55, 1)      # donde toca el mar
+    vapor(f"colada_v{i}", (x, y + 0.45, 0.1), 4, (196, 120, 104), 1.5, w * 1.1, 0.34, 0.26, 2.4, 7 + i)
+
+
 def _volcan(sc):
     # resplandor detrás de las columnas: el fondo deja de ser un muro negro
     m = bpy.data.materials.new("de_brasa")
@@ -826,7 +861,8 @@ def _volcan(sc):
     q = k.sep(k.n("ShaderNodeTexCoord").outputs["Object"])
     nd = k.n("ShaderNodeValue")
     nd.name = "corre"
-    no = k.n("ShaderNodeTexNoise", k.xyz(k.m("MULTIPLY", q[0], 7.0), 0.0, k.m("ADD", k.m("MULTIPLY", q[2], 0.9), nd.outputs[0])))
+    baja = k.m("MULTIPLY", k.m("SUBTRACT", q[2], q[1]), 0.42)         # a lo largo de la caída, también por encima del borde
+    no = k.n("ShaderNodeTexNoise", k.xyz(k.m("MULTIPLY", q[0], 6.5), 0.0, k.m("ADD", baja, nd.outputs[0])))
     no.inputs["Scale"].default_value, no.inputs["Detail"].default_value = 1.3, 3.0
     c = k.rampa(no.outputs[0], [(0.30, _col((190, 40, 14))), (0.48, _col((255, 112, 24))), (0.62, _col((255, 226, 110)))])
     k.n("ShaderNodeOutputMaterial", k.n("ShaderNodeEmission", c, 2.2).outputs[0])
@@ -836,9 +872,8 @@ def _volcan(sc):
         s.keyframe_insert("default_value", frame=f)
     fondos._lineal(ml.node_tree)
     ml["vinilo"] = ml["pulido"] = ml["detalle"] = True
-    for i, (x, y, w, h) in enumerate(((2.35, -13.05, 0.42, 5.4), (-2.9, -13.1, 0.55, 6.4), (-0.3, -14.4, 0.34, 7.2))):
-        bola(f"colada{i}", (x, y, h / 2), (w, 0.16, h / 2 + 0.6), ml, seg=26)
-        halo(f"colada_h{i}", (x, y + 0.5, h * 0.42), 1.0, (255, 130, 50), 0.35).scale = (w * 4.2, h * 0.75, 1)
+    for i, (x, y, w, h) in enumerate(((3.25, -11.9, 0.40, 4.3), (-3.45, -12.2, 0.52, 5.3))):
+        _colada(i, x, y, w, h, ml)
     halo("horno", (0, -10.5, 0.5), 1.0, (255, 120, 40), 0.30).scale = (8.0, 2.6, 1)
     vapor("humo_v", (1.6, -11.5, 0.3), 5, (110, 50, 52), 4.2, 0.9, 0.9, 0.24, 5.0, 3)
     return dict(motas=((0, -6.4, 1.6), (255, 176, 80), 34))
