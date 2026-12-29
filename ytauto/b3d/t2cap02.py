@@ -548,7 +548,11 @@ def s_boton(sc, dur):
     bt = bpy.context.active_object
     bt.name = "boton_rojo"
     bt.data.materials.append(rojo)
-    fe, fx, fpz = F(2.45), F(3.15), F(3.45)                               # sale el brazo, llega y aprieta
+    if dur < 4.0:   # guion corto (4-dic): «todo» de 1,73 a 2,05 s y «botón» desde 2,77 s
+        tc, te, tx, tp = 1.75, 2.05, 2.6, 2.85
+    else:           # guion de 4,86 s
+        tc, te, tx, tp = 2.35, 2.45, 3.15, 3.45
+    fe, fx, fpz = F(te), F(tx), F(tp)                                    # sale el brazo, llega y aprieta
     base = Vector((0.55, 1.45, 1.75))
     sobre = Vector((0.0, 2.1, 1.12))
     br, L = brazo_extensible(base, sobre, fe, fx)
@@ -587,12 +591,12 @@ def s_boton(sc, dur):
     ob = ojos.node_tree.nodes["Principled BSDF"]
     ob.inputs["Roughness"].default_value = 0.85                           # sin brillo de la luz de cara: rojos, no blancos
     oj = ob.inputs["Emission Strength"]
-    for f, v in ((1, 2.5), (F(2.35), 2.5), (F(2.55), 8.0), (F(2.9), 3.0)):  # «lo ha visto todo»: se le encienden
+    for f, v in ((1, 2.5), (F(tc), 2.5), (F(tc + 0.2), 8.0), (F(tc + 0.55), 3.0)):  # «lo vio todo»: se le encienden
         oj.default_value = v
         oj.keyframe_insert("default_value", frame=f)
     luz_cara((0.0, 3.0, 2.6), 45)
-    camera(sc, "c1", 0, 2.35, (0.0, 1.75, 2.35), (0.0, 1.95, 2.33), (0.0, 4.2, 2.0), lens=16)
-    camera(sc, "c2", 2.35, dur, (0.6, 3.9, 2.05), (0.55, 3.75, 2.05), (0.0, 1.3, 1.95), (0.05, 1.5, 1.85), lens=22)
+    camera(sc, "c1", 0, tc, (0.0, 1.75, 2.35), (0.0, 1.95, 2.33), (0.0, 4.2, 2.0), lens=16)
+    camera(sc, "c2", tc, dur, (0.6, 3.9, 2.05), (0.55, 3.75, 2.05), (0.0, 1.3, 1.95), (0.05, 1.5, 1.85), lens=22)
 
 
 def s_pregunta(sc, dur):
@@ -609,8 +613,11 @@ def s_pregunta(sc, dur):
     cp.expresion(1, "feliz")
     ojos_copia(cp, 1, 10.0)
     b = balon_n("balon_toques", tuple(C + Vector((0, -0.3, 1.0))))
-    golpes = toques(sc, cp, b, 3, F(1.0), cada=12, yaw=cp.root.rotation_euler.z)
-    ff = golpes[-1] + 6                                                   # se congela en lo alto del toque
+    corta = dur < 2.5                                                     # guion corto (4-dic): pregunta en 1,3 s y corte seco
+    cada = 8 if corta else 12
+    golpes = toques(sc, cp, b, 3, F(0.5) if corta else F(1.0), cada=cada, alto=0.35 if corta else 0.55,
+                    yaw=cp.root.rotation_euler.z)
+    ff = golpes[-1] + cada // 2                                           # se congela en lo alto del toque
     quieto(cp, ff + 3)
     cp.cabeza(ff, 0.0, -0.3, 0.0)
     cp.cabeza(ff + 4, 0.0, 0.0, 0.0)
@@ -625,7 +632,7 @@ def s_pregunta(sc, dur):
     key(b, n, location=suelo + Vector((0.3, -0.5, 0.0)))
     sc.frame_set(1)
     cara = world(cp.head).translation
-    ondas_hacia(tuple(NV), tuple(cara), F(0.35), ff + 2, col=ROJO, n="onda_roja")
+    ondas_hacia(tuple(NV), tuple(cara), F(0.2) if corta else F(0.35), ff + 2, col=ROJO, n="onda_roja")
     for i, f in enumerate(range(ff, n + 1, 3)):                          # los ojos parpadean: cian, rojo, cian...
         col = ROJO if i % 2 == 0 else CIAN
         color_ojos(cp, f, col)
