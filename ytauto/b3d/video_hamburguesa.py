@@ -50,6 +50,7 @@ if bpy is not None:
     from .video_vecinos import _nino
 
 OUT = "/tmp"
+TOMAS = {"regalo": [(1.35, 9.0, "punch", "nino")]}                        # primero se ve quién se la da
 YF = -8.4                                # fachada
 XV = -0.55                               # centro de la ventanilla
 ZM = 1.08                                # mostrador

@@ -453,6 +453,25 @@ def motas(n, centro, caja=(3.2, 3.4, 2.6), cuantas=46, col=(255, 240, 205), semi
         _clava(o, "color", 1, np.stack([np.ones(n)] * 3 + [0.35 + 0.35 * np.sin(2.1 * t + 3 * ph)], axis=1))
 
 
+def despeja(plan, minimo=2.1):
+    """Quita de cada plano las motas que pasan pegadas a la cámara: desenfocadas, serían bolas delante de la cara."""
+    k = 0
+    for o in list(getattr(bpy.data.collections.get(_COL), "objects", ())):
+        if o.data is None or not o.data.name.startswith("fx_bola_m_"):
+            continue
+        cs = [_curva(o, "location", i) for i in range(3)]
+        if None in cs:
+            continue
+        for p in plan["planos"]:
+            a, b = p["a"], p["b"]
+            if any(np.linalg.norm([c.evaluate(f + 1) - v for c, v in zip(cs, plan["C"][f])]) < minimo for f in {a, (a + b) // 2, b - 1}):
+                for f, h in ((a + 1, True), (b + 1, False)):
+                    o.hide_render = h
+                    o.keyframe_insert("hide_render", frame=f)
+                k += 1
+    return k
+
+
 def flases(n, camara, cuantos=34, semilla=9, talla=0.30):
     """Flases de cámaras entre el público: destellos de uno o dos fotogramas repartidos por la grada."""
     rng = random.Random(semilla)

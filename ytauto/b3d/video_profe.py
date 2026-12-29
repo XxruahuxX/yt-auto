@@ -52,6 +52,7 @@ if bpy is not None:
     from .video_vecinos import _nino
 
 OUT = "/tmp"
+TOMAS = {"gancho": [(1.42, 9.0, "corto", "cr7")]}                         # el pitido, en la cara
 Y = -6.0
 FONDO = -9.0                             # pared de las espalderas
 

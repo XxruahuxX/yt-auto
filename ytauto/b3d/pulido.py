@@ -710,9 +710,10 @@ def finalizar(sc, fps, n, rw, rh, muestras_antiguas=14, pro=None, hierba_en=None
         fps, n = vida.a_fps(sc, fps, n)         # de aquí en adelante, todo a 30 fps
         movido = vida.animar(sc, fps, n)
         dirige = direccion.activa()
-        if dirige:                              # cortes, primeros planos, cámara en mano y foco
-            direccion.aplicar(sc, fps, n, movido)
+        plan = direccion.aplicar(sc, fps, n, movido) if dirige else None       # cortes, primeros planos, cámara en mano y foco
         fx.auto(sc, fps, n, movido)
+        if plan:
+            fx.despeja(plan)
     if pro:
         if not vivo:
             micro()

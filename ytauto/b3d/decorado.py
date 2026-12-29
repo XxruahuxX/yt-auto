@@ -649,7 +649,7 @@ def _sala(sc):
 
 def _gimnasio(sc):
     pared("g_pared", _bloques(0.72, 0.36, 0.012, 0.92), arriba=0.66, z1=6.0, grano=0.08)
-    suelo("g_suelo", 0.08, 0.30, 0.93, 0.21)
+    suelo("g_suelo", 0.26, 0.46, 0.93, 0.21)
     from .video_profe import FONDO
     y = FONDO + 0.04
     m = bpy.data.materials.get("ven_c")
@@ -659,7 +659,7 @@ def _gimnasio(sc):
         b.inputs["Emission Strength"].default_value = 1.5
     for j, x0 in enumerate((-2.15, 0.0, 2.15)):
         haz(f"gh{j}", (x0, FONDO + 0.12, 4.35), 1.6, 1.25, (0.30, 1.0, -0.98), 5.4, (255, 240, 206), 0.12, 6)
-    foco_area("gsol", (0.0, FONDO + 0.4, 4.5), (0.30, 1.0, -0.98), 150, 6.0, 1.2, (255, 236, 200), 30)
+    foco_area("gsol", (0.0, FONDO + 0.4, 4.5), (0.30, 1.0, -0.98), 95, 6.0, 1.2, (255, 236, 200), 30)
     guirnalda("bander", (3.6, y + 0.12, 3.52), (-3.6, y + 0.12, 3.52), 0.16, 22, ((236, 60, 66), (255, 206, 50), (50, 130, 236), (250, 250, 250)), "banderines")
     if cabe((2.95, FONDO + 0.42, 3.2), (0.3, 0.3, 0.45)):             # canasta
         caja("tablero", (2.95, FONDO + 0.12, 3.25), (0.46, 0.03, 0.32), _m("tablero", (250, 250, 252), 0.3, barniz=0.5), bisel=0.02)
