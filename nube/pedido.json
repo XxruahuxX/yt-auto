@@ -1,6 +1,6 @@
 {
- "guion": "guiones/180_haaland_dieta_cr7.yaml",
- "modulo": "video_dieta",
+ "guion": "guiones/188_balon_de_oro_robado.yaml",
+ "modulo": "video_robo",
  "version": "v2",
  "ancho": 1080,
  "alto": 1920,
@@ -9,34 +9,34 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 2.449,
-   "n": 76
+   "dur": 2.047,
+   "n": 64
   },
   {
-   "anim": "x_3d_seis",
-   "dur": 2.704,
-   "n": 84
+   "anim": "x_3d_huella",
+   "dur": 2.583,
+   "n": 80
   },
   {
-   "anim": "x_3d_azucar",
-   "dur": 1.79,
-   "n": 56
+   "anim": "x_3d_sospechosos",
+   "dur": 3.141,
+   "n": 96
   },
   {
-   "anim": "x_3d_evra",
-   "dur": 2.897,
-   "n": 90
+   "anim": "x_3d_queso",
+   "dur": 1.043,
+   "n": 34
   },
   {
-   "anim": "x_3d_noche",
-   "dur": 2.814,
-   "n": 87
+   "anim": "x_3d_otro",
+   "dur": 2.308,
+   "n": 71
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 1.764,
-   "n": 55
+   "dur": 2.191,
+   "n": 69
   }
  ],
- "pedido_en": "2026-12-29T20:28:13+00:00"
+ "pedido_en": "2026-12-29T20:28:15+00:00"
 }
