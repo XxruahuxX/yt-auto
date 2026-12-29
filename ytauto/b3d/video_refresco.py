@@ -47,7 +47,7 @@ if bpy is not None:
     from .video_temblor import _alto, _cilindro
 
 OUT = "/tmp"
-TOMAS = {"esconden": [(1.0, 9.0, "punch", "ney")],
+TOMAS = {"esconden": [(1.0, 1.5, "corto", "ney"), (1.5, 9.0, "corto", "mbappe")],   # asoma uno y luego el otro
          "regala": [(0.68, 9.0, "corto", "cr7")]}
 Y = -5.9
 YC = -7.0                                # cesto de la ropa
