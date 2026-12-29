@@ -1,6 +1,7 @@
 {
- "guion": "guiones/155_messi_con_espana.yaml",
- "modulo": "video_messi_espana",
+ "guion": "guiones/169_antigua_roma.yaml",
+ "modulo": "video_roma",
+ "version": "v2",
  "ancho": 1080,
  "alto": 1920,
  "fps": 30,
@@ -8,35 +9,34 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 2.242,
-   "n": 70
+   "dur": 2.895,
+   "n": 89
   },
   {
-   "anim": "x_3d_partido",
-   "dur": 3.494,
-   "n": 107
+   "anim": "x_3d_coliseo",
+   "dur": 3.0,
+   "n": 92
   },
   {
-   "anim": "x_3d_gol",
-   "dur": 3.226,
-   "n": 99
+   "anim": "x_3d_harpastum",
+   "dur": 3.734,
+   "n": 115
   },
   {
-   "anim": "x_3d_final",
-   "dur": 5.811,
-   "n": 176
+   "anim": "x_3d_messi",
+   "dur": 2.695,
+   "n": 84
   },
   {
-   "anim": "x_3d_derrota",
-   "dur": 1.871,
-   "n": 59
+   "anim": "x_3d_cristiano",
+   "dur": 3.428,
+   "n": 105
   },
   {
-   "anim": "x_3d_cierre",
-   "dur": 2.112,
-   "n": 66
+   "anim": "x_3d_cesar",
+   "dur": 3.872,
+   "n": 119
   }
  ],
- "pedido_en": "2026-12-29T20:02:13+00:00",
- "version": "v2"
+ "pedido_en": "2026-12-29T20:02:16+00:00"
 }
