@@ -44,9 +44,21 @@ def interpolar(sc):
                 kp.handle_left_type = kp.handle_right_type = "AUTO_CLAMPED"
                 if i + 1 < len(kps):
                     nf = kps[i + 1].co.x
-                    if any(kp.co.x < c and c <= nf <= c + 1 for c in cuts):
+                    if any(kp.co.x < c and c <= nf <= c + 1 for c in cuts) and not _sigue(kps, i):
                         kp.interpolation = "CONSTANT"
             fc.update()
+
+
+def _sigue(kps, i):
+    """La clave del corte es una más de un movimiento muestreado cada pocos fotogramas (trozos que vuelan, un tira y afloja):
+    no hay cambio de sitio que esconder, así que no se para antes del corte."""
+    if i == 0 or i + 2 >= len(kps):
+        return False
+    a, b, c, d = (kps[j].co for j in range(i - 1, i + 3))
+    h = c.x - b.x
+    if not (1 < h <= 5 and abs(b.x - a.x - h) <= 1 and abs(d.x - c.x - h) <= 1):
+        return False
+    return abs(c.y - b.y) <= 2.0 * max(abs(b.y - a.y), abs(d.y - c.y)) + 1e-4
 
 
 def _es_fisica(o):
@@ -731,6 +743,7 @@ def finalizar(sc, fps, n, rw, rh, muestras_antiguas=14, pro=None, hierba_en=None
         movido = vida.animar(sc, fps, n)
         dirige = direccion.activa()
         plan = direccion.aplicar(sc, fps, n, movido) if dirige else None       # cortes, primeros planos, cámara en mano y foco
+        movido["camara"] = plan["C"] if plan else None
         fx.auto(sc, fps, n, movido)
         if plan:
             fx.despeja(plan)

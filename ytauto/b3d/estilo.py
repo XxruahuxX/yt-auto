@@ -211,11 +211,11 @@ def luz(sc):
     sc.view_settings.exposure = -0.35
 
 
-def confeti(centro=(0, 0, 0), radio=4.0, alto=5.0, n=260, f0=1, f1=96, semilla=3):
+def confeti(centro=(0, 0, 0), radio=4.0, alto=5.0, n=260, f0=1, f1=96, semilla=3, colores=None):
     """Papelitos de colores cayendo y girando entre f0 y f1 alrededor de `centro`."""
     rng = random.Random(semilla)
-    cols = [(255, 215, 0), (235, 30, 45), (30, 110, 240), (30, 190, 90), (255, 255, 255), (255, 120, 0),
-            (230, 50, 160)]
+    cols = colores or [(255, 215, 0), (235, 30, 45), (30, 110, 240), (30, 190, 90), (255, 255, 255), (255, 120, 0),
+                       (230, 50, 160)]
     mats = []
     for i, c in enumerate(cols):
         m = bpy.data.materials.new(f"confeti{i}")

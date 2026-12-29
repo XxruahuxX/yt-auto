@@ -322,6 +322,15 @@ def _cortes_nuevos(E, a, b, k, palabras):
     return out
 
 
+def _al_pie(E, q, aj):
+    """A ras de césped y pegado al balón, del lado de la bota que golpea y un poco por delante: (posición, objetivo, lente)."""
+    b, d, k = Vector(q["punto"]), Vector((*q["rumbo"], 0.0)), E.talla[q["quien"]]
+    s = Vector((-d.y, d.x, 0.0)) * q["lado"] * aj.get("lado", 1)
+    g = aj.get("giro", 0.5)
+    v = s * math.cos(g) + d * math.sin(g)
+    return b + v * aj.get("dist", 1.45) * k + ARRIBA * 0.16 * k, b - d * 0.12 * k + ARRIBA * 0.17 * k, 30.0 * aj.get("lente", 1.0)
+
+
 def planificar(sc, fps, n, vivo):
     """Lista de planos: [dict(a, b, tipo, quien, C, M, L)] con arrays por fotograma."""
     E = Escena(sc, fps, n, vivo)
@@ -353,8 +362,24 @@ def planificar(sc, fps, n, vivo):
             for j, (x, y) in enumerate(zip(cs, cs[1:])):
                 es_base = (j % 2 == 0) != (impar and len(cs) == 3)
                 trozos.append((x, y, "base" if es_base else None, None, {}))
+        junta = []
+        for q in trozos:                                              # ni un destello: lo que no llega a 0,2 s se lo queda el de al lado
+            if junta and min(q[1] - q[0], junta[-1][1] - junta[-1][0]) < 0.2 * fps:
+                junta[-1] = (junta[-1][0], q[1], *max(junta[-1], q, key=lambda z: z[1] - z[0])[2:])
+            else:
+                junta.append(q)
+        trozos = junta
         usados = [p["tipo"] for p in planos]
         for x, y, tipo, quien, aj in trozos:
+            if tipo == "pie":                                         # el golpeo, de cerca
+                q = next((q for q in vivo.get("toques") or [] if q["quien"] and x - 3 <= q["i"] < y and quien in (None, q["quien"])), None)
+                if q:
+                    c, o, l = _al_pie(E, q, aj)
+                    planos.append(dict(a=x, b=y, tipo="pie", quien=q["quien"], C=np.tile(np.array(c), (y - x, 1)), M=np.tile(np.array(o), (y - x, 1)),
+                                       L=np.full(y - x, l), nota=0, golpe=q["i"]))
+                    usados.append("pie")
+                    continue
+                tipo = "base"
             previo = None
             if planos:
                 p = planos[-1]
@@ -546,6 +571,13 @@ def aplicar(sc, fps, n, vivo):
             am = 0.013 * fz * math.exp(-t / 0.12) * np.linalg.norm(C[i] - M[i])
             M[i] += np.array([rng.uniform(-am, am), rng.uniform(-am, am) * 0.4, rng.uniform(-am, am) * 1.3])
             giro[i] += rng.uniform(-0.012, 0.012) * fz * math.exp(-t / 0.12)
+    for p in planos:                                                  # la bota da al balón: la cámara, a su lado, lo nota
+        if "golpe" in p:
+            for i in range(p["golpe"] + 1, min(p["b"], p["golpe"] + 10)):
+                t = (i - p["golpe"]) / fps
+                am = 0.05 * math.exp(-t / 0.10)
+                M[i] += np.array([rng.uniform(-am, am), rng.uniform(-am, am), rng.uniform(-am, am)])
+                giro[i] += rng.uniform(-0.03, 0.03) * math.exp(-t / 0.10)
     # foco y diafragma por plano
     for p in planos:
         a, b = p["a"], p["b"]
@@ -567,7 +599,7 @@ def aplicar(sc, fps, n, vivo):
             foco[i] = float((Vector(E.cab[q][i]) - Vector(C[i])).dot(e2[0])) if q else float(np.linalg.norm(M[i] - C[i]))
         foco[a:b] = np.maximum(0.4, _gauss(foco[a:b], 3))
         d, l = foco[m] * 1000, L[m]
-        fondo = 0.36 if p["tipo"] in ("corto", "contra", "punch") else 0.26        # mm de desenfoque en el infinito
+        fondo = 0.36 if p["tipo"] in ("corto", "contra", "punch", "pie") else 0.26        # mm de desenfoque en el infinito
         nn = l * l / (fondo * d)
         for z, pr in prof.values():
             if pr[2] * 0.43 > 0.035 and z > 0.3:                       # caras que cuentan: nítidas

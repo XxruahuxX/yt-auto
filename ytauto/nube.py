@@ -2,6 +2,7 @@
 
     python -m ytauto.nube pedir guiones/134_brasil_argentina.yaml video_up134   -> crea y sube la rama render/134
     python -m ytauto.nube repetir 134 v2                                         -> lo rehace con el motor de ahora, desde la rama actual
+    python -m ytauto.nube estrenar guiones/155_x.yaml video_x v2                 -> como pedir, desde la rama actual (sin rama render/155)
     python -m ytauto.nube bajar 134 [CARPETA]                                    -> descarga el vídeo terminado (134-v2 si es repetido)
 
 `pedir` necesita que la voz Orus del guion ya esté en la caché (python -m ytauto.tts_gemini guiones/X.yaml):
@@ -152,6 +153,24 @@ def repetir(num: str, version: str = "v2", fotogramas_de: str = "") -> dict:
     return p
 
 
+def estrenar(guion: str, modulo: str, version: str = "v2") -> dict:
+    """Como pedir, pero el pedido va en un commit de la rama actual: para un guion que no tiene rama render/<nº>.
+    La voz Orus de todas sus frases tiene que estar en la caché."""
+    if _git("status", "--porcelain", "--", "ytauto", "guiones", ".github"):
+        raise RuntimeError("Hay cambios sin guardar: haz commit antes de pedir el render.")
+    with tempfile.TemporaryDirectory() as tmp:                      # primero aparte: si falta una voz, no se toca nada
+        p = dict(preparar(guion, modulo, Path(tmp)), version=version)
+        if (RAIZ / "nube").exists():
+            _git("rm", "-r", "-q", "-f", "--ignore-unmatch", "nube")
+        shutil.copytree(Path(tmp) / "nube", RAIZ / "nube", dirs_exist_ok=True)
+    (RAIZ / PEDIDO).write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding="utf-8")
+    _git("add", "-f", "nube")
+    _git("commit", "-m", f"Render en la nube: {Path(guion).stem} ({version})")
+    _git("push", "-u", "origin", _git("rev-parse", "--abbrev-ref", "HEAD"))
+    print(f"{numero(guion)}-{version} en marcha: {len(p['escenas'])} escenas, {sum(e['n'] for e in p['escenas'])} fotogramas")
+    return p
+
+
 def bajar(num: str, carpeta: str = "videos") -> Path:
     repo = re.sub(r"^.*github\.com[:/]|\.git$", "", _git("remote", "get-url", "origin"))
     repo = "/".join(repo.split("/")[-2:])
@@ -218,7 +237,7 @@ def montar(carpeta: str, salida: str) -> None:
 
 
 if __name__ == "__main__":
-    orden = {"pedir": pedir, "repetir": repetir, "bajar": bajar, "plan": plan, "trozo": trozo, "montar": montar}.get(
+    orden = {"pedir": pedir, "repetir": repetir, "estrenar": estrenar, "bajar": bajar, "plan": plan, "trozo": trozo, "montar": montar}.get(
         sys.argv[1] if len(sys.argv) > 1 else "")
     if orden is None:
         sys.exit(__doc__)

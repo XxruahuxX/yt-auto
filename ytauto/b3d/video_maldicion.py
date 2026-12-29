@@ -430,10 +430,10 @@ def oculto(o, f):
             kp.interpolation = "CONSTANT"
 
 
-def confeti_desde(centro, radio, alto, n, f0, f1, semilla):
+def confeti_desde(centro, radio, alto, n, f0, f1, semilla, colores=None):
     """Confeti de estilo.py, pero invisible antes de f0 (si no, se ve quieto en el aire desde el principio)."""
     from .estilo import confeti
-    col = confeti(centro, radio, alto, n, f0, f1, semilla)
+    col = confeti(centro, radio, alto, n, f0, f1, semilla, colores)
     if f0 > 1:
         for o in col.objects:
             o.hide_render = True

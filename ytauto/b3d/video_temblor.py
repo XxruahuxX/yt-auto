@@ -462,6 +462,8 @@ def publico(cols, asientos, brazos=0.22, botes=(), grupos=6, semilla=7, cols2=No
     """Gradas con la afición de un equipo. botes: [(t0, t1, altura)]: la grada entera salta (por grupos).
     cols2: colores del otro equipo; ocupa la media grada de la derecha de la pantalla (solo en el estadio nuevo)."""
     from . import fondos
+    if os.environ.get("B3D_SIN_PUBLICO"):                             # comprobaciones sin render: la grada es lo que más tarda en montarse
+        return bpy.data.collections.new("sin_publico")
     if fondos.activo():
         return fondos.gradas(cols, asientos, brazos, botes, cols2, semilla)
     crowd = gradas(semilla=semilla)

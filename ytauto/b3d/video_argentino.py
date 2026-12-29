@@ -46,7 +46,8 @@ if bpy is not None:
     from .video_iberia import _mat, de_pie, numero, oro_m
     from .video_madrid import porteria
     from .video_maldicion import aparecer, confeti_desde, copa_mundo, temblor
-    from .video_penalti import FPS, F, chute
+    from . import fx as efectos
+    from .video_penalti import FPS, F, chute, chute_d
     from .video_temblor import _alto, _cilindro, jarras
 
 OUT = "/tmp"
@@ -294,16 +295,18 @@ def s_penalti(sc, dur):
     fc = fv + 5                                           # corte a la portería
     (m, c), o1 = nuevos(lambda: (messi(), cr7_arg()))
     for p, s in ((m, 1), (c, -1)):
-        x = 0.62 * s
+        x = 0.41 * s                                      # cada uno con la pierna de dentro: las dos botas llegan al balón
         p.expresion(1, "enfadado")
         p.correr(1, fv - 5, (0.95 * s, Y - 2.6, 0), (x, Y - 0.15, 0), math.pi, pasos_s=3.4)
-        chute(p, fv - 3, (x, Y, 0), math.pi + 0.2 * s)
+        (chute if s > 0 else chute_d)(p, fv - 3, (x, Y, 0), math.pi + 0.12 * s)
+        p.pose(fv + 4, hips=(0.0, -1.25) if s > 0 else (-1.25, 0.0), knees=(0.1, 0.25) if s > 0 else (0.25, 0.1), lean=-0.16)   # la pierna acaba antes del corte
         p.cabeza(1, 0.3 * s, 0.0)
         p.cabeza(max(2, fv - 12), 0.45 * s, 0.05)
         p.cabeza(fv - 4, 0.15 * s, 0.35)
         p.expresion(fv - 1, "grito")
-    b0 = Vector((0, Y + 0.62, R_BAL))
-    _, ob = nuevos(lambda: pelota([(1, b0), (fv, b0), (fv + 5, (0.05, -1.6, 1.5))], "bola_a"))
+    b0 = Vector((0, Y + 0.52, R_BAL))
+    _, ob = nuevos(lambda: pelota([(1, b0), (fv, b0), (fv + 4, (0.05, -1.6, 1.5))], "bola_a"))      # justo antes del corte: si no, no se mueve
+    ob[0]["a_mano"] = True
     for o in o1 + ob:
         if o.type != "EMPTY":
             visible(o, 1, fc)
@@ -314,7 +317,9 @@ def s_penalti(sc, dur):
                                             pantalon=(30, 30, 36), medias=(255, 130, 20), guantes=True).build(), 1.88))
     fg = fc + 5                                           # le da en la barriga
     _, ob2 = nuevos(lambda: pelota([(fc - 1, (0.3, -2.0, 0.9)), (fg, (0.0, yg + 0.85, 1.05)), (fg + 8, (0.0, yg - 1.0, 1.25)), (F(dur) + 6, (0.0, yg - 3.4, 1.9))], "bola_b"))
-    fue = mat("estela", srgb(255, 150, 40), 0.6, emit=2.5)
+    fue = mat("estela", srgb(255, 150, 40), 0.6)
+    if not fue.get("detalle"):
+        efectos.llama(fue, 1)
     for i in range(7):                                    # estela de fuego
         o = sphere(f"estela{i}", (0, 0, 0), (0.001,) * 3, fue, seg=14, rings=8)
         ob2.append(o)
@@ -473,7 +478,8 @@ def s_cierre(sc, dur):
 
 
 ESCENAS = {"gancho": s_gancho, "asado": s_asado, "penalti": s_penalti, "goles": s_goles, "copa": s_copa, "cierre": s_cierre}
-TOMAS = {"copa": [(1.0, 1.72, "corto", "cr7")]}                          # luego, abierto: la levanta por encima de la cabeza
+TOMAS = {"penalti": [(0.0, 0.62, "base"), (0.62, 1.13, "lateral", "cr7"), (1.13, 1.633, "pie", None, {"giro": 1.3, "dist": 1.9}), (1.633, 9.0, "base")],
+         "copa": [(1.0, 1.72, "corto", "cr7")]}                          # luego, abierto: la levanta por encima de la cabeza
 ROTULOS = {
     "gancho": [("¿ARGENTINO?", "amarillo", T["gancho"]["argentino"], None)],
     "asado": [("¡ASADO!", "amarillo", T["asado"]["asado"], T["asado"]["cristiano"] - 0.05), ("¿ENSALADA?", "rojo", T["asado"]["ensalada"], None)],

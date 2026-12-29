@@ -23,7 +23,9 @@ def _balones(n):
     from .vida import _curva, _lee, mundo
     out = []
     for o in bpy.data.objects:
-        if o.type != "MESH" or not o.name.lower().startswith(BALON) or "estela" in o.name:
+        if o.type != "MESH" or "estela" in o.name or o.name.startswith("de_"):
+            continue
+        if not o.name.lower().startswith(BALON) and not any(s.material and s.material.name.startswith("balon_blanco") for s in o.material_slots):
             continue
         d = sorted(max(v[i] for v in o.bound_box) - min(v[i] for v in o.bound_box) for i in range(3))
         if d[0] < 0.8 * d[2]:
@@ -82,9 +84,13 @@ def chuts(rigs, n, fps, cortes):
                     corre = meta - b[:2]
                     if np.linalg.norm(vb) < 1.2 or float(vb @ d2) < 0.2 * np.linalg.norm(vb):       # ese pie no está chutando
                         continue
+                    if o.get("a_mano"):                             # golpeo colocado a mano (dos a la vez): no se corrige
+                        corre = corre * 0
                     h = float(np.linalg.norm(corre))
                     if h < LEJOS * r.talla and (mejor is None or h < mejor["hueco"]):
-                        mejor = dict(i=i, balon=o.name, quien=r.n, pie=k, corre=corre, hueco=h, r=r)
+                        lado = np.array(next(q for j, q in _botas(r, n, caches[r.n], i) if j != k)) - b      # hacia dónde queda el pie de apoyo
+                        mejor = dict(i=i, balon=o.name, quien=r.n, pie=k, corre=corre, hueco=h, r=r, punto=p[i].copy(), rumbo=d2.copy(), radio=float(rad[i]),
+                                     lado=-1.0 if lado[0] * -d2[1] + lado[1] * d2[0] > 0 else 1.0)
             if mejor:
                 out.append(mejor)
             else:
@@ -95,7 +101,7 @@ def chuts(rigs, n, fps, cortes):
 def _peso(r, i, a, b, fps):
     """1 alrededor del golpeo; sube y baja solo mientras el cuerpo ya se mueve, para que el pie de apoyo no patine."""
     w = np.zeros(len(r.pos))
-    v = np.append(np.linalg.norm(np.diff(r.pos[:, :2], axis=0), axis=1) * fps, 0.0)
+    v = np.concatenate((np.linalg.norm(np.diff(r.pos[:, :2], axis=0), axis=1) * fps, [0.0]))
     w[max(a, i - 2):min(b, i + 4)] = 1
     for paso, desde, tope, dur in ((-1, i - 2, a - 1, 0.45), (1, i + 4, b, 0.6)):
         x, j = 1.0, desde
@@ -142,17 +148,44 @@ def _otra_parte(rigs, n, p, rad, i):
     return min(m) if m else (9.0, None, None)
 
 
-def antes_y_luego(vivo, n, fps, cortes) -> list:
-    """[(balón, segundo, quién, pie, hueco de antes, hueco que queda)]; si no es un pie, lo más cercano y a cuánto."""
+def _a_la_vista(sc, p, rad, i, n, quienes, cuantos=10):
+    """En cuántos fotogramas de los siguientes al golpeo se ve el balón: dentro del cuadro y sin nadie delante."""
+    from bpy_extras.object_utils import world_to_camera_view
+    ven = 0
+    for q in range(i + 1, min(n, i + 1 + cuantos)):
+        sc.frame_set(q + 1)
+        c, b = sc.camera, Vector(p[q])
+        u = world_to_camera_view(sc, c, b)
+        if not (0.02 < u.x < 0.98 and 0.02 < u.y < 0.98 and u.z > 0):
+            continue
+        o, tapado = c.matrix_world.translation + Vector(), False
+        for _ in range(12):                                         # solo tapan los personajes: la estela y las chispas, no
+            d = b - o
+            if d.length < 1.2 * rad[q]:
+                break
+            choca, donde, _, _, ob, _ = sc.ray_cast(bpy.context.evaluated_depsgraph_get(), o, d.normalized(), distance=d.length - 1.15 * rad[q])
+            if not choca:
+                break
+            if ob.name.startswith(quienes):
+                tapado = True
+                break
+            o = donde + d.normalized() * 0.02
+        ven += not tapado
+    return ven
+
+
+def antes_y_luego(vivo, n, fps, cortes, sc=None) -> list:
+    """[(balón, segundo, quién, pie, hueco de antes, hueco que queda, de 10 fotogramas, en cuántos se ve el balón)]; si no es un pie, lo más cercano y a cuánto."""
     fin = {(c["balon"], c["i"]): c["hueco"] for c in chuts(list(vivo["rigs"].values()), n, fps, cortes)}
     r = lambda x: None if x is None else round(float(x), 2)         # noqa: E731
     rigs, donde, out = list(vivo["rigs"].values()), {o.name: (p, rad) for o, p, rad, _ in _balones(n)}, []
     for c in vivo.get("toques") or []:
+        ven = _a_la_vista(sc, *donde[c["balon"]], c["i"], n, tuple(q.n + "_" for q in rigs)) if sc else None
         if c["quien"] is None:
             h, q, parte = _otra_parte(rigs, n, *donde[c["balon"]], c["i"])
-            out.append((c["balon"], round(c["i"] / fps, 2), q, parte, r(h), r(h)))
+            out.append((c["balon"], round(c["i"] / fps, 2), q, parte, r(h), r(h), ven))
         else:
-            out.append((c["balon"], round(c["i"] / fps, 2), c["quien"], c["pie"], r(c["hueco"]), r(fin.get((c["balon"], c["i"])))))
+            out.append((c["balon"], round(c["i"] / fps, 2), c["quien"], c["pie"], r(c["hueco"]), r(fin.get((c["balon"], c["i"]))), ven))
     return out
 
 
@@ -163,7 +196,7 @@ def main() -> None:
 
     def mide(sc, fps, n, vivo, base, r):
         from .vida import cortes_de
-        return antes_y_luego(vivo, n, fps, cortes_de(sc))
+        return antes_y_luego(vivo, n, fps, cortes_de(sc), sc)
     for esc, dur in zip(sys.argv[2::2], sys.argv[3::2]):
         print("TOQUES", sys.argv[1], esc, gags.montar(m, esc, float(dur), mide), flush=True)
 

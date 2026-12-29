@@ -204,10 +204,13 @@ def s_messi(sc, dur):
             if not queda:
                 f = fa + 6 + int((5 - fila) * 6 + rng.uniform(0, 9))
                 sx = 1 if x > 0 else -1
+
+                def pon(ff, ff0, **k):                             # una clave en el corte (o detrás) dejaría el balón quieto en el aire
+                    key(b, fb - 1 if ff0 < fb - 1 and fb <= ff <= fb + 1 else ff, **k)
                 key(b, f, location=q)
-                key(b, f + 5, location=q + Vector((sx * 0.5, 0.35, 0.25)))
-                key(b, f + 14, location=Vector((q.x + sx * 1.9, q.y + 0.6, 0.21)), rotation_euler=(8, 0, 5 * sx))
-                key(b, f + 26, location=Vector((q.x + sx * 5.5, q.y + 0.9, 0.21)), rotation_euler=(18, 0, 11 * sx))
+                pon(f + 5, f, location=q + Vector((sx * 0.5, 0.35, 0.25)))
+                pon(f + 14, f + 5, location=Vector((q.x + sx * 1.9, q.y + 0.6, 0.21)), rotation_euler=(8, 0, 5 * sx))
+                pon(f + 26, f + 14, location=Vector((q.x + sx * 5.5, q.y + 0.9, 0.21)), rotation_euler=(18, 0, 11 * sx))
             n += 1
     contador("goles", ("937", "812", "640", "455", "270", "120", "30"), fa, fb, (0, Y - 0.2, 3.12), 0.78)
     n0 = numero("goles_ini", "937", (0, Y - 0.2, 3.12), 0.78, oro_m())
@@ -276,7 +279,8 @@ def s_cristiano(sc, dur):
     p = cr7()
     base = Vector((0, Y, 0))
     p.expresion(1, "grito")
-    golpes = [6, 20, 34, 48]
+    fc = F(t["ciento"])
+    golpes = [f if f + 5 != fc and f + 6 != fc else fc - 6 for f in (6, 20, 34, 48)]      # que caiga antes del corte, no se quede colgado
     golpes = [f for f in golpes if f < F(t["ciento"] + 0.35)]
     for i, f in enumerate(golpes):
         if f > 8:
@@ -431,8 +435,9 @@ def s_cierre(sc, dur):
 
 ESCENAS = {"gancho": s_gancho, "messi": s_messi, "final": s_final, "cristiano": s_cristiano, "klose": s_klose,
            "cinco": s_cinco, "cierre": s_cierre}
-TOMAS = {"final": [(0.55, 1.45, "lateral", "messi")],                    # el cabezazo, de lado
-         "cinco": [(1.62, 2.95, "lateral", "klose")]}
+TOMAS = {"gancho": [(0.0, 0.30, "pie", "messi", {"giro": 0.6}), (0.30, 9.0, "base")],      # arranca con el zapatazo
+         "final": [(0.55, 1.45, "lateral", "messi")],                    # el cabezazo, de lado
+         "cinco": [(1.62, 2.967, "lateral", "klose")]}
 ROTULOS = {
     "gancho": [("¡NO VALE!", "rojo", T["gancho"]["solo"], T["gancho"]["cabeza"] - 0.35),
                ("SOLO DE CABEZA", "amarillo", T["gancho"]["cabeza"] - 0.25, None)],

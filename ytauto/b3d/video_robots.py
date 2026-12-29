@@ -492,6 +492,8 @@ def s_cierre(sc, dur):
 
 ESCENAS = {"gancho": s_gancho, "messi": s_messi, "messi_gol": s_messi_gol, "cristiano": s_cristiano,
            "paradas": s_paradas, "esquina": s_esquina, "cierre": s_cierre}
+TOMAS = {"messi": [(0.0, 0.53, "pie", "messi"), (0.53, 9.0, "base")],      # el golpeo, de cerca
+         "esquina": [(0.0, 2.43, "base"), (2.43, 2.80, "pie", "cr7", {"giro": 1.0, "dist": 1.6}), (2.80, 9.0, "base")]}
 ROTULOS = {
     "gancho": [("PORTERO ROBOT", "amarillo", 2.05, 3.0), ("¿QUIÉN LE MARCA?", "amarillo", 3.1, None)],
     "messi": [("FALLO 1", "rojo", 0.82, 1.35), ("FALLO 2", "rojo", 1.74, None)],

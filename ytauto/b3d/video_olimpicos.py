@@ -497,6 +497,8 @@ def s_cierre(sc, dur):
 
 
 ESCENAS = {"gancho": s_gancho, "cero": s_cero, "neymar": s_neymar, "mundial": s_mundial, "rey": s_rey, "cierre": s_cierre}
+TOMAS = {"neymar": [(0.0, 0.53, "pie", "ney"), (0.53, 9.0, "base")],       # el golpeo, de cerca
+         "mundial": [(0.0, 0.97, "corto", "coll"), (0.97, 1.70, "base"), (1.70, 2.10, "pie", "coll", {"giro": 0.2}), (2.10, 2.33, "base"), (2.33, 3.43, "contra", "yashin"), (3.43, 9.0, "base")]}
 ROTULOS = {
     "gancho": [("NUNCA", "rojo", T["gancho"]["nunca"], None)],
     "cero": [("GOL OLÍMPICO", "amarillo", T["cero"]["olimpico"] - 0.1, T["cero"]["dos"] - 0.22), ("CERO", "rojo", T["cero"]["cero"], None)],

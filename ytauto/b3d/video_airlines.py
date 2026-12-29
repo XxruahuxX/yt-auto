@@ -246,7 +246,7 @@ def s_gancho(sc, dur):
     g.pose(1, shoulders=((-2.2, 0.5), (-2.2, -0.5)), elbows=(-0.4, -0.4))
     porteria(techo=False)                           # la malla de arriba tapaba la cara
     estadio(botes=[(0.5, 99, 0.16)])
-    raya = _caja("raya", (0, -6.0, LARGUERO), (0.03, 7.0, 0.035), mat("raya_m", srgb(255, 40, 50), 0.4, emit=2.5))
+    raya = _caja("raya", (0, -6.0, LARGUERO), (0.03, 7.0, 0.035), mat("raya_m", srgb(255, 40, 50), 0.4, emit=1.0))
     key(raya, 1, scale=(1, 0.001, 1))
     key(raya, F(1.9), scale=(1, 0.001, 1))
     key(raya, F(2.15), scale=(1, 1, 1))
@@ -363,7 +363,7 @@ def s_larguero(sc, dur):
     for f, v in ((1, 0.0), (F(0.23) - 1, 0.0), (F(0.23), 2.5), (F(0.45), 0.6), (F(0.67), 2.5), (F(0.9), 0.8)):
         bs["Emission Strength"].default_value = v
         bs["Emission Strength"].keyframe_insert("default_value", frame=f)
-    raya = _caja("raya", (0, -6.0, LARGUERO), (0.03, 7.0, 0.035), mat("raya_m", srgb(255, 40, 50), 0.4, emit=2.5))
+    raya = _caja("raya", (0, -6.0, LARGUERO), (0.03, 7.0, 0.035), mat("raya_m", srgb(255, 40, 50), 0.4, emit=1.0))
     key(raya, 1, scale=(1, 0.001, 1))
     key(raya, F(0.3), scale=(1, 0.001, 1))
     key(raya, F(0.55), scale=(1, 1, 1))

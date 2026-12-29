@@ -24,6 +24,14 @@ try:
 except ImportError:
     bpy = None
 
+# segundos dentro de la escena en que empieza cada palabra clave (Whisper + 0,15)
+T = {
+    "gancho": dict(cristiano=0.67, neymar=1.27, son=2.07),
+    "messi": dict(balon=0.87, sobran=1.79, tiene=2.41),
+    "cristiano": dict(champions=1.15, antes=2.05, cien=2.39),
+    "neymar": dict(neymar=0.21, caido=1.17),
+}
+
 OUT = "/tmp"
 ARENA, ARENA_O, CAMELLO, CAMELLO_O = (222, 186, 128), (196, 156, 98), (184, 136, 84), (150, 106, 62)
 CAPAS = {"messi": (120, 30, 140), "cr7": (170, 20, 36), "ney": (20, 90, 170)}
@@ -356,7 +364,8 @@ def s_gancho(sc, dur):
     """Fotograma 0: los tres en camello hacia la cámara y la estrella-balón encima; un corte a cada uno y vuelta a los tres, que saludan."""
     desierto()
     est = estrella_balon((0.0, -30.0, 9.0), 1.3)
-    f_c, f_n, f_t, fin = F(0.67), F(1.27), F(2.07), F(dur) + 4
+    t = T["gancho"]
+    f_c, f_n, f_t, fin = F(t["cristiano"]), F(t["neymar"]), F(t["son"]), F(dur) + 4
     for f in range(1, fin, 6):
         key(est, f, rotation_euler=(0, 0.25 * math.sin(f / 9), f / 40))
     for i, (q, x) in enumerate(REYES):
@@ -366,7 +375,7 @@ def s_gancho(sc, dur):
         p = rey(q)
         montar(p, cr, silla)
         p.expresion(1, "picaro")
-        p.expresion(F(0.8) + 4 * i, "feliz")
+        p.expresion(F(t["cristiano"] + 0.13) + 4 * i, "feliz")
         jinete(p, f_t - 6)
         lado = -1 if x < 0 else 1                                          # saludan con el brazo de fuera
         for k, f in enumerate(range(f_t, fin, 5)):
@@ -392,7 +401,8 @@ def s_messi(sc, dur):
     p.expresion(1, "picaro")
     sx, sy = 0.86, -6.0
     saco((sx, sy, 0))
-    f_saca, f_caen, f_ocho = F(0.87), F(1.79), F(2.41)
+    t = T["messi"]
+    f_saca, f_caen, f_ocho = F(t["balon"]), F(t["sobran"]), F(t["tiene"])
     p.cabeza(1, 0.0, 0.0)
     p.pose(f_saca - 9, shoulders=((-0.35, 0.95), (0.05, -0.12)), elbows=(-0.2, -0.2), lean=0.05)      # mete la mano
     p.cabeza(f_saca - 9, -0.6, -0.25)
@@ -454,7 +464,8 @@ def s_cristiano(sc, dur):
     p.place(tuple(lc), math.pi, 1)
     p.reposo(1)
     p.expresion(1, "picaro")
-    f_copa, f_aparta, f_cien = F(1.15), F(2.05), F(2.39)
+    t = T["cristiano"]
+    f_copa, f_aparta, f_cien = F(t["champions"]), F(t["antes"]), F(t["cien"])
     gx, gy, la = 0.80, -5.85, 0.36
     regalo("g", (gx, gy, 0), la, (38, 104, 226), (255, 206, 60))
     tapa = [bpy.data.objects[n] for n in ("de_tapag", "lazog-1", "lazog1")]
@@ -502,7 +513,7 @@ def s_neymar(sc, dur):
     """«Y Neymar...» (0,15): saluda desde el camello; «se ha caído» (1,2): el camello frena, él sale volando y rueda hasta la cámara."""
     desierto()
     regalos((2, 3))
-    f_cae, fin = F(1.17), F(dur) + 4
+    f_cae, fin = F(T["neymar"]["caido"]), F(dur) + 4
     cr, cab, patas, silla = camello("camello_ney", (0.0, -9.9, 0), math.pi, CAPAS["ney"])
     yc = -8.5
     andar_camello(cr, patas, 1, f_cae - 1, (0.0, -9.9, 0), (0.0, yc, 0), math.pi, 18, 0, cab)
@@ -622,10 +633,11 @@ ESCENAS = {"gancho": s_gancho, "messi": s_messi, "cristiano": s_cristiano, "neym
 
 TOMAS = {"gancho": [], "messi": [], "cristiano": [], "neymar": [], "cierre": []}      # los cortes van en cada escena
 ROTULOS = {
-    "gancho": [("MESSI, CRISTIANO Y NEYMAR", "blanco", 0.15, 2.0), ("LOS REYES MAGOS", "amarillo", 2.07, None)],
-    "messi": [("UN BALÓN DE ORO", "amarillo", 0.87, 2.35), ("TIENE 8", "amarillo", 2.41, None)],
-    "cristiano": [("UNA CHAMPIONS", "blanco", 1.15, 2.33), ("ANTES: 100 ABDOMINALES", "amarillo", 2.39, None)],
-    "neymar": [("NEYMAR...", "blanco", 0.21, 1.12), ("¡SE CAYÓ DEL CAMELLO!", "amarillo", 1.17, None)],
+    "gancho": [("MESSI, CRISTIANO Y NEYMAR", "blanco", 0.15, T["gancho"]["son"] - 0.07), ("LOS REYES MAGOS", "amarillo", T["gancho"]["son"], None)],
+    "messi": [("UN BALÓN DE ORO", "amarillo", T["messi"]["balon"], T["messi"]["tiene"] - 0.06), ("TIENE 8", "amarillo", T["messi"]["tiene"], None)],
+    "cristiano": [("UNA CHAMPIONS", "blanco", T["cristiano"]["champions"], T["cristiano"]["cien"] - 0.06),
+                  ("ANTES: 100 ABDOMINALES", "amarillo", T["cristiano"]["cien"], None)],
+    "neymar": [("NEYMAR...", "blanco", T["neymar"]["neymar"], T["neymar"]["caido"] - 0.05), ("¡SE CAYÓ DEL CAMELLO!", "amarillo", T["neymar"]["caido"], None)],
     "cierre": [("¿A QUIÉN LE ESCRIBES?", "amarillo", 0.15, None)],
 }
 

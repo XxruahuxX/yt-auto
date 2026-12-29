@@ -611,7 +611,7 @@ def s_cesar(sc, dur):
 
 
 ESCENAS = {"gancho": s_gancho, "coliseo": s_coliseo, "harpastum": s_harpastum, "messi": s_messi, "cristiano": s_cristiano, "cesar": s_cesar}
-TOMAS = {"cristiano": [(0.95, 2.35, "punch", "cr7")]}                    # de frente lo tapa el león
+TOMAS = {"cristiano": [(0.95, 2.233, "punch", "cr7")]}                    # de frente lo tapa el león
 ROTULOS = {
     "gancho": [("GLADIADORES", "amarillo", T["gancho"]["gladiadores"], None)],
     "coliseo": [("EL COLISEO", "blanco", T["coliseo"]["coliseo"], T["coliseo"]["cincuenta"] - 0.12), ("50.000", "amarillo", T["coliseo"]["cincuenta"], None)],

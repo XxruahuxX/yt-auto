@@ -66,6 +66,14 @@ def chute(p, f0, loc, yaw=0.0):
            lean=-0.2)
 
 
+def chute_d(p, f0, loc, yaw=0.0):
+    """Como chute(), con la otra pierna."""
+    p.place(loc, yaw, f0)
+    p.pose(f0, hips=(1.0, -0.2), knees=(1.5, 0.2), shoulders=((0.3, 1.1), (-0.2, -1.0)), elbows=(-0.4, -0.4), lean=0.05)
+    p.pose(f0 + 3, hips=(-0.6, -0.1), knees=(0.2, 0.15), shoulders=((0.2, 1.1), (-0.3, -1.1)), elbows=(-0.4, -0.4), lean=-0.1)
+    p.pose(f0 + 9, hips=(-1.3, 0.0), knees=(0.3, 0.1), shoulders=((0.2, 0.9), (-0.2, -0.9)), elbows=(-0.4, -0.4), lean=-0.2)
+
+
 def celebrar(p, f0, f1, p0, p1, yaw=0.0):
     p0, p1 = Vector(p0), Vector(p1)
     for f in range(f0, f1 + 1, 2):

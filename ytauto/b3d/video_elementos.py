@@ -51,7 +51,8 @@ if bpy is not None:
 
 OUT = "/tmp"
 TOMAS = {"gancho": [(0.55, 1.50, "corto", "messi"), (1.50, 2.35, "corto", "cr7"), (2.35, 9.0, "bajo", "cr7")],
-         "hielo": [(0.0, 0.98, "base"), (0.98, 1.72, "corto", "port")],
+         "hielo": [(0.0, 0.25, "base"), (0.25, 0.66, "pie", "messi"), (0.66, 0.98, "base"), (0.98, 1.72, "corto", "port")],
+         "fuego": [(0.0, 0.25, "base"), (0.25, 0.66, "pie", "cr7", {"giro": 0.95, "dist": 1.6}), (0.66, 9.0, "base")],
          "choque": [(0.0, 0.42, "corto", "messi"), (0.42, 0.80, "corto", "cr7")],
          "lluvia": [(1.02, 9.0, "bajo", "port")],
          "cierre": [(0.45, 1.13, "corto", "messi"), (1.13, 1.85, "corto", "cr7"), (1.85, 9.0, "bajo", "cr7")]}
@@ -195,7 +196,10 @@ def estela(nombre, tipo, f0, f1, pos, por_f=3, vida=11, r=0.13, semilla=1):
     if tipo == "hielo":
         ms = [mat("est_h0", srgb(224, 244, 255), 0.1, coat=1.0, emit=0.6), mat("est_h1", srgb(130, 200, 250), 0.1, coat=1.0, emit=0.5)]
     else:
-        ms = [mat("est_f0", srgb(255, 90, 20), 0.5, emit=2.4), mat("est_f1", srgb(255, 206, 70), 0.5, emit=3.4)]
+        ms = [mat("est_f0", srgb(255, 90, 20), 0.5), mat("est_f1", srgb(255, 206, 70), 0.5)]
+        for k, m in enumerate(ms):                                  # lenguas de fuego, no bolas de luz
+            if not m.get("detalle"):
+                efectos.llama(m, k)
     rng = random.Random(semilla)
     i = 0
     for f in range(f0, f1 + 1):
@@ -205,7 +209,7 @@ def estela(nombre, tipo, f0, f1, pos, por_f=3, vida=11, r=0.13, semilla=1):
             e = r * rng.uniform(0.5, 1.2)
             dz = -0.25 if tipo == "hielo" else 0.35
             for df, k in ((0, 0.5), (2, 1.0), (vida, 0.02)):
-                key(o, f + df, location=q + Vector((0, 0, dz * df / vida)), scale=(e * k,) * 3)
+                key(o, f + df, location=q + Vector((0, 0, dz * df / vida)), scale=(e * k,) * 3 if tipo == "hielo" else (e * k * 1.15, e * k * 1.15, e * k * 2.1))
             visible(o, f, f + vida)
             i += 1
 
@@ -307,7 +311,9 @@ def s_hielo(sc, dur):
     cube("s_hielo", (0, -7, 0.006), (8, 8, 0.006), mat("s_hielo", srgb(150, 204, 236), 0.1, coat=1.0))
     visible(bpy.data.objects["s_hielo"], fc)
     campo()
-    _planos(sc, [(28, [(1, (0.35, -1.0, 1.75), (0.1, Y - 1.5, 1.35)), (fl, (0.12, -1.7, 1.7), (0.0, YG, 1.3)), (n, (0.1, -2.2, 1.7), (0.08, YG, 1.32))])])
+    fk = F(1.35)                                                    # el corte queda debajo del primer plano del portero
+    _planos(sc, [(28, [(1, (2.95, -1.6, 1.95), (-0.65, -9.3, 1.15)), (fch, (2.85, -1.9, 1.95), (-0.65, -9.3, 1.2)), (fk - 1, (2.4, -2.9, 1.85), (-0.55, YG, 1.3))]),
+                 (28, [(fk, (0.12, -1.8, 1.7), (0.0, YG, 1.3)), (n, (0.1, -2.2, 1.7), (0.08, YG, 1.32))])])
     temblor(sc.camera, fl, 7, 0.04)
 
 
@@ -354,7 +360,8 @@ def s_fuego(sc, dur):
     for o in redes:
         visible(o, 1, fq + 22)
     campo()
-    _planos(sc, [(28, [(1, (0.35, -1.0, 1.75), (0.1, Y - 1.5, 1.35)), (fl, (0.12, -1.7, 1.7), (0.0, YG, 1.35)), (n, (0.1, -2.2, 1.7), (0.08, YG, 1.4))])])
+    _planos(sc, [(28, [(1, (2.95, -1.6, 1.95), (-0.55, -9.3, 1.15)), (fch, (2.85, -1.9, 1.95), (-0.5, -9.3, 1.2)), (fl + 1, (2.5, -2.7, 1.9), (-0.2, YG, 1.35))]),
+                 (28, [(fl + 2, (0.12, -1.8, 1.7), (0.0, YG, 1.35)), (n, (0.1, -2.2, 1.7), (0.08, YG, 1.4))])])
     temblor(sc.camera, fq, 9, 0.05)
 
 

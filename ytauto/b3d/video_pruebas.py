@@ -40,7 +40,7 @@ if bpy is not None:
     from .video_barca import visible
     from .video_iberia import _mat, corona, de_pie, numero, oro_m, yo
     from .video_maldicion import aparecer, confeti_desde, temblor
-    from .video_penalti import FPS, F, chute
+    from .video_penalti import FPS, F, chute, chute_d
     from .video_porteros import estirada
     from .video_robots import cr7, messi
     from .video_temblor import guardia, jarras
@@ -108,14 +108,6 @@ def disparo(nombre, pts, f0, f1, espera=1, hasta=None, zig=0.0, red=True, estela
         o.visible_shadow = False
         visible(o, f0 + 1 + round((f1 - f0) * s), min(hasta or 9999, f1 + 16))
     return b
-
-
-def chute_d(p, f0, loc, yaw=0.0):
-    """Como chute(), con la otra pierna (la derecha de Cristiano)."""
-    p.place(loc, yaw, f0)
-    p.pose(f0, hips=(1.0, -0.2), knees=(1.5, 0.2), shoulders=((0.3, 1.1), (-0.2, -1.0)), elbows=(-0.4, -0.4), lean=0.05)
-    p.pose(f0 + 3, hips=(-0.6, -0.1), knees=(0.2, 0.15), shoulders=((0.2, 1.1), (-0.3, -1.1)), elbows=(-0.4, -0.4), lean=-0.1)
-    p.pose(f0 + 9, hips=(-1.3, 0.0), knees=(0.3, 0.1), shoulders=((0.2, 0.9), (-0.2, -0.9)), elbows=(-0.4, -0.4), lean=-0.2)
 
 
 def hacia_gol(p, fk, x, y, dcha=False):
@@ -526,16 +518,32 @@ def s_cierre(sc, dur):
 
 
 ESCENAS = {"gancho": s_gancho, "cabeza": s_cabeza, "lejos": s_lejos, "mala": s_mala, "falta": s_falta, "cierre": s_cierre}
-TOMAS = {"gancho": [(0.95, 1.92, "bajo", "cr7"), (1.92, 9.0, "base")],
-         "cabeza": [], "lejos": [], "mala": [], "falta": [], "cierre": [(1.55, 2.12, "corto", "messi"), (2.12, 2.75, "corto", "cr7"), (2.75, 9.0, "base")]}
+# segundo en que cada bota da al balón: el mismo cálculo que hacen las escenas
+_G = dict(messi=T["lejos"]["messi"] - 10 / 24, cris=T["lejos"]["cris"] - 7 / 24, mala=T["mala"]["gana"] - 2 / 24, falta=max(8 / 24, T["falta"]["gana"] - 13 / 24))
+TOMAS = {
+    "gancho": [(T["gancho"]["cuatro"] - 1.0, T["gancho"]["cuatro"] - 0.03, "bajo", "cr7"), (T["gancho"]["cuatro"] - 0.03, 99, "base")],
+    "cabeza": [],
+    "lejos": [(_G["messi"] - 0.32, _G["messi"] + 0.13, "pie", "messi"), (_G["cris"] - 0.28, _G["cris"] + 0.13, "pie", "cr7", {"giro": 1.15, "dist": 1.7})],
+    "mala": [(_G["mala"] - 0.32, _G["mala"] + 0.11, "pie", "cr7")],
+    "falta": [(0.0, _G["falta"] + 0.13, "pie", "messi", {"giro": 0.1})],
+    "cierre": [(T["cierre"]["yo_a"], T["cierre"]["yo_b"] - 0.05, "corto", "messi"), (T["cierre"]["yo_b"] - 0.05, T["cierre"]["yo_b"] + 0.58, "corto", "cr7"),
+               (T["cierre"]["yo_b"] + 0.58, 99, "base")],
+}
+
+
+def _tiras(e, *filas):
+    """Rótulos seguidos: cada uno entra con su palabra y se va justo antes del siguiente. filas: (texto, color, palabra o segundo)."""
+    ts = [T[e][x] if isinstance(x, str) else x for _, _, x in filas] + [None]
+    return [(txt, col, a, b and b - 0.04) for (txt, col, _), a, b in zip(filas, ts, ts[1:])]
+
+
 ROTULOS = {
-    "gancho": [("MESSI VS CRISTIANO", "amarillo", 0.15, 1.9), ("4 PRUEBAS", "blanco", 1.95, 3.1), ("¿QUIÉN GANA?", "amarillo", 3.13, None)],
-    "cabeza": [("DE CABEZA", "amarillo", 0.15, 1.58), ("CRISTIANO: +150", "rojo", 1.63, 3.0), ("MESSI: UNOS 30", "blanco", 3.03, 4.25), ("1-0 CRISTIANO", "rojo", 4.31, None)],
-    "lejos": [("DESDE FUERA DEL ÁREA", "amarillo", 0.15, 1.72), ("MESSI: UNOS 100", "blanco", 1.77, 3.2), ("CRISTIANO: UNOS 70", "rojo", 3.27, 4.45),
-              ("EMPATE 1-1", "amarillo", 4.49, None)],
-    "mala": [("PIERNA MALA", "amarillo", 0.15, 1.35), ("GANA CRISTIANO", "rojo", 1.39, 2.25), ("+150 CON LA IZQUIERDA", "rojo", 2.29, None)],
-    "falta": [("DE FALTA", "amarillo", 0.15, 0.9), ("GANA MESSI", "blanco", 0.95, 2.45), ("¡2-2!", "amarillo", 2.49, None)],
-    "cierre": [("EL DESEMPATE", "amarillo", 0.15, 1.5), ("¿MESSI O CRISTIANO?", "blanco", 1.55, None)],
+    "gancho": _tiras("gancho", ("MESSI VS CRISTIANO", "amarillo", 0.15), ("4 PRUEBAS", "blanco", "cuatro"), ("¿QUIÉN GANA?", "amarillo", "quien")),
+    "cabeza": _tiras("cabeza", ("DE CABEZA", "amarillo", 0.15), ("CRISTIANO: +150", "rojo", "cris"), ("MESSI: UNOS 30", "blanco", "messi"), ("1-0 CRISTIANO", "rojo", "gana")),
+    "lejos": _tiras("lejos", ("DESDE FUERA DEL ÁREA", "amarillo", 0.15), ("MESSI: UNOS 100", "blanco", "messi"), ("CRISTIANO: UNOS 70", "rojo", "cris"), ("EMPATE 1-1", "amarillo", "empate")),
+    "mala": _tiras("mala", ("PIERNA MALA", "amarillo", 0.15), ("GANA CRISTIANO", "rojo", "gana"), ("+150 CON LA IZQUIERDA", "rojo", "cifra")),
+    "falta": _tiras("falta", ("DE FALTA", "amarillo", 0.15), ("GANA MESSI", "blanco", "gana"), ("¡2-2!", "amarillo", "dos")),
+    "cierre": _tiras("cierre", ("EL DESEMPATE", "amarillo", 0.15), ("¿MESSI O CRISTIANO?", "blanco", "yo_a")),
 }
 
 

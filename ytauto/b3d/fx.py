@@ -537,6 +537,15 @@ def _camara_en(sc, f):
     return cam
 
 
+def _ojo(sc, vivo, f):
+    """Dónde está la cámara en el fotograma f: con la cámara viva, lo que dice el plan (su matriz es la del fotograma actual)."""
+    C = vivo.get("camara")
+    if C is not None and 1 <= f <= len(C):
+        return Vector(C[f - 1])
+    cam = _camara_en(sc, f)
+    return cam.matrix_world.translation if cam else None
+
+
 def _hay_polvo():
     """Fotogramas (ya a 30) en que la escena puso su propio polvo a mano."""
     out = []
@@ -564,10 +573,9 @@ def auto(sc, fps, n, vivo):
         ultimos.append((f, p))
         k = min(1.6, 0.55 + 0.16 * fz)
         r = vivo["rigs"][e["quien"]]
-        cam = _camara_en(sc, f)
         if e["tipo"] == "choca":
-            q = Vector(r.cabeza[e["f"] - 1])
-            hacia = (cam.matrix_world.translation - q) if cam else None
+            q, ojo = Vector(r.cabeza[e["f"] - 1]), _ojo(sc, vivo, f)
+            hacia = (ojo - q) if ojo else None
             chispas(q, f, n=11, r=0.42 * k, hacia=hacia, semilla=len(ultimos))
             continue
         hierba = _suelo_hierba(p.z)
@@ -580,6 +588,13 @@ def auto(sc, fps, n, vivo):
         if e["tipo"] == "cae" and fz > 2.4:
             onda(p, f, r=1.05 * k)
             cuenta["ondas"] += 1
+    for j, q in enumerate([q for q in vivo.get("toques") or [] if q["quien"]][:5]):      # la bota al balón: chispazo y césped al aire
+        f, p, d = q["i"] + 2, Vector(q["punto"]), Vector((*q["rumbo"], 0.0))
+        ojo = _ojo(sc, vivo, f)
+        chispas(p - d * 0.08, f, n=10, r=0.40, col=(255, 246, 205), hacia=(ojo - p) if ojo else None, semilla=50 + j, grueso=0.012)
+        if _suelo_hierba(p.z - q["radio"]):
+            briznas((p.x, p.y, 0.0), f, n=20, fuerza=0.62, fps=fps, semilla=j, rumbo=d)
+        cuenta["chuts"] = cuenta.get("chuts", 0) + 1
     for j, (nm, r) in enumerate(sorted(vivo["rigs"].items())):
         info = vivo["infos"][nm]
         if len(vivo["rigs"]) <= 6:
