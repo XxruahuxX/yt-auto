@@ -1493,6 +1493,61 @@ def _tunel(sc):
     return dict(motas=((0, -6.4, 1.7), (222, 238, 255), 34))
 
 
+def _desierto(sc):
+    """Noche de Reyes: arena con ondas a la luz de la luna, palmeras, un pueblo con las ventanas encendidas y la luz de la estrella encima."""
+    arena = mat_arena("arena_noche", (104, 84, 142), (206, 164, 150))
+    for o in bpy.data.objects:
+        if o.type == "MESH" and (o.name.startswith("duna") or o.name == "arena"):
+            o.data.materials.clear()
+            o.data.materials.append(arena)
+    rng = random.Random(158)
+    cal = [_m(f"adobe{i}", c, 0.92) for i, c in enumerate(((214, 176, 150), (196, 156, 138), (228, 196, 168)))]
+    luzv = [_m("ventana_v", (255, 196, 92), 0.5, 3.2), _m("ventana_v2", (255, 170, 70), 0.5, 2.4)]
+    cup = _m("cupula", (120, 128, 190), 0.6)
+    i = 0
+    for fila, (y, base) in enumerate(((-30.0, 0.0), (-33.5, 1.1), (-37.0, 2.3))):          # tres filas de casas que suben por la loma
+        x = -13.0 + fila
+        while x < 13.0:
+            w, h = rng.uniform(1.0, 1.9), rng.uniform(1.3, 2.7)
+            caja(f"casa{i}", (x + w, y, base + h / 2), (w, 0.9, h / 2 + 0.6), cal[i % 3], bisel=0.08)
+            caja(f"pretil{i}", (x + w, y + 0.1, base + h + 0.62), (w + 0.07, 0.95, 0.07), cal[(i + 1) % 3])
+            if i % 4 == 1:
+                bola(f"cupula{i}", (x + w, y, base + h + 0.62), w * 0.72, cup)
+                tubo(f"aguja{i}", (x + w, y, base + h + 0.62 + w * 0.7), (x + w, y, base + h + 1.1 + w * 0.7), 0.04, _m("aguja", (255, 206, 90), 0.3, 0.6))
+            for q in range(rng.choice((1, 2, 2, 3))):
+                vx = x + w + (q - 0.8) * w * 0.55
+                caja(f"vent{i}_{q}", (vx, y + 0.92, base + h * 0.62 + 0.1 * (q % 2)), (0.13, 0.02, 0.2), luzv[(i + q) % 2], bisel=0.015)
+            x += 2 * w + rng.uniform(0.1, 0.9)
+            i += 1
+    caja("loma", (0, -36.5, 0.2), (15, 4.8, 1.0), arena, bisel=0.9)
+    for k, (x, y, h, l) in enumerate(((-4.6, -13.5, 4.6, -0.7), (5.2, -14.5, 5.2, 0.8), (6.6, -16.0, 4.0, 0.5), (-7.4, -18.0, 5.4, -0.5), (-3.4, -23.0, 4.2, 0.5), (3.2, -24.0, 4.6, -0.6))):
+        palmera(f"palmera{k}", (x, y, 0), h, l, 30 + k)
+    for sx in (-1, 1):                                                    # antorchas
+        p = (sx * 2.45, -8.6, 0)
+        tubo(f"antorcha{sx}", p, (p[0], p[1], 1.25), 0.045, _m("palo_a", (120, 78, 48), 0.9), 0.055)
+        tubo(f"cazo{sx}", (p[0], p[1], 1.22), (p[0], p[1], 1.38), 0.07, _m("cazo", (90, 76, 82), 0.4, barniz=0.4), 0.13)
+        for q, (dx, r, alt, co) in enumerate(((0.0, 0.13, 0.42, (255, 96, 20)), (0.02, 0.095, 0.32, (255, 160, 30)), (-0.01, 0.06, 0.2, (255, 236, 120)))):
+            tubo(f"fuego{sx}{q}", (p[0] + dx, p[1] + 0.02 * q, 1.36), (p[0] + dx, p[1] + 0.02 * q, 1.36 + alt), r, _m(f"llama{q}", co, 0.6, 1.0), 0.01)
+        halo(f"antorcha_h{sx}", (p[0], p[1] + 0.12, 1.55), 1.25, (255, 150, 60), 0.75)
+        L = bpy.data.lights.new(f"de_antorcha_l{sx}", "POINT")
+        L.energy, L.color, L.shadow_soft_size = 130, _col((255, 150, 70)), 0.2
+        o = bpy.data.objects.new(f"de_antorcha_l{sx}", L)
+        _coleccion().objects.link(o)
+        o.location = (p[0], p[1] + 0.3, 1.75)
+        for f in range(1, sc.frame_end + 6, 3):
+            L.energy = 130 * (0.82 + 0.36 * rng.random())
+            L.keyframe_insert("energy", frame=f)
+    est = bpy.data.objects.get("estrella_balon")                          # la luz de la estrella cae sobre el pueblo
+    if est is not None:
+        e = est.matrix_world.translation
+        halo("estrella_h", (e.x, e.y + 1.2, e.z), 5.2, (255, 220, 130), 0.9)
+        cono("estrella_rayo", (e.x, e.y - 0.3, e.z - 0.5), (e.x, e.y - 3.5, 0.4), 0.25, 2.6, (255, 226, 150), 0.22)
+        cola = cono("estrella_cola", (e.x, e.y - 0.6, e.z), (e.x + 7.5, e.y - 2.0, e.z + 4.6), 0.55, 1.9, (255, 224, 150), 0.30)
+        if cola is not None:
+            cola.visible_shadow = False
+    return dict(motas=((0, -6.6, 1.8), (255, 224, 170), 30))
+
+
 SITIOS = {"vest": _vestuario, "garaje": _garaje, "casa": _casa, "sala": _sala, "gimnasio": _gimnasio, "maternidad": _maternidad, "noche_c": _calle,
           "cuarto_n": _cuarto, "cuarto": _litera, "pasillo": _pasillo, "volcan": _volcan, "cielo_j": _mundo_juego}
 CLAVE = "decorado"
@@ -1501,7 +1556,7 @@ CLAVE = "decorado"
 def sitio(sc):
     if bpy.data.objects.get("publico_vivo") is not None:
         return None
-    for o, s in (("mar", "mar"), ("calle_acera", "barrio"), ("tejado0", "jardin"), ("liston0.5", "patio"), ("tunel_techo", "tunel")):
+    for o, s in (("mar", "mar"), ("calle_acera", "barrio"), ("tejado0", "jardin"), ("liston0.5", "patio"), ("tunel_techo", "tunel"), ("estrellita0", "desierto")):
         if bpy.data.objects.get(o) is not None:
             return s
     w = sc.world
@@ -1517,7 +1572,7 @@ def montar(sc, n):
     if s is None:
         return None
     try:
-        d = ({"mar": _mar, "barrio": _barrio, "jardin": _jardin, "patio": _patio, "tunel": _tunel}.get(s) or SITIOS[s])(sc) or {}
+        d = ({"mar": _mar, "barrio": _barrio, "jardin": _jardin, "patio": _patio, "tunel": _tunel, "desierto": _desierto}.get(s) or SITIOS[s])(sc) or {}
     except Exception as e:  # noqa: BLE001
         import traceback
         traceback.print_exc()
@@ -1564,7 +1619,7 @@ def luz(sc):
     s = sc.get(CLAVE)
     if s is None:
         return
-    if s in ("mar", "cielo_j", "barrio", "jardin", "patio"):
+    if s in ("mar", "cielo_j", "barrio", "jardin", "patio", "desierto"):
         return _aire_libre(sc, s)
     p = LUZ[s]
     for o in bpy.data.objects:
@@ -1603,7 +1658,7 @@ def _apagon(sc):
 
 def _aire_libre(sc, s):
     """Mar y mundo de juego: los cielos del estadio."""
-    amb = dict(fondos.AMBIENTES[{"cielo_j": "dia", "jardin": fondos.ambiente(), "patio": fondos.ambiente()}.get(s, "tarde")])
+    amb = dict(fondos.AMBIENTES[{"cielo_j": "dia", "jardin": fondos.ambiente(), "patio": fondos.ambiente(), "desierto": "noche"}.get(s, "tarde")])
     anim = sc.world.node_tree.animation_data is not None and sc.world.node_tree.animation_data.action is not None
     if not anim:                                                      # la escena de la luna anima el suyo (del día a la noche)
         w = fondos.cielo(sc, amb)

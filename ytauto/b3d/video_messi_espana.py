@@ -100,7 +100,7 @@ def percha(n, loc):
 # ------------------------------------------------------------------ escenas
 def s_gancho(sc, dur):
     """Fotograma 0: la camiseta roja en primer plano; «Y él dijo que no» (1,5): Messi la aparta con la mano."""
-    _, cam = percha("percha", (0.25, -5.6, 0))
+    _, cam = percha("percha", (0.47, -5.6, 0))
     m = messi("messi_g")
     lm = Vector((-0.55, -6.1, 0))
     m.place(tuple(lm), mirar_a(lm, (0.25, -5.6)), 1)
@@ -156,6 +156,14 @@ def s_gol(sc, dur):
     m.expresion(1, "picaro")
     m.pose(f_tiro + 3, shoulders=((-0.2, 1.4), (-0.2, -1.4)), elbows=(-0.2, -0.2))
     m.expresion(f_red, "grito")
+    y0 = mirar_a(p0, p1)
+    giro = y0 + ((math.pi - y0 + math.pi) % (2 * math.pi) - math.pi)              # se vuelve hacia la cámara por el lado corto
+    m.place(tuple(p1), y0, f_red + 1)
+    for df, z in ((8, 0.0), (12, 0.42), (16, 0.0), (18, 0.0), (22, 0.38), (26, 0.0)):   # y lo celebra dando saltos
+        key(m.root, f_red + df, location=p1 + Vector((0, 0, z)), rotation_euler=(0, 0, giro))
+    for df in (8, 12, 16, 22, 26):
+        q = 0.25 if df % 4 else 0.0
+        m.pose(f_red + df, hips=(0.0, 0.0), knees=(0.0, 0.0), shoulders=((-0.2, 2.45 + q), (-0.2, -2.45 - q)), elbows=(-0.2, -0.2))
     bpy.ops.mesh.primitive_uv_sphere_add(radius=0.11, location=(0, 0, 0), segments=20, ring_count=10)
     b = bpy.context.active_object
     b.name = "balon_gol"
