@@ -1,6 +1,6 @@
 {
- "guion": "guiones/174_messi_maradona.yaml",
- "modulo": "video_dieces",
+ "guion": "guiones/171_nunca_se_fue.yaml",
+ "modulo": "video_barca",
  "version": "v2",
  "ancho": 1080,
  "alto": 1920,
@@ -9,29 +9,34 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 2.18,
-   "n": 67
+   "dur": 2.03,
+   "n": 64
+  },
+  {
+   "anim": "x_3d_cancelado",
+   "dur": 2.86,
+   "n": 89
+  },
+  {
+   "anim": "x_3d_goles",
+   "dur": 3.417,
+   "n": 105
   },
   {
    "anim": "x_3d_diez",
-   "dur": 2.808,
-   "n": 86
+   "dur": 2.319,
+   "n": 72
   },
   {
-   "anim": "x_3d_guarda",
-   "dur": 1.872,
-   "n": 59
-  },
-  {
-   "anim": "x_3d_bus",
-   "dur": 2.289,
-   "n": 71
+   "anim": "x_3d_banda",
+   "dur": 1.744,
+   "n": 55
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 2.894,
-   "n": 89
+   "dur": 2.409,
+   "n": 75
   }
  ],
- "pedido_en": "2026-12-29T17:42:15+00:00"
+ "pedido_en": "2026-12-29T17:42:18+00:00"
 }
