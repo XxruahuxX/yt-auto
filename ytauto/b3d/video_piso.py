@@ -598,6 +598,7 @@ def s_cierre(sc, dur):
 
 
 ESCENAS = {"gancho": s_gancho, "nevera": s_nevera, "desayuno": s_desayuno, "gafas": s_gafas, "cinta": s_cinta, "cierre": s_cierre}
+TOMAS = {"nevera": [(0.95, 1.5, "corto", "haaland")], "cinta": []}         # la nevera, el contador y la cinta, a la vista
 ROTULOS = {
     "gancho": [("¿TU COMPAÑERO?", "amarillo", T["gancho"]["companero"], None)],
     "nevera": [("6.000 CALORÍAS", "amarillo", T["nevera"]["seis"], None)],

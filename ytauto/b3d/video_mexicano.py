@@ -205,13 +205,21 @@ def polvo(c, f0, n=16, r=0.5):
     """Nube de polvo que se abre."""
     m = _mat("polvo_m", (232, 214, 196), 1.0, 0.0)
     m.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.35
+    from . import fondos, fx
+    blando = fondos.activo() and fx.activos()
+    if blando:                                            # polvo que se deshilacha, no bolas de cristal
+        m = fx._mat("fx_polvo_muro", (236, 214, 192), 0.35, blando=True)
     rng = random.Random(6)
     for i in range(n):
         o = sphere(f"polvo{i}", (0, 0, -9), (0.01,) * 3, m, seg=20, rings=12)
         v = Vector((rng.uniform(-1.6, 1.6), rng.uniform(-0.9, 0.1), rng.uniform(-0.1, 1.0)))
         for df, u in ((0, 0.05), (3, 0.6), (8, 1.0), (14, 1.25), (20, 1.4)):
             s = r * rng.uniform(0.8, 1.1) * (u if u <= 1 else max(0.0, 3.4 - 2.4 * u)) + 1e-3
-            key(o, f0 + df, location=Vector(c) + v * u, scale=(s,) * 3)
+            key(o, f0 + df, location=Vector(c) + v * u, scale=(s * (1.3 if blando else 1.0),) * 3)
+        if blando:
+            for df, a in ((0, 0.75), (8, 0.5), (18, 0.0)):
+                o.color = (1, 1, 1, a)
+                o.keyframe_insert("color", frame=f0 + df)
         visible(o, f0)
 
 
@@ -379,7 +387,7 @@ def s_salsa(sc, dur):
     p.cabeza(fs + 2, -0.95, 0.0)
     p.cabeza(F(dur), -0.55, -0.05)
     p.expresion(fs, "grito")
-    colores = [mat("fuego_a", srgb(255, 236, 120), 0.6, emit=4.0), mat("fuego_n", srgb(255, 150, 30), 0.6, emit=2.6), mat("fuego_r", srgb(240, 60, 20), 0.6, emit=1.6)]
+    colores = [mat("llama2", srgb(255, 236, 120), 0.6, emit=1.0), mat("llama1", srgb(255, 150, 30), 0.6, emit=1.0), mat("llama0", srgb(240, 60, 20), 0.6, emit=1.0)]
     rng = random.Random(4)
     vida = 9
     esc = 1.70 / 1.80
@@ -390,14 +398,16 @@ def s_salsa(sc, dur):
         yaw = -0.95 + 0.4 * min(1, max(0, u))
         d = Vector((-math.sin(yaw), math.cos(yaw), 0.0))  # de cara a la cámara: gira al revés que en reposo
         q0 = Vector((0, Y - 0.12, (HEAD_C.z - 0.14) * esc)) + d * 0.42
-        o = sphere(f"llama{i}", (0, 0, 0), (0.001,) * 3, colores[0], seg=14, rings=10)
+        o = sphere(f"llama{i}", (0, 0, 0), (0.001,) * 3, colores[0], seg=20, rings=14)
         o.data.materials.clear()
         o.data.materials.append(colores[i % 3])
         s = Vector((rng.uniform(-0.12, 0.12), rng.uniform(-0.1, 0.1), rng.uniform(-0.05, 0.2)))
         for k in range(0, vida + 1, 3):
             w = k / vida
             r = 0.05 + 0.17 * math.sin(math.pi * min(1, w * 0.95 + 0.05))
-            key(o, f0 + k, location=q0 + d * 1.15 * w + s * w + Vector((0, 0, 0.12 * w)), scale=(r if 0 < k < vida else 0.001,) * 3)
+            r = r if 0 < k < vida else 0.001              # lenguas alargadas en la dirección del soplo: la raíz, en la boca
+            key(o, f0 + k, location=q0 + d * 1.15 * w + s * w + Vector((0, 0, 0.12 * w)), scale=(r * 0.95, r * 0.95, r * 1.75),
+                rotation_euler=(d + s * 0.8 + Vector((0, 0, 0.12))).to_track_quat("Z", "Y").to_euler())
         visible(o, f0)
     campo(botes=[(t["salsa"], 99, 0.35)])
     cm = _planos(sc, [(28, [(1, (0.25, -3.2, 1.6), (0.0, Y, 1.5)), (fs - 4, (0.05, -3.4, 1.6), (0.0, Y, 1.55)), (F(dur), (0.0, -2.7, 1.5), (0.0, Y, 1.55))])])
@@ -475,6 +485,7 @@ def s_cierre(sc, dur):
 
 
 ESCENAS = {"gancho": s_gancho, "muro": s_muro, "culpable": s_culpable, "salsa": s_salsa, "adios": s_adios, "cierre": s_cierre}
+TOMAS = {"culpable": []}                                                 # de espaldas: un primer plano sería una nuca
 ROTULOS = {
     "gancho": [("¿QUIÉN ES?", "blanco", 0.1, T["gancho"]["fuera"] - 0.02), ("¿MEXICANO?", "amarillo", T["gancho"]["mexicano"], None)],
     "muro": [("8 MUNDIALES", "rojo", T["muro"]["ocho"], None)],
