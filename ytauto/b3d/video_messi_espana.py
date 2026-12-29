@@ -164,12 +164,15 @@ def s_gol(sc, dur):
         u = (f - 1) / max(1, f_tiro - 1)
         q = p0.lerp(p1, u) + Vector((0.15, -0.45, 0.11))
         key(b, f, location=q)
-    key(b, f_red, location=Vector((-0.6, GY - 0.3, 0.5)))
+    key(b, f_red, location=Vector((-0.6, GY - 0.75, 0.62)))
+    for df, y, z in ((5, -0.6, 0.11), (9, -0.45, 0.24), (13, -0.35, 0.11)):          # toca la red y cae
+        key(b, f_red + df, location=Vector((-0.6, GY + y, z)))
     g = portero("portero_par")
     g.place(tuple(BASE_P), YAW, 1)
     vt.guardia(g, 1)
     key(g.root, f_reg, location=BASE_P, rotation_euler=(0, 0, YAW))
-    key(g.root, f_reg + 10, location=BASE_P + Vector((1.0, 0.3, 0.15)), rotation_euler=(0, 1.0, YAW))
+    for df, dx, z, gi in ((9, 0.85, 0.55, 1.10), (16, 1.25, 0.34, 1.52), (19, 1.3, 0.42, 1.50), (22, 1.32, 0.34, 1.52)):   # vuela y cae
+        key(g.root, f_reg + df, location=BASE_P + Vector((dx, 0.3, z)), rotation_euler=(0, gi, YAW))
     g.pose(f_reg + 10, shoulders=((-0.3, 1.5), (-0.3, -1.5)), elbows=(-0.1, -0.1))
     g.expresion(f_reg, "sorpresa")
     n = numero("ocho", "8-0", (0.0, GY - 0.6, 3.2), 0.7, oro_m())
@@ -195,29 +198,38 @@ def s_final(sc, dur):
     lu = bpy.context.active_object
     lu.data.energy = 400
     lu.data.size = 2.5
+    f_q, f_es = F(3.83), F(5.01)
     m = messi("messi_t")
     r = LAMINE("rival_t")
     _alto(r, 1.80)
-    lm, lr = Vector((-0.6, -6.0, 0)), Vector((0.6, -6.1, 0))
-    m.place(tuple(lm), mirar_a(lm, (-0.6, 0)), 1)
+    # Messi llega andando por el túnel; el rival espera a su lado y no se le ve hasta «España»
+    l0, lm, lr = Vector((-0.55, -9.6, 0)), Vector((-0.62, -6.0, 0)), Vector((0.72, -6.1, 0))
+    m.correr(1, F(3.3), l0, lm, yaw=math.pi, amp=0.42, pasos_s=1.9)
+    m.place(tuple(lm), math.pi, F(3.3) + 3)
+    m.reposo(F(3.3) + 3)
     r.place(tuple(lr), mirar_a(lr, (0.6, 0)), 1)
-    m.reposo(1)
     r.reposo(1)
     m.expresion(1, "picaro")
     r.expresion(1, "picaro")
-    f_q, f_es = F(3.83), F(5.01)
+    m.cabeza(1, 0.0)
     m.cabeza(f_q, 0.0)
-    m.cabeza(f_q + 8, -0.8)
-    m.expresion(f_es, "sorpresa")
+    m.cabeza(f_q + 8, 0.8)
+    m.expresion(f_q + 6, "sorpresa")
+    r.cabeza(1, 0.0)
     r.cabeza(f_es, 0.0)
-    r.cabeza(f_es + 8, 0.7)
-    n = numero("anio", "2026", (0.0, -7.2, 2.6), 0.45, oro_m())
+    r.cabeza(f_es + 8, -0.7)
+    r.expresion(f_es + 4, "feliz")
+    n = numero("anio", "2026", (0.42, -6.35, 2.52), 0.42, oro_m())
     aparecer(n, F(0.2))
-    vida(m, dur, 1555)
     vida(r, dur, 1556)
-    planos(sc, [(28, [(1, (0.0, -2.6, 1.8), (0.0, -6.5, 1.7)), (f_q - 1, (0.0, -2.9, 1.8), (0.0, -6.5, 1.7))]),
-                (28, [(f_q, (-0.3, -3.6, 1.6), (-0.6, -6.0, 1.45)), (f_es - 1, (-0.3, -3.8, 1.6), (-0.6, -6.0, 1.45))]),
-                (28, [(f_es, (0.4, -3.6, 1.65), (0.6, -6.1, 1.5)), (F(dur), (0.4, -3.8, 1.65), (0.6, -6.1, 1.5))])])
+    for o in (o for p in [r] for o in bpy.data.objects if o.name.startswith("rival_t")):   # sorpresa: ni él ni su sombra antes de tiempo
+        for f, h in ((1, True), (f_q, False)):
+            o.hide_render = h
+            o.keyframe_insert("hide_render", frame=f)
+    planos(sc, [(28, [(1, (0.35, -4.6, 1.35), (-0.25, -8.6, 1.75)), (F(2.41), (0.3, -3.4, 1.4), (-0.3, -7.2, 1.6))]),
+                (30, [(F(2.41) + 1, (-1.25, -3.1, 0.62), (-0.55, -6.6, 1.5)), (f_q - 1, (-1.1, -2.7, 0.7), (-0.55, -6.0, 1.45))]),
+                (28, [(f_q, (-0.55, -3.7, 1.6), (-0.5, -6.0, 1.42)), (f_es - 1, (-0.5, -3.9, 1.6), (-0.45, -6.0, 1.42))]),
+                (28, [(f_es, (0.75, -3.5, 1.6), (0.62, -6.1, 1.45)), (F(dur), (0.45, -3.0, 1.6), (0.12, -6.05, 1.45))])])
 
 
 def s_derrota(sc, dur):
@@ -259,6 +271,9 @@ def s_cierre(sc, dur):
 ESCENAS = {"gancho": s_gancho, "partido": s_partido, "gol": s_gol, "final": s_final, "derrota": s_derrota,
            "cierre": s_cierre}
 
+TOMAS = {"gancho": [(0.8, 1.6, "punch", "messi_g")],                       # la manga le tapaba la boca
+         "partido": [(2.75, 3.4, "punch", "dirigente")],                  # el calendario, siempre a la vista
+         "final": [], "derrota": [(1.2, 9.0, "punch", "messi_d")], "cierre": [(1.0, 9.0, "punch", "messi_c")]}
 ROTULOS = {
     "gancho": [("ESPAÑA LO QUISO", "rojo", 0.15, 1.3), ("Y DIJO QUE NO", "amarillo", 1.35, None)],
     "partido": [("2004", "blanco", 0.41, 1.75), ("UN AMISTOSO PARA ÉL", "amarillo", 1.83, None)],

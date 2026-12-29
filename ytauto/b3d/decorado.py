@@ -1436,6 +1436,63 @@ def _mundo_juego(sc):
     return dict(motas=((0, Y, 1.7), (255, 255, 220), 22))
 
 
+def _tunel(sc):
+    """Túnel de vestuarios: ladrillo pintado a dos colores, arcos de luz hasta la boca y, al fondo, el campo de noche con la grada llena."""
+    for o in bpy.data.objects:
+        if o.name.startswith("tunel_"):
+            o.hide_render = True
+    if sc.world is None:
+        sc.world = bpy.data.worlds.new("tunel")
+        sc.world.use_nodes = True
+        fo = sc.world.node_tree.nodes.get("Background")
+        fo.inputs[0].default_value, fo.inputs[1].default_value = (*_col((150, 170, 220))[:3], 1.0), 0.35
+    X, Z, y0, y1 = 1.75, 3.35, -1.2, -11.6
+    ym, ly = (y0 + y1) / 2, (y0 - y1) / 2
+    crema = mat_bloques("tunel_crema", (244, 236, 220), (232, 222, 204), (196, 184, 166), 0.62, 0.24)
+    azul = mat_bloques("tunel_azul", (34, 78, 172), (28, 66, 152), (18, 44, 108), 0.62, 0.24)
+    oro = _m("tunel_oro", (250, 196, 50), 0.35, barniz=0.5)
+    for sx in (-1, 1):
+        caja(f"de_tunel_b{sx}", (sx * (X + 0.05), ym, 0.66), (0.05, ly, 0.66), azul)
+        caja(f"de_tunel_a{sx}", (sx * (X + 0.05), ym, 2.34), (0.05, ly, 1.02), crema)
+        caja(f"de_tunel_f{sx}", (sx * (X - 0.01), ym, 1.34), (0.02, ly, 0.045), oro)
+        for i, y in enumerate((-3.2, -5.65, -7.75, -9.5)):                 # cajas de luz en las paredes
+            c = ((255, 206, 70), (120, 220, 255), (255, 120, 130), (150, 240, 160))[(i + (sx > 0)) % 4]
+            caja(f"de_tunel_c{sx}{i}", (sx * (X - 0.02), y, 2.12), (0.03, 0.52, 0.36), _m("tunel_marco", (30, 34, 48), 0.3, barniz=0.6), bisel=0.02)
+            caja(f"de_tunel_d{sx}{i}", (sx * (X - 0.055), y, 2.12), (0.006, 0.46, 0.30), _m("tunel_luz%02x%02x%02x" % c, c, 0.5, 1.5))
+    caja("de_tunel_techo", (0, ym, Z + 0.05), (X + 0.1, ly, 0.05), _m("tunel_techo_d", (60, 66, 84), 0.8))
+    caja("de_tunel_suelo", (0, ym, -0.03), (X + 0.1, ly, 0.034), _m("tunel_suelo_d", (52, 58, 78), 0.2, barniz=0.5))
+    caja("de_tunel_alfombra", (0, ym, 0.006), (0.72, ly, 0.006), _m("tunel_alfombra", (214, 40, 54), 0.95))
+    for y in (-4.35, -6.75, -8.55, -10.2):                                # arcos de luz
+        r = 0.032
+        cable(f"de_tunel_arco{y}", [(-X + 0.06, y, 0.02), (-X + 0.06, y, Z - 0.06), (X - 0.06, y, Z - 0.06), (X - 0.06, y, 0.02)], r,
+              _m("tunel_led", (226, 242, 255), 0.4, 7.0))
+        h = halo(f"de_tunel_arco_h{y}", (0, y + 0.02, Z - 0.12), 1.0, (170, 214, 255), 0.35)
+        h.scale = (X + 0.2, 0.5, 1)
+    # el campo, de noche
+    caja("de_campo", (0, -24.0, -0.05), (15, 12.4, 0.05), _m("tunel_cesped", (74, 176, 70), 0.9))
+    for i in range(6):
+        caja(f"de_campo_r{i}", (0, -12.8 - 3.6 * i, 0.004), (15, 0.9, 0.004), _m("tunel_cesped2", (98, 204, 84), 0.9))
+    caja("de_campo_l", (0, -12.4, 0.012), (15, 0.06, 0.006), _m("tunel_cal", (250, 250, 250), 0.8, 0.4))
+    caja("de_valla", (0, -26.0, 0.45), (12, 0.06, 0.45), _m("tunel_valla", (214, 40, 54), 0.5, 0.7))
+    caja("de_cielo", (0, -40.0, 7.0), (24, 0.05, 11), _m("tunel_cielo", (34, 48, 128), 1.0, 0.75))
+    grad = _m("tunel_grada", (58, 66, 96), 0.9)
+    pts = []
+    for f in range(9):
+        y, z = -26.8 - 0.85 * f, 0.55 + 0.62 * f
+        caja(f"de_grada{f}", (0, y - 0.1, z / 2), (12, 0.45, z / 2), grad)
+        pts += [(x * 0.62 + 0.31 * (f % 2), y, z, 0.0) for x in range(-12, 13)]
+    o = fondos.publico_en(pts, [(98, 184, 240), (250, 250, 252), (214, 40, 54), (250, 200, 50)], 0.7, [(0.0, 99, 0.16)], 21)
+    o.name = "de_grada_gente"                                             # no es un estadio: la luz es la del túnel
+    for sx in (-1, 1):                                                    # focos del campo
+        caja(f"de_torre{sx}", (sx * 3.1, -36.0, 9.0), (1.15, 0.1, 0.62), _m("tunel_foco", (255, 250, 236), 0.4, 14.0))
+        halo(f"de_torre_h{sx}", (sx * 3.1, -35.7, 9.0), 4.2, (214, 232, 255), 0.8)
+    halo("de_boca", (0, y1 + 0.2, 1.7), 2.9, (196, 226, 255), 0.42)
+    haz("de_boca_haz", (0, y1 + 0.1, 1.9), 2.9, 2.3, (0, 1.0, -0.16), 5.2, (206, 230, 255), 0.055, 7)
+    foco_area("boca_l", (0, y1 + 0.3, 2.2), (0, 1, -0.22), 260, 2.8, 2.2, (206, 228, 255), 120)
+    foco_area("arcos_l", (0, -5.2, Z - 0.1), (0, 0, -1), 60, 2.6, 5.0, (232, 242, 255), 130)
+    return dict(motas=((0, -6.4, 1.7), (222, 238, 255), 34))
+
+
 SITIOS = {"vest": _vestuario, "garaje": _garaje, "casa": _casa, "sala": _sala, "gimnasio": _gimnasio, "maternidad": _maternidad, "noche_c": _calle,
           "cuarto_n": _cuarto, "cuarto": _litera, "pasillo": _pasillo, "volcan": _volcan, "cielo_j": _mundo_juego}
 CLAVE = "decorado"
@@ -1444,7 +1501,7 @@ CLAVE = "decorado"
 def sitio(sc):
     if bpy.data.objects.get("publico_vivo") is not None:
         return None
-    for o, s in (("mar", "mar"), ("calle_acera", "barrio"), ("tejado0", "jardin"), ("liston0.5", "patio")):
+    for o, s in (("mar", "mar"), ("calle_acera", "barrio"), ("tejado0", "jardin"), ("liston0.5", "patio"), ("tunel_techo", "tunel")):
         if bpy.data.objects.get(o) is not None:
             return s
     w = sc.world
@@ -1460,7 +1517,7 @@ def montar(sc, n):
     if s is None:
         return None
     try:
-        d = ({"mar": _mar, "barrio": _barrio, "jardin": _jardin, "patio": _patio}.get(s) or SITIOS[s])(sc) or {}
+        d = ({"mar": _mar, "barrio": _barrio, "jardin": _jardin, "patio": _patio, "tunel": _tunel}.get(s) or SITIOS[s])(sc) or {}
     except Exception as e:  # noqa: BLE001
         import traceback
         traceback.print_exc()
@@ -1497,6 +1554,7 @@ LUZ = {
     "cuarto_n": dict(clave=((214, 222, 255), 0.85), relleno=0.55, contra=(((140, 170, 255), 6.0), ((255, 200, 150), 3.0)), exp=0.12, areas=0.85, mundo=0.9),
     "cuarto": dict(clave=((255, 242, 228), 0.85), relleno=0.50, contra=(((255, 206, 130), 4.6), ((170, 210, 255), 3.8)), exp=0.08, areas=0.74, mundo=0.7),
     "pasillo": dict(clave=((255, 240, 222), 0.85), relleno=0.50, contra=(((255, 206, 130), 4.8), ((170, 220, 255), 3.8)), exp=0.08, areas=0.74, mundo=0.7),
+    "tunel": dict(clave=((236, 242, 255), 0.95), relleno=0.50, contra=(((190, 220, 255), 8.0), ((255, 206, 110), 5.5)), exp=0.08, areas=0.12, mundo=0.7),
     "volcan": dict(clave=((236, 240, 255), 1.35), relleno=0.85, contra=(((255, 120, 40), 10.0), ((255, 70, 60), 7.0)), exp=0.02, areas=0.55, mundo=0.7),
 }
 
