@@ -1,6 +1,6 @@
 {
- "guion": "guiones/192_hielo_fuego.yaml",
- "modulo": "video_elementos",
+ "guion": "guiones/185_cristiano_hamburguesas.yaml",
+ "modulo": "video_hamburguesa",
  "version": "v2",
  "ancho": 1080,
  "alto": 1920,
@@ -9,34 +9,34 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 2.925,
-   "n": 90
+   "dur": 3.354,
+   "n": 102
   },
   {
-   "anim": "x_3d_hielo",
-   "dur": 2.101,
-   "n": 65
+   "anim": "x_3d_madre",
+   "dur": 2.62,
+   "n": 81
   },
   {
-   "anim": "x_3d_fuego",
-   "dur": 1.829,
-   "n": 57
+   "anim": "x_3d_regalo",
+   "dur": 1.966,
+   "n": 61
   },
   {
-   "anim": "x_3d_choque",
-   "dur": 1.891,
-   "n": 59
-  },
-  {
-   "anim": "x_3d_lluvia",
-   "dur": 2.197,
+   "anim": "x_3d_hoy",
+   "dur": 2.19,
    "n": 69
   },
   {
+   "anim": "x_3d_cena",
+   "dur": 3.246,
+   "n": 100
+  },
+  {
    "anim": "x_3d_cierre",
-   "dur": 2.697,
-   "n": 84
+   "dur": 2.755,
+   "n": 85
   }
  ],
- "pedido_en": "2026-12-29T20:28:20+00:00"
+ "pedido_en": "2026-12-29T20:28:22+00:00"
 }
