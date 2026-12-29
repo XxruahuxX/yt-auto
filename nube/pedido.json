@@ -1,6 +1,6 @@
 {
- "guion": "guiones/173_messi_madrid.yaml",
- "modulo": "video_madrid",
+ "guion": "guiones/176_neymar_sin_lesiones.yaml",
+ "modulo": "video_neymar",
  "version": "v2",
  "ancho": 1080,
  "alto": 1920,
@@ -9,29 +9,34 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 2.38,
-   "n": 74
+   "dur": 2.404,
+   "n": 75
   },
   {
-   "anim": "x_3d_oferta",
-   "dur": 3.985,
-   "n": 122
-  },
-  {
-   "anim": "x_3d_falta",
-   "dur": 2.814,
-   "n": 87
+   "anim": "x_3d_partidos",
+   "dur": 2.322,
+   "n": 72
   },
   {
    "anim": "x_3d_goles",
-   "dur": 3.519,
-   "n": 107
+   "dur": 2.072,
+   "n": 65
+  },
+  {
+   "anim": "x_3d_medico",
+   "dur": 1.675,
+   "n": 52
+  },
+  {
+   "anim": "x_3d_rodar",
+   "dur": 2.142,
+   "n": 66
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 2.139,
-   "n": 66
+   "dur": 2.247,
+   "n": 70
   }
  ],
- "pedido_en": "2026-12-29T20:24:29+00:00"
+ "pedido_en": "2026-12-29T20:24:30+00:00"
 }
