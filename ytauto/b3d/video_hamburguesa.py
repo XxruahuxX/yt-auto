@@ -50,7 +50,8 @@ if bpy is not None:
     from .video_vecinos import _nino
 
 OUT = "/tmp"
-TOMAS = {"regalo": [(1.35, 9.0, "punch", "nino")],                         # primero se ve quién se la da
+TOMAS = {"madre": [(0.70, 1.62, "corto", "nino")],                         # al nombrar a la madre se tiene que ver la nube
+         "regalo": [(1.35, 9.0, "punch", "nino")],                         # primero se ve quién se la da
          "hoy": [(0.0, 0.85, "corto", "cr7")]}                             # y luego, de lejos, los lingotes que caen
 YF = -8.4                                # fachada
 XV = -0.55                               # centro de la ventanilla
