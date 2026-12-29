@@ -1,6 +1,6 @@
 {
- "guion": "guiones/180_haaland_dieta_cr7.yaml",
- "modulo": "video_dieta",
+ "guion": "guiones/196_con_ochenta.yaml",
+ "modulo": "video_ochenta",
  "version": "v2",
  "ancho": 1080,
  "alto": 1920,
@@ -9,34 +9,34 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 2.449,
-   "n": 76
+   "dur": 2.977,
+   "n": 91
   },
   {
-   "anim": "x_3d_seis",
-   "dur": 2.704,
+   "anim": "x_3d_pesas",
+   "dur": 3.277,
+   "n": 101
+  },
+  {
+   "anim": "x_3d_andador",
+   "dur": 2.068,
+   "n": 65
+  },
+  {
+   "anim": "x_3d_siu",
+   "dur": 2.706,
    "n": 84
   },
   {
-   "anim": "x_3d_azucar",
-   "dur": 1.79,
-   "n": 56
-  },
-  {
-   "anim": "x_3d_evra",
-   "dur": 2.897,
-   "n": 90
-  },
-  {
-   "anim": "x_3d_noche",
-   "dur": 2.814,
-   "n": 87
+   "anim": "x_3d_banco",
+   "dur": 2.014,
+   "n": 62
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 1.764,
-   "n": 55
+   "dur": 2.156,
+   "n": 67
   }
  ],
- "pedido_en": "2026-12-29T12:38:39+00:00"
+ "pedido_en": "2026-12-29T12:38:44+00:00"
 }
