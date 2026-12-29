@@ -1,6 +1,6 @@
 {
- "guion": "guiones/162_porteros_robot.yaml",
- "modulo": "video_robots",
+ "guion": "guiones/169_antigua_roma.yaml",
+ "modulo": "video_roma",
  "version": "v2",
  "ancho": 1080,
  "alto": 1920,
@@ -9,39 +9,34 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 3.794,
-   "n": 116
+   "dur": 2.895,
+   "n": 89
+  },
+  {
+   "anim": "x_3d_coliseo",
+   "dur": 3.0,
+   "n": 92
+  },
+  {
+   "anim": "x_3d_harpastum",
+   "dur": 3.734,
+   "n": 115
   },
   {
    "anim": "x_3d_messi",
-   "dur": 2.06,
-   "n": 64
-  },
-  {
-   "anim": "x_3d_messi_gol",
-   "dur": 1.129,
-   "n": 36
+   "dur": 2.695,
+   "n": 84
   },
   {
    "anim": "x_3d_cristiano",
-   "dur": 3.874,
+   "dur": 3.428,
+   "n": 105
+  },
+  {
+   "anim": "x_3d_cesar",
+   "dur": 3.872,
    "n": 119
-  },
-  {
-   "anim": "x_3d_paradas",
-   "dur": 2.262,
-   "n": 70
-  },
-  {
-   "anim": "x_3d_esquina",
-   "dur": 3.517,
-   "n": 107
-  },
-  {
-   "anim": "x_3d_cierre",
-   "dur": 1.976,
-   "n": 61
   }
  ],
- "pedido_en": "2026-12-29T16:38:31+00:00"
+ "pedido_en": "2026-12-29T17:28:16+00:00"
 }
