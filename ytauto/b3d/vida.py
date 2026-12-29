@@ -805,10 +805,13 @@ def animar(sc, fps, n):
         _pelo(r, info, fps, n, cortes)
         _cara(r, info, fps, n, cortes, 11 + 5 * j)
         infos[r.n] = info
-        for i, fz, tipo in info["golpes"]:
+    from . import toques                                            # la bota, al balón
+    tq = toques.corrige(rigs, n, fps, cortes)
+    for r in rigs:
+        for i, fz, tipo in infos[r.n]["golpes"]:
             eventos.append(dict(f=i + 1, fuerza=round(float(fz), 2), tipo=tipo, quien=r.n,
                                 pos=[round(float(v), 3) for v in r.pos[i]], pie=round(float(r.arriba[i]), 2)))
     eventos.sort(key=lambda e: e["f"])
     print("vida:", len(rigs), "personajes; clones con desfase:", len(clones), "; golpes:",
           [(e["f"], e["tipo"], e["fuerza"], e["quien"]) for e in eventos][:12], flush=True)
-    return dict(golpes=eventos, infos=infos, rigs={r.n: r for r in rigs})
+    return dict(golpes=eventos, infos=infos, rigs={r.n: r for r in rigs}, toques=tq)
