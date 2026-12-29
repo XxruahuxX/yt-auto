@@ -74,9 +74,16 @@ def _tope(k, v):
     return (_x(k) * 0.9, vg.Y_COL + 5.0, z), (_x(k), vg.Y_COL, z - 0.3)
 
 
-def _cara(k, alto=1.75, d=2.7):
+def _punta(k, v):
+    """Contrapicado de los cuatro enteros con las columnas, algo ladeado hacia `k` (lente 22): nadie cortado."""
+    x = _x(k) * 0.3
+    return (x, vg.Y_COL + 6.3, 0.9), (x, vg.Y_COL, min(2.6, v * vg.H * 0.6 + 0.5))
+
+
+def _cara(k, alto=1.75, d=3.0):
+    """Primer plano cerrado (lente 55-60): la cabeza entera y sin vecinos asomando por los lados."""
     y = vg.Y_JUG
-    return (_x(k) * 0.95, y + d, alto + 0.05), (_x(k), y, alto - 0.05)
+    return (_x(k) * 0.97, y + d, alto + 0.2), (_x(k), y, alto + 0.1)
 
 
 def _general(z_mira=2.6, d=7.2):
@@ -115,9 +122,10 @@ def s_gancho(sc, dur):
     # general de los cuatro con la pregunta; Messi y Cristiano; primer plano de Cristiano con la corona
     xm = (_x("messi") + _x("cr7")) / 2
     c, m = _cara("cr7", 1.85, 3.2)                                     # la corona no se ve: lo dice el rótulo «Nº1»
-    planos(sc, [(26, [(1, (0.0, vg.Y_COL + 5.8, 1.7), (0.0, vg.Y_COL, 1.5)), (F(1.3), (0.0, vg.Y_COL + 5.5, 1.72), (0.0, vg.Y_COL, 1.52))]),
-                (30, [(F(1.3) + 1, (xm, vg.Y_JUG + 4.0, 1.7), (xm, vg.Y_JUG, 1.6)), (F(2.5), (xm, vg.Y_JUG + 3.8, 1.72), (xm, vg.Y_JUG, 1.62))]),
-                (30, [(F(2.5) + 1, c, m), (F(dur), (c[0], c[1] - 0.3, c[2]), m)])],
+    c, m = _cara("cr7", 1.85, 3.2)
+    planos(sc, [(24, [(1, (0.0, vg.Y_COL + 7.0, 1.7), (0.0, vg.Y_COL, 1.5)), (F(1.3), (0.0, vg.Y_COL + 6.7, 1.72), (0.0, vg.Y_COL, 1.52))]),
+                (22, [(F(1.3) + 1, (0.0, vg.Y_COL + 6.3, 0.9), (0.0, vg.Y_COL, 2.0)), (F(2.5), (0.0, vg.Y_COL + 6.1, 0.95), (0.0, vg.Y_COL, 2.05))]),
+                (60, [(F(2.5) + 1, c, m), (F(dur), (c[0], c[1] - 0.2, c[2]), m)])],
            temblores=[(F(2.6), 6, 0.03)])
 
 
@@ -135,7 +143,7 @@ def s_carrera(sc, dur):
     vg.estadio(brazos=0.4, botes=[(0.53, 99, 0.14)])
     a, b = _general(2.2)
     planos(sc, [(24, [(1, a, b), (F(1.1), (a[0], a[1] - 0.3, a[2]), b)]),
-                (24, [(F(1.1) + 1, (2.6, vg.Y_COL + 5.6, 1.3), (0.0, vg.Y_COL, 1.6)), (F(dur), (2.4, vg.Y_COL + 5.3, 1.35), (0.0, vg.Y_COL, 1.7))])])
+                (22, [(F(1.1) + 1, (0.0, vg.Y_COL + 6.3, 0.9), (0.0, vg.Y_COL, 2.0)), (F(dur), (0.0, vg.Y_COL + 6.0, 0.95), (0.0, vg.Y_COL, 2.1))])])
 
 
 def s_chhetri(sc, dur):
@@ -146,11 +154,11 @@ def s_chhetri(sc, dur):
     p.reposo(F(2.15))
     vg.estadio(brazos=0.4)
     a, b = _general(2.4)
-    t, tm = _tope("chhetri", 95)
+    t, tm = _punta("chhetri", 95)
     c, m = _cara("chhetri", 1.6)
     planos(sc, [(24, [(1, a, b), (F(1.0), (a[0], a[1] - 0.3, a[2]), b)]),
-                (26, [(F(1.0) + 1, t, tm), (F(2.6), (t[0], t[1] - 0.25, t[2]), tm)]),
-                (40, [(F(2.6) + 1, c, m), (F(dur), (c[0], c[1] - 0.2, c[2]), m)])])
+                (22, [(F(1.0) + 1, t, tm), (F(2.6), (t[0], t[1] - 0.2, t[2]), tm)]),
+                (60, [(F(2.6) + 1, c, m), (F(dur), (c[0], c[1] - 0.2, c[2]), m)])])
 
 
 def s_daei(sc, dur):
@@ -161,11 +169,11 @@ def s_daei(sc, dur):
     p.expresion(F(1.55), "picaro")
     vg.estadio(brazos=0.4)
     a, b = _general(2.6)
-    t, tm = _tope("daei", 108)
+    t, tm = _punta("daei", 108)
     c, m = _cara("daei", 1.8)
     planos(sc, [(24, [(1, a, b), (F(0.8), (a[0], a[1] - 0.3, a[2]), b)]),
-                (26, [(F(0.8) + 1, t, tm), (F(2.0), (t[0], t[1] - 0.25, t[2]), tm)]),
-                (40, [(F(2.0) + 1, c, m), (F(dur), (c[0], c[1] - 0.2, c[2]), m)])])
+                (22, [(F(0.8) + 1, t, tm), (F(2.0), (t[0], t[1] - 0.2, t[2]), tm)]),
+                (60, [(F(2.0) + 1, c, m), (F(dur), (c[0], c[1] - 0.2, c[2]), m)])])
 
 
 def s_messi(sc, dur):
@@ -178,11 +186,11 @@ def s_messi(sc, dur):
     js["daei"][0].cabeza(F(0.6), -0.5, 0.2, 0.0)
     vg.estadio(brazos=0.5, botes=[(1.5, 99, 0.16)])
     a, b = _general(2.9, 7.0)
-    t, tm = _tope("messi", 125)
+    t, tm = _punta("messi", 125)
     c, m = _cara("messi", 1.6)
     planos(sc, [(24, [(1, a, b), (F(0.9), (a[0], a[1] - 0.3, a[2]), b)]),
-                (26, [(F(0.9) + 1, t, tm), (F(1.9), (t[0], t[1] - 0.25, t[2]), tm)]),
-                (40, [(F(1.9) + 1, c, m), (F(dur), (c[0], c[1] - 0.2, c[2]), m)])])
+                (22, [(F(0.9) + 1, t, tm), (F(1.9), (t[0], t[1] - 0.2, t[2]), tm)]),
+                (60, [(F(1.9) + 1, c, m), (F(dur), (c[0], c[1] - 0.2, c[2]), m)])])
 
 
 def s_cristiano(sc, dur):
@@ -201,8 +209,8 @@ def s_cristiano(sc, dur):
     t, tm = _tope("cr7", 146)
     t = (t[0], t[1], t[2] + 0.85)
     tm = (tm[0], tm[1], tm[2] + 0.7)                                   # que entre la corona
-    planos(sc, [(32, [(1, c, m), (F(1.0), (c[0], c[1] - 0.2, c[2]), m)]),
-                (24, [(F(1.0) + 1, (-0.6, vg.Y_COL + 6.4, 2.6), (-0.8, vg.Y_COL, 3.0)), (F(1.85), (-0.7, vg.Y_COL + 6.1, 2.7), (-0.9, vg.Y_COL, 3.2))]),
+    planos(sc, [(55, [(1, c, m), (F(1.0), (c[0], c[1] - 0.2, c[2]), m)]),
+                (22, [(F(1.0) + 1, (0.0, vg.Y_COL + 7.6, 2.6), (0.0, vg.Y_COL, 3.0)), (F(1.85), (0.0, vg.Y_COL + 7.3, 2.7), (0.0, vg.Y_COL, 3.2))]),
                 (36, [(F(1.85) + 1, t, tm), (F(dur), (t[0], t[1] - 0.3, t[2]), tm)])],
            temblores=[(F(2.0), 8, 0.04)])
 
@@ -246,8 +254,8 @@ def s_cierre(sc, dur):
     aparecer(q, F(0.45))
     vg.estadio(brazos=0.45, botes=[(0.0, 99, 0.1)])
     c, m = _cara("cr7", 1.85)
-    planos(sc, [(28, [(1, (-1.0, vg.Y_COL + 3.8, 1.8), (-1.0, vg.Y_COL, 1.9)), (F(1.3), (-1.0, vg.Y_COL + 3.6, 1.82), (-1.0, vg.Y_COL, 1.92))]),
-                (30, [(F(1.3) + 1, c, m), (F(dur), (c[0], c[1] - 0.2, c[2]), m)])])
+    planos(sc, [(28, [(1, (-1.0, vg.Y_COL + 5.2, 1.9), (-1.0, vg.Y_COL, 1.9)), (F(1.3), (-1.0, vg.Y_COL + 5.0, 1.92), (-1.0, vg.Y_COL, 1.92))]),
+                (55, [(F(1.3) + 1, c, m), (F(dur), (c[0], c[1] - 0.2, c[2]), m)])])
 
 
 ESCENAS = {"gancho": s_gancho, "carrera": s_carrera, "chhetri": s_chhetri, "daei": s_daei, "messi": s_messi,
