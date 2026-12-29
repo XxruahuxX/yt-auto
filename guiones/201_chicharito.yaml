@@ -1,0 +1,42 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: ""
+title: "CHICHARITO vs 6 ESTRELLAS del United: ¿quién metió más goles? 🤯⚽ #shorts"
+description: |
+  Seis fichajes estrella contra un mexicano que costó unos ocho millones. 👇
+  Goles oficiales con el Manchester United:
+  Chicharito 59. Di María 4, Falcao 4, Alexis Sánchez 5, Depay 7, Antony 12 y Sancho 12: 44 entre los seis.
+  Los traspasos de Di María, Depay, Antony y Sancho sumaron más de 250 millones de euros.
+  Fuentes: Wikipedia, Manchester United, Transfermarkt.
+  Parodia animada: personajes caricaturizados; sin escudos ni logos.
+  #fútbol #chicharito #manchesterunited #mexico #antony #sancho #animación3d #shorts
+tags: [chicharito, manchester united, mexico, antony, sancho, di maria, falcao, animación 3d, fyp]
+# Referencia de formato: xNiWV3revLE. Escenario, guion y dato sorpresa propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Quién metió más goles en el United? ¿Seis estrellas juntas... o Chicharito?"
+    highlight: ""
+  - anim: x_3d_dos
+    say: "Di María, cuatro. Falcao, cuatro. Ocho entre los dos."
+    highlight: ""
+  - anim: x_3d_tres
+    say: "Alexis, cinco. Depay, siete. Ya van veinte."
+    highlight: ""
+  - anim: x_3d_cuatro
+    say: "Antony, doce. Sancho, doce. Total: cuarenta y cuatro."
+    highlight: ""
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. Las estrellas costaron más de doscientos cincuenta millones. Chicharito, ocho."
+    highlight: ""
+  - anim: x_3d_chicha
+    say: "En su primera temporada ya mete veinte. ¡Él solo!"
+    highlight: ""
+  - anim: x_3d_cierre
+    say: "Las seis estrellas, cuarenta y cuatro. Chicharito... ¡cincuenta y nueve!"
+    pause: 0.7
+    highlight: ""

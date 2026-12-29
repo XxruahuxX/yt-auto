@@ -1,0 +1,56 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: ""
+title: "¿Quién tiene MUNDIAL, CHAMPIONS y BALÓN DE ORO? 🏆😱 #shorts"
+description: |
+  Mundial, Champions y Balón de Oro: al que le falte uno, se abre la trampilla. 👇 ¿Quién se salva?
+  Datos (29-dic-2026):
+  Cristiano: 5 Champions, 5 Balones de Oro, 0 Mundiales. Ronaldo Nazário: 2 Mundiales, 2 Balones de Oro, 0 Champions.
+  Mbappé: 1 Mundial. Iniesta: 1 Mundial y 4 Champions, sin Balón de Oro.
+  Messi: 1 Mundial, 4 Champions y 8 Balones de Oro.
+  Los once que tienen los tres: Bobby Charlton, Gerd Müller, Beckenbauer, Paolo Rossi, Zidane, Rivaldo, Ronaldinho, Kaká, Messi, Dembélé y Rodri.
+  Cuentan la Copa de Europa y la Champions como el mismo título.
+  Fuentes: Wikipedia, UEFA, France Football.
+  Parodia animada: personajes caricaturizados; sin escudos ni logos.
+  #fútbol #cristiano #messi #mbappe #mundial #champions #balondeoro #shorts
+tags: [mundial, champions, balon de oro, cristiano ronaldo, messi, mbappe, iniesta, rodri, animación 3d, fyp]
+# Referencia de formato: M9SYLoVT9xs. Concurso con trampilla, guion, elegidos y dato sorpresa propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "Mundial, Champions y Balón de Oro. Al que le falte uno... ¡se cae! ¿Quién se salva?"
+    highlight: ""
+    sfx: ["boom@0.1", "boom@1.05", "boom@1.98", "fall@3.75", "splash@5.0"]
+  - anim: x_3d_cristiano
+    say: "Cristiano: cinco Champions y cinco Balones de Oro. ¿Mundial? ¡Ninguno!"
+    pause: 0.4
+    highlight: ""
+    sfx: ["ding@1.05", "ding@1.98", "fall@3.45"]
+  - anim: x_3d_ronaldo
+    say: "Ronaldo, el brasileño: dos Mundiales y dos Balones de Oro. ¡Pero nunca ganó la Champions!"
+    pause: 0.4
+    highlight: ""
+    sfx: ["ding@1.8", "ding@2.5", "glup@4.3", "fall@4.7"]
+  - anim: x_3d_mbappe
+    say: "Mbappé tiene el Mundial. Le faltan las otras dos. ¡Abajo!"
+    pause: 0.4
+    highlight: ""
+    sfx: ["ding@0.68", "glup@1.3", "fall@2.0"]
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. Iniesta marcó el gol del Mundial y ganó cuatro Champions. ¿Balón de Oro? ¡Jamás!"
+    pause: 0.4
+    highlight: ""
+    sfx: ["ding@2.72", "ding@3.62", "fall@5.0"]
+  - anim: x_3d_messi
+    say: "Messi: cuatro Champions, ocho Balones de Oro... y en Catar, el Mundial. ¡Se salva!"
+    highlight: ""
+    sfx: ["ding@1.0", "ding@2.05", "boom@3.78"]
+  - anim: x_3d_cierre
+    say: "En toda la historia lo han logrado once. ¿El último? Rodri, en dos mil veintiséis."
+    pause: 0.7
+    highlight: ""
+    sfx: ["pop@1.78", "boom@2.75"]
