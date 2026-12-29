@@ -1,6 +1,6 @@
 {
- "guion": "guiones/161_cr7_airlines.yaml",
- "modulo": "video_airlines",
+ "guion": "guiones/173_messi_madrid.yaml",
+ "modulo": "video_madrid",
  "version": "v2",
  "ancho": 1080,
  "alto": 1920,
@@ -9,39 +9,29 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 2.607,
-   "n": 81
+   "dur": 2.38,
+   "n": 74
   },
   {
-   "anim": "x_3d_embarque",
-   "dur": 2.956,
-   "n": 91
+   "anim": "x_3d_oferta",
+   "dur": 3.985,
+   "n": 122
   },
   {
-   "anim": "x_3d_genova",
-   "dur": 3.424,
-   "n": 105
+   "anim": "x_3d_falta",
+   "dur": 2.814,
+   "n": 87
   },
   {
-   "anim": "x_3d_larguero",
-   "dur": 2.541,
-   "n": 79
-  },
-  {
-   "anim": "x_3d_madrid",
-   "dur": 3.76,
-   "n": 115
-  },
-  {
-   "anim": "x_3d_aro",
-   "dur": 3.088,
-   "n": 95
+   "anim": "x_3d_goles",
+   "dur": 3.519,
+   "n": 107
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 2.856,
-   "n": 89
+   "dur": 2.139,
+   "n": 66
   }
  ],
- "pedido_en": "2026-12-29T17:42:22+00:00"
+ "pedido_en": "2026-12-29T17:45:21+00:00"
 }
