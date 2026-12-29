@@ -12,12 +12,12 @@ import sys
 
 from .gags import FUERA, escenas_de, montar
 
-METAL = ("ling", "copa", "trofeo", "oro", "tapa", "moneda", "lata", "larguero", "pesa", "mancuerna", "cuchillo", "tenedor", "campana", "cadena")
-BALON = ("balon", "pelota", "bola_f", "bal")
+METAL = ("ling", "copa", "trofeo", "oro", "tapa", "tp", "mon", "lata", "larguero", "pesa", "mancuerna", "cuchillo", "tenedor", "campana", "cadena")
+BALON = ("balon", "pelota", "bola", "bal", "llu")                      # así empieza el nombre de la cosa
 
 
 def _cosas(sc, fps, n, rigs, r) -> list:
-    """Cambios bruscos de velocidad de las cosas sueltas que se ven: [(s, nombre, m/s, talla)]."""
+    """Cambios bruscos de velocidad de las cosas sueltas que se ven: [(s, nombre, m/s, talla, ¿sale disparada?)]."""
     import bpy
     import numpy as np
 
@@ -64,7 +64,7 @@ def _cosas(sc, fps, n, rigs, r) -> list:
             if p is None or not (-0.12 < p[0] < 1.12 and -0.12 < p[1] < 1.12):
                 continue
             ult = i
-            out.append((round(i / fps, 3), q.name, round(max(dv, va), 1), round(float(talla), 2)))
+            out.append((round(i / fps, 3), q.name, round(max(dv, va), 1), round(float(talla), 2), bool(chuta)))
     return sorted(out)
 
 
@@ -115,13 +115,17 @@ def lista(m, esc, sc, fps, n, vivo, r) -> list:
     for f, _ in sorted((f, nm) for nm in vivo["rigs"] for f in vivo["infos"][nm].get("sustos", []))[:3]:
         out.append((round((f - 1) / fps, 3), "susto", 0.6))
     ultimo = {}
-    for t, nm, v, talla in _cosas(sc, fps, n, list(vivo["rigs"]), r):
-        s = "metal" if any(k in nm.lower() for k in METAL) else "chut" if any(k in nm.lower() for k in BALON) else "toc"
+    for t, nm, v, talla, chuta in _cosas(sc, fps, n, list(vivo["rigs"]), r):
+        s = "metal" if nm.lower().startswith(METAL) else ("chut" if chuta else "bote") if nm.lower().startswith(BALON) else "toc"
         if t - ultimo.get(s, -9) < (0.05 if s == "metal" else 0.12):
             continue
         ultimo[s] = t
         out.append((t, s, round(min(1.0, 0.3 + 0.05 * v) * (0.6 if talla < 0.15 else 1.0), 2), nm))
-    return sorted(out)
+    limpio = []
+    for x in sorted(out, key=lambda x: (x[0], x[1])):                 # dos sustos o dos caídas a la vez suenan una sola vez
+        if not any(y[1] == x[1] and x[0] - y[0] < 0.1 for y in limpio if x[1] != "metal"):
+            limpio.append(x)
+    return limpio
 
 
 def main() -> None:

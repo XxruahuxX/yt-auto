@@ -77,6 +77,12 @@ def chut() -> np.ndarray:
     return _tono(n, 260, 78, 0.016) * _cae(n, 26, 0.001) * 0.8 + _banda(n, 900, 5000) * _cae(n, 130, 0.0005) * 0.30
 
 
+def bote() -> np.ndarray:
+    """Balón que bota."""
+    n = int(0.20 * SR)
+    return _tono(n, 210, 105, 0.014) * _cae(n, 30, 0.001) * 0.55 + _banda(n, 500, 2200) * _cae(n, 110, 0.0005) * 0.16
+
+
 def toc() -> np.ndarray:
     n = int(0.14 * SR)
     return _tono(n, 520, 300, 0.012) * _cae(n, 42, 0.001) * 0.5 + _banda(n, 500, 3000) * _cae(n, 90, 0.0005) * 0.25
@@ -229,8 +235,18 @@ def temblor() -> np.ndarray:
     return _banda(n, 38, 170) * np.sin(np.pi * t / 0.9) ** 0.8 * (1 + 0.4 * np.sin(2 * np.pi * 11 * t)) * 0.5
 
 
-SONIDOS = {f.__name__: f for f in (corte, salto, caida, choque, chut, toc, metal, susto, papel, publico, burbuja, pinchazo, escape, resbalon, grillos, silbido, camara, lluvia, fuego,
-                                   hielo, alarma, temblor)}
+def pasada() -> np.ndarray:
+    """Un autobús que pasa muy cerca: crece, cruza en el centro (0,45 s) y se va más grave."""
+    n = int(1.0 * SR)
+    t = np.arange(n) / SR
+    x = (t - 0.45) / 0.45
+    env = np.exp(-(x / 0.42) ** 2)
+    motor = np.sign(np.sin(2 * np.pi * np.cumsum(96 - 26 / (1 + np.exp(-9 * x))) / SR)) * 0.10
+    return (_banda(n, 160, 1500) * 0.55 + motor) * env * 0.9
+
+
+SONIDOS = {f.__name__: f for f in (corte, salto, caida, choque, chut, bote, toc, metal, susto, papel, publico, burbuja, pinchazo, escape, resbalon, grillos, silbido, camara, lluvia, fuego,
+                                   hielo, alarma, temblor, pasada)}
 SONIDOS.update({k: v for k, v in audio.SFX.items() if k not in SONIDOS})
 
 
@@ -265,7 +281,7 @@ def mezclar(entrada: Path, escenas: list, salida: Path, solo: Path | None = None
     pico = np.abs(voz).max()
     env = np.convolve(np.abs(voz), np.ones(2205) / 2205, mode="same")
     duck = np.convolve(np.where(env > 0.10 * pico, 0.5, 1.0), np.ones(3307) / 3307, mode="same")
-    fx = np.tanh(fx * duck / 0.6) * 0.6 * pico * 0.62
+    fx = np.tanh(fx * duck / 0.6) * 0.6 * pico * 0.88
     x = voz + fx
     x *= min(1.0, 0.98 / np.abs(x).max())
     if solo:

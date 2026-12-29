@@ -132,7 +132,7 @@ def volcan(n, sube=()):
             key(p, f0 + df, scale=(e, e, e * 0.8))
         for f, z in sube:
             key(p, f, location=(x, y, z))
-    _area((0, -4.6, 0.25), 90, 4.0, (1.0, 0.42, 0.14), rot=(math.pi, 0, 0))        # resplandor desde abajo
+    _area((0, -4.6, 0.04), 90, 4.0, (1.0, 0.42, 0.14), rot=(math.pi, 0, 0))        # resplandor desde abajo
     _area((1.8, -1.4, 4.6), 170, 2.4, (1.0, 0.86, 0.74), rot=(math.radians(50), 0, math.pi - 0.35))
     _area((-2.4, -2.2, 3.4), 60, 2.0, (1.0, 0.6, 0.42), rot=(math.radians(58), 0, math.pi + 0.7))
 

@@ -838,6 +838,33 @@ def _colada(i, x, y, w, h, m):
     vapor(f"colada_v{i}", (x, y + 0.45, 0.1), 4, (196, 120, 104), 1.5, w * 1.1, 0.34, 0.26, 2.4, 7 + i)
 
 
+def _orillas():
+    """Lava más viva donde toca cada roca: sin eso parecen flotar."""
+    mar = bpy.data.objects.get("lava_mar")
+    rocas = [o for o in bpy.data.objects if o.type == "MESH" and o.data.materials and o.data.materials[0] and o.data.materials[0].name.startswith("roca_l")]
+    if mar is None or not rocas:
+        return
+    m = bpy.data.materials.new("de_orilla")
+    m.use_nodes = True
+    m.node_tree.nodes.clear()
+    k = Nodos(m.node_tree)
+    r = k.v("LENGTH", k.v("SUBTRACT", k.n("ShaderNodeUVMap").outputs[0], (0.5, 0.5, 0.0)))
+    f = k.m("POWER", k.m("SUBTRACT", 1.0, k.suave(r, 0.27, 0.5)), 1.7)
+    e = k.n("ShaderNodeEmission", (*_col((255, 206, 96)), 1), k.m("MULTIPLY", f, 1.5)).outputs[0]
+    k.n("ShaderNodeOutputMaterial", k.n("ShaderNodeAddShader", k.n("ShaderNodeBsdfTransparent").outputs[0], e).outputs[0])
+    m["vinilo"] = m["pulido"] = m["detalle"] = True
+    bpy.context.view_layer.update()
+    for i, o in enumerate(rocas):
+        c, q = o.matrix_world.translation, 0.85 * max(o.dimensions.x, o.dimensions.y) / 2 * 1.75
+        me = bpy.data.meshes.new(f"orilla{i}")
+        me.from_pydata([(-q, -q, 0), (q, -q, 0), (q, q, 0), (-q, q, 0)], [], [(0, 1, 2, 3)])
+        lay = me.uv_layers.new(name="UVMap")
+        for j, w in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))):
+            lay.data[j].uv = w
+        a = _sin_sombra(_obj(f"orilla{i}", me, m, (c.x, c.y, 0.012), padre=mar))
+        a.location = (c.x - mar.location.x, c.y - mar.location.y, 0.012)
+
+
 def _volcan(sc):
     # resplandor detrás de las columnas: el fondo deja de ser un muro negro
     m = bpy.data.materials.new("de_brasa")
@@ -875,6 +902,7 @@ def _volcan(sc):
     for i, (x, y, w, h) in enumerate(((3.25, -11.9, 0.40, 4.3), (-3.45, -12.2, 0.52, 5.3))):
         _colada(i, x, y, w, h, ml)
     halo("horno", (0, -10.5, 0.5), 1.0, (255, 120, 40), 0.30).scale = (8.0, 2.6, 1)
+    _orillas()
     vapor("humo_v", (1.6, -11.5, 0.3), 5, (110, 50, 52), 4.2, 0.9, 0.9, 0.24, 5.0, 3)
     return dict(motas=((0, -6.4, 1.6), (255, 176, 80), 34))
 
