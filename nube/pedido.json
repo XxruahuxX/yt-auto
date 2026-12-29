@@ -1,6 +1,6 @@
 {
- "guion": "guiones/190_refresco_cristiano.yaml",
- "modulo": "video_refresco",
+ "guion": "guiones/192_hielo_fuego.yaml",
+ "modulo": "video_elementos",
  "version": "v2",
  "ancho": 1080,
  "alto": 1920,
@@ -9,34 +9,34 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 2.317,
-   "n": 72
+   "dur": 2.925,
+   "n": 90
   },
   {
-   "anim": "x_3d_esconden",
-   "dur": 1.968,
-   "n": 61
+   "anim": "x_3d_hielo",
+   "dur": 2.101,
+   "n": 65
   },
   {
-   "anim": "x_3d_nobebe",
-   "dur": 1.757,
-   "n": 55
+   "anim": "x_3d_fuego",
+   "dur": 1.829,
+   "n": 57
   },
   {
-   "anim": "x_3d_regala",
-   "dur": 1.526,
-   "n": 49
+   "anim": "x_3d_choque",
+   "dur": 1.891,
+   "n": 59
   },
   {
-   "anim": "x_3d_boom",
-   "dur": 1.31,
-   "n": 41
+   "anim": "x_3d_lluvia",
+   "dur": 2.197,
+   "n": 69
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 2.687,
-   "n": 82
+   "dur": 2.697,
+   "n": 84
   }
  ],
- "pedido_en": "2026-12-29T14:59:04+00:00"
+ "pedido_en": "2026-12-29T15:00:24+00:00"
 }
