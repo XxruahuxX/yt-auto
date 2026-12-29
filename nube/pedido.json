@@ -1,6 +1,6 @@
 {
- "guion": "guiones/165_solo_cabeza.yaml",
- "modulo": "video_cabeza",
+ "guion": "guiones/174_messi_maradona.yaml",
+ "modulo": "video_dieces",
  "version": "v2",
  "ancho": 1080,
  "alto": 1920,
@@ -9,39 +9,29 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 2.135,
-   "n": 66
+   "dur": 2.18,
+   "n": 67
   },
   {
-   "anim": "x_3d_messi",
-   "dur": 3.403,
-   "n": 105
+   "anim": "x_3d_diez",
+   "dur": 2.808,
+   "n": 86
   },
   {
-   "anim": "x_3d_final",
-   "dur": 2.612,
-   "n": 81
+   "anim": "x_3d_guarda",
+   "dur": 1.872,
+   "n": 59
   },
   {
-   "anim": "x_3d_cristiano",
-   "dur": 2.599,
-   "n": 80
-  },
-  {
-   "anim": "x_3d_klose",
-   "dur": 3.219,
-   "n": 99
-  },
-  {
-   "anim": "x_3d_cinco",
-   "dur": 3.429,
-   "n": 105
+   "anim": "x_3d_bus",
+   "dur": 2.289,
+   "n": 71
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 2.037,
-   "n": 64
+   "dur": 2.894,
+   "n": 89
   }
  ],
- "pedido_en": "2026-12-29T20:24:22+00:00"
+ "pedido_en": "2026-12-29T20:24:23+00:00"
 }
