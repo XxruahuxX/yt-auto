@@ -197,6 +197,8 @@ if bpy is not None:
 
     def enciende(j, k, t, golpe=True):
         o = LUZ[(j, k)]
+        if o.get("ya"):
+            return
         key(o, max(1, fr(t) - 1), scale=(.001,) * 3)
         key(o, fr(t), scale=(1.22, 1.22, 2.2) if golpe else (1, 1, 1))
         key(o, fr(t) + 6, scale=(1, 1, 1))
@@ -205,6 +207,7 @@ if bpy is not None:
         """Aros ya encendidos al empezar la escena."""
         for k in range(1, n + 1):
             key(LUZ[(j, k)], 1, scale=(1, 1, 1))
+            LUZ[(j, k)]["ya"] = True
 
     class Salto:
         """Trayectoria sobre la cama elástica: botecitos y un gran salto (t0, dur, altura, volteretas)."""

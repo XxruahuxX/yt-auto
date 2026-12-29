@@ -1,0 +1,47 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: ""
+title: "¿Más GOLES antes de los 28: MESSI, CRISTIANO o MBAPPÉ? 🚀🤯 #shorts"
+description: |
+  Mbappé acaba de cumplir 28 años y la diferencia es de UN gol. 👇 ¿Quién llegará más lejos?
+  Goles oficiales antes de los 28: Mbappé 459, Messi 458, Cristiano 339 (datos a 20-12-2026; otras fuentes cuentan algún gol más).
+  Fuentes: beIN Sports, Stats Foot, MARCA.
+  Parodia animada: personajes caricaturizados; sin escudos ni logos.
+  #fútbol #mbappe #messi #cristiano #shorts
+tags: [mbappe, messi, cristiano ronaldo, goles, 28 años, animación 3d, fyp]
+# Referencia de formato: 2BqzHaWIDso. Imágenes, guion y voz propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Quién metió más goles antes de los veintiocho? ¿Messi, Cristiano... o Mbappé?"
+    highlight: ""
+    sfx: ["boom@0.1"]
+  - anim: x_3d_cris
+    say: "Cristiano llega a trescientos treinta y nueve. ¡Y se atasca!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_mbappe
+    say: "Mbappé. Mónaco, veintisiete. París, doscientos cincuenta y seis. Y en el Madrid, ciento nueve."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_messi
+    say: "Y Messi, con un solo club, cuatrocientos doce. ¡Lo adelanta!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. El último de los tres a esa edad... hoy es el máximo goleador de la historia."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_seleccion
+    say: "Falta la selección. Messi suma cuarenta y seis. Mbappé, sesenta y siete."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Messi, cuatrocientos cincuenta y ocho. Mbappé... ¡cuatrocientos cincuenta y nueve!"
+    pause: 0.7
+    highlight: ""
+    sfx: []

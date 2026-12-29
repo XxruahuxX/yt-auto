@@ -1,0 +1,47 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: ""
+title: "¿Más goles: LAMINE YAMAL, INIESTA o un PORTERO? 🧤🤯 #shorts"
+description: |
+  Uno de los tres se ponía los guantes. 👇 ¿Lo sabías?
+  Lamine Yamal: 75 goles oficiales con el Barça y España a 25-12-2026. Iniesta: poco más de 100 en toda su carrera. Rogério Ceni: 131 (69 de penalti, 61 de falta y 1 en jugada).
+  Fuentes: Yahoo Noticias, 442, Wikipedia.
+  Parodia animada: personajes caricaturizados; sin escudos ni logos.
+  #fútbol #lamineyamal #iniesta #rogerioceni #shorts
+tags: [lamine yamal, iniesta, rogerio ceni, jorge campos, portero goleador, animación 3d, fyp]
+# Referencia de formato: b3jg5249EzA. Imágenes, guion y voz propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Quién metió más goles? ¿Lamine Yamal, Iniesta... o un portero?"
+    highlight: ""
+    sfx: ["boom@0.1"]
+  - anim: x_3d_lamine
+    say: "Lamine, con diecinueve años, ya lleva setenta y cinco."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_iniesta
+    say: "Iniesta, el del gol del Mundial, pasa de cien por muy poco. ¡Y va primero!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_campos
+    say: "¿Y el portero? Jorge Campos jugaba hasta de delantero... y no llega ni a cincuenta."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. Falta otro portero: Rogério Ceni, de Brasil."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_ceni
+    say: "Sesenta y nueve de penalti. Sesenta y uno de falta. ¡Y uno en jugada!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Iniesta, poco más de cien. Un portero... ¡ciento treinta y uno!"
+    pause: 0.7
+    highlight: ""
+    sfx: []

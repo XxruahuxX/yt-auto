@@ -1,0 +1,44 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: ""
+title: "¿Quién llega ANTES a los 1.000 GOLES: CRISTIANO, MESSI o PELÉ? 🏁🤯 #shorts"
+description: |
+  La carrera a los mil goles, contando solo los oficiales. 👇 ¿Cuándo llegará Cristiano?
+  A los 30 años: Messi 565, Cristiano 463. Desde los 30: Messi 372, Cristiano 529.
+  Totales a 28 de diciembre de 2026: Cristiano 992, Messi 937. Pelé, 762 en partidos oficiales (la cifra cambia algo según la fuente).
+  Fuentes: Bloomberg Línea, El Comercio, Wikipedia.
+  Parodia animada: personajes caricaturizados; sin escudos ni logos.
+  #fútbol #cristiano #messi #pele #1000goles #shorts
+tags: [cristiano ronaldo, messi, pele, 1000 goles, goles oficiales, cr7, animación 3d, fyp]
+# Referencia de formato: CkObSy11qkQ. Imágenes, guion y voz propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Quién llega antes a los mil goles? ¿Cristiano, Messi... o Pelé?"
+    highlight: ""
+    sfx: ["boom@0.1", "pop@2.0", "pop@2.78", "pop@3.5"]
+  - anim: x_3d_salida
+    say: "¡Arrancan! Y aquí solo valen los goles oficiales."
+    highlight: ""
+    sfx: ["silbato@0.1", "whoosh@1.4", "pop@1.35"]
+  - anim: x_3d_pele
+    say: "Pelé llega a setecientos sesenta y dos... ¡y se queda sin pista!"
+    highlight: ""
+    sfx: ["whoosh@0.05", "ding@0.82", "crac@1.95", "fall@2.15", "pop@2.55"]
+  - anim: x_3d_treinta
+    say: "Quedan dos. A los treinta años, Messi le saca más de cien: quinientos sesenta y cinco, a cuatrocientos sesenta y tres."
+    highlight: ""
+    sfx: ["tick@1.17", "whoosh@1.9", "ding@3.35", "glup@5.0"]
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. Desde los treinta, Messi ha metido trescientos setenta y dos. ¡Y Cristiano, quinientos veintinueve!"
+    highlight: ""
+    sfx: ["pop@0.63", "whoosh@1.7", "ding@3.6", "whoosh@4.15", "boom@5.95"]
+  - anim: x_3d_cierre
+    say: "Con cuarenta y un años, Cristiano va por novecientos noventa y dos. ¡Le faltan ocho!"
+    pause: 0.7
+    highlight: ""
+    sfx: ["pop@0.28", "whoosh@1.5", "ding@2.25", "boom@4.02"]

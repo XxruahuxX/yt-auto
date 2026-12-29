@@ -156,6 +156,10 @@ if bpy is not None:
             """Tres casillas arriba: [(etiqueta, [(t, texto, "gris" | "verde" | "rojo")])]."""
             self.meta["ranuras"] = rs
 
+        def contadores(self, cs, meta=0):
+            """Tres contadores arriba: [(etiqueta, claves, (r, g, b), t_apagado)]; con `meta`, barra de avance hasta ese número."""
+            self.meta["contadores"] = [cs, meta]
+
         def titulo(self, l1, l2, t1=99):
             self.meta["titulo"] = [l1, l2, t1]
 
@@ -312,6 +316,27 @@ def _ranuras(im, meta, t):
                stroke_fill=(22, 16, 40))
 
 
+def _contadores(im, meta, t):
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(im)
+    cs, tope = meta["contadores"]
+    vs = [int(round(valor(c[1], t))) for c in cs]
+    for i, ((etq, cl, col, off), v) in enumerate(zip(cs, vs)):
+        x0 = 52 + i * 330
+        ap = t >= off
+        d.rounded_rectangle((x0, 78, x0 + 316, 222), 30, fill=(18, 14, 36, 255))
+        d.rounded_rectangle((x0 + 5, 83, x0 + 311, 217), 26, fill=(110, 112, 124, 255) if ap else (*col, 255),
+                            outline=(255, 214, 0, 255) if v and v == max(vs) else (255, 255, 255, 255), width=7)
+        _pega(im, _texto(str(v), 84, (255, 255, 255), 7), x0 + 158, 130, 1.1 if int(round(valor(cl, t - .09))) != v else 1.0)
+        d.text((x0 + 158, 193), etq, font=_f(27), fill=(255, 255, 255), anchor="mm", stroke_width=3, stroke_fill=(22, 16, 40))
+    if tope:
+        d.rounded_rectangle((60, 240, 1020, 262), 11, fill=(18, 14, 36, 255), outline=(255, 255, 255, 255), width=3)
+        for (etq, cl, col, off), v in sorted(zip(cs, vs), key=lambda q: q[1]):
+            x = 66 + 940 * min(1, v / tope)
+            d.ellipse((x - 19, 232, x + 19, 270), fill=(110, 112, 124, 255) if t >= off else (*col, 255), outline=(255, 255, 255, 255), width=4)
+        d.text((1012, 290), f"{tope:,}".replace(",", "."), font=_f(30), fill=(255, 214, 0), anchor="rm", stroke_width=4, stroke_fill=(22, 16, 40))
+
+
 def _chapa(im, txt, fondo, x, y, s):
     from PIL import Image, ImageDraw
     k = ("chapa", txt, tuple(fondo))
@@ -348,6 +373,8 @@ def _fotograma(arg):
         _marcador(im, meta, t)
     if meta.get("ranuras"):
         _ranuras(im, meta, t)
+    if meta.get("contadores"):
+        _contadores(im, meta, t)
     if meta["titulo"] and t < meta["titulo"][2]:
         _pega(im, _texto(meta["titulo"][0], 100, COL["blanco"]), W / 2, 130)
         _pega(im, _texto(meta["titulo"][1], 100, COL["amarillo"]), W / 2, 245)
