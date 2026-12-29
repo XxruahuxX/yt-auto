@@ -263,7 +263,7 @@ def s_muro(sc, dur):
         yf = yw + 0.42
         f0 = max(1, fg - 16)
         x0 = 2.7 if x >= 0 else -2.7                      # entran por los lados, en diagonal
-        y0 = yf + 1.5
+        y0 = yf + (1.5 if x else 3.1)                     # el tercero, por delante del que ya está sentado
         if fg < 16:
             x0, y0 = x + (x0 - x) * fg / 16, yf + 1.5 * fg / 16
         p.correr(f0, fg - 1, (x0, y0, 0), (x, yf + 0.15, 0), math.atan2(x - x0, y0 - yf - 0.15), pasos_s=3.6)

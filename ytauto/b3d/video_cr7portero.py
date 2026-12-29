@@ -286,7 +286,7 @@ def s_corner(sc, dur):
     p.reposo(fs + 24)
     p.pose(fs + 28, shoulders=((0.3, 0.75), (0.3, -0.75)), elbows=(-0.05, -0.05))
     for q, s, d in ((a, 1, 0), (b, -1, 2)):
-        x = 0.82 * s
+        x = 0.93 * s
         q.place((x, y - 0.15, 0), math.pi - 0.3 * s, 1)
         q.reposo(1)
         q.expresion(1, "enfadado")
