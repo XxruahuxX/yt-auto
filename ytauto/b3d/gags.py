@@ -72,29 +72,31 @@ def medir(sc, fps, n, rigs, base, real) -> dict:
     return out
 
 
-def main() -> None:
-    os.environ.update(B3D_FONDOS="0", B3D_FX="0")
+def escenas_de(args) -> list:
+    """[(escena, segundos)]: a mano («hoy:2.19») o del pedido de una rama («--pedido render/185»)."""
+    if "--pedido" in args:
+        t = subprocess.run(["git", "show", f"origin/{args[args.index('--pedido') + 1]}:nube/pedido.json"], check=True, capture_output=True, text=True).stdout
+        return [(e["anim"].removeprefix("x_3d_"), e["dur"]) for e in json.loads(t)["escenas"]]
+    return [(e, float(d)) for e, d in (x.split(":") for x in args if ":" in x)]
+
+
+def montar(m, esc, dur, mide):
+    """Monta la escena entera sin renderizar y devuelve lo que diga mide(sc, fps, n, vivo, plano de la escena, plan)."""
     import bpy
 
     from . import direccion, pulido
-    m = importlib.import_module("ytauto.b3d." + sys.argv[1])
-    if "--pedido" in sys.argv:
-        t = subprocess.run(["git", "show", f"origin/{sys.argv[sys.argv.index('--pedido') + 1]}:nube/pedido.json"], check=True, capture_output=True, text=True).stdout
-        escenas = [(e["anim"].removeprefix("x_3d_"), e["dur"]) for e in json.loads(t)["escenas"]]
-    else:
-        escenas = [(e, float(d)) for e, d in (x.split(":") for x in sys.argv[2:])]
+    res = {}
     aplicar = direccion.aplicar
-    for esc, dur in escenas:
-        res = {}
 
-        def con_medida(sc, fps, n, vivo):
-            base = direccion._lee_camaras(sc, fps, n)
-            r = aplicar(sc, fps, n, vivo)
-            res["planos"] = [(round(p["a"] / fps, 2), p["tipo"], p["quien"]) for p in r["planos"]]
-            res["fuera"] = medir(sc, fps, n, list(vivo["rigs"]), base, (r["C"], r["M"], r["L"]))
-            return r
-        direccion.aplicar = con_medida
-        direccion._de_la_escena = lambda que, esc=esc: ((getattr(m, que, None) or {}).get(esc), esc)
+    def con_medida(sc, fps, n, vivo):
+        base = direccion._lee_camaras(sc, fps, n)
+        r = aplicar(sc, fps, n, vivo)
+        res["r"] = mide(sc, fps, n, vivo, base, r)
+        return r
+    suyo = direccion._de_la_escena
+    direccion.aplicar = con_medida
+    direccion._de_la_escena = lambda que: ((getattr(m, que, None) or {}).get(esc), esc)
+    try:
         with tempfile.TemporaryDirectory() as d:
             m._set_out(d)
             bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -102,7 +104,19 @@ def main() -> None:
             with contextlib.redirect_stdout(io.StringIO()):
                 m.ESCENAS[esc](sc, dur)
                 pulido.finalizar(sc, m.FPS, m.F(dur), 216, 384, 1, encuadre_auto=False)
-        print(esc, " ".join(f"{a}:{t}{'·' + q if q else ''}" for a, t, q in res.get("planos", [])), "|", res.get("fuera") or "todo se ve", flush=True)
+    finally:
+        direccion.aplicar, direccion._de_la_escena = aplicar, suyo
+    return res.get("r")
+
+
+def main() -> None:
+    os.environ.update(B3D_FONDOS="0", B3D_FX="0")
+    m = importlib.import_module("ytauto.b3d." + sys.argv[1])
+    for esc, dur in escenas_de(sys.argv[2:]):
+        planos, fuera = montar(m, esc, dur, lambda sc, fps, n, vivo, base, r: (
+            [(round(p["a"] / fps, 2), p["tipo"], p["quien"]) for p in r["planos"]],
+            medir(sc, fps, n, list(vivo["rigs"]), base, (r["C"], r["M"], r["L"]))))
+        print(esc, " ".join(f"{a}:{t}{'·' + q if q else ''}" for a, t, q in planos), "|", fuera or "todo se ve", flush=True)
 
 
 if __name__ == "__main__":
