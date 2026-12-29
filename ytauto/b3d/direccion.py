@@ -122,6 +122,9 @@ class Escena:
             self.pie[nm] = r.pos
         self.R = {nm: 0.34 * 1.28 * k for nm, k in self.talla.items()}          # radio de la cabeza de vinilo
         self._f = None
+        # paneles de focos de las torres del estadio: un rectángulo blanco justo detrás de una cabeza parece un fallo
+        self.paneles = [sum((o.matrix_world @ Vector(q) for q in o.bound_box), Vector()) / 8 for o in bpy.data.objects
+                        if o.name in ("panel-11.5", "panel10.0", "panel34.0", "panel-34.0")]
 
     def en(self, i):
         if self._f != i:
@@ -184,6 +187,12 @@ def _nota(E, i, C, M, L, sujeto, actores=()):
         else:
             fuera = max(rx - x, x + rx - 1, 0.135 + ry - y, y + ry - 0.80) / (2 * rx)
             s -= (1.6 * min(1.0, max(0.25, fuera)) if ry > 0.05 else 0.3) + (1.6 if nm in actores else 0.0)
+    for P in E.paneles if sujeto else ():
+        p = _proy(C, M, L, P, ej)
+        if p is not None:
+            w, h = 3.4 * p[2] * ALTO / ANCHO, 2.2 * p[2]
+            if any(ry > 0.05 and abs(p[0] - x) < w + ry * ALTO / ANCHO and abs(p[1] - y) < h + ry for x, y, ry in vistos.values()):
+                s -= 2.2
     return s, vistos
 
 

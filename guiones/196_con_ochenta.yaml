@@ -18,7 +18,7 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Y si Messi y Cristiano jugaran con ochenta años?"
     highlight: "Messi Cristiano ochenta años"
-  # Imagen: Cristiano levanta una barra de pesas; Messi, a su lado, duerme de pie sobre el bastón
+  # Imagen: Cristiano levanta una mancuerna con cada mano; Messi, a su lado, duerme de pie sobre el bastón
   - anim: x_3d_pesas
     say: "En 2067, Cristiano aún levantaría pesas."
     highlight: "2067 Cristiano pesas"

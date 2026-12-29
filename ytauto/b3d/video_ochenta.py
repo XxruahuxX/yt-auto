@@ -150,24 +150,26 @@ def s_gancho(sc, dur):
 
 
 def s_pesas(sc, dur):
-    """Cristiano sube y baja la barra; en «pesas», a una mano. Messi duerme de pie."""
+    """Cristiano levanta una mancuerna con cada mano, a la vez que mira a cámara. Messi duerme de pie."""
     t = T["pesas"]
     n, fl = F(dur), F(t["levantaria"])
     a, b = abuelo_messi(), abuelo_cr7()
     xb = -0.42
     de_pie(b, (xb, Y + 0.1, 0), math.pi)
-    barra = pivot("barra", (0, 0, 0))
-    ac, ne = _mat("acero", (196, 200, 210), 0.25, 0.8), _mat("disco", (34, 36, 46), 0.5, 0.3)
-    _cilindro("barra_c", (-0.95, 0, 0), (0.95, 0, 0), 0.028, ac, barra)
-    for s in (-1, 1):
-        for i, (r, d) in enumerate(((0.32, 0.0), (0.26, 0.09), (0.18, 0.17))):
-            _cilindro(f"disco{s}{i}", (s * (0.66 + d), 0, 0), (s * (0.73 + d), 0, 0), r, ne if i != 1 else _mat("disco_r", (214, 40, 50), 0.5, 0.3), barra, verts=40)
-    k = b.root.scale.x
-    for i, f in enumerate(range(1, n + 14, 9)):                      # arriba y abajo
-        u = i % 2
-        b.pose(f, shoulders=((-2.75, -0.35), (-2.75, 0.35)) if u else ((-1.25, 0.55), (-1.25, -0.55)), elbows=(-0.1, -0.1) if u else (-1.75, -1.75), hips=(-0.1 * (1 - u),) * 2,
-               knees=(0.25 * (1 - u) + 0.05,) * 2, pelvis_z=-0.03 * (1 - u))
-        key(barra, f, location=(xb, Y + 0.1 + (0.2 if u else 0.42) * k, (2.42 if u else 1.42) * k), rotation_euler=(0, 0.03 * (-1) ** (i // 2), 0))
+    ac, ne, rj = _mat("acero", (196, 200, 210), 0.25, 0.8), _mat("disco", (34, 36, 46), 0.5, 0.3), _mat("disco_r", (214, 40, 50), 0.5, 0.3)
+    for sx, nm in ((-1, "L"), (1, "R")):                             # una mancuerna en cada mano: la barra le cruzaba la cabeza
+        g = pivot(f"manc{nm}", (0, 0, 0))
+        g.parent, g.location = b.el[nm], (sx * 0.034, -0.02, -0.325)
+        _cilindro(f"manc_c{nm}", (-0.17, 0, 0), (0.17, 0, 0), 0.022, ac, g)
+        for s in (-1, 1):
+            _cilindro(f"manc_a{nm}{s}", (s * 0.075, 0, 0), (s * 0.125, 0, 0), 0.125, ne, g, verts=40)
+            _cilindro(f"manc_b{nm}{s}", (s * 0.125, 0, 0), (s * 0.16, 0, 0), 0.095, rj, g, verts=40)
+    for i, f in enumerate(range(1, n + 14, 8)):                      # arriba y abajo, una mano cada vez
+        us = (i % 2, 1 - i % 2)
+        ry = [1.15 + 1.25 * u for u in us]                           # brazo en cruz o estirado hacia arriba y afuera
+        b.pose(f, shoulders=((0, ry[0]), (0, -ry[1])), elbows=(-0.05, -0.05), hips=(-0.08, -0.08), knees=(0.2, 0.2), pelvis_z=-0.02, lean=0.0)
+        for nm, sg, u in (("L", 1, us[0]), ("R", -1, us[1])):
+            key(b.el[nm], f, rotation_euler=(-0.05, sg * (1.7 - 1.45 * u), 0))
     b.expresion(1, "enfadado")
     b.expresion(fl, "feliz")
     b.cabeza(1, 0.0, -0.05)
