@@ -152,7 +152,7 @@ def detective(p):
         w = sphere(f"gd_o{s}", (0.1 * s, 0.02, z + 0.14), (0.11, 0.04, 0.05), o, p.neck, seg=20, rings=12)
         w.rotation_euler = (0, -0.35 * s, 0)
     sphere("gd_b", (0, 0.02, z + 0.13), (0.04,) * 3, o, p.neck, seg=16, rings=10)
-    for q in ("_flequillo", "_flequillo2"):                         # el flequillo, debajo de la gorra y no a través
+    for q in ("_flequillo", "_flequillo2", "_ceja-1", "_ceja1"):    # flequillo y cejas, debajo de la gorra y no a través
         if p.n + q in bpy.data.objects:
             bpy.data.objects[p.n + q].hide_render = True
     return p

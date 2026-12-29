@@ -86,7 +86,7 @@ def pelota(claves, nombre="pelota"):
 
 # ------------------------------------------------------------------ personajes
 def camisola(p, col, talla=1.0, bajo=0.72, franja=BLANCO):
-    """Camiseta de 1990: tres tallas de más, con cuello de camisa, franja en el pecho y mangas hasta el codo. Devuelve las piezas."""
+    """Camiseta de 1990: tres tallas de más, con cuello de camisa, franja en el pecho y mangas anchas. Devuelve las piezas."""
     m, b = _mat(p.n + "_cami", col, 0.85, 0.0), _mat(p.n + "_cuello", BLANCO, 0.8, 0.0)
     k = talla
     piezas = []
@@ -97,7 +97,7 @@ def camisola(p, col, talla=1.0, bajo=0.72, franja=BLANCO):
         attach(o, p.torso)
         piezas.append(o)
     for nm in ("L", "R"):
-        for n, r0, r1, a, h, mm in (("manga", 0.13, 0.19 * k, -0.15, 0.34, m), ("puno", 0.188 * k, 0.198 * k, -0.31, 0.04, b)):
+        for n, r0, r1, a, h, mm in (("manga", 0.13, 0.185 * k, -0.09, 0.22, m), ("puno", 0.183 * k, 0.193 * k, -0.19, 0.04, b)):    # el codo, fuera: doblado, el antebrazo se metía en la tela
             bpy.ops.mesh.primitive_cone_add(vertices=36, radius1=r1, radius2=r0, depth=h, location=(0, 0, 0))
             o = bpy.context.active_object
             o.name = f"{p.n}_{n}{nm}"

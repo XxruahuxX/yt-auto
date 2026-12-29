@@ -50,7 +50,7 @@ def medir(sc) -> tuple[list, dict, dict, dict]:
     import numpy as np
     quien = sorted(o.name[:-7] for o in bpy.data.objects if o.type == "MESH" and o.name.endswith("_cabeza"))
     piezas = {q: [bpy.data.objects[q + s] for s in PIEZAS if q + s in bpy.data.objects and not bpy.data.objects[q + s].hide_render] for q in quien}
-    suelas = {q: [o for o in bpy.data.objects if o.type == "MESH" and o.name.startswith(q + "_suela") and not o.hide_render] for q in quien}
+    suelas = {q: [o for o in bpy.data.objects if o.name in (q + "_suelaL", q + "_suelaR") and not o.hide_render] for q in quien}
     cruces, suelo, botas = {}, {}, {}
     for f in range(sc.frame_start, sc.frame_end + 1, CADA):
         sc.frame_set(f)
