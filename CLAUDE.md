@@ -28,6 +28,11 @@ Este archivo existe para AHORRAR TOKENS: lee esto en vez de explorar el repo.
 - Stats: `python -m ytauto.stats` (si el permiso de YouTube ha caducado, usa la clave de la API) y `python -m ytauto.tiktok stats`.
 - Revisión visual: `python -m ytauto.hoja VIDEO.mp4|CARPETA_PNG [SALIDA.jpg] [N]` → UN JPG con N fotogramas.
 
+- Nadie atraviesa a nadie: `python -m ytauto.b3d.cruces <mod> escena:dur …` lo mide sin renderizar. Pásalo antes de cada render.
+- Imagen y movimiento van solos al llamar a `finalizar()`: 30 fps, gestos, efectos, cortes de cámara, estadio o decorado.
+  Si un corte tapa la acción: `TOMAS = {"escena": [(desde_s, hasta_s, "corto|lateral|contra|bajo|base", personaje)]}` en el
+  módulo; `[]` deja solo el plano de la escena. Se apagan con `B3D_VIDA=0`, `B3D_FX=0`, `B3D_DIRECCION=0` o `B3D_FONDOS=0`.
+- Volumen final: -15 LUFS con pico bajo -1,2 dBTP (el montaje sale a unos -21).
 - Sin PC: `python -m ytauto.nube pedir guiones/X.yaml <módulo>` y, al acabar, `python -m ytauto.nube bajar <nº>` (docs/nube.md).
 
 ## Cómo gastar pocos tokens
