@@ -1,6 +1,6 @@
 {
- "guion": "guiones/175_cristiano_portero.yaml",
- "modulo": "video_cr7portero",
+ "guion": "guiones/178_messi_mexicano.yaml",
+ "modulo": "video_mexicano",
  "version": "v2",
  "ancho": 1080,
  "alto": 1920,
@@ -9,29 +9,34 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 1.859,
-   "n": 59
+   "dur": 1.375,
+   "n": 44
   },
   {
-   "anim": "x_3d_salto",
-   "dur": 4.139,
-   "n": 126
+   "anim": "x_3d_muro",
+   "dur": 2.952,
+   "n": 91
   },
   {
-   "anim": "x_3d_penalti",
-   "dur": 2.288,
-   "n": 71
+   "anim": "x_3d_culpable",
+   "dur": 2.572,
+   "n": 80
   },
   {
-   "anim": "x_3d_corner",
-   "dur": 2.096,
-   "n": 65
+   "anim": "x_3d_salsa",
+   "dur": 2.829,
+   "n": 87
+  },
+  {
+   "anim": "x_3d_adios",
+   "dur": 1.148,
+   "n": 37
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 1.885,
-   "n": 59
+   "dur": 2.53,
+   "n": 79
   }
  ],
- "pedido_en": "2026-12-29T17:59:57+00:00"
+ "pedido_en": "2026-12-29T18:00:03+00:00"
 }
