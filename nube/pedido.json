@@ -1,6 +1,6 @@
 {
- "guion": "guiones/181_haaland_se_cae.yaml",
- "modulo": "video_caida",
+ "guion": "guiones/190_refresco_cristiano.yaml",
+ "modulo": "video_refresco",
  "version": "v2",
  "ancho": 1080,
  "alto": 1920,
@@ -9,34 +9,34 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 2.463,
-   "n": 76
+   "dur": 2.317,
+   "n": 72
   },
   {
-   "anim": "x_3d_menos",
-   "dur": 1.721,
-   "n": 54
+   "anim": "x_3d_esconden",
+   "dur": 1.968,
+   "n": 61
   },
   {
-   "anim": "x_3d_carretilla",
-   "dur": 3.002,
-   "n": 92
+   "anim": "x_3d_nobebe",
+   "dur": 1.757,
+   "n": 55
   },
   {
-   "anim": "x_3d_vuelta",
-   "dur": 2.735,
-   "n": 85
+   "anim": "x_3d_regala",
+   "dur": 1.526,
+   "n": 49
   },
   {
-   "anim": "x_3d_heroe",
-   "dur": 1.318,
-   "n": 42
+   "anim": "x_3d_boom",
+   "dur": 1.31,
+   "n": 41
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 3.103,
-   "n": 95
+   "dur": 2.687,
+   "n": 82
   }
  ],
- "pedido_en": "2026-12-29T12:43:30+00:00"
+ "pedido_en": "2026-12-29T12:43:32+00:00"
 }
