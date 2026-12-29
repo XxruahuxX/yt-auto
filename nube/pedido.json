@@ -1,6 +1,6 @@
 {
- "guion": "guiones/167_goles_olimpicos.yaml",
- "modulo": "video_olimpicos",
+ "guion": "guiones/162_porteros_robot.yaml",
+ "modulo": "video_robots",
  "version": "v2",
  "ancho": 1080,
  "alto": 1920,
@@ -9,34 +9,39 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 3.15,
-   "n": 97
+   "dur": 3.794,
+   "n": 116
   },
   {
-   "anim": "x_3d_cero",
-   "dur": 3.628,
-   "n": 111
+   "anim": "x_3d_messi",
+   "dur": 2.06,
+   "n": 64
   },
   {
-   "anim": "x_3d_neymar",
-   "dur": 2.246,
+   "anim": "x_3d_messi_gol",
+   "dur": 1.129,
+   "n": 36
+  },
+  {
+   "anim": "x_3d_cristiano",
+   "dur": 3.874,
+   "n": 119
+  },
+  {
+   "anim": "x_3d_paradas",
+   "dur": 2.262,
    "n": 70
   },
   {
-   "anim": "x_3d_mundial",
-   "dur": 4.031,
-   "n": 124
-  },
-  {
-   "anim": "x_3d_rey",
-   "dur": 3.476,
-   "n": 106
+   "anim": "x_3d_esquina",
+   "dur": 3.517,
+   "n": 107
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 2.899,
-   "n": 90
+   "dur": 1.976,
+   "n": 61
   }
  ],
- "pedido_en": "2026-12-29T19:40:15+00:00"
+ "pedido_en": "2026-12-29T19:40:17+00:00"
 }
