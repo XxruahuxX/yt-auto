@@ -1,6 +1,6 @@
 {
- "guion": "guiones/179_haaland_piso.yaml",
- "modulo": "video_piso",
+ "guion": "guiones/163_delanteros_porteros.yaml",
+ "modulo": "video_guantes_delanteros",
  "version": "v2",
  "ancho": 1080,
  "alto": 1920,
@@ -9,34 +9,39 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 2.372,
-   "n": 74
+   "dur": 2.292,
+   "n": 71
   },
   {
-   "anim": "x_3d_nevera",
-   "dur": 2.234,
-   "n": 70
+   "anim": "x_3d_kane",
+   "dur": 3.274,
+   "n": 101
   },
   {
-   "anim": "x_3d_desayuno",
-   "dur": 2.334,
-   "n": 72
+   "anim": "x_3d_falta",
+   "dur": 1.938,
+   "n": 61
   },
   {
-   "anim": "x_3d_gafas",
-   "dur": 1.664,
-   "n": 52
+   "anim": "x_3d_giroud",
+   "dur": 4.472,
+   "n": 136
   },
   {
-   "anim": "x_3d_cinta",
-   "dur": 1.923,
-   "n": 60
+   "anim": "x_3d_semana",
+   "dur": 2.576,
+   "n": 80
+  },
+  {
+   "anim": "x_3d_pele",
+   "dur": 3.508,
+   "n": 107
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 2.333,
-   "n": 72
+   "dur": 2.683,
+   "n": 82
   }
  ],
- "pedido_en": "2026-12-29T18:00:09+00:00"
+ "pedido_en": "2026-12-29T19:40:11+00:00"
 }
