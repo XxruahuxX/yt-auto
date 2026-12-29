@@ -1,6 +1,6 @@
 {
- "guion": "guiones/151_sin_penaltis.yaml",
- "modulo": "video_up151",
+ "guion": "guiones/167_goles_olimpicos.yaml",
+ "modulo": "video_olimpicos",
  "version": "v2",
  "ancho": 1080,
  "alto": 1920,
@@ -9,29 +9,34 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 3.507,
-   "n": 107
+   "dur": 3.15,
+   "n": 97
   },
   {
-   "anim": "x_3d_total",
-   "dur": 5.764,
-   "n": 175
+   "anim": "x_3d_cero",
+   "dur": 3.628,
+   "n": 111
   },
   {
-   "anim": "x_3d_penaltis",
-   "dur": 4.982,
-   "n": 152
+   "anim": "x_3d_neymar",
+   "dur": 2.246,
+   "n": 70
   },
   {
-   "anim": "x_3d_quita",
-   "dur": 4.747,
-   "n": 145
+   "anim": "x_3d_mundial",
+   "dur": 4.031,
+   "n": 124
+  },
+  {
+   "anim": "x_3d_rey",
+   "dur": 3.476,
+   "n": 106
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 3.033,
-   "n": 94
+   "dur": 2.899,
+   "n": 90
   }
  ],
- "pedido_en": "2026-12-29T19:40:13+00:00"
+ "pedido_en": "2026-12-29T19:40:15+00:00"
 }
