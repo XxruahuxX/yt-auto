@@ -1,6 +1,6 @@
 {
- "guion": "guiones/193_profe_gimnasia.yaml",
- "modulo": "video_profe",
+ "guion": "guiones/190_refresco_cristiano.yaml",
+ "modulo": "video_refresco",
  "version": "v2",
  "ancho": 1080,
  "alto": 1920,
@@ -9,34 +9,34 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 2.541,
-   "n": 79
+   "dur": 2.317,
+   "n": 72
   },
   {
-   "anim": "x_3d_abdominales",
-   "dur": 2.397,
-   "n": 75
+   "anim": "x_3d_esconden",
+   "dur": 1.968,
+   "n": 61
   },
   {
-   "anim": "x_3d_excusa",
-   "dur": 2.022,
-   "n": 64
+   "anim": "x_3d_nobebe",
+   "dur": 1.757,
+   "n": 55
   },
   {
-   "anim": "x_3d_examen",
-   "dur": 1.779,
-   "n": 56
+   "anim": "x_3d_regala",
+   "dur": 1.526,
+   "n": 49
   },
   {
-   "anim": "x_3d_nota",
-   "dur": 2.524,
-   "n": 79
+   "anim": "x_3d_boom",
+   "dur": 1.31,
+   "n": 41
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 2.253,
-   "n": 70
+   "dur": 2.687,
+   "n": 82
   }
  ],
- "pedido_en": "2026-12-29T20:28:17+00:00"
+ "pedido_en": "2026-12-29T20:28:19+00:00"
 }
