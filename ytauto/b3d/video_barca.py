@@ -364,7 +364,7 @@ def s_banda(sc, dur):
     a, b = messi(), lamine()
     y0, y1 = Y - 3.4, Y + 0.3
     for p, s in ((a, 1), (b, -1)):
-        x = 0.31 * s
+        x = 0.47 * s                                      # hombro con hombro: se empujan, no se atraviesan
         p.correr(1, fb, (x, y0, 0), (x, y1, 0), math.pi)
         p.expresion(1, "enfadado")
         for i, f in enumerate(range(1, fb - 2, 6)):       # se empujan con el hombro
@@ -372,7 +372,7 @@ def s_banda(sc, dur):
         p.expresion(fb, "dolor")
         zs = -0.48 if s > 0 else -0.51                     # acaban sentados en el césped
         for df, dx, z, giro in ((1, 0.0, 0.0, 0.0), (5, 0.17, 0.3, -0.3), (9, 0.26, 0.15, -0.2), (13, 0.32, zs, 0.0), (16, 0.32, zs + 0.08, 0.0), (19, 0.32, zs, 0.0)):
-            key(p.root, fb + df, location=Vector((x + dx * s, y1 + 0.01 * df, z)), rotation_euler=(0, s * giro, math.pi))
+            key(p.root, fb + df, location=Vector((x + 0.6 * dx * s, y1 + 0.01 * df, z)), rotation_euler=(0, s * giro, math.pi))
         p.pose(fb + 1, hips=(0.2, -0.9), knees=(0.3, 0.4), shoulders=((-0.4, 0.6), (-0.4, -0.6)), elbows=(-0.6, -0.6))
         p.pose(fb + 6, hips=(-0.9, -0.7), knees=(0.7, 0.9), shoulders=((-0.6, 1.7), (-0.6, -1.7)), elbows=(-0.2, -0.2))
         p.pose(fb + 13, hips=(-1.45, -1.5), knees=(0.1, 0.1), shoulders=((0.5, 0.45), (0.5, -0.45)), elbows=(-0.1, -0.1), lean=-0.12)

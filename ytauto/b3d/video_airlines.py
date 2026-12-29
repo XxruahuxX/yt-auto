@@ -509,7 +509,7 @@ def s_cierre(sc, dur):
 
 ESCENAS = {"gancho": s_gancho, "embarque": s_embarque, "genova": s_genova, "larguero": s_larguero, "madrid": s_madrid,
            "aro": s_aro, "cierre": s_cierre}
-TOMAS = {"genova": [], "madrid": []}                                     # desde abajo, la cabeza tapaba el contador
+TOMAS = {"genova": [], "madrid": [], "larguero": []}                                     # desde abajo, la cabeza tapaba el contador
 ROTULOS = {
     "gancho": [("¿MÁS ALTO?", "amarillo", 0.1, 1.3), ("¡QUE EL LARGUERO!", "amarillo", 1.67, None)],
     "embarque": [("CR7 AIRLINES", "amarillo", 0.73, 1.6), ("¡DESPEGAMOS!", "blanco", 1.8, None)],

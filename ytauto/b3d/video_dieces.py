@@ -135,7 +135,7 @@ def s_gancho(sc, dur):
         p.cabeza(fm, 0.7 * s, 0.0)
         p.expresion(fm + 2, "feliz")
         p.place((0.68 * s, Y, 0), math.pi, fm - 4)
-        p.place((0.42 * s, Y, 0), math.pi, fm + 5)
+        p.place((0.53 * s, Y, 0), math.pi, fm + 5)          # se tocan las cabezas, no se meten una en otra
         fuera, dentro = (-0.2, 2.3 * s), (0.15, -1.35 * s)      # brazo por el hombro y puño arriba
         for i, ff in enumerate(range(fm + 5, F(dur) + 6, 6)):
             q = 0.2 if i % 2 else 0.0
@@ -209,12 +209,12 @@ def s_guarda(sc, dur):
     r.expresion(fd + 8, "grito")
     # Diego: entra por detrás de Messi, puños en alto
     b.expresion(1, "enfadado")
-    b.place((2.6, Y - 0.75, 0), math.pi / 2 + math.pi, 1)
-    b.correr(fd - 12, fd + 4, (2.6, Y - 0.75, 0), (0.1, Y - 0.3, 0), -math.pi / 2 + 2 * math.pi, pasos_s=3.4)
-    b.place((0.08, Y - 0.25, 0), math.pi + 0.7, fd + 7)
+    b.place((2.6, Y - 1.25, 0), math.pi / 2 + math.pi, 1)
+    b.correr(fd - 12, fd + 4, (2.6, Y - 1.25, 0), (0.02, Y - 0.62, 0), -math.pi / 2 + 2 * math.pi, pasos_s=3.4)
+    b.place((0.0, Y - 0.5, 0), math.pi + 0.7, fd + 7)
     b.pose(fd + 7, shoulders=((-0.3, 2.4), (-1.3, -0.1)), elbows=(-0.7, -0.6), lean=0.12)
     b.pose(fd + 11, shoulders=((-0.3, 2.1), (-1.4, -0.1)), elbows=(-1.0, -0.4), lean=0.18)
-    b.correr(fd + 13, F(dur) + 6, (0.08, Y - 0.25, 0), (-2.4, Y + 0.65, 0), -math.pi / 2 - 0.4 + 2 * math.pi, pasos_s=3.6)
+    b.correr(fd + 13, F(dur) + 6, (0.0, Y - 0.5, 0), (-2.4, Y + 0.65, 0), -math.pi / 2 - 0.4 + 2 * math.pi, pasos_s=3.6)
     b.expresion(fh, "grito")
     pelota([(1, (0.7, Y - 0.4, R_BAL)), (fg, (0.15, Y + 0.55, R_BAL)), (fg + 8, (0.7, Y + 1.1, 0.6)), (fg + 16, (1.0, Y + 1.0, R_BAL)), (F(dur) + 3, (1.05, Y + 1.0, R_BAL))])
     campo()
@@ -326,7 +326,8 @@ def s_cierre(sc, dur):
 
 
 ESCENAS = {"gancho": s_gancho, "diez": s_diez, "guarda": s_guarda, "bus": s_bus, "cierre": s_cierre}
-TOMAS = {"diez": []}                                                      # el 1 y el 0 se leen juntos
+TOMAS = {"diez": [],                                                      # el 1 y el 0 se leen juntos
+         "gancho": [(0.3, 0.72, "corto", "messi"), (0.72, 1.35, "corto", "diego"), (1.35, 9.0, "base")]}   # cada nombre, su cara; el abrazo, entero
 ROTULOS = {
     "gancho": [("DOS DIECES", "amarillo", T["gancho"]["mismo"], None)],
     "diez": [("1 + 0 = 10", "amarillo", T["diez"]["cero"] + 0.15, None)],
