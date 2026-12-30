@@ -78,3 +78,14 @@
   cielo: {mas: [[0.15, publico, 0.7]]}
 196:
   siu: {mas: [[1.62, crac, 1.0]]}
+230:
+  gancho: {mas: [[0.05, publico, 0.5], [0.17, metal, 0.4], [0.71, metal, 0.3], [2.50, resbalon, 0.6]]}
+  siete: {mas: [[1.04, choque, 0.7], [1.08, publico, 0.6], [1.21, metal, 0.7], [2.77, ding, 0.4]]}
+  dos: {mas: [[1.04, choque, 0.7], [1.08, publico, 0.6], [1.21, metal, 0.7], [2.07, tick, 0.5], [2.40, tick, 0.5]]}
+  primera: {mas: [[0.10, papel, 0.3], [0.43, papel, 0.3], [0.77, papel, 0.3], [1.31, choque, 0.7], [1.36, publico, 0.7], [1.48, metal, 0.7], [2.03, boom, 0.5]]}
+  final: {mas: [[0.15, pasada, 0.6], [2.38, metal, 1.0], [2.45, publico, 0.7], [2.88, choque, 0.7]]}
+  cinco: {mas: [[0.21, choque, 0.7], [0.25, publico, 0.4], [0.37, metal, 0.6], [0.92, choque, 0.7], [1.08, metal, 0.6], [1.75, choque, 0.7], [1.80, publico, 0.7], [1.91, metal, 0.6]]}
+  tres: {sin: [toc], mas: [[0.00, lluvia, 0.7], [1.36, boom, 0.5], [1.42, pasada, 0.8], [2.05, temblor, 0.6], [2.96, choque, 0.8], [3.12, metal, 0.6], [3.50, choque, 0.8], [3.66, metal, 0.6], [4.04, choque, 0.8], [4.10, publico, 0.8], [4.20, metal, 0.6], [4.80, boom, 0.55]]}
+  solo: {mas: [[1.25, ding, 0.5], [2.20, resbalon, 0.4]]}
+  modric: {mas: [[0.33, temblor, 0.7], [0.36, choque, 0.7], [0.42, metal, 0.35], [0.50, metal, 0.35], [0.58, metal, 0.35], [0.67, metal, 0.35], [0.75, metal, 0.35], [0.83, metal, 0.5], [0.90, publico, 0.6], [1.85, ding, 0.5]]}
+  cierre: {mas: [[0.33, tick, 0.5], [0.54, tick, 0.5], [0.75, tick, 0.5], [1.42, pasada, 0.7], [1.77, boom, 0.6]]}
