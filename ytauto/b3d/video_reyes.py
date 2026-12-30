@@ -45,7 +45,8 @@ if bpy is not None:
     from .famosos import MESSI, CR7, NEYMAR
     from .pulido import finalizar
     from .video_iberia import numero, oro_m, _mat, corona
-    from .video_maldicion import aparecer, confeti_desde, copa_mundo, oculto
+    from .video_bernabeu import copa_europa
+    from .video_maldicion import aparecer, confeti_desde, oculto
     from .video_penalti import FPS, F, vida
     from .video_temblor import _alto, mirar_a
 
@@ -469,10 +470,13 @@ def s_cristiano(sc, dur):
     gx, gy, la = 0.80, -5.85, 0.36
     regalo("g", (gx, gy, 0), la, (38, 104, 226), (255, 206, 60))
     tapa = [bpy.data.objects[n] for n in ("de_tapag", "lazog-1", "lazog1")]
-    copa = copa_mundo("copa", (gx, gy, 0.2), 0.95)
-    for f, z, k in ((1, 0.2, 0.001), (f_copa - 3, 0.2, 0.001), (f_copa - 2, 0.35, 0.95), (f_copa + 5, 1.42, 1.05), (f_copa + 9, 1.24, 0.95),
-                    (f_aparta, 1.28, 0.95), (f_aparta + 5, 0.3, 0.95), (f_aparta + 6, 0.2, 0.001)):
-        key(copa, f, location=Vector((gx, gy, z)), scale=(k,) * 3)
+    copa = copa_europa("copa", (gx, gy, 0.2), 1.0)                          # la de plata con orejas: la dorada es la del Mundial
+    pl = bpy.data.materials["plata_europa"].node_tree.nodes["Principled BSDF"]                             # de noche la plata solo refleja cielo oscuro
+    pl.inputs["Emission Color"].default_value, pl.inputs["Emission Strength"].default_value = (0.72, 0.80, 1.0, 1), 0.28
+    for f, z, k, g in ((1, 0.2, 0.001, 0.0), (f_copa - 3, 0.2, 0.001, 0.0), (f_copa - 2, 0.35, 1.0, -0.9), (f_copa + 5, 1.36, 1.3, 0.35), (f_copa + 9, 1.18, 1.15, 0.0),
+                       (f_copa + 15, 1.23, 1.15, -0.45), (f_aparta, 1.2, 1.15, 0.3), (f_aparta + 5, 0.25, 1.0, 0.0), (f_aparta + 6, 0.2, 0.001, 0.0)):
+        key(copa, f, location=Vector((gx, gy, z)), scale=(k,) * 3, rotation_euler=(0, 0, g))
+    confeti_desde((gx, gy, 0.7), 0.7, 2.1, 26, f_copa, F(dur) + 24, 1583)
     for o in tapa:                                                          # la tapa salta y vuelve a cerrar
         o0, r0 = Vector(o.location), tuple(o.rotation_euler)
         for f, d, g in ((1, (0, 0, 0), 0), (f_copa - 4, (0, 0, 0), 0), (f_copa + 2, (0.42, -0.25, 0.85), 1.0), (f_copa + 9, (0.72, -0.5, -0.02 * la), 1.35),
