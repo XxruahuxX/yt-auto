@@ -286,7 +286,7 @@ if bpy is not None:
             _torno(f"bs{i}", [(0, 0), (1.0, 0), (1.0, .2), (.88, .3), (0, .3)], mat(f"base{c}", srgb(*c), .4, coat=.5), 40, (x, 0, 0))
             cil = _torno(f"cr{i}", [(R, .3), (R, alto)], cr, 40, (x, 0, 0))
             cil.visible_shadow = False
-            for k, z in enumerate((.36, alto * .5, alto)):
+            for z in (.36, alto):
                 bpy.ops.mesh.primitive_torus_add(major_radius=R + .02, minor_radius=.045, location=(x, 0, z), major_segments=40, minor_segments=8)
                 bpy.context.active_object.data.materials.append(an)
             if marcas and D * marcas > .5:

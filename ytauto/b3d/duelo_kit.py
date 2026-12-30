@@ -343,3 +343,48 @@ if bpy is not None:
         _caja(nombre + "p", loc, (w, .09, alto * 1.75), mat(f"pl{col}", srgb(*col), .45, coat=.4), padre, bisel=.04)
         _caja(nombre + "m", (loc[0], loc[1] - .02, loc[2]), (w + .1, .07, alto * 1.75 + .1), mat("pl_marco", srgb(255, 255, 255), .5), padre, bisel=.05)
         numero(nombre + "t", texto, (loc[0], loc[1] + .06, loc[2]), tx, mat(f"pl_t{tinta}", srgb(*tinta), .4, emit=.15), parent=padre)
+
+    # ------------------------------------------------------------------ comunes a los duelos 231-251
+    def busto(t, p, lado=.8, d=4.0, z=1.5, lente=32):
+        """Medio cuerpo, con sitio para los contadores arriba y la cifra debajo de la cara."""
+        return dict(t=t, sigue=p.pos, de=((lado, d, 1.72), (lado * .7, d - .4, 1.66)), mira=((0, 0, z), (0, 0, z)), lente=lente)
+
+    def _metalico(n, col, r=.24):
+        m = mat(n, srgb(*col), r)
+        m.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = .85
+        return m
+
+    def trofeo(tipo, nombre):
+        """Trofeo suelto: "mundial", "champions", "balon" (Balón de Oro) o "liga"."""
+        if tipo == "mundial":
+            return copa_mundo(nombre, (0, 0, -70), 1.0)
+        if tipo == "champions":
+            from .video_bernabeu import copa_europa
+            c = copa_europa(nombre, (0, 0, -70), 1.0)
+            for o in c.children:
+                o.data.materials[0] = mat("plata_dibujo", srgb(222, 228, 240), .28, emit=.12, coat=.6)
+            return c
+        v = _vacio(nombre, (0, 0, -70))
+        if tipo == "balon":
+            esfera(nombre + "b", (0, 0, .34), (.2,) * 3, _metalico("oro_bola", (255, 200, 50), .2), v, 22)
+            _cilindro(nombre + "p", (0, 0, 0), (0, 0, .18), .13, _metalico("oro_pie", (214, 150, 40), .35), v, 18)
+        else:
+            o = _torno(nombre + "l", [(0, 0), (.17, 0), (.17, .1), (.07, .14), (.05, .26), (.15, .36), (.2, .62), (.18, .63), (0, .6)], _metalico("oro_liga", (250, 196, 60)), 28, (0, 0, 0))
+            o.parent = v
+        return v
+
+    def premios(p, tipo, n, t0, dur, por=5, s=None, cada=.1, sube=0.0, t1=99.0, paso=None):
+        """n trofeos que aparecen uno a uno, en filas, encima de la cabeza de p."""
+        s = s or dict(mundial=1.5, champions=.66, balon=.95, liga=.9)[tipo]
+        paso = paso or dict(mundial=.52, champions=.5, balon=.46, liga=.5)[tipo]
+        alto = dict(mundial=.62, champions=.48, balon=.6, liga=.62)[tipo]
+        for i in range(n):
+            fila, col = divmod(i, por)
+            de = min(por, n - fila * por)
+            c, ti = trofeo(tipo, f"tr{tipo}{p.n}{i}"), t0 + cada * i
+            key(c, 1, scale=(.001,) * 3, location=(3 * i, 0, -70))
+            for f in range(fr(ti), fr(min(dur, t1)) + 4, 2):
+                t = (f - 1) / FPS
+                u = min(1, (t - ti) / .22) if t < t1 else .001
+                key(c, f, scale=(s * (u + .35 * math.sin(u * PI)),) * 3, rotation_euler=(0, 0, .5 * math.sin(t * 3 + i)),
+                    location=p.pos(t) + Vector(((col - (de - 1) / 2) * -paso, -.05, p.h * 1.38 + sube + fila * alto + .03 * math.sin(t * 5 + i))))
