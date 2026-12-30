@@ -13,6 +13,7 @@ if bpy is not None:
 
     from .core import key, mat, srgb
     from .duelo import Escena, _caja, _cilindro, _vacio, copia, degradado, esfera, nubes, pelota
+    from .manos import agarra
     from .duelo_kit import (_torno, agita, arboleda, banderines, cartel, copa_mundo, corre, grada, humo, lamina, montes, numero, pon, salpica, suelo)
 
     DIA = [(0.0, (150, 206, 250)), (0.5, (222, 242, 255)), (0.6, (150, 210, 252)), (1.0, (40, 120, 226))]
@@ -207,7 +208,7 @@ if bpy is not None:
         for f in range(1, fr(dur) + 6):
             t = (f - 1) / FPS
             for s in (-1, 1):
-                key(cu[s], f, location=(x(t) + s * 1.0 * suelta(t), .36, -(ZC - .06) * min(1, max(0, t - rompe) / .3) ** 2))
+                key(cu[s], f, location=(x(t) + s * .75 * suelta(t), .36, -(ZC - .06) * min(1, max(0, t - rompe) / .3) ** 2))
             key(pa, f, location=(x(t), .36, -max(0, t - rompe) ** 2 * 9))
         m = M(e=e, x=x, P=P)
 
@@ -216,26 +217,34 @@ if bpy is not None:
             b = lado * (x0 + i * sep)
 
             def pos(t):
-                p = Vector((b + x(t) + lado * .75 * suelta(t), .02 * (i % 2), 0))
+                p = Vector((b + x(t) + lado * .4 * suelta(t), .03, 0))
                 h = max(0.0, min(1.0, (P + .12 - abs(p.x)) / .35))
-                p.z = -.6 * h * h * (3 - 2 * h)
+                p.z = -.4 * h * h * (3 - 2 * h)
                 if t0 > 0 and t0 <= t < t0 + .34:
                     p.z += 3.2 * (1 - ((t - t0) / .34) ** 2)
                 return p
-            p = pon(e, quien, pos, dur, sem, t0, t1, giro=-lado * 2.25, **k)
+            p = pon(e, quien, pos, dur, sem, t0, t1, giro=-lado * 2.65, **k)
             f, a, fin = 1 + sem % 7, 0, min(fr(dur) + 8, fr(rompe) - 1)
-            p.pose(1, hips=(-.55, .15), knees=(.55, .35), shoulders=((-1.25, -.1), (-1.25, .1)), elbows=(-.45, -.45), lean=-.2, pelvis_z=-.09)
+
+            def coge(f):
+                """Las dos palmas, en la soga."""
+                v = pos((f - 1) / FPS)
+                p.root.location, p.root.rotation_euler = v, (0, 0, -lado * 2.65)
+                pal = [(v.x - lado * d, .36, ZC - .08) for d in (.36, .1)]
+                agarra(p, f, **dict(zip("RL" if lado > 0 else "LR", pal)))
+            ini = [(1, 0)]
             while f < fin:
-                u = .1 if a % 2 else -.02
-                p.pose(f, hips=(-.55 - u, .15 + u), knees=(.55 + u, .35 + u), shoulders=((-1.25 + u, -.1), (-1.25 + u, .1)), elbows=(-.45 - 3 * u, -.45 - 3 * u),
-                       lean=-.22 - 1.4 * u, pelvis_z=-.09 - .3 * u)
+                ini.append((f, .1 if a % 2 else -.02))
                 f, a = f + 7 + sem % 3, a + 1
+            for f, u in ini:
+                p.pose(f, hips=(-.55 - u, .15 + u), knees=(.55 + u, .35 + u), lean=-.2 - 1.4 * u, pelvis_z=-.09 - .3 * u)
+                coge(f)
             if rompe < dur:
                 r = fr(rompe)
                 p.pose(r, hips=(-.6, .1), knees=(.5, .3), shoulders=((-1.3, -.1), (-1.3, .1)), elbows=(-.4, -.4), lean=-.3, pelvis_z=-.1)
                 p.pose(r + 6, hips=(-1.2, -.9), knees=(.3, .5), shoulders=((-1.9, .7), (-1.9, -.7)), elbows=(-.2, -.2), lean=-.45, pelvis_z=-.42)
                 p.pose(r + 11 + i, hips=(-1.45, -1.4), knees=(.2, .35), shoulders=((.45, .35), (.45, -.35)), elbows=(-.1, -.1), lean=-.22, pelvis_z=-.64)
-            p.cabeza(1, -lado * .45, 0, 0)
+            p.cabeza(1, -lado * .08, 0, 0)
             return p
         m.tira = tira
         return m
