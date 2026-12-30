@@ -150,7 +150,7 @@ if bpy is not None:
         """rompe: segundo en que se parte la cuerda y los dos equipos acaban sentados. dx: claves [(t, metros)] de la cuerda; positivo, gana el equipo de +x (izquierda de la pantalla)."""
         e = Escena(sc, nombre, dur, fondos[0], fondos[1], *etq)
         P, ZC = 1.05, 1.2
-        ti = dict(barro=((112, 190, 92), (104, 66, 40), DIA), tiburones=((246, 220, 160), (28, 150, 214), DIA),
+        ti = dict(barro=((112, 190, 92), (104, 66, 40), DIA), tiburones=((232, 190, 116), (28, 150, 214), DIA),
                   pintura=((96, 176, 120), (236, 60, 150), TARDE))[tema]
         degradado(cielo or ti[2], 1.0)
         su, li, bo = mat("prado", srgb(*ti[0]), .95), mat("liq", srgb(*ti[1]), .18, coat=.7), mat("borde", srgb(250, 246, 238), .5)
@@ -313,9 +313,9 @@ if bpy is not None:
                             if f == 1:
                                 key(o, 1, location=(px, py, zz if hay else zz + 60))
                             elif hay:
-                                key(o, f - 6, location=(px, py, min(alto + 2, zz + 3.4)))
+                                key(o, max(1, f - 7), location=(px, py, zz + 60))      # empujan desde abajo: si llovieran, atravesarían a quien va encima
+                                key(o, f - 6, location=(px, py, zz - dz * 1.2))
                                 key(o, f, location=(px, py, zz))
-                                key(o, max(1, f - 7), location=(px, py, zz + 60))
                             else:
                                 key(o, f, location=(px, py, zz))
                                 key(o, f + 5, location=(px, py + .1, zz - 60))
@@ -336,7 +336,7 @@ if bpy is not None:
 
     # ================================================================== 4. el agua que sube
     def inundacion(sc, nombre, dur, ls, agua, D, etq, fondos, tema="laguna", cielo=None, sep=1.9, col=(26, 150, 214), z0=.5):
-        """ls: [(valor, color, texto)] columnas de izquierda a derecha; agua: claves [(t, valor)]. D metros por unidad."""
+        """ls: [(valor, color, texto)] columnas de izquierda a derecha (valor: número, o claves si sube o baja); agua: claves [(t, valor)]. D metros por unidad."""
         e = Escena(sc, nombre, dur, fondos[0], fondos[1], *etq)
         degradado(cielo or DIA, 1.0)
         nv = lambda t: z0 + valor(agua, t) * D - .12
@@ -348,15 +348,25 @@ if bpy is not None:
         n = len(ls)
         xs = [sep * ((n - 1) / 2 - i) for i in range(n)]
         cr = mat("canto", srgb(250, 246, 236), .6)
+        def alt(i, t):
+            v = ls[i][0]
+            return z0 + (valor(v, t) if isinstance(v, list) else v) * D
         for i, (v, c, tx) in enumerate(ls):
-            h = z0 + v * D
-            _cilindro(f"cl{i}", (xs[i], 0, -3), (xs[i], 0, h - .1), .66, mat(f"col{c}", srgb(*c), .6, coat=.2), None, 36)
+            h, antes = alt(i, 0), set(bpy.data.objects)
+            _cilindro(f"cl{i}", (xs[i], 0, -3 - (6 if isinstance(v, list) else 0)), (xs[i], 0, h - .1), .66, mat(f"col{c}", srgb(*c), .6, coat=.2), None, 36)
             for k in range(int((h + 2.4) / .9)):
                 bpy.ops.mesh.primitive_torus_add(major_radius=.665, minor_radius=.04, location=(xs[i], 0, h - .55 - k * .9), major_segments=36, minor_segments=8)
                 bpy.context.active_object.data.materials.append(cr)
             _torno(f"cp{i}", [(0, 0), (.8, 0), (.84, .06), (.8, .14), (0, .14)], cr, 36, (xs[i], 0, h - .14))
             if tx:
                 cartel(f"ct{i}", tx, (xs[i], .74, h - .62), c, .3, ancho=1.42)
+            if isinstance(v, list):                                        # columna que sube y baja: todo cuelga de un vacío
+                j = _vacio(f"mueve{i}", (0, 0, 0))
+                for o in set(bpy.data.objects) - antes - {j}:
+                    if o.parent is None:
+                        o.parent = j
+                for f in range(1, fr(dur) + 8):
+                    key(j, f, location=(0, 0, alt(i, (f - 1) / FPS) - h))
         if tema == "laguna":
             for k, (x, y, s) in enumerate(((-13, -17, 1.0), (12, -20, 1.2), (3, -34, 1.5))):
                 esfera(f"isla{k}", (x, y, -1.0), (6 * s, 3.6 * s, 2.6), mat("arena", srgb(248, 224, 164), .95), seg=28)
@@ -380,7 +390,7 @@ if bpy is not None:
                     b.location = (x, y, nv((f - 1) / FPS) - .3 + .06 * math.sin(f * .08 + k))
                     b.keyframe_insert("location", frame=f)
         nubes(14, ((-30, 30), (-44, -30), (9, 20)), 4, (255, 255, 255), (1.4, 3.0))
-        m = M(e=e, xs=xs, nv=nv, D=D, z0=z0)
+        m = M(e=e, xs=xs, nv=nv, D=D, z0=z0, alt=alt)
         # tiburón de adorno: una aleta que ronda las columnas
         gr = mat("tiburon", srgb(96, 116, 140), .4, coat=.4)
         a = _torno("aleta", [(.26, 0), (0, .62)], gr, 3)
@@ -391,12 +401,11 @@ if bpy is not None:
 
         def sobre(quien, i, sem, cae=None, **k):
             """Jugador en la columna i; cae: segundo en que se va al agua (salta y se queda flotando con la cabeza fuera)."""
-            h = z0 + ls[i][0] * D
-            lado = -1 if i % 2 else 1
+            lado, h = -1 if i % 2 else 1, alt(i, cae or 0)
 
             def pos(t):
                 if cae is None or t < cae:
-                    return Vector((xs[i], 0, h))
+                    return Vector((xs[i], 0, alt(i, t)))
                 u = t - cae
                 zc = h + 3.0 * u - 8.5 * u * u
                 fl = nv(t) - 1.02 + .07 * math.sin(t * 5 + i)

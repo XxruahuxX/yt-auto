@@ -362,7 +362,7 @@ if bpy is not None:
             from .video_bernabeu import copa_europa
             c = copa_europa(nombre, (0, 0, -70), 1.0)
             for o in c.children:
-                o.data.materials[0] = mat("plata_dibujo", srgb(222, 228, 240), .28, emit=.12, coat=.6)
+                o.data.materials[0] = mat("plata_trofeo", srgb(150, 162, 190), .24, coat=.7)   # más clara se perdía contra el cielo
             return c
         v = _vacio(nombre, (0, 0, -70))
         if tipo == "balon":
@@ -374,7 +374,8 @@ if bpy is not None:
         return v
 
     def premios(p, tipo, n, t0, dur, por=5, s=None, cada=.1, sube=0.0, t1=99.0, paso=None):
-        """n trofeos que aparecen uno a uno, en filas, encima de la cabeza de p."""
+        """n trofeos que aparecen uno a uno, en filas, encima de la cabeza de p. t1: cuándo se van (uno para todos o una lista)."""
+        fines = t1 if isinstance(t1, (list, tuple)) else [t1] * n
         s = s or dict(mundial=1.5, champions=.66, balon=.95, liga=.9)[tipo]
         paso = paso or dict(mundial=.52, champions=.5, balon=.46, liga=.5)[tipo]
         alto = dict(mundial=.62, champions=.48, balon=.6, liga=.62)[tipo]
@@ -383,8 +384,9 @@ if bpy is not None:
             de = min(por, n - fila * por)
             c, ti = trofeo(tipo, f"tr{tipo}{p.n}{i}"), t0 + cada * i
             key(c, 1, scale=(.001,) * 3, location=(3 * i, 0, -70))
-            for f in range(fr(ti), fr(min(dur, t1)) + 4, 2):
+            t9 = fines[i]
+            for f in range(fr(ti), fr(min(dur, t9 + .5)) + 4, 2):
                 t = (f - 1) / FPS
-                u = min(1, (t - ti) / .22) if t < t1 else .001
+                u = min(1, (t - ti) / .22) * (1 if t < t9 else max(.001, 1 - (t - t9) / .4))
                 key(c, f, scale=(s * (u + .35 * math.sin(u * PI)),) * 3, rotation_euler=(0, 0, .5 * math.sin(t * 3 + i)),
-                    location=p.pos(t) + Vector(((col - (de - 1) / 2) * -paso, -.05, p.h * 1.38 + sube + fila * alto + .03 * math.sin(t * 5 + i))))
+                    location=p.pos(t) + Vector(((col - (de - 1) / 2) * -paso, -.05, p.h * 1.38 + sube + fila * alto + .03 * math.sin(t * 5 + i) + 9 * max(0, t - t9) ** 1.5)))
