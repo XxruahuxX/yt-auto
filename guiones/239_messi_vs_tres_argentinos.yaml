@@ -22,25 +22,25 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Quién metió más goles con Argentina? ¿Messi solo... o Maradona, Batistuta y Crespo juntos?"
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.05", "whoosh@1.00", "whoosh@1.85", "whoosh@2.70"]
   - anim: x_3d_dos
     say: "Maradona, treinta y dos. Crespo, treinta y cinco."
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.15", "whoosh@2.05", "pop@2.67"]
   - anim: x_3d_bati
     say: "Y Batistuta, cincuenta y seis. ¡Ciento veintitrés entre los tres!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.65", "boom@1.55"]
   - anim: x_3d_messi
     say: "Messi sale solo. Cincuenta... ochenta... cien... ¿Le llega?"
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.50", "pop@2.05", "pop@2.80", "pop@3.38"]
   - anim: x_3d_raro
     say: "Y aquí viene lo raro. En Mundiales ganan ellos: veintidós a veintiuno."
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.35", "pop@2.80", "whoosh@3.30"]
   - anim: x_3d_cierre
     say: "Pero en total... ciento veintitrés contra ¡ciento veintiséis! Por tres goles."
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.05", "whoosh@1.85", "pop@2.25", "boom@2.95", "ding@3.55"]

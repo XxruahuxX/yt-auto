@@ -140,6 +140,28 @@ if bpy is not None:
             key(b, f1 - 1, scale=(r,) * 3)
             key(b, f1 + 1, scale=(0.001,) * 3)
 
+    def aparta():
+        """Saca de la vista todo lo creado hasta ahora: con el escenario puesto, cada pieza nueva tarda diez veces más."""
+        sc, vl = bpy.context.scene, bpy.context.view_layer
+        c = bpy.data.collections.get("aparte")
+        if c is None:
+            c = bpy.data.collections.new("aparte")
+            sc.collection.children.link(c)
+        vl.layer_collection.children["aparte"].exclude = False
+        for o in list(sc.collection.objects):
+            c.objects.link(o)
+            sc.collection.objects.unlink(o)
+        vl.layer_collection.children["aparte"].exclude = True
+
+    def vuelve():
+        sc, vl, c = bpy.context.scene, bpy.context.view_layer, bpy.data.collections.get("aparte")
+        if c is None:
+            return
+        for o in list(c.objects):
+            sc.collection.objects.link(o)
+        bpy.data.collections.remove(c)
+        vl.update()
+
     class Escena:
         """Todo lo de una escena: planos, marcador y rótulos."""
 
@@ -148,6 +170,7 @@ if bpy is not None:
             self.meta = {"marcador": None, "titulo": None, "cifras": [], "gritos": [], "chapas": [], "fx": [],
                          "fondos": [fondo_a, fondo_b], "nombres": [etq_a, etq_b], "dur": dur}
             self._chapas = []
+            self.luego = []                                      # público y demás bultos: se crean al final, que con ellos todo va lento
 
         def marcador(self, a, b):
             self.meta["marcador"] = [a, b]
@@ -181,6 +204,11 @@ if bpy is not None:
             """tomas = [dict(t=inicio, sigue=función(t)->Vector | None, de=(cam0, cam1), mira=(m0, m1), lente=30)].
             cam y mira son relativos a `sigue`. Clave en cada fotograma: la cámara no se despega de lo que sube."""
             from .video_maldicion import temblor
+            for f in self.luego:
+                aparta()
+                f()
+            self.luego = []
+            vuelve()
             bpy.ops.object.camera_add()
             cm = bpy.context.active_object
             cm.name = "c1"

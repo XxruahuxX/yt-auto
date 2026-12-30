@@ -32,7 +32,7 @@ if bpy is not None:
         m.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = .85
         return m
 
-    def cristal(n="cristal_t", col=(214, 238, 255), a=.17):
+    def cristal(n="cristal_t", col=(214, 238, 255), a=.09):
         m = mat(n, srgb(*col), .06, coat=.9)
         m.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = a
         return m
@@ -63,7 +63,7 @@ if bpy is not None:
             suelo((150, 206, 130), -.14)
         else:
             suelo((112, 190, 92), -.02)
-            grada(dur, -6.8, 5, 13)
+            e.luego.append(lambda: grada(dur, -6.8, 5, 13))
             banderines(-6.0, 6.6, ((250, 210, 50), col, (250, 250, 250), (40, 130, 220)))
             montes((110, 176, 130), -40, 8, (6, 10))
             _torno("tarima", [(0, 0), (4.6, 0), (4.6, .14), (4.4, .18), (0, .18)], mat("tarima", srgb(236, 224, 206), .6), 48, (0, 0, 0))
@@ -108,13 +108,47 @@ if bpy is not None:
                 return p
             return pon(e, quien, pos, dur, sem, t0, t1, **k)
         m.sube = sube
+
+        def carga(n, cuantas, t0, t1, tipo="tarjeta", semilla=1, hay=0):
+            """Caen `cuantas` tarjetas, balones o copas en el plato n entre t0 y t1 (t1 <= 0: ya estaban). hay: sitio ya ocupado."""
+            rng = random.Random(semilla)
+            r = pl[n]
+            for i in range(cuantas):
+                j = i + hay
+                if tipo == "tarjeta":
+                    o = _caja(f"tj{n}{j}", (0, 0, -60), (.24, .34, .035), mat("roja", srgb(232, 22, 40), .4, coat=.5), r, bisel=.01)
+                    g = PI / 2 + (-1.15, -.58, 0, .58, 1.15)[j % 5]
+                    d = Vector((math.cos(g) * 1.12, math.sin(g) * 1.12, .07 + .045 * (j // 5)))
+                    gz = g + PI / 2 + rng.uniform(-.25, .25)
+                elif tipo == "balon":
+                    o = pelota(f"bl{n}{j}", .17)
+                    o.parent = r
+                    g = PI / 2 + (j % 7 - 3) * .37
+                    d = Vector((math.cos(g) * 1.12, math.sin(g) * 1.12, .2 + .28 * (j // 7)))
+                    gz = rng.uniform(0, 6)
+                else:
+                    o = copa_mundo(f"cp{n}{j}", (0, 0, -60), 1.9)
+                    o.parent = r
+                    g = PI / 2 + (j - 2) * .42
+                    d, gz = Vector((math.cos(g) * 1.05, math.sin(g) * 1.05, .08)), 0
+                o["fisica"] = True
+                if t1 <= 0:
+                    o.location, o.rotation_euler = d, (0, 0, gz)
+                    continue
+                t = t0 + (t1 - t0) * i / max(1, cuantas - 1)
+                key(o, 1, location=d + Vector((0, 0, 60)))
+                key(o, fr(t) - 1, location=d + Vector((0, 0, 60)))
+                for k in range(0, 10, 3):
+                    u = k / 9
+                    key(o, fr(t) + k, location=d + Vector((0, .2 * (1 - u), 4.2 * (1 - u * u))), rotation_euler=(3 * (1 - u), 2 * (1 - u), gz))
+        m.carga = carga
         return m
 
     # ================================================================== 2. tira y afloja
     def cuerda(sc, nombre, dur, dx, etq, fondos, tema="barro", cielo=None):
         """dx: claves [(t, metros)] de la cuerda; positivo, gana el equipo de +x (izquierda de la pantalla)."""
         e = Escena(sc, nombre, dur, fondos[0], fondos[1], *etq)
-        P = 1.45
+        P, ZC = 1.05, 1.2
         ti = dict(barro=((112, 190, 92), (104, 66, 40), DIA), tiburones=((246, 220, 160), (28, 150, 214), DIA),
                   pintura=((96, 176, 120), (236, 60, 150), TARDE))[tema]
         degradado(cielo or ti[2], 1.0)
@@ -129,12 +163,12 @@ if bpy is not None:
                 a.scale = (1, .28, 1)
                 for f in range(1, fr(dur) + 6, 3):
                     u = f * .045 + i * 2.1
-                    key(a, f, location=(.95 * math.cos(u), 1.0 * math.sin(u), -.24 + .05 * math.sin(u * 3)), rotation_euler=(0, 0, u + PI / 2))
+                    key(a, f, location=(.6 * math.cos(u), 1.0 * math.sin(u), -.24 + .05 * math.sin(u * 3)), rotation_euler=(0, 0, u + PI / 2))
         else:
             _caja("foso", (0, 0, -.5), (2 * P, 3.4, .6), li)
             rng = random.Random(4)
             for i in range(9):
-                o = esfera(f"pompa{i}", (rng.uniform(-1.2, 1.2), rng.uniform(-1.3, 1.4), -.2), (.1,) * 3, li, seg=14)
+                o = esfera(f"pompa{i}", (rng.uniform(-.8, .8), rng.uniform(-1.3, 1.4), -.2), (.1,) * 3, li, seg=14)
                 f = rng.randrange(1, 20)
                 while f < fr(dur) + 10:
                     r = rng.uniform(.08, .2)
@@ -150,8 +184,8 @@ if bpy is not None:
             lamina(.02, (40, 170, 224), (120, 60), -46, "mar")
             montes((90, 170, 120), -58, 6, (5, 11), semilla=7)
         else:
-            grada(dur, -5.6, 5, 12)
-            banderines(-4.9, 5.8, ((250, 210, 50), (230, 40, 60), (250, 250, 250), (40, 130, 220)))
+            e.luego.append(lambda: grada(dur, -4.6, 5, 8))
+            banderines(-3.9, 5.4, ((250, 210, 50), (230, 40, 60), (250, 250, 250), (40, 130, 220)))
             arboleda("redondo", 12, ((-26, 26), (-20, -13)), 3, (1.8, 2.8))
             montes((120, 180, 140), -44, 8, (6, 11))
         nubes(12, ((-24, 24), (-36, -26), (8, 17)), 4, (255, 255, 255), (1.2, 2.6))
@@ -160,9 +194,9 @@ if bpy is not None:
         c1, c2 = mat("soga", srgb(222, 178, 110), .9), mat("soga2", srgb(188, 138, 76), .9)
         for i in range(70):
             x = -10.5 + i * .3
-            _cilindro(f"sg{i}", (x, 0, .98), (x + .3, 0, .98), .042 if i % 2 else .046, c1 if i % 2 else c2, cu, 8)
-        _caja("panuelo", (0, .03, .74), (.2, .03, .42), mat("panuelo", srgb(232, 24, 44), .7), cu, bisel=.01)
-        esfera("nudo", (0, 0, .98), (.085,) * 3, mat("panuelo", srgb(232, 24, 44), .7), cu, 12)
+            _cilindro(f"sg{i}", (x, 0, ZC), (x + .3, 0, ZC), .042 if i % 2 else .046, c1 if i % 2 else c2, cu, 8)
+        _caja("panuelo", (0, .03, ZC - .24), (.2, .03, .42), mat("panuelo", srgb(232, 24, 44), .7), cu, bisel=.01)
+        esfera("nudo", (0, 0, ZC), (.085,) * 3, mat("panuelo", srgb(232, 24, 44), .7), cu, 12)
 
         def x(t):
             return valor(dx, t) + .035 * math.sin(t * 9.4)
@@ -170,14 +204,14 @@ if bpy is not None:
             key(cu, f, location=(x((f - 1) / FPS), .36, 0))
         m = M(e=e, x=x, P=P)
 
-        def tira(quien, lado, i, sem, t0=-1.0, t1=99.0, sep=.98, x0=2.35, **k):
+        def tira(quien, lado, i, sem, t0=-1.0, t1=99.0, sep=.92, x0=1.75, **k):
             """Jugador número i (0 = el más cercano al foso) del equipo lado (1 = izquierda de la pantalla)."""
             b = lado * (x0 + i * sep)
 
             def pos(t):
                 p = Vector((b + x(t), .02 * (i % 2), 0))
                 h = max(0.0, min(1.0, (P + .12 - abs(p.x)) / .35))
-                p.z = -.62 * h * h * (3 - 2 * h)
+                p.z = -.6 * h * h * (3 - 2 * h)
                 if t0 > 0 and t0 <= t < t0 + .34:
                     p.z += 3.2 * (1 - ((t - t0) / .34) ** 2)
                 return p
@@ -189,13 +223,13 @@ if bpy is not None:
                 p.pose(f, hips=(-.55 - u, .15 + u), knees=(.55 + u, .35 + u), shoulders=((-1.25 + u, -.1), (-1.25 + u, .1)), elbows=(-.45 - 3 * u, -.45 - 3 * u),
                        lean=-.22 - 1.4 * u, pelvis_z=-.09 - .3 * u)
                 f, a = f + 7 + sem % 3, a + 1
-            p.cabeza(1, lado * .5, 0, 0)
+            p.cabeza(1, -lado * .45, 0, 0)
             return p
         m.tira = tira
         return m
 
     # ================================================================== 3. tubos de balones
-    def tubos(sc, nombre, dur, ls, D, etq, fondos, col=(70, 60, 150), cielo=None, sep=2.05, alto=8.4, marcas=100, tope=None):
+    def tubos(sc, nombre, dur, ls, D, etq, fondos, col=(70, 60, 150), cielo=None, sep=2.05, alto=10.2, marcas=100, tope=None):
         """ls: [(claves, color)] de izquierda a derecha de la pantalla; cada unidad son D metros de nivel."""
         e = Escena(sc, nombre, dur, fondos[0], fondos[1], *etq)
         degradado(cielo or NOCHE, 1.0)
@@ -206,16 +240,16 @@ if bpy is not None:
         for i in range(-7, 8):
             for j in range(-3, 5):
                 _caja(f"lo{i}{j}", (i * 1.3, j * 1.3, -.06), (1.28, 1.28, .12), a if (i + j) % 2 else b)
-        _caja("pared", (0, -3.9, 6), (30, .3, 14), pared)
+        _caja("pared", (0, -3.9, 10), (30, .3, 24), pared)
         for i in range(-6, 7):
-            _caja(f"pan{i}", (i * 1.9, -3.7, 5.6), (1.7, .12, 10.4), mat("panel", srgb(*clr), .6), bisel=.06)
-        for k, z in enumerate((1.5, 5.3, 8.9)):
+            _caja(f"pan{i}", (i * 1.9, -3.7, 9.6), (1.7, .12, 18.4), mat("panel", srgb(*clr), .6), bisel=.06)
+        for k, z in enumerate((1.5, 5.3, 9.1, 12.9)):
             _cilindro(f"tb{k}", (-12, -3.3, z), (12, -3.3, z), .16, tub, None, 14)
             for i in range(-5, 6):
                 esfera(f"tj{k}{i}", (i * 2.1 + k * .5, -3.3, z), (.23,) * 3, tub, seg=14)
         lz = [mat(f"luz{i}", srgb(*c), .4, emit=5) for i, c in enumerate(((255, 214, 60), (80, 230, 255), (255, 90, 150)))]
-        for i in range(26):
-            o = esfera(f"lz{i}", (rng.uniform(-7, 7), -3.55, rng.uniform(1, 10)), (.09,) * 3, lz[i % 3], seg=10)
+        for i in range(40):
+            o = esfera(f"lz{i}", (rng.uniform(-7, 7), -3.55, rng.uniform(1, 15)), (.09,) * 3, lz[i % 3], seg=10)
             for f in range(1 + rng.randrange(8), fr(dur) + 8, 12):
                 key(o, f, scale=(.09,) * 3)
                 key(o, f + 5, scale=(.13,) * 3)
@@ -237,7 +271,7 @@ if bpy is not None:
             if marcas and D * marcas > .5:
                 v = marcas
                 while v * D < alto - .6:
-                    _caja(f"mk{i}{v}", (x, R + .03, .34 + v * D), (.26, .03, .035), mat("marca_t", srgb(255, 255, 255), .4, emit=.6))
+                    _caja(f"mk{i}{v}", (x + R * .93, R * .42, .34 + v * D), (.2, .05, .045), mat("marca_t", srgb(255, 255, 255), .4, emit=.6))
                     v += marcas
             hz = max(valor(cl, q * dur / 60) for q in range(61))
             z0 = lambda t, cl=cl: .34 + valor(cl, t) * D
@@ -308,8 +342,7 @@ if bpy is not None:
                 arboleda("palma", 5, ((x - 3 * s, x + 3 * s), (y - 1, y + 1.6)), 20 + k, (1.6, 2.6), 1.1)
             montes((86, 176, 120), -62, 8, (7, 15), semilla=5, ancho=60)
         elif tema == "estadio":
-            for lado, y in ((0, -8.5),):
-                grada(dur, y, 6, 16, z0=3.4, semilla=8)
+            e.luego.append(lambda: grada(dur, -8.5, 6, 11, z0=3.4, semilla=8))
             for s in (-1, 1):
                 _cilindro(f"foco{s}", (s * 11, -15, 0), (s * 11, -15, 15), .3, mat("foco_p", srgb(210, 214, 226), .5))
                 _caja(f"fpan{s}", (s * 11, -14.6, 15.4), (4.4, .4, 2.6), mat("foco_c", srgb(230, 234, 244), .5), bisel=.1)
@@ -389,15 +422,16 @@ if bpy is not None:
             arboleda("redondo", 12, ((-22, 22), (-18, -9)), 3, (1.4, 2.4))
             _torno("plataforma", [(0, 0), (5.4, 0), (5.4, .2), (5.0, .3), (0, .3)], mat("plataf", srgb(196, 202, 216), .6), 40, (0, 0, -.18))
 
-    def cohetes(sc, nombre, dur, ls, D, etq, fondos, sep=2.5, techo=20.0, marcas=(), cielo=None, meta=None, copa=None):
+    def cohetes(sc, nombre, dur, ls, D, etq, fondos, sep=2.5, techo=20.0, marcas=(), cielo=None, meta=None, copa=None, xs=None, dz=None):
         """ls: [(claves, color)] de izquierda a derecha; altura = valor × D. meta: (valor, texto). copa: valor donde flota el trofeo."""
         e = Escena(sc, nombre, dur, fondos[0], fondos[1], *etq)
-        zs = [(lambda t, cl=cl: valor(cl, t) * D) for cl, _ in ls]
+        dz = dz or [0] * len(ls)                                          # dz: metros por debajo de su altura (cohetes apilados)
+        zs = [(lambda t, cl=cl, q=q: valor(cl, t) * D + q) for (cl, _), q in zip(ls, dz)]
         todo = [z(q * dur / 24) for z in zs for q in range(25)]
         zmin, zmax = min(todo), max(todo)
         espacio(zmin, zmax, dur, techo, cielo)
         n = len(ls)
-        xs = [sep * ((n - 1) / 2 - i) for i in range(n)]
+        xs = xs or [sep * ((n - 1) / 2 - i) for i in range(n)]
         bl, fu, na, na2 = mat("coh_b", srgb(248, 248, 252), .3, coat=.6), mat("tobera", srgb(70, 74, 92), .4, coat=.4), mat("llama", srgb(255, 150, 30), .4, emit=9), mat("llama2", srgb(255, 236, 130), .4, emit=14)
         ks = []
         for i, (cl, c) in enumerate(ls):
@@ -420,7 +454,7 @@ if bpy is not None:
             for f in range(1, fr(dur) + 6, 2):
                 t = (f - 1) / FPS
                 vv = (zs[i](t + .05) - zs[i](t - .05)) / .1
-                s = max(.02, min(1.35, .35 + vv / 9)) if vv > .15 or zs[i](t) > .3 else .02
+                s = max(.02, min(1.35, .35 + vv / 9)) if vv > .15 or zs[i](t) - dz[i] > .3 else .02
                 key(ll, f, scale=(min(1.1, s + .3), min(1.1, s + .3), s * rng.uniform(.8, 1.2)))
                 key(l2, f, scale=(min(1.1, s + .3), min(1.1, s + .3), s * rng.uniform(.75, 1.2)))
             for f in range(1, fr(dur) + 6):
@@ -444,7 +478,7 @@ if bpy is not None:
             z = .55 + v * D + 2.1
             if zmin - 9 < z < zmax + 14:
                 for s in (-1, 1):
-                    x = s * (sep * (n - 1) / 2 + 1.75)
+                    x = s * (max(xs) + 1.75)
                     cartel(f"mr{v}{s}", str(v), (x, -.6, z), (28, 30, 84), .42, tinta=(255, 220, 60))
                 _cilindro(f"ml{v}", (-12, -1.2, z), (12, -1.2, z), .022, mat("linea_a", srgb(255, 236, 150), .4, emit=2.5), None, 6)
         if meta:
@@ -467,7 +501,7 @@ if bpy is not None:
         return m
 
     # ================================================================== 6. bolas de nieve
-    def nieve(sc, nombre, dur, ls, etq, fondos, r0=.35, k=.026, vel=4.2, cielo=None, sep=None, parada=99.0, noche=False):
+    def nieve(sc, nombre, dur, ls, etq, fondos, cols=None, r0=.35, k=.026, vel=4.2, cielo=None, sep=None, parada=99.0, noche=False):
         """ls: [claves] de izquierda a derecha. Radio = r0 + k × valor. Todas ruedan hacia la cámara a `vel` m/s hasta `parada`."""
         e = Escena(sc, nombre, dur, fondos[0], fondos[1], *etq)
         degradado(cielo or (NOCHE if noche else FRIO), 1.0)
@@ -483,10 +517,10 @@ if bpy is not None:
                 xs.append(x - a)
                 x -= 2 * a + .5
         yt = lambda t: vel * min(t, parada) + (vel * .22 * (1 - math.exp(-(t - parada) / .22)) if t > parada else 0)
-        blanco = mat("nieve", srgb(246, 250, 255), .9, sheen=.3)
-        suelo((240, 247, 255), 0, 260)
+        blanco = mat("nieve", srgb(250, 252, 255), .9, sheen=.3)
+        suelo((186, 212, 242), 0, 260)
         L = vel * min(dur, parada)
-        pi, rng = (mat("pista", srgb(206, 226, 246), .8)), random.Random(4)
+        pi, rng = (mat("pista", srgb(150, 186, 228), .8)), random.Random(4)
         for i in range(n):
             _caja(f"huella{i}", (xs[i], yt(0) - 14, .006), (max(.8, rm[i] * .9), 28 + 2 * L, .012), pi)
         anc = xs[0] + max(1.4, rm[0]) + 1.2
@@ -506,7 +540,13 @@ if bpy is not None:
             tx = bpy.data.textures.new(f"bult{i}", "CLOUDS")
             tx.noise_scale = .32
             d = o.modifiers.new("bultos", "DISPLACE")
-            d.texture, d.strength, d.mid_level = tx, .1, .5
+            d.texture, d.strength, d.mid_level = tx, .05, .5
+            if cols:                                                      # franja del color del jugador: se ve girar y crecer
+                for h in (-.34, .34):
+                    bpy.ops.mesh.primitive_torus_add(major_radius=math.sqrt(1 - h * h) + .004, minor_radius=.05, major_segments=48, minor_segments=8)
+                    a = bpy.context.active_object
+                    a.data.materials.append(mat(f"franja{cols[i]}", srgb(*cols[i]), .6))
+                    a.parent, a.location, a.rotation_euler = v, (h, 0, 0), (0, PI / 2, 0)
             pd, pl = mat("piedra", srgb(110, 118, 136), .8), mat("palo", srgb(120, 80, 46), .9)
             for q in range(26):                                           # piedras y palos pegados: se ve que rueda
                 a, b = rng.uniform(0, 2 * PI), math.acos(rng.uniform(-.93, .93))
@@ -536,11 +576,11 @@ if bpy is not None:
         return m
 
     # ================================================================== 7. puente de tablas
-    def puente(sc, nombre, dur, ls, D, etq, fondos, tema="canon", cielo=None, sep=2.5, cada=1, marcas=20, final=None, largo=None):
+    def puente(sc, nombre, dur, ls, D, etq, fondos, tema="canon", cielo=None, sep=2.5, cada=1, marcas=20, final=None, ancho=1.5):
         """ls: [(claves, color)] de izquierda a derecha. Una tabla cada `cada` unidades, D metros por unidad, hacia la cámara.
         final: valor donde está la otra orilla (o None)."""
         e = Escena(sc, nombre, dur, fondos[0], fondos[1], *etq)
-        cl_, roca, agua, veg = dict(canon=(TARDE, (206, 112, 66), (40, 160, 200), None), selva=(DIA, (110, 126, 96), (36, 170, 190), "palma"),
+        cl_, roca, agua, veg = dict(canon=(TARDE, (206, 112, 66), (30, 190, 214), None), selva=(DIA, (110, 126, 96), (36, 170, 190), "palma"),
                                     nevado=(FRIO, (150, 168, 196), (60, 140, 200), "pino"))[tema]
         degradado(cielo or cl_, 1.0)
         n = len(ls)
@@ -569,7 +609,7 @@ if bpy is not None:
             _caja("hierba_2", (0, fin + 9.3, -.06), (17.1, 18.1, .14), mat("hierba_o", srgb(128, 186, 88), .95), bisel=.05)
         ma, m2, so = mat("tabla", srgb(200, 142, 84), .8), mat("tabla2", srgb(176, 118, 66), .8), mat("soga_p", srgb(232, 200, 140), .9)
         paso = D * cada
-        base = [_caja(f"tb{k}", (0, 0, -90), (1.5, paso * .86, .11), q, bisel=.02) for k, q in enumerate((ma, m2))]
+        base = [_caja(f"tb{k}", (0, 0, -90), (ancho, paso * .86, .11), q, bisel=.02) for k, q in enumerate((ma, m2))]
         for i, (cl, c) in enumerate(ls):
             pm = mat(f"poste{c}", srgb(*c), .5, coat=.3)
             tot = max(valor(cl, q * dur / 30) for q in range(31))
@@ -582,13 +622,13 @@ if bpy is not None:
                 if marcas and v % marcas == 0:
                     gr = _vacio(f"g{i}_{k}", (xs[i], y, 0))
                     for s in (-1, 1):
-                        _cilindro(f"po{i}{k}{s}", (s * .8, 0, -.3), (s * .8, 0, .72), .055, pm, gr, 10)
-                        esfera(f"pe{i}{k}{s}", (s * .8, 0, .76), (.09,) * 3, pm, gr, 10)
+                        _cilindro(f"po{i}{k}{s}", (s * (ancho / 2 + .05), 0, -.3), (s * (ancho / 2 + .05), 0, .72), .055, pm, gr, 10)
+                        esfera(f"pe{i}{k}{s}", (s * (ancho / 2 + .05), 0, .76), (.09,) * 3, pm, gr, 10)
                     s = 1 if xs[i] >= 0 else -1
-                    cartel(f"nm{i}{k}", str(v), (s * 1.02, .05, .98), c, .3, gr)
+                    cartel(f"nm{i}{k}", str(v), (s * (ancho / 2 + .27), .05, .98), c, .3, gr)
                     if v > marcas or k:
                         for s in (-1, 1):
-                            _cilindro(f"so{i}{k}{s}", (s * .8, 0, .62), (s * .8, -marcas * D, .62), .024, so, gr, 6)
+                            _cilindro(f"so{i}{k}{s}", (s * (ancho / 2 + .05), 0, .62), (s * (ancho / 2 + .05), -marcas * D, .62), .024, so, gr, 6)
                 if valor(cl, 0) < v:                                      # la tabla aparece cuando le toca
                     t = 0.0
                     while valor(cl, t) < v - cada * .5 and t < dur + 1:
@@ -600,14 +640,14 @@ if bpy is not None:
                         l = Vector((ob.location.x, ob.location.y, z))
                         key(ob, 1, location=l + Vector((0, 0, -60)))
                         key(ob, f - 1, location=l + Vector((0, 0, -60)))
-                        key(ob, f, location=l + Vector((0, .2, 1.5)))
-                        key(ob, f + 4, location=l + Vector((0, 0, -.05)))
+                        key(ob, f, location=l + Vector((0, .1, -2.2)))
+                        key(ob, f + 4, location=l + Vector((0, 0, .07)))
                         key(ob, f + 6, location=l)
         m = M(e=e, xs=xs, ys=ys, D=D, fin=fin)
 
-        def anda(quien, i, sem, atras=.45, dx=0.0, dy=0.0, t0=-1.0, t1=99.0, cae=None, **k):
-            """Jugador que corre por el puente i justo detrás de la última tabla. cae: segundo en que se queda sin suelo."""
-            yy = lambda t: max(-1.2, ys[i](t) - atras) + dy
+        def anda(quien, i, sem, atras=.45, dx=0.0, dy=0.0, t0=-1.0, t1=99.0, cae=None, tramo=(-9, 99), **k):
+            """Jugador que corre por el puente i justo detrás de la última tabla; tramo: segundos entre los que avanza. cae: segundo en que se queda sin suelo."""
+            yy = lambda t: max(-1.2, ys[i](max(tramo[0], min(tramo[1], t))) - atras) + dy
 
             def pos(t):
                 z = 0.0

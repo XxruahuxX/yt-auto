@@ -77,7 +77,7 @@ def medir(sc) -> tuple[list, dict, dict, dict]:
 
 
 def main() -> None:
-    os.environ.update(B3D_FONDOS="0", B3D_FX="0", B3D_DIRECCION="0")  # solo hace falta el movimiento
+    os.environ.update(B3D_FONDOS="0", B3D_FX="0", B3D_DIRECCION="0", B3D_SIN_HIERBA="1")  # solo hace falta el movimiento
     import bpy
 
     from .pulido import finalizar
@@ -89,12 +89,13 @@ def main() -> None:
         escenas = [(e, float(d)) for e, d in (x.split(":") for x in sys.argv[2:])]
     for n, dur in escenas:
         with tempfile.TemporaryDirectory() as d:
-            m._set_out(d)
+            if hasattr(m, "_set_out"):                                   # los duelos (duelo.py) no guardan nada al montar
+                m._set_out(d)
             bpy.ops.wm.read_factory_settings(use_empty=True)
             sc = bpy.context.scene
             with contextlib.redirect_stdout(io.StringIO()):
                 m.ESCENAS[n](sc, dur)
-                finalizar(sc, m.FPS, m.F(dur), 216, 384, 1, encuadre_auto=False)
+                finalizar(sc, getattr(m, "FPS", 30), m.F(dur) if callable(getattr(m, "F", None)) else round(dur * 30) + 1, 216, 384, 1, encuadre_auto=False)
             quien, cruces, suelo, botas = medir(sc)
         print(n, f"{len(quien)} personajes:", cruces or "limpio", f"| cabeza bajo el suelo: {suelo}" if suelo else "",
               f"| botas hundidas: {botas}" if botas else "", flush=True)

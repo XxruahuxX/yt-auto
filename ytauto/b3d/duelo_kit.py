@@ -15,7 +15,7 @@ if bpy is not None:
     from mathutils import Vector
 
     from .core import attach, key, mat, sphere, srgb
-    from .duelo import _alto, _caja, _cilindro, _vacio, copia, esfera, nubes, pelota
+    from .duelo import _alto, _caja, _cilindro, _vacio, aparta, copia, esfera, nubes, pelota
     from .famosos import (CR7, HAALAND, KANE, LAMINE, MARADONA, MBAPPE, MESSI, NEYMAR, RAMOS, RONALDINHO, ZIDANE, barba, melena, rayas)
     from .personaje import HEAD_C, Personaje
     from .video_iberia import numero
@@ -28,10 +28,16 @@ if bpy is not None:
     PIEL = {"clara": (250, 206, 178), "media": (232, 184, 146), "morena": (206, 152, 112), "oscura": (112, 72, 48), "negra": (84, 54, 38)}
     PELO = {"negro": (22, 16, 12), "castano": (78, 50, 30), "rubio": (222, 184, 110), "cano": (196, 196, 200)}
 
+    def _u(n):
+        """Nombre sin usar en la escena: el mismo jugador puede salir dos veces con distinta camiseta (materiales por nombre)."""
+        while n + "_codoL" in bpy.data.objects:
+            n += "b"
+        return n
+
     def jug(n, cam, num="9", pelo="raya", col="castano", piel="clara", pan=None, med=None, rib=(255, 255, 255), ray=None, bar=None, mel=0, ojos=(70, 46, 26)):
         """Jugador genérico. ray=(otro color, nº de rayas); bar=densa sí/no; mel=largo de la melena."""
         pc = PELO.get(col, col)
-        p = Personaje(n, kit=cam, num=num, pelo=pelo, pelo_col=pc, piel=PIEL.get(piel, piel), ojos=ojos, pantalon=pan or cam, medias=med or pan or cam,
+        p = Personaje(_u(n), kit=cam, num=num, pelo=pelo, pelo_col=pc, piel=PIEL.get(piel, piel), ojos=ojos, pantalon=pan or cam, medias=med or pan or cam,
                       ribete=rib).build()
         if ray:
             rayas(p, cam, ray[0], n=ray[1])
@@ -57,21 +63,21 @@ if bpy is not None:
 
     # nombre -> (función, altura)
     G = {
-        "cr": (lambda: CR7("cr7"), 1.84), "cr_mad": (lambda: tinte(CR7("cr7"), BLA, rib=(196, 160, 70)), 1.84),
-        "cr_utd": (lambda: tinte(CR7("cr7"), (206, 24, 34), BLA, (24, 24, 30), BLA), 1.84),
-        "cr_nas": (lambda: tinte(CR7("cr7"), (250, 206, 30), (30, 70, 190), (250, 206, 30), (30, 70, 190)), 1.84),
-        "cr_juv": (lambda: tinte(CR7("cr7"), (240, 240, 244), (24, 24, 30), (24, 24, 30), (24, 24, 30)), 1.84),
-        "messi": (lambda: MESSI("messi"), 1.70),
+        "cr": (lambda: CR7(_u("cr7")), 1.84), "cr_mad": (lambda: tinte(CR7(_u("cr7")), BLA, rib=(196, 160, 70)), 1.84),
+        "cr_utd": (lambda: tinte(CR7(_u("cr7")), (206, 24, 34), BLA, (24, 24, 30), BLA), 1.84),
+        "cr_nas": (lambda: tinte(CR7(_u("cr7")), (250, 206, 30), (30, 70, 190), (250, 206, 30), (30, 70, 190)), 1.84),
+        "cr_juv": (lambda: tinte(CR7(_u("cr7")), (240, 240, 244), (24, 24, 30), (24, 24, 30), (24, 24, 30)), 1.84),
+        "messi": (lambda: MESSI(_u("messi")), 1.70),
         "messi_bar": (lambda: jug("messi", AZB, "10", "raya", (92, 58, 32), (238, 192, 158), bar=True, **_B), 1.70),
         "messi_mia": (lambda: jug("messi", (244, 160, 190), "10", "raya", (92, 58, 32), (238, 192, 158), bar=True, rib=(24, 24, 30)), 1.70),
-        "mbappe": (lambda: MBAPPE("mbappe"), 1.78), "mbappe_mad": (lambda: tinte(MBAPPE("mbappe"), BLA, rib=(196, 160, 70)), 1.78),
-        "haaland": (lambda: HAALAND("haaland"), 1.92), "haaland_cit": (lambda: tinte(HAALAND("haaland"), (120, 184, 232), BLA, (120, 184, 232), BLA), 1.92),
-        "lamine": (lambda: LAMINE("lamine"), 1.78),
+        "mbappe": (lambda: MBAPPE(_u("mbappe")), 1.78), "mbappe_mad": (lambda: tinte(MBAPPE(_u("mbappe")), BLA, rib=(196, 160, 70)), 1.78),
+        "haaland": (lambda: HAALAND(_u("haaland")), 1.92), "haaland_cit": (lambda: tinte(HAALAND(_u("haaland")), (120, 184, 232), BLA, (120, 184, 232), BLA), 1.92),
+        "lamine": (lambda: LAMINE(_u("lamine")), 1.78),
         "lamine_bar": (lambda: jug("lamine", AZB, "10", "rizos", (16, 12, 10), (132, 84, 54), **_B), 1.78),
-        "kane": (lambda: KANE("kane"), 1.86), "ramos": (lambda: RAMOS("ramos"), 1.84),
-        "ramos_mad": (lambda: tinte(RAMOS("ramos"), BLA, rib=(196, 160, 70)), 1.84),
-        "zidane": (lambda: ZIDANE("zidane"), 1.84), "zidane_mad": (lambda: tinte(ZIDANE("zidane"), BLA, rib=(196, 160, 70)), 1.84),
-        "ronaldinho": (lambda: RONALDINHO("ronaldinho"), 1.80),
+        "kane": (lambda: KANE(_u("kane")), 1.86), "ramos": (lambda: RAMOS(_u("ramos")), 1.84),
+        "ramos_mad": (lambda: tinte(RAMOS(_u("ramos")), BLA, rib=(196, 160, 70)), 1.84),
+        "zidane": (lambda: ZIDANE(_u("zidane")), 1.84), "zidane_mad": (lambda: tinte(ZIDANE(_u("zidane")), BLA, rib=(196, 160, 70)), 1.84),
+        "ronaldinho": (lambda: RONALDINHO(_u("ronaldinho")), 1.80),
         "ronaldinho_bar": (lambda: jug("ronaldinho", AZB, "10", "rizos", (20, 14, 10), (120, 78, 50), mel=.32, **_B), 1.80),
         "neymar_bar": (lambda: jug("neymar", AZB, "11", "rizos", (48, 32, 20), (196, 140, 100), bar=False, **_B), 1.75),
         "rivaldo": (lambda: jug("rivaldo", AZB, "10", "rapado", "negro", "morena", **_B), 1.84),
@@ -89,9 +95,9 @@ if bpy is not None:
         "benzema": (lambda: jug("benzema", BLA, "9", "rapado", "negro", "morena", bar=True, **_M), 1.84),
         "pele": (lambda: jug("pele", AMA, "10", "rapado", "negro", (98, 62, 40), **_BR), 1.76),
         "pele_san": (lambda: jug("pele", BLA, "10", "rapado", "negro", (98, 62, 40), rib=(24, 24, 30)), 1.76),
-        "maradona": (lambda: MARADONA("diego"), 1.67),
-        "batistuta": (lambda: jug("batistuta", ALB, "9", "raya", (150, 104, 58), "clara", bar=True, mel=.34, **_A), 1.84),
-        "crespo": (lambda: jug("crespo", ALB, "11", "raya", "castano", "clara", mel=.24, **_A), 1.82),
+        "maradona": (lambda: MARADONA(_u("diego")), 1.67),
+        "batistuta": (lambda: jug("batistuta", ALB, "9", "pinchos", (196, 146, 78), "clara", bar=False, mel=.34, **_A), 1.84),
+        "crespo": (lambda: jug("crespo", ALB, "11", "rapado", "negro", "media", mel=.22, **_A), 1.82),
         "juninho": (lambda: jug("juninho", BLA, "8", "raya", "negro", "media", rib=(200, 24, 40)), 1.78),
         "marcelinho": (lambda: jug("marcelinho", (246, 246, 248), "7", "rapado", "negro", "morena", pan=(24, 24, 30), med=(246, 246, 248), rib=(24, 24, 30)), 1.72),
     }
@@ -99,13 +105,14 @@ if bpy is not None:
     def pon(e, quien, pos, dur, sem=1, t0=-1.0, t1=99.0, giro=PI, alto=None, cada=1, cara="feliz"):
         """Personaje de G (o función) en pos(t) o en un punto fijo, visible de t0 a t1. Devuelve el Personaje con .pos."""
         f, h = G[quien] if isinstance(quien, str) else (quien, 1.8)
+        aparta()
         p = _alto(f(), alto or h)
         p.root["fisica"] = True
         p.reposo(1)
         fija = not callable(pos)
         ps = (lambda t, v=Vector(pos): v) if fija else (lambda t: Vector(pos(t)))
         g = giro if callable(giro) else (lambda t, g=giro: g)
-        lejos = Vector((0, 0, -70))
+        lejos = Vector((3.0 * len([o for o in bpy.data.objects if o.name.endswith("_codoL")]), 0, -70))
         for k in range(1, fr(dur) + 6, cada if not fija or t0 > 0 or t1 < dur or callable(giro) else 10 ** 6):
             t = (k - 1) / FPS
             key(p.root, k, location=ps(t) if t0 <= t < t1 else lejos, rotation_euler=(0, 0, g(t)))
@@ -113,6 +120,10 @@ if bpy is not None:
         vida(p, dur, sem)
         p.pos, p.h = ps, alto or h
         return p
+
+    def nombre(e, t0, t1, texto, p, col):
+        """Etiqueta con el nombre justo encima del pelo."""
+        e.chapa(t0, t1, texto, p.root, p.h * 1.5, col)
 
     def caras(p, *cl):
         for t, c in cl:
@@ -328,6 +339,7 @@ if bpy is not None:
     def cartel(nombre, texto, loc, col, alto=.34, padre=None, ancho=None, tinta=(255, 255, 255)):
         """Placa de color con texto 3D de cara a cámara."""
         w = ancho or (.36 + len(texto) * alto * .68)
+        tx = min(alto, (w - .16) / (len(texto) * .7))
         _caja(nombre + "p", loc, (w, .09, alto * 1.75), mat(f"pl{col}", srgb(*col), .45, coat=.4), padre, bisel=.04)
         _caja(nombre + "m", (loc[0], loc[1] - .02, loc[2]), (w + .1, .07, alto * 1.75 + .1), mat("pl_marco", srgb(255, 255, 255), .5), padre, bisel=.05)
-        numero(nombre + "t", texto, (loc[0], loc[1] + .06, loc[2]), alto, mat(f"pl_t{tinta}", srgb(*tinta), .4, emit=.15), parent=padre)
+        numero(nombre + "t", texto, (loc[0], loc[1] + .06, loc[2]), tx, mat(f"pl_t{tinta}", srgb(*tinta), .4, emit=.15), parent=padre)
