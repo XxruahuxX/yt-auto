@@ -424,6 +424,10 @@ class KScene:
         if captions:
             self.draw_caption(img, t)
 
+    def _altura_subtitulo(self, t: float) -> int:
+        """`caption_ys` de la escena: [[desde, hasta, y], ...] en segundos, para que el subtítulo no tape una cara."""
+        return next((y for a, b, y in self.sc.get("caption_ys", []) if a <= t < b), getattr(self, "cap_y", 1150))
+
     def draw_caption(self, img: Image.Image, t: float) -> None:
         d = ImageDraw.Draw(img)
         # subtítulo karaoke
@@ -438,7 +442,7 @@ class KScene:
                 f = ImageFont.truetype(BOLD, int(92 * (W - 100) / lw))
                 lw = d.textlength(txt, font=f)
             k = min(1.0, (t - self.times[i0]) / 0.1)
-            y = getattr(self, "cap_y", 1150) + 8 * (1 - k)
+            y = self._altura_subtitulo(t) + 8 * (1 - k)
             d.text(((W - lw) / 2 + 4, y + 6), txt, font=f, fill=(0, 0, 0), stroke_width=11, stroke_fill=(0, 0, 0))
             d.text(((W - lw) / 2, y), txt, font=f, fill=WHITE, stroke_width=10, stroke_fill=(8, 8, 12))
             return

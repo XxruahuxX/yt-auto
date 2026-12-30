@@ -16,6 +16,7 @@ tags: [meteorito, messi, cristiano ronaldo, neymar, mbappe, humor, parodia, anim
 scenes:
   # Imagen: bola de fuego sobre el estadio; los cuatro miran al cielo
   - anim: x_3d_gancho
+    caption_ys: [[0, 1.46, 648]]        # hasta el primer corte, entre el meteorito y las cabezas: arriba le tapaba la cara
     say: "Un meteorito va directo al estadio. ¿Quién lo para?"
     highlight: "meteorito estadio para"
   # Imagen: Neymar rueda por el césped sin que nadie lo toque
