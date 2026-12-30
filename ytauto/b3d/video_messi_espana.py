@@ -302,6 +302,13 @@ def s_gol(sc, dur):
            temblores=[(f_red, 6, 0.04)])
 
 
+def en_cuadro(C, M, lente, x, y, alto):
+    """Punto que una cámara en C mirando a M ve en (x, y) del cuadro, a la distancia en que un metro ocupa «alto» del encuadre."""
+    from .direccion import ALTO, ANCHO, SENSOR, _ejes
+    f, r, u = _ejes(C, M)
+    return Vector(C) + f * (lente / SENSOR / alto) + r * ((x - 0.5) * ANCHO / ALTO / alto) + u * ((0.5 - y) / alto)
+
+
 def s_final(sc, dur):
     """Túnel de vestuarios: «veintidós años después» (0,15): «2026»; «¿contra quién?» (3,4): Messi gira la cabeza; el
     rival va de rojo; «contra España» (4,3)."""
@@ -338,6 +345,11 @@ def s_final(sc, dur):
     r.expresion(f_es + 4, "feliz")
     n = numero("anio", "2026", (0.42, -6.35, 2.52), 0.42, oro_m())
     aparecer(n, F(0.2))
+    for f, q in ((1, en_cuadro((0.35, -4.6, 1.35), (-0.25, -8.6, 1.75), 28, 0.31, 0.275, 0.26)),      # debajo del subtítulo, no detrás
+                 (f_u, en_cuadro((0.3, -3.4, 1.4), (-0.3, -7.2, 1.6), 28, 0.33, 0.275, 0.26)),
+                 (f_u + 1, (0.42, -6.35, 2.52)), (f_q - 1, (0.42, -6.35, 2.52)), (f_q, (0.42, -6.35, -9.0)), (f_es - 1, (0.42, -6.35, -9.0)),
+                 (f_es, (0.42, -6.35, 2.52))):
+        key(n, f, location=Vector(q))
     vida(r, dur, 1556)
     for o in (o for p in [r] for o in bpy.data.objects if o.name.startswith("rival_t")):   # sorpresa: ni él ni su sombra antes de tiempo
         for f, h in ((1, True), (f_q, False)):

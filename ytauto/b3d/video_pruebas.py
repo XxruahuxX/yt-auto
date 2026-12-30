@@ -358,7 +358,7 @@ def s_lejos(sc, dur):
     g.expresion(f1 + 6, "sorpresa")
     m.expresion(fin1, "grito")
     m.pose(fin1 + 5, shoulders=((-0.2, 2.4), (-0.2, -2.4)), elbows=(-0.15, -0.15))
-    n = numero("m100", "100", (0.45, YG - 0.2, 5.9), 1.9, oro_vivo())
+    n = numero("m100", "100", (0.45, YG - 0.2, 4.55), 1.9, oro_vivo())
     aparecer(n, F(t["messi"]))
     visible(n, F(t["messi"]) - 1, corte)
     m.place((x1 - 0.16, yb + 0.52, 0), 0.0, corte - 1)
@@ -389,7 +389,7 @@ def s_lejos(sc, dur):
             key(r, fin2 + df, location=Vector((0, y, z)))
     c.expresion(fin2 + 2, "grito")
     c.pose(fin2 + 9, shoulders=((0.3, 0.8), (0.3, -0.8)), elbows=(-0.05, -0.05), lean=-0.06)
-    n = numero("c70", "70", (-0.35, YG - 0.2, 5.9), 1.9, oro_vivo())
+    n = numero("c70", "70", (-0.35, YG - 0.2, 4.15), 1.9, oro_vivo())
     aparecer(n, F(t["cris"]) + 1)
     visible(n, F(t["cris"]), fe)
     # empate: chocan esos cinco
@@ -461,12 +461,12 @@ def s_mala(sc, dur):
     c.pose(fs - 2, hips=(0.1, -0.1), knees=(0.7, 0.7), shoulders=((-0.3, 2.3), (-0.3, -2.3)), elbows=(-0.4, -0.4))
     c.place((0.0, yc, 0), math.pi, fs + 3)
     c.pose(fs + 3, hips=(-0.1, -0.1), knees=(0.15, 0.15), shoulders=((0.3, 0.8), (0.3, -0.8)), elbows=(-0.05, -0.05), lean=-0.08)
-    n = numero("izq150", "+150", (0.0, yc - 1.2, 3.72), 0.86, oro_vivo())
+    n = numero("izq150", "+150", (0.0, yc - 1.2, 3.55), 0.86, oro_vivo())
     aparecer(n, f150)
     visible(n, f150 - 1)
     # y ahora a ráfagas: los balones le llegan rodando y los va clavando todos con la bota de oro
     fm = f150 + 14
-    for ff, q, e in ((fm - 1, (0.0, yc - 1.2, 3.72), 1.0), (fm, (0.55, -9.4, 4.30), 1.25)):
+    for ff, q, e in ((fm - 1, (0.0, yc - 1.2, 3.55), 1.0), (fm, (0.55, -9.4, 3.82), 1.25)):
         key(n, ff, location=Vector(q), scale=(e, e, e))
     c.place((0.0, yc, 0), math.pi, fm - 1)
     c.place((x - 0.16, yb + 0.52, 0), 0.0, fm)
