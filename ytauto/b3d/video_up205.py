@@ -256,7 +256,7 @@ if bpy is not None:
         e.cifra(.82, 1.88, "762", "PELÉ", "amarillo", y=1130)
         e.cifra(2.5, 9, "SIN PISTA", "", "rojo", y=1180)
         fin = lambda t: Vector((XP, 762 * D, 0))
-        e.planos([pp(0, p, -.35), lateral(.75, p, -3.6), espalda(1.4, p.pos, 4.2),
+        e.planos([pp(0, p, -.35, .34), lateral(.75, p, -3.6), espalda(1.4, p.pos, 4.2),
                   dict(t=1.98, sigue=fin, de=((-3.6, 5.6, 1.3), (-3.3, 5.3, 1.0)), mira=((0, .9, .75), (0, 1.1, -.1)), lente=27),
                   dict(t=2.6, sigue=lambda t: Vector((XP, y0 + 1.1, zz - .55 * (t - ab))), de=((.8, 6.6, 1.6), (.5, 6.2, 1.5)), mira=((0, 0, 2.15), (0, 0, 2.15)), lente=28)],
                  latigos=[0], temblores=[(1.9, 8, .05)])

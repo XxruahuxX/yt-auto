@@ -294,7 +294,7 @@ def _marcador(im, meta, t):
         d.rounded_rectangle((x0 + 5, 83, x0 + 463, 213), 26, fill=(*fondo, 255),
                             outline=(255, 214, 0, 255) if gana else (255, 255, 255, 255), width=7)
         ant = int(round(valor(meta["marcador"][i], t - 0.09)))
-        _pega(im, _texto(str(v), 84, (255, 255, 255), 7), x0 + 234, 128, 1.1 if ant != v else 1.0)
+        _pega(im, _texto("¿?" if v < 0 else str(v), 84, (255, 255, 255), 7), x0 + 234, 128, 1.1 if ant != v else 1.0)
         f = _f(25)
         d.text((x0 + 234, 190), meta["nombres"][i], font=f, fill=(255, 255, 255), anchor="mm", stroke_width=3,
                stroke_fill=(22, 16, 40))
@@ -327,8 +327,9 @@ def _contadores(im, meta, t):
         d.rounded_rectangle((x0, 78, x0 + 316, 222), 30, fill=(18, 14, 36, 255))
         d.rounded_rectangle((x0 + 5, 83, x0 + 311, 217), 26, fill=(110, 112, 124, 255) if ap else (*col, 255),
                             outline=(255, 214, 0, 255) if v and v == max(vs) else (255, 255, 255, 255), width=7)
-        _pega(im, _texto(str(v), 84, (255, 255, 255), 7), x0 + 158, 130, 1.1 if int(round(valor(cl, t - .09))) != v else 1.0)
-        d.text((x0 + 158, 193), etq, font=_f(27), fill=(255, 255, 255), anchor="mm", stroke_width=3, stroke_fill=(22, 16, 40))
+        txt = f"+{v // 10 * 10}" if etq.endswith("+") and v and v >= cl[-1][1] else str(v)      # «INIESTA+»: la cifra final es un mínimo
+        _pega(im, _texto("¿?" if v < 0 else txt, 84, (255, 255, 255), 7), x0 + 158, 130, 1.1 if int(round(valor(cl, t - .09))) != v else 1.0)
+        d.text((x0 + 158, 193), etq.rstrip("+"), font=_f(27), fill=(255, 255, 255), anchor="mm", stroke_width=3, stroke_fill=(22, 16, 40))
     if tope:
         d.rounded_rectangle((60, 240, 1020, 262), 11, fill=(18, 14, 36, 255), outline=(255, 255, 255, 255), width=3)
         for (etq, cl, col, off), v in sorted(zip(cs, vs), key=lambda q: q[1]):

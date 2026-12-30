@@ -19,29 +19,29 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Quién metió más goles antes de los veintiocho? ¿Messi, Cristiano... o Mbappé?"
     highlight: ""
-    sfx: ["boom@0.1"]
+    sfx: ["boom@0.1", "pop@2.31", "pop@2.91", "pop@3.77"]
   - anim: x_3d_cris
     say: "Cristiano llega a trescientos treinta y nueve. ¡Y se atasca!"
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@0.3", "ding@0.9", "crac@2.3"]
   - anim: x_3d_mbappe
     say: "Mbappé. Mónaco, veintisiete. París, doscientos cincuenta y seis. Y en el Madrid, ciento nueve."
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@0.7", "ding@1.4", "ding@2.75", "ding@5.05"]
   - anim: x_3d_messi
     say: "Y Messi, con un solo club, cuatrocientos doce. ¡Lo adelanta!"
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@0.6", "ding@1.75", "boom@3.4"]
   - anim: x_3d_raro
     say: "Y aquí viene lo raro. El último de los tres a esa edad... hoy es el máximo goleador de la historia."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.65", "glup@1.2", "whoosh@2.9", "boom@3.85"]
   - anim: x_3d_seleccion
     say: "Falta la selección. Messi suma cuarenta y seis. Mbappé, sesenta y siete."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.43", "ding@1.6", "ding@2.95"]
   - anim: x_3d_cierre
     say: "Messi, cuatrocientos cincuenta y ocho. Mbappé... ¡cuatrocientos cincuenta y nueve!"
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@0.15", "ding@0.45", "glup@2.1", "boom@3.97"]

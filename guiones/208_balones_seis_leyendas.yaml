@@ -19,29 +19,29 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Quién tiene más Balones de Oro? ¿Messi... o seis leyendas juntas?"
     highlight: ""
-    sfx: ["boom@0.1"]
+    sfx: ["boom@0.1", "pop@1.57", "whoosh@2.1"]
   - anim: x_3d_cris
     say: "Cristiano pone cinco, de golpe."
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@0.8", "ding@1.1", "boom@1.77"]
   - anim: x_3d_cero
     say: "Pelé, cero. Y Maradona... ¡cero también!"
     highlight: ""
-    sfx: []
+    sfx: ["glup@0.4", "pop@1.11", "glup@1.55"]
   - anim: x_3d_refuerzos
     say: "Llegan refuerzos. Zidane trae uno. Ronaldinho, otro. Neymar, ninguno. ¡Van siete!"
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@0.4", "ding@1.85", "ding@2.85", "glup@4.2", "boom@5.13"]
   - anim: x_3d_raro
     say: "Y aquí viene lo raro. Hasta el noventa y cinco, solo podían ganarlo europeos."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.93", "crac@2.3", "boom@3.5"]
   - anim: x_3d_pele
     say: "La propia revista rehízo las cuentas... ¡y a Pelé le daba siete!"
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@0.9", "ding@2.05", "boom@2.63"]
   - anim: x_3d_cierre
     say: "Pero en la vitrina, seis leyendas, siete. Messi, él solo... ¡ocho!"
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["crac@0.7", "ding@2.25", "whoosh@3.0", "boom@4.02"]

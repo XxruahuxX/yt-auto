@@ -329,7 +329,7 @@ if bpy is not None:
         return e
 
     def s_raro(sc, dur):
-        co = [(0, 1096), (2.7, 1096), (3.75, 1200)]
+        co = [(0, 1096), (2.7, 1096), (3.75, 1196)]
         e = montar(sc, "raro", dur, [(0, 992)], co)
         o, c = e.o, e.c
         o.expresion(1, "picaro")
@@ -341,12 +341,12 @@ if bpy is not None:
         c.expresion(fr(1.4), "sorpresa")
         e.cifra(1.18, 2.7, "¡FALTA MÉXICO!", "", "verde", y=1130)
         e.cifra(3.25, 9, "+100", "CON SU SELECCIÓN", "verde", y=1130)
-        cara = dict(t=0, sigue=o.pos, de=((-.3, 3.6, 1.8), (-.12, 2.3, 1.65)), mira=((0, 0, 1.45), (0, 0, 1.55)), lente=40)
+        cara = dict(t=0, sigue=o.pos, de=((-.3, 3.6, 1.8), (-.12, 2.3, 1.65)), mira=((0, 0, 1.62), (0, 0, 1.72)), lente=38)
         e.planos([cara, medio(1.15, o, -.6, 5.0), pp(1.9, c, .3), bajo(2.6, o, -.8), picado(3.25, o, -.5), pp(3.7, o, .3, .16)], latigos=[1.15, 1.9], temblores=[(2.7, 30, .03), (3.75, 8, .05)])
         return e
 
     def s_cierre(sc, dur):
-        e = montar(sc, "cierre", dur, [(0, 992)], [(0, 1200)])
+        e = montar(sc, "cierre", dur, [(0, 992)], [(0, 1196)])
         o, c = e.o, e.c
         c.expresion(1, "picaro")
         c.expresion(fr(1.6), "sorpresa")
@@ -360,7 +360,7 @@ if bpy is not None:
         confeti_desde((XO, .8, e.zo(0)), 2.6, 4.0, 150, fr(2.6), fr(dur) + 20, 21)
         e.cifra(.3, 1.5, "992", "CRISTIANO", "rojo", y=1130)
         e.cifra(1.66, 2.5, "¡PIERDE!", "", "rojo", y=1130)
-        e.cifra(2.62, 9, "+{}", "LE METIERON A OCHOA", "amarillo", [(2.6, 1000), (2.9, 1190)], y=1130)
+        e.cifra(2.62, 9, "+{}", "LE METIERON A OCHOA", "amarillo", [(2.6, 1000), (2.9, 1196)], y=1130)
         rayo(e, 1.65, 2.62)
         e.fx("golpe", t0=2.62, dur=.35)
         e.planos([pp(0, c), bajo(.75, c), pp(1.6, c, .3), medio(2.35, o, -.5, 5.0), ambos(2.95, e, 8.0, 2.0, .3)], latigos=[0, 2.35], temblores=[(1.65, 8, .06), (2.62, 9, .06)])

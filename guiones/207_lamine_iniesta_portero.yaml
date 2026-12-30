@@ -9,7 +9,7 @@ sigueme: ""
 title: "¿Más goles: LAMINE YAMAL, INIESTA o un PORTERO? 🧤🤯 #shorts"
 description: |
   Uno de los tres se ponía los guantes. 👇 ¿Lo sabías?
-  Lamine Yamal: 75 goles oficiales con el Barça y España a 25-12-2026. Iniesta: poco más de 100 en toda su carrera. Rogério Ceni: 131 (69 de penalti, 61 de falta y 1 en jugada).
+  Lamine Yamal: 75 goles oficiales con el Barça y España a 25-12-2026. Iniesta: poco más de 100 en toda su carrera (Barça 57, Vissel Kobe 26, España 13, Emirates 5; alguna fuente cuenta menos). Jorge Campos: 46 (47 según otras fuentes). Rogério Ceni: 131 (69 de penalti, 61 de falta y 1 en jugada).
   Fuentes: Yahoo Noticias, 442, Wikipedia.
   Parodia animada: personajes caricaturizados; sin escudos ni logos.
   #fútbol #lamineyamal #iniesta #rogerioceni #shorts
@@ -19,29 +19,29 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Quién metió más goles? ¿Lamine Yamal, Iniesta... o un portero?"
     highlight: ""
-    sfx: ["boom@0.1"]
+    sfx: ["boom@0.1", "pop@1.23", "pop@2.19", "pop@3.07"]
   - anim: x_3d_lamine
     say: "Lamine, con diecinueve años, ya lleva setenta y cinco."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.69", "whoosh@0.9", "ding@1.67"]
   - anim: x_3d_iniesta
     say: "Iniesta, el del gol del Mundial, pasa de cien por muy poco. ¡Y va primero!"
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@0.4", "ding@2.27", "boom@3.73"]
   - anim: x_3d_campos
     say: "¿Y el portero? Jorge Campos jugaba hasta de delantero... y no llega ni a cincuenta."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.3", "whoosh@1.43", "glup@3.3"]
   - anim: x_3d_raro
     say: "Y aquí viene lo raro. Falta otro portero: Rogério Ceni, de Brasil."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.67", "whoosh@1.15", "boom@2.55"]
   - anim: x_3d_ceni
     say: "Sesenta y nueve de penalti. Sesenta y uno de falta. ¡Y uno en jugada!"
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@0.1", "ding@1.05", "whoosh@1.67", "ding@2.4", "ding@3.21"]
   - anim: x_3d_cierre
     say: "Iniesta, poco más de cien. Un portero... ¡ciento treinta y uno!"
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.3", "ding@1.21", "boom@2.27"]
