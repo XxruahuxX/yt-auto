@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Y si NO contaran los MUNDIALES ganados EN CASA? 🌉🏆 #shorts"
+description: |
+  Quitamos una tabla del puente por cada Mundial ganado en casa. 👇 ¿Es justo?
+  Ganados en casa: Uruguay 1930, Italia 1934, Inglaterra 1966, Alemania 1974, Argentina 1978 y Francia 1998.
+  Sin ellos: Brasil 5, Italia 3, Alemania 3, Argentina 2, España 2, Uruguay 1, Francia 1 e Inglaterra 0.
+  Brasil organizó los de 1950 y 2014 y no ganó ninguno.
+  Fuentes: FIFA.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #mundial #brasil #argentina #inglaterra #uruguay #animación3d #shorts
+tags: [fútbol, mundial, brasil, argentina, inglaterra, uruguay, animación 3d, fyp]
+# Formato de referencia: duelos de cifras de Sanson17. Idea, escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Y si no contaran los Mundiales ganados en casa? ¿Quién se quedaría sin nada?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_uruguay
+    say: "Uruguay ganó el primero en casa. De dos, a uno."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_argentina
+    say: "Argentina, de tres a dos. Italia y Alemania, de cuatro a tres."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. Brasil organizó dos Mundiales... y no ganó ninguno. ¡Se queda con los cinco!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_inglaterra
+    say: "¿E Inglaterra? Solo ha ganado uno."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Y fue en casa. ¡Cero!"
+    pause: 0.7
+    highlight: ""
+    sfx: []

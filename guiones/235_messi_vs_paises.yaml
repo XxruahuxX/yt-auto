@@ -1,0 +1,44 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Qué PAÍSES tienen MENOS goles en MUNDIALES que MESSI solo? 🌊⚽ #shorts"
+description: |
+  El agua sube un poco con cada gol de Messi. 👇 ¿Tu país se salva?
+  Goles en fases finales de Mundiales, hasta 2026: Messi 21. Bolivia 1, Honduras 3, Irlanda 10, Ecuador 16 (2 en 2002, 5 en 2006, 3 en 2014, 4 en 2022 y 2 en 2026), Perú 21 en cinco Mundiales y Costa Rica 22.
+  Fuentes: FIFA, fut-stats, futdados.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #mundial #ecuador #peru #costarica #animación3d #shorts
+tags: [fútbol, messi, mundial, ecuador, peru, costarica, animación 3d, fyp]
+# Formato de referencia: duelos de cifras de Sanson17. Idea, escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Cuántos países enteros han metido menos goles en Mundiales que Messi él solo?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_messi
+    say: "Messi lleva veintiuno. El agua sube hasta ahí."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_caen
+    say: "Bolivia, uno. ¡Al agua! Honduras, tres. ¡Al agua! Irlanda, diez. ¡También!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_ecuador
+    say: "Ecuador, dieciséis en toda su historia. ¡Se queda a cinco!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. Perú, en cinco Mundiales: veintiuno. ¡Empate con un solo jugador!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "¿Y Costa Rica? Veintidós. ¡Se salva por un gol!"
+    pause: 0.7
+    highlight: ""
+    sfx: []

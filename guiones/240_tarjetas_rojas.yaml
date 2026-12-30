@@ -1,0 +1,45 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Más ROJAS: SERGIO RAMOS o ZIDANE + CRISTIANO + MESSI? 🟥⚖️ #shorts"
+description: |
+  Una balanza y una piedra por cada expulsión. 👇 ¿Cuál fue la más injusta?
+  Expulsiones en toda la carrera: Sergio Ramos 30. Zidane 14 (12 en clubes y 2 con Francia). Cristiano 14, contando una con Portugal sub-17. Messi 4, contando una con el Barcelona B. Total, 32.
+  Messi vio la roja unos 47 segundos después de debutar con Argentina, el 17 de agosto de 2005 contra Hungría.
+  Fuentes: Infobae, ESPN, Goal, Sports Illustrated.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #sergioramos #zidane #cristianoronaldo #messi #tarjetaroja #animación3d #shorts
+tags: [fútbol, sergioramos, zidane, cristianoronaldo, messi, tarjetaroja, animación 3d, fyp]
+# Formato de referencia: duelos de cifras de Sanson17. Idea, escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Quién tiene más tarjetas rojas? ¿Sergio Ramos solo... o Zidane, Cristiano y Messi juntos?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_ramos
+    say: "Ramos, treinta. ¡La balanza se hunde!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_zidane
+    say: "Zidane, catorce. La última, en la final de un Mundial."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cris
+    say: "Cristiano, otras catorce. Veintiocho entre los dos. ¡Casi!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. A Messi lo echaron el día que debutó con Argentina. ¡Duró menos de un minuto!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Y sus cuatro rojas lo deciden todo. Treinta... contra ¡treinta y dos!"
+    pause: 0.7
+    highlight: ""
+    sfx: []

@@ -1,0 +1,45 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Y si BRASIL no tuviera a PELÉ ni ARGENTINA a MARADONA? ⚖️🏆 #shorts"
+description: |
+  Una balanza con las copas del mundo. 👇 ¿Contarías la de 1962?
+  Brasil, 5: 1958, 1962 y 1970 con Pelé; 1994 y 2002 sin él. Argentina, 3: 1978, 1986 con Maradona y 2022 con Messi.
+  En 1962 Pelé se lesionó en el segundo partido y no volvió a jugar en el torneo.
+  Fuentes: FIFA.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #pele #maradona #messi #brasil #argentina #animación3d #shorts
+tags: [fútbol, pele, maradona, messi, brasil, argentina, animación 3d, fyp]
+# Formato de referencia: duelos de cifras de Sanson17. Idea, escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Quién tendría más Mundiales? ¿Brasil sin Pelé... o Argentina sin Maradona?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_brasil
+    say: "Brasil tiene cinco. Pero tres fueron con Pelé. ¡Fuera! Quedan dos."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_argentina
+    say: "Argentina tiene tres. Sin el de Maradona, dos. ¡Empate!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. En el sesenta y dos, Pelé se lesionó en el segundo partido. ¡Lo ganaron sin él!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_vuelve
+    say: "Así que ese vuelve. Brasil, tres."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "¿Y si a Argentina le quitas también a Messi? Solo le queda uno. ¡Tres a uno!"
+    pause: 0.7
+    highlight: ""
+    sfx: []

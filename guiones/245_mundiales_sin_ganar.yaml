@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Qué PAÍS ha jugado MÁS MUNDIALES sin GANAR ninguno? 🚀🏆 #shorts"
+description: |
+  Cada Mundial es un despegue hacia la copa. 👇 ¿Será en 2030?
+  Mundiales jugados hasta 2026 sin ganar: México 18, Bélgica 15, Suiza 13 y Países Bajos 12 (tres finales perdidas: 1974, 1978 y 2010).
+  España, Francia e Inglaterra han jugado 17 y sí han ganado.
+  México cayó en octavos en 1994, 1998, 2002, 2006, 2010, 2014, 2018 y 2026. Mejor resultado: cuartos en 1970 y 1986.
+  Fuentes: FIFA, mundiales-de-futbol.com, Vistazo.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #mexico #mundial #belgica #paisesbajos #seleccionmexicana #animación3d #shorts
+tags: [fútbol, mexico, mundial, belgica, paisesbajos, seleccionmexicana, animación 3d, fyp]
+# Formato de referencia: duelos de cifras de Sanson17. Idea, escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Qué país ha jugado más Mundiales sin ganar ninguno?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_holanda
+    say: "Países Bajos, doce. Llegó a tres finales... ¡y perdió las tres!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_belgica
+    say: "Bélgica, quince. Lo más cerca, un tercer puesto."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_mexico
+    say: "Y México... ¡dieciocho! Más que España, Francia o Inglaterra."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. De los últimos nueve, ocho acabaron en el mismo sitio: octavos."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Dieciocho despegues... y la copa sigue ahí arriba. ¿A la decimonovena?"
+    pause: 0.7
+    highlight: ""
+    sfx: []

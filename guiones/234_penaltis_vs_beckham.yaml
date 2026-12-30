@@ -1,0 +1,45 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Qué es MÁS: los PENALTIS de CRISTIANO o TODOS los goles de BECKHAM? 🌉⚽ #shorts"
+description: |
+  Cada gol es una tabla del puente. 👇 ¿Lo sabías?
+  Beckham, 146 goles oficiales: Manchester United 85, Real Madrid 20, LA Galaxy 20, Preston 2, Milan 2 e Inglaterra 17.
+  Cristiano, 992 goles al cerrar 2026: 186 de penalti y 806 en jugada, falta o cabeza.
+  Fuentes: Goal, Manchester United, messivsronaldo.app.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #cristianoronaldo #beckham #penaltis #manchesterunited #realmadrid #animación3d #shorts
+tags: [fútbol, cristianoronaldo, beckham, penaltis, manchesterunited, realmadrid, animación 3d, fyp]
+# Formato de referencia: duelos de cifras de Sanson17. Idea, escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Qué es más? ¿Todos los goles de Beckham... o solo los penaltis de Cristiano?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_beckham
+    say: "Beckham metió ochenta y cinco con el United. Veinte con el Madrid y veinte en Los Ángeles."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_total
+    say: "Con Inglaterra y el resto, ciento cuarenta y seis en toda su carrera."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cris
+    say: "Ahora Cristiano, solo de penalti. Cincuenta... cien... ¡Ya le pisa los talones!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. Quítale todos los penaltis y aún le quedan ochocientos seis goles."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Beckham, ciento cuarenta y seis. Los penaltis de Cristiano... ¡ciento ochenta y seis!"
+    pause: 0.7
+    highlight: ""
+    sfx: []

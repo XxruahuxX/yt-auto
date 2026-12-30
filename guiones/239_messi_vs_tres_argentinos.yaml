@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Más GOLES con ARGENTINA: MESSI o MARADONA + BATISTUTA + CRESPO? 🇦🇷 #shorts"
+description: |
+  Cada gol es una tabla del puente. 👇 ¿Quién falta?
+  Goles con la selección absoluta: Maradona 32, Crespo 35 y Batistuta 56. Total, 123. Messi, 126.
+  Según la fuente, Maradona suma 34 y Batistuta 54 o 55: el total nunca pasa de 125.
+  En Mundiales: Batistuta 10, Maradona 8 y Crespo 4 (22). Messi, 21.
+  Fuentes: La Nación, El Gráfico, FIFA.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #maradona #batistuta #crespo #argentina #animación3d #shorts
+tags: [fútbol, messi, maradona, batistuta, crespo, argentina, animación 3d, fyp]
+# Formato de referencia: duelos de cifras de Sanson17. Idea, escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Quién metió más goles con Argentina? ¿Messi solo... o Maradona, Batistuta y Crespo juntos?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_dos
+    say: "Maradona, treinta y dos. Crespo, treinta y cinco."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_bati
+    say: "Y Batistuta, cincuenta y seis. ¡Ciento veintitrés entre los tres!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_messi
+    say: "Messi sale solo. Cincuenta... ochenta... cien... ¿Le llega?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. En Mundiales ganan ellos: veintidós a veintiuno."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Pero en total... ciento veintitrés contra ¡ciento veintiséis! Por tres goles."
+    pause: 0.7
+    highlight: ""
+    sfx: []
