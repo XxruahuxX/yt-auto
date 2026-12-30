@@ -20,25 +20,25 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Cuántos países enteros han metido menos goles en Mundiales que Messi él solo?"
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.05", "whoosh@1.15", "whoosh@1.95", "whoosh@2.70", "whoosh@3.40"]
   - anim: x_3d_messi
     say: "Messi lleva veintiuno. El agua sube hasta ahí."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.85", "whoosh@1.80", "pop@2.75"]
   - anim: x_3d_caen
     say: "Bolivia, uno. ¡Al agua! Honduras, tres. ¡Al agua! Irlanda, diez. ¡También!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.62", "hit@1.27", "whoosh@1.98", "pop@2.60", "hit@3.34", "whoosh@4.05", "pop@4.66", "hit@5.20"]
   - anim: x_3d_ecuador
     say: "Ecuador, dieciséis en toda su historia. ¡Se queda a cinco!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.92", "pop@3.05"]
   - anim: x_3d_raro
     say: "Y aquí viene lo raro. Perú, en cinco Mundiales: veintiuno. ¡Empate con un solo jugador!"
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@1.20", "pop@1.95", "pop@3.07", "boom@4.05", "whoosh@4.75"]
   - anim: x_3d_cierre
     say: "¿Y Costa Rica? Veintidós. ¡Se salva por un gol!"
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.86", "boom@1.95"]
