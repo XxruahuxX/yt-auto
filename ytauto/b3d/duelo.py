@@ -235,7 +235,7 @@ def _f(size):
     from PIL import ImageFont
     size = max(8, int(size))
     if size not in _FU:
-        for f in ("C:/Windows/Fonts/ariblk.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"):
+        for f in ("C:/Windows/Fonts/ariblk.ttf", "/usr/share/fonts/opentype/inter/Inter-Black.otf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"):
             if os.path.exists(f):
                 _FU[size] = ImageFont.truetype(f, size)
                 break
@@ -393,8 +393,22 @@ def _fotograma(arg):
     im.convert("RGB").save(dst, compress_level=1)
 
 
+def _de_la_nube(out, escena):
+    """La nube solo sube x_3d_*: si los fotogramas sin rotular y su meta.json están ahí, pasan a crudo/ y meta/."""
+    import shutil
+    a, m = f"{out}/x_3d_{escena}", f"{out}/x_3d_{escena}/meta.json"
+    if os.path.exists(m):
+        os.makedirs(f"{out}/crudo", exist_ok=True)
+        os.makedirs(f"{out}/meta", exist_ok=True)
+        shutil.copyfile(m, f"{out}/meta/{escena}.json")
+        os.remove(m)
+        shutil.rmtree(f"{out}/crudo/x_3d_{escena}", ignore_errors=True)
+        shutil.move(a, f"{out}/crudo/x_3d_{escena}")
+
+
 def rotular(out, escena):
     from concurrent.futures import ProcessPoolExecutor
+    _de_la_nube(out, escena)
     with open(f"{out}/meta/{escena}.json", encoding="utf8") as fh:
         meta = json.load(fh)
     a, b = f"{out}/crudo/x_3d_{escena}", f"{out}/x_3d_{escena}"
@@ -412,6 +426,9 @@ def main(escenas):
         rotular(sys.argv[2], sys.argv[3])
         return
     os.environ["B3D_SIN_HIERBA"] = "1"
+    for k in ("B3D_DIRECCION", "B3D_FONDOS", "B3D_FX"):          # el duelo trae sus planos, su escenario y sus efectos
+        os.environ.setdefault(k, "0")
+    trozo = os.environ.get("B3D_TROZO")
     from .pulido import finalizar
     out, name, dur = sys.argv[1], sys.argv[2], float(sys.argv[3])
     rw, rh = (int(sys.argv[4]), int(sys.argv[5])) if len(sys.argv) > 5 else (720, 1280)
@@ -425,6 +442,12 @@ def main(escenas):
     sc.frame_end = math.ceil(dur * FPS)
     e.guardar(out)
     d = f"{out}/crudo/x_3d_{name}"
+    if trozo:                                                    # nube: solo estos fotogramas, en la carpeta que se sube
+        import shutil
+        d = f"{out}/x_3d_{name}"
+        os.makedirs(d, exist_ok=True)
+        shutil.copyfile(f"{out}/meta/{name}.json", f"{d}/meta.json")
+        sc.frame_start, sc.frame_end = (int(x) for x in trozo.split("-"))
     if only:
         for f in only:
             sc.frame_set(f)
