@@ -21,25 +21,25 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Quién metió más goles con su selección? ¿Cristiano solo... o Pelé y Ronaldo Nazario juntos?"
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.05", "whoosh@1.85", "whoosh@2.95", "whoosh@3.43"]
   - anim: x_3d_pele
     say: "Pelé, setenta y siete con Brasil."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.86"]
   - anim: x_3d_ronaldo
     say: "Ronaldo, sesenta y dos. Ciento treinta y nueve entre los dos."
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.82", "pop@1.58"]
   - anim: x_3d_cris
     say: "Ahora Cristiano, con Portugal. Cincuenta... cien... ¡no para!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.90", "pop@2.53", "pop@3.13"]
   - anim: x_3d_raro
     say: "Y aquí viene lo raro. Ellos suman cinco Mundiales. Cristiano, ninguno."
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@1.20", "pop@1.97", "whoosh@3.00", "pop@3.42"]
   - anim: x_3d_cierre
     say: "Pero en goles... ciento treinta y nueve contra ¡ciento cuarenta y seis!"
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.90", "whoosh@1.45", "ding@2.20", "boom@3.30"]

@@ -121,9 +121,9 @@ if bpy is not None:
         p.pos, p.h = ps, alto or h
         return p
 
-    def nombre(e, t0, t1, texto, p, col):
+    def nombre(e, t0, t1, texto, p, col, k=1.5):
         """Etiqueta con el nombre justo encima del pelo."""
-        e.chapa(t0, t1, texto, p.root, p.h * 1.5, col)
+        e.chapa(t0, t1, texto, p.root, p.h * k, col)
 
     def caras(p, *cl):
         for t, c in cl:
