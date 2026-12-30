@@ -1,6 +1,7 @@
 {
- "guion": "guiones/152_cuatro_pruebas.yaml",
- "modulo": "video_pruebas",
+ "guion": "guiones/168_meteorito.yaml",
+ "modulo": "video_meteorito",
+ "version": "v2",
  "ancho": 1080,
  "alto": 1920,
  "fps": 30,
@@ -8,35 +9,40 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 4.89,
-   "n": 149
+   "dur": 2.723,
+   "n": 84
   },
   {
-   "anim": "x_3d_cabeza",
-   "dur": 5.16,
-   "n": 157
+   "anim": "x_3d_neymar",
+   "dur": 1.879,
+   "n": 59
   },
   {
-   "anim": "x_3d_lejos",
-   "dur": 5.25,
-   "n": 160
+   "anim": "x_3d_mbappe",
+   "dur": 2.524,
+   "n": 79
   },
   {
-   "anim": "x_3d_mala",
-   "dur": 4.481,
-   "n": 137
+   "anim": "x_3d_messi",
+   "dur": 1.857,
+   "n": 59
   },
   {
-   "anim": "x_3d_falta",
-   "dur": 3.378,
-   "n": 104
+   "anim": "x_3d_cristiano",
+   "dur": 3.293,
+   "n": 101
+  },
+  {
+   "anim": "x_3d_arbitro",
+   "dur": 1.603,
+   "n": 50
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 3.471,
-   "n": 106
+   "dur": 1.627,
+   "n": 51
   }
  ],
- "pedido_en": "2026-12-30T02:44:38+00:00",
- "version": "v2"
+ "pedido_en": "2026-12-30T11:23:22+00:00",
+ "fotogramas_de": "52606536753"
 }
