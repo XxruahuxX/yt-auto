@@ -473,7 +473,16 @@ def _liso(x, a, b):
 
 
 def _suelo(r, n, cortes):
-    """Altura de lo que pisa en cada fotograma; nan si no pisa nada (tumbado, sentado, dentro de algo)."""
+    """Altura de lo que pisa en cada fotograma; nan si no pisa nada (tumbado, sentado, dentro de algo).
+    Sobre algo que se mueve: p.root["pisa"] = nombre del objeto y p.root["pisa_z"] = altura de su tapa en sus coordenadas."""
+    lleva = bpy.data.objects.get(r.root.get("pisa", ""))
+    if lleva is not None:
+        cache, tapa, out = {"n": n}, float(r.root.get("pisa_z", 0.0)), np.empty(n)
+        for i in range(n):
+            m = mundo(lleva, cache, i)
+            q = m.inverted() @ Vector(r.pos[i])
+            out[i] = (m @ Vector((q.x, q.y, tapa))).z
+        return out
     out = np.full(n, np.nan)
     z = r.pos[:, 2]
     for a, b in _tramos(list(cortes), n):

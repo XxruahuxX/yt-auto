@@ -32,6 +32,8 @@ Este archivo existe para AHORRAR TOKENS: lee esto en vez de explorar el repo.
 - Imagen y movimiento van solos al llamar a `finalizar()`: 30 fps, gestos, efectos, cortes de cámara, estadio o decorado.
   Si un corte tapa la acción: `TOMAS = {"escena": [(desde_s, hasta_s, "corto|lateral|contra|bajo|base", personaje)]}` en el
   módulo; `[]` deja solo el plano de la escena. Se apagan con `B3D_VIDA=0`, `B3D_FX=0`, `B3D_DIRECCION=0` o `B3D_FONDOS=0`.
+  Manos: `manos.agarra(p, f, L=punto, R=punto)` lleva las palmas a esos puntos del mundo (en cada fotograma si se mueven).
+  De pie en algo que se mueve: `p.root["pisa"] = objeto.name` y `p.root["pisa_z"]` = altura de su tapa; `vida.py` toma eso por suelo.
 - Volumen final: -15 LUFS con pico bajo -1,2 dBTP (el montaje sale a unos -21).
 - Sin PC: `python -m ytauto.nube pedir guiones/X.yaml <módulo>` y, al acabar, `python -m ytauto.nube bajar <nº>` (docs/nube.md).
 

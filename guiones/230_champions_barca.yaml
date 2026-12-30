@@ -1,0 +1,66 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: duelo_3d
+sigueme: "Más duelos"
+title: "¿Quién tiene MÁS Champions: Cristiano o TODO el Barça? 😳 #shorts"
+description: |
+  Cada copa, un piso. Cuéntalas. 👇
+  Barça: 1992, 2006, 2009, 2011 y 2015. Cristiano: 2008 (Manchester United), 2014, 2016, 2017 y 2018 (Real Madrid). Modrić: 2014, 2016, 2017, 2018, 2022 y 2024 (Real Madrid).
+  Datos a diciembre de 2026. Fuentes: UEFA.com y realmadrid.com.
+  Parodia animada: personajes caricaturizados; sin escudos ni logos.
+  #fútbol #cristiano #barça #champions #modric #animación3d #shorts
+tags: [cristiano ronaldo, barça, champions league, messi, modric, duelo, comparación, animación 3d, fyp]
+# Módulo: video_champions.py. Dos torres de copas que suben un piso con cada título.
+scenes:
+  # Imagen: Cristiano tira de un asa de una Champions gigante; Messi, Iniesta, Ronaldinho y Neymar, de la otra
+  - anim: x_3d_gancho
+    say: "¿Quién tiene más Champions: Cristiano... o TODO el Barça?"
+    highlight: "Champions Cristiano TODO Barça"
+  # Imagen: sale la primera copa bajo la plataforma del Barça; en la otra, un Cristiano de siete años con una piruleta
+  - anim: x_3d_siete
+    pause: 0.25
+    say: "En el noventa y dos, la primera es del Barça. Cristiano tiene siete años."
+    highlight: "primera Barça siete"
+  # Imagen: segundo piso del Barça; Cristiano, ya mayor, mira hacia arriba con los brazos cruzados
+  - anim: x_3d_dos
+    pause: 0.25
+    say: "Dos mil seis: otra más. Dos a cero."
+    highlight: "otra Dos cero"
+  # Imagen: primera copa de Cristiano, con su salto
+  - anim: x_3d_primera
+    pause: 0.25
+    say: "Dos mil ocho: ¡Cristiano ya tiene la suya!"
+    highlight: "Cristiano suya"
+  # Imagen: la copa baja entre las dos torres; Messi salta más y se la lleva
+  - anim: x_3d_final
+    pause: 0.25
+    say: "Al año siguiente se ven en la final. Y gana... el Barça."
+    highlight: "final gana Barça"
+  # Imagen: tres pisos seguidos con su año; el Barça se pierde por arriba y Cristiano se queda abajo
+  - anim: x_3d_cinco
+    pause: 0.25
+    say: "Cuatro a uno. Cuatro a dos. ¡Cinco a dos!"
+    highlight: "Cuatro Cinco dos"
+  # Imagen: tres copas seguidas disparan la torre de Cristiano hasta la cara del Barça
+  - anim: x_3d_tres
+    pause: 0.3
+    say: "Parece perdido... y entonces gana tres seguidas. ¡Tres! ¡Cuatro! ¡Cinco! ¡Empate!"
+    highlight: "perdido tres seguidas Empate"
+  # Imagen: las dos torres a la misma altura; uno solo contra cuatro apretados
+  - anim: x_3d_solo
+    pause: 0.25
+    say: "Él solo, las mismas que el Barça en toda su historia."
+    highlight: "solo mismas historia"
+  # Imagen: todos miran arriba; Modrić, en una tumbona sobre seis copas
+  - anim: x_3d_modric
+    pause: 0.3
+    say: "Pero mira más arriba: Modrić tiene seis."
+    highlight: "arriba Modrić seis"
+  # Imagen: Modrić cuenta con el dedo desde arriba; cae otra copa y todos saltan a por ella (enlaza con el principio)
+  - anim: x_3d_cierre
+    pause: 0.5
+    say: "¿No te lo crees? Cuéntalas otra vez."
+    highlight: "crees Cuéntalas"
