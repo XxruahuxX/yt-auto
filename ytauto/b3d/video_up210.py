@@ -304,7 +304,7 @@ if bpy is not None:
         for t0, t1, tx in ((2.4, 3.03, "ORO OLÍMPICO"), (3.07, 3.8, "MUNDIAL"), (3.84, 4.55, "CHAMPIONS"), (4.6, 9, "COPA AMÉRICA")):
             e.cifra(t0, t1, tx, "", "amarillo", y=1130)
         cara = dict(t=0, sigue=a.pos, de=((.3, 3.5, 1.75), (.12, 2.3, 1.65)), mira=((0, 0, 1.52), (0, 0, 1.6)), lente=40)
-        e.planos([cara, medio(1.2, a, .7, 4.8), col(2.2, 4, .9), col(2.95, 0, -.9), pp(3.65, a, .3), bajo(4.45, a, -.8)], latigos=[1.2],
+        e.planos([cara, medio(1.2, a, .7, 4.8), col(2.2, 4, .9), col(2.95, 0, -.9), pp(3.65, a, .3), col(4.45, 2, .9, 3.8, 3.1, 2.85)], latigos=[1.2],
                  temblores=[(2.4, 5, .05), (3.1, 5, .05), (3.87, 5, .05), (4.65, 6, .05)])
         return e
 
