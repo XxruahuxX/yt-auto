@@ -145,8 +145,8 @@ if bpy is not None:
         return m
 
     # ================================================================== 2. tira y afloja
-    def cuerda(sc, nombre, dur, dx, etq, fondos, tema="barro", cielo=None):
-        """dx: claves [(t, metros)] de la cuerda; positivo, gana el equipo de +x (izquierda de la pantalla)."""
+    def cuerda(sc, nombre, dur, dx, etq, fondos, tema="barro", cielo=None, rompe=99.0):
+        """rompe: segundo en que se parte la cuerda y los dos equipos acaban sentados. dx: claves [(t, metros)] de la cuerda; positivo, gana el equipo de +x (izquierda de la pantalla)."""
         e = Escena(sc, nombre, dur, fondos[0], fondos[1], *etq)
         P, ZC = 1.05, 1.2
         ti = dict(barro=((112, 190, 92), (104, 66, 40), DIA), tiburones=((246, 220, 160), (28, 150, 214), DIA),
@@ -189,40 +189,52 @@ if bpy is not None:
             arboleda("redondo", 12, ((-26, 26), (-20, -13)), 3, (1.8, 2.8))
             montes((120, 180, 140), -44, 8, (6, 11))
         nubes(12, ((-24, 24), (-36, -26), (8, 17)), 4, (255, 255, 255), (1.2, 2.6))
-        # cuerda con el pañuelo en el centro
-        cu = _vacio("cuerda", (0, .36, 0))
+        # cuerda con el pañuelo en el centro; dos mitades, por si se rompe
+        cu = {s: _vacio(f"cuerda{s}", (0, .36, 0)) for s in (-1, 1)}
+        pa = _vacio("cuerda0", (0, .36, 0))
         c1, c2 = mat("soga", srgb(222, 178, 110), .9), mat("soga2", srgb(188, 138, 76), .9)
         for i in range(70):
-            x = -10.5 + i * .3
-            _cilindro(f"sg{i}", (x, 0, ZC), (x + .3, 0, ZC), .042 if i % 2 else .046, c1 if i % 2 else c2, cu, 8)
-        _caja("panuelo", (0, .03, ZC - .24), (.2, .03, .42), mat("panuelo", srgb(232, 24, 44), .7), cu, bisel=.01)
-        esfera("nudo", (0, 0, ZC), (.085,) * 3, mat("panuelo", srgb(232, 24, 44), .7), cu, 12)
+            x0 = -10.5 + i * .3
+            _cilindro(f"sg{i}", (x0, 0, ZC), (x0 + .3, 0, ZC), .042 if i % 2 else .046, c1 if i % 2 else c2, cu[1 if i >= 35 else -1], 8)
+        _caja("panuelo", (0, .03, ZC - .24), (.2, .03, .42), mat("panuelo", srgb(232, 24, 44), .7), pa, bisel=.01)
+        esfera("nudo", (0, 0, ZC), (.085,) * 3, mat("panuelo", srgb(232, 24, 44), .7), pa, 12)
 
         def x(t):
-            return valor(dx, t) + .035 * math.sin(t * 9.4)
+            return valor(dx, min(t, rompe)) + .035 * math.sin(min(t, rompe) * 9.4)
+
+        def suelta(t):
+            return 0.0 if t < rompe else 1.0 - math.exp(-(t - rompe) * 6)
         for f in range(1, fr(dur) + 6):
-            key(cu, f, location=(x((f - 1) / FPS), .36, 0))
+            t = (f - 1) / FPS
+            for s in (-1, 1):
+                key(cu[s], f, location=(x(t) + s * 1.0 * suelta(t), .36, -(ZC - .06) * min(1, max(0, t - rompe) / .3) ** 2))
+            key(pa, f, location=(x(t), .36, -max(0, t - rompe) ** 2 * 9))
         m = M(e=e, x=x, P=P)
 
-        def tira(quien, lado, i, sem, t0=-1.0, t1=99.0, sep=.92, x0=1.75, **k):
+        def tira(quien, lado, i, sem, t0=-1.0, t1=99.0, sep=1.16, x0=1.75, **k):
             """Jugador número i (0 = el más cercano al foso) del equipo lado (1 = izquierda de la pantalla)."""
             b = lado * (x0 + i * sep)
 
             def pos(t):
-                p = Vector((b + x(t), .02 * (i % 2), 0))
+                p = Vector((b + x(t) + lado * .75 * suelta(t), .02 * (i % 2), 0))
                 h = max(0.0, min(1.0, (P + .12 - abs(p.x)) / .35))
                 p.z = -.6 * h * h * (3 - 2 * h)
                 if t0 > 0 and t0 <= t < t0 + .34:
                     p.z += 3.2 * (1 - ((t - t0) / .34) ** 2)
                 return p
             p = pon(e, quien, pos, dur, sem, t0, t1, giro=-lado * 2.25, **k)
-            f, a = 1 + sem % 7, 0
+            f, a, fin = 1 + sem % 7, 0, min(fr(dur) + 8, fr(rompe) - 1)
             p.pose(1, hips=(-.55, .15), knees=(.55, .35), shoulders=((-1.25, -.1), (-1.25, .1)), elbows=(-.45, -.45), lean=-.2, pelvis_z=-.09)
-            while f < fr(dur) + 8:
+            while f < fin:
                 u = .1 if a % 2 else -.02
                 p.pose(f, hips=(-.55 - u, .15 + u), knees=(.55 + u, .35 + u), shoulders=((-1.25 + u, -.1), (-1.25 + u, .1)), elbows=(-.45 - 3 * u, -.45 - 3 * u),
                        lean=-.22 - 1.4 * u, pelvis_z=-.09 - .3 * u)
                 f, a = f + 7 + sem % 3, a + 1
+            if rompe < dur:
+                r = fr(rompe)
+                p.pose(r, hips=(-.6, .1), knees=(.5, .3), shoulders=((-1.3, -.1), (-1.3, .1)), elbows=(-.4, -.4), lean=-.3, pelvis_z=-.1)
+                p.pose(r + 6, hips=(-1.2, -.9), knees=(.3, .5), shoulders=((-1.9, .7), (-1.9, -.7)), elbows=(-.2, -.2), lean=-.45, pelvis_z=-.42)
+                p.pose(r + 11 + i, hips=(-1.45, -1.4), knees=(.2, .35), shoulders=((.45, .35), (.45, -.35)), elbows=(-.1, -.1), lean=-.22, pelvis_z=-.64)
             p.cabeza(1, -lado * .45, 0, 0)
             return p
         m.tira = tira

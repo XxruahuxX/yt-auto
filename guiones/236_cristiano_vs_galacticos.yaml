@@ -21,25 +21,25 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Quién metió más goles con el Madrid? ¿Cristiano solo... o siete galácticos juntos?"
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.05", "whoosh@1.95", "whoosh@2.98"]
   - anim: x_3d_tres
     say: "Zidane, cuarenta y nueve. Figo, cincuenta y ocho. Beckham, veinte."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.47", "whoosh@1.52", "pop@1.92", "whoosh@2.86", "pop@3.27"]
   - anim: x_3d_seis
     say: "Ronaldo, ciento cuatro. Kaká, veintinueve. Owen, dieciséis."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.47", "whoosh@1.44", "pop@1.84", "whoosh@2.77", "pop@3.17"]
   - anim: x_3d_bale
     say: "Y Bale, ciento seis. ¡Trescientos ochenta y dos! Y tiran todos a la vez."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.80", "whoosh@1.30", "boom@2.17", "pop@3.70"]
   - anim: x_3d_raro
     say: "Y aquí viene lo raro. Cristiano jugó cuatrocientos treinta y ocho partidos. ¡Marcó más goles que partidos!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.90", "boom@3.92"]
   - anim: x_3d_cierre
     say: "Siete galácticos, trescientos ochenta y dos. Cristiano... ¡cuatrocientos cincuenta!"
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.10", "whoosh@2.42", "ding@3.05", "boom@3.38"]
