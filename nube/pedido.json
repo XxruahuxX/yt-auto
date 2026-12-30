@@ -1,7 +1,6 @@
 {
- "guion": "guiones/187_cristiano_1990.yaml",
- "modulo": "video_noventa",
- "version": "v2",
+ "guion": "guiones/155_messi_con_espana.yaml",
+ "modulo": "video_messi_espana",
  "ancho": 1080,
  "alto": 1920,
  "fps": 30,
@@ -9,34 +8,35 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 2.5,
-   "n": 77
+   "dur": 2.242,
+   "n": 70
   },
   {
-   "anim": "x_3d_patada",
-   "dur": 3.105,
-   "n": 96
-  },
-  {
-   "anim": "x_3d_var",
-   "dur": 2.01,
-   "n": 62
-  },
-  {
-   "anim": "x_3d_portero",
-   "dur": 2.539,
-   "n": 79
+   "anim": "x_3d_partido",
+   "dur": 3.494,
+   "n": 107
   },
   {
    "anim": "x_3d_gol",
-   "dur": 3.255,
-   "n": 100
+   "dur": 3.226,
+   "n": 99
+  },
+  {
+   "anim": "x_3d_final",
+   "dur": 5.811,
+   "n": 176
+  },
+  {
+   "anim": "x_3d_derrota",
+   "dur": 1.871,
+   "n": 59
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 2.415,
-   "n": 75
+   "dur": 2.112,
+   "n": 66
   }
  ],
- "pedido_en": "2026-12-29T20:28:26+00:00"
+ "pedido_en": "2026-12-30T02:44:34+00:00",
+ "version": "v2"
 }
