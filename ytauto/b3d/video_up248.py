@@ -35,10 +35,8 @@ if bpy is not None:
             de = min(por, n - fila * por)
             c = copa_europa(f"cp{p.n}{i}", (0, 0, -70), s)
             t1 = t0 + .09 * i
-            if i == 0:                                                       # menos espejo: reflejaba el césped y salía verde
-                b = bpy.data.materials["plata_europa"].node_tree.nodes["Principled BSDF"].inputs
-                b["Roughness"].default_value, b["Metallic"].default_value = .32, .55
-                b["Base Color"].default_value = (.86, .88, .93, 1)
+            for o in c.children:                                             # sin espejo: reflejaba el césped y salía verde
+                o.data.materials[0] = mat("plata_dibujo", srgb(222, 228, 240), .28, emit=.12, coat=.6)
             key(c, 1, scale=(.001,) * 3, location=(3 * i, 0, -70))
             for f in range(fr(t1), fr(dur) + 4, 2):
                 t = (f - 1) / FPS
@@ -154,7 +152,7 @@ if bpy is not None:
         e.cifra(2.62, 3.2, "15", "REAL MADRID", "celeste")
         e.cifra(3.28, 9, "¡EMPATE!", "15 A 15", "amarillo")
         e.fx("golpe", t0=3.28, dur=.35)
-        e.planos([fila(0, .2), cara_de(1.9, c, -1, 5.4, 2.15), toma(3.0, (-.2, 8.0, 2.2), (-.2, 7.6, 2.1), (-.2, 0, 1.45), lente=22)], latigos=[1.9, 3.0], temblores=[(3.28, 14, .08)])
+        e.planos([fila(0, .2), cara_de(1.9, c, -1, 5.4, 2.15), toma(3.0, (-.1, 7.4, 2.2), (-.1, 6.9, 2.1), (-.1, 0, .85), lente=22)], latigos=[1.9, 3.0], temblores=[(3.28, 14, .08)])
         return e
 
     ESCENAS = {k[2:]: v for k, v in list(globals().items()) if k.startswith("s_")}

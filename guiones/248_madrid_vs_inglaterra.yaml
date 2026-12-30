@@ -22,25 +22,25 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Quién tiene más Champions? ¿El Real Madrid solo... o toda Inglaterra junta?"
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.05", "whoosh@1.50", "whoosh@2.55"]
   - anim: x_3d_nueve
     say: "Liverpool, seis. Manchester United, tres. Ya van nueve."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.70", "whoosh@1.64", "pop@2.12", "pop@3.05"]
   - anim: x_3d_trece
     say: "Chelsea, dos. Aston Villa, una. Manchester City, una. ¡Trece!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.60", "whoosh@1.34", "pop@1.82", "whoosh@2.57", "pop@3.05", "pop@3.68"]
   - anim: x_3d_raro
     say: "Y aquí viene lo raro. El Nottingham Forest tiene dos. ¡Más Champions que Ligas!"
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@1.00", "pop@2.37", "pop@3.72"]
   - anim: x_3d_tiron
     say: "Seis equipos tirando a la vez... ¡y el Madrid no se mueve!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.20", "whoosh@1.80", "pop@2.30"]
   - anim: x_3d_cierre
     say: "Inglaterra entera, quince. El Real Madrid... ¡quince! Empate."
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.20", "whoosh@1.90", "pop@2.62", "whoosh@3.00", "boom@3.28"]
