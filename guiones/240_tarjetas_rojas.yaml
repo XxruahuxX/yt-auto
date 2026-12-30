@@ -21,25 +21,25 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Quién tiene más tarjetas rojas? ¿Sergio Ramos solo... o Zidane, Cristiano y Messi juntos?"
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.05", "whoosh@1.70", "whoosh@3.38", "whoosh@3.98", "whoosh@4.52"]
   - anim: x_3d_ramos
     say: "Ramos, treinta. ¡La balanza se hunde!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.00", "boom@2.42"]
   - anim: x_3d_zidane
     say: "Zidane, catorce. La última, en la final de un Mundial."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.83", "pop@2.00"]
   - anim: x_3d_cris
     say: "Cristiano, otras catorce. Veintiocho entre los dos. ¡Casi!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.28", "pop@2.20", "pop@3.48"]
   - anim: x_3d_raro
     say: "Y aquí viene lo raro. A Messi lo echaron el día que debutó con Argentina. ¡Duró menos de un minuto!"
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@1.10", "pop@2.72", "boom@3.95"]
   - anim: x_3d_cierre
     say: "Y sus cuatro rojas lo deciden todo. Treinta... contra ¡treinta y dos!"
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.70", "pop@2.60", "whoosh@3.40", "boom@3.70"]
