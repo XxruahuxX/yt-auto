@@ -325,7 +325,7 @@ if bpy is not None:
         e.cifra(.35, 1.45, "+{}", "CON FRANCIA", "blanco", [(.35, 0), (1.0, 31)], y=1100)
         e.cifra(1.9, 9, "156", "TODOS LOS DE ZIDANE", "celeste", y=1100)
         e.fx("golpe", t0=1.9, dur=.3)
-        e.planos([frente(0, e.sb, -.9), espalda(.6, e.sb, -.5), lateral(1.35, e.sb, -1), pp(1.95, e.sb, .3), picado(2.6, e.sb, -1)],
+        e.planos([frente(0, e.sb, -.9), espalda(.6, e.sb, -.5), lateral(1.35, e.sb, -1), pp(1.95, e.sb, .3), frente(2.6, e.sb, -1.3, 4.7)],
                  temblores=[(1.3, 9, .06)])
         return e
 
