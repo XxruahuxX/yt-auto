@@ -1,0 +1,47 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: ""
+title: "¿Goles de CRISTIANO o goles que le metieron a MEMO OCHOA? 🧤🤯 #shorts"
+description: |
+  El máximo goleador de la historia contra el portero más mundialista de México. 👇 ¿Lo habrías dicho?
+  Cristiano: 992 goles oficiales a 28 de diciembre de 2026 (Real Madrid 450, Portugal 146, United 145, Al Nassr 144, Juventus 101, Sporting 5; suman 991 o 992 según la fuente).
+  Memo Ochoa: 1.096 goles recibidos solo en clubes (Transfermarkt); América 525, Ajaccio 186. Con México, más de cien aparte.
+  Parodia animada: personajes caricaturizados; sin escudos ni logos.
+  #fútbol #cristiano #memoochoa #mexico #shorts
+tags: [cristiano ronaldo, memo ochoa, mexico, club america, portero, cr7, animación 3d, fyp]
+# Referencia de formato: NsbbJJttvoM. Imágenes, guion y voz propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Qué es más? ¿Los goles de Cristiano... o los que le metieron a Memo Ochoa?"
+    highlight: ""
+    sfx: ["boom@0.1", "pop@1.29", "pop@2.71"]
+  - anim: x_3d_madrid
+    say: "Cristiano. Con el Madrid, cuatrocientos cincuenta."
+    highlight: ""
+    sfx: ["whoosh@0.15", "ding@1.3"]
+  - anim: x_3d_total
+    say: "Y sumando United, Juventus, Arabia y Portugal... ¡novecientos noventa y dos!"
+    highlight: ""
+    sfx: ["pop@0.53", "pop@1.31", "pop@2.03", "pop@2.41", "boom@3.07"]
+  - anim: x_3d_memo
+    say: "Ahora Memo. En el América encaja quinientos veinticinco. En Francia, ciento ochenta y seis."
+    highlight: ""
+    sfx: ["whoosh@0.35", "ding@1.7", "ding@3.7"]
+  - anim: x_3d_clubes
+    say: "Y sigue por España, Bélgica, Italia, Portugal y Chipre... ¡mil noventa y seis!"
+    highlight: ""
+    sfx: ["pop@0.6", "pop@1.35", "pop@1.97", "pop@2.5", "boom@3.47"]
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. ¡Todavía faltan los de la selección! Con México, más de cien."
+    highlight: ""
+    sfx: ["pop@0.69", "glup@1.2", "ding@3.3"]
+  - anim: x_3d_cierre
+    say: "El máximo goleador de la historia... ¡pierde contra un portero!"
+    pause: 0.7
+    highlight: ""
+    sfx: ["pop@0.3", "crac@1.65", "boom@2.6"]

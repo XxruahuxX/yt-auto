@@ -1,0 +1,49 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: ""
+title: "¿Quién fue más veces MÁXIMO GOLEADOR de la LIGA? 🎭⚽ #shorts"
+description: |
+  Cristiano, Mbappé... o el señor de la máscara. 👇 ¿Lo reconociste antes de que se la quitara?
+  Trofeos Pichichi (hasta la temporada 2025-26):
+  Messi 8, Zarra 6, Hugo Sánchez 5 (igual que Di Stéfano y Quini), Cristiano 3, Mbappé 2, Benzema 1 y Luis Suárez 1. Ronaldinho y Neymar, ninguno.
+  Hugo Sánchez marcó 38 goles en la Liga 1989-90, todos al primer toque.
+  Fuentes: RSSSF, Wikipedia, FourFourTwo.
+  Parodia animada: personajes caricaturizados; sin escudos ni logos.
+  #fútbol #cristiano #mbappe #hugosanchez #mexico #laliga #pichichi #shorts
+tags: [hugo sanchez, cristiano ronaldo, mbappe, pichichi, la liga, mexico, real madrid, animación 3d, fyp]
+# Referencia de formato: tT0z5uf15Xk. Escenario, guion y dato sorpresa propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Quién fue más veces máximo goleador de la Liga? ¿Cristiano, Mbappé... o el de la máscara?"
+    highlight: ""
+    sfx: ["whoosh@0.05", "ding@0.45", "pop@2.42", "pop@3.1", "boom@3.95"]
+  - anim: x_3d_cero
+    say: "Benzema, una. Luis Suárez, una. Ronaldinho y Neymar... ¡ninguna!"
+    highlight: ""
+    sfx: ["whoosh@0.12", "ding@0.45", "ding@1.4", "glup@3.05"]
+  - anim: x_3d_mbappe
+    say: "Mbappé ya lleva dos, en solo dos temporadas."
+    highlight: ""
+    sfx: ["whoosh@0.15", "ding@0.7", "tick@1.65"]
+  - anim: x_3d_cris
+    say: "Cristiano, tres. ¡Y se cree que ha ganado!"
+    highlight: ""
+    sfx: ["whoosh@0.05", "ding@0.45", "pop@1.5"]
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. El de la máscara metió treinta y ocho goles en una sola Liga... ¡y todos al primer toque!"
+    highlight: ""
+    sfx: ["pop@1.8", "hit@2.2", "hit@2.7", "ding@3.3", "boom@4.45"]
+  - anim: x_3d_quien
+    say: "Es Hugo Sánchez, el mexicano de las volteretas. ¡Cinco!"
+    highlight: ""
+    sfx: ["whoosh@0.12", "pop@0.55", "whoosh@1.4", "ding@2.5"]
+  - anim: x_3d_cierre
+    say: "Cristiano, tres. Hugo Sánchez, cinco. Solo lo superan Zarra, con seis, y Messi, con ocho."
+    pause: 0.7
+    highlight: ""
+    sfx: ["pop@0.47", "ding@1.45", "whoosh@2.4", "ding@3.13", "boom@4.25"]

@@ -1,0 +1,51 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: ""
+title: "¿Quién tiene más TÍTULOS: CRISTIANO solo o toda ARGENTINA? 🏆🤯 #shorts"
+description: |
+  Un solo jugador contra una selección entera. 👇
+  Datos (29-dic-2026), títulos absolutos:
+  Argentina, 23: 16 Copas América, 3 Mundiales, 2 Finalissimas (contando la Artemio Franchi), 1 Copa Confederaciones y 1 Panamericano.
+  Cristiano, 38: Real Madrid 16, Manchester United 10, Juventus 5, Al-Nassr 3, Portugal 3 y Sporting 1.
+  Argentina no ganó ningún título entre la Copa América de 1993 y la de 2021; en ese tiempo Cristiano ganó 34.
+  El recuento cambia en uno o dos títulos según la fuente (supercopas).
+  Fuentes: Wikipedia, AFA, UEFA.
+  Parodia animada: personajes caricaturizados; sin escudos ni logos.
+  #fútbol #cristiano #argentina #messi #realmadrid #títulos #animación3d #shorts
+tags: [cristiano ronaldo, argentina, messi, copa america, mundial, real madrid, titulos, animación 3d, fyp]
+# Referencia de formato: 6UsfvN9q4UY. Escenario, guion y dato sorpresa propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Quién tiene más títulos? ¿Toda Argentina... o Cristiano él solo?"
+    highlight: ""
+    sfx: ["boom@0.1"]
+  - anim: x_3d_copas
+    say: "Argentina empieza fuerte: dieciséis Copas América."
+    highlight: ""
+    sfx: ["hit@0.65", "ding@2.0"]
+  - anim: x_3d_mundiales
+    say: "Tres Mundiales y cuatro copas más. Total: veintitrés."
+    highlight: ""
+    sfx: ["hit@0.15", "hit@1.2", "boom@2.3"]
+  - anim: x_3d_cris
+    say: "Ahora Cristiano. Una con el Sporting, diez con el United y cinco con la Juventus."
+    highlight: ""
+    sfx: ["hit@1.1", "hit@2.2", "hit@3.3"]
+  - anim: x_3d_cris2
+    say: "Tres con Portugal y tres en Arabia. ¡Veintidós! Le falta una para empatar."
+    highlight: ""
+    sfx: ["hit@0.2", "hit@1.2", "ding@2.05", "tick@3.0"]
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. Argentina pasó veintiocho años sin ganar nada. En ese tiempo, Cristiano ganó treinta y cuatro."
+    highlight: ""
+    sfx: ["crac@1.8", "glup@3.0", "boom@4.9"]
+  - anim: x_3d_cierre
+    say: "Y falta el Real Madrid: dieciséis más. Argentina, veintitrés. Cristiano solo... ¡treinta y ocho!"
+    pause: 0.7
+    highlight: ""
+    sfx: ["hit@0.5", "splash@2.6", "splash@3.3", "boom@3.6"]
