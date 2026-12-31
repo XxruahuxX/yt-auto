@@ -95,7 +95,7 @@ if bpy is not None:
         e.cifra(t1, t2 - .1, "+198", "LUIS SUÁREZ", "amarillo")
         e.cifra(t2, 99, "657", "ENTRE LOS CINCO", "rojo")
         e.fx("golpe", t0=t2, dur=.35)
-        e.planos([busto(0, a, .7, 4.6, 1.7), subiendo(t1 + .1, a), torre(w("ocho") + .15, 4.6), cara(t2, l, -.45), vertigo(w("siete") - .15, a)], latigos=[0, t1 + .1, t2, w("siete") - .15], temblores=[(t2, 9, .06)])
+        e.planos([dict(busto(0, a, .7, 4.6, 1.7), fin=1.167), subiendo(t1 + .1, a), torre(w("ocho") + .15, 4.6), cara(t2, l, -.45), vertigo(w("siete") - .15, a)], latigos=[0, t1 + .1, t2, w("siete") - .15], temblores=[(t2, 9, .06)])
         return e
 
     def s_raro(sc, dur):

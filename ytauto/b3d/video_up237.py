@@ -69,7 +69,7 @@ if bpy is not None:
         e.grito(t2, 99, "¡FUERA!", "rojo", 1100)
         e.fx("golpe", t0=t2, dur=.35)
         z = m.nivel[0](0)
-        e.planos([busto(0, p, .8, 4.2, 1.6), cara(w("contra") - .05, p, -.45), toma(t2 - .3, (1.0, 7.4, z + .9), (.8, 6.8, z + .8), (0, 0, z + .35), lente=25)], latigos=[0, t2 - .3], temblores=[(t2, 10, .06)])
+        e.planos([dict(busto(0, p, .8, 4.2, 1.6), fin=2.233), cara(w("contra") - .05, p, -.45), toma(t2 - .3, (1.0, 7.4, z + .9), (.8, 6.8, z + .8), (0, 0, z + .35), lente=25)], latigos=[0, t2 - .3], temblores=[(t2, 10, .06)])
         return e
 
     def s_amistosos(sc, dur):
@@ -116,7 +116,7 @@ if bpy is not None:
         e = m.e
         e.cifra(t1 - .05, w("inter") + .4, "7", "AL INTER", "celeste")
         e.cifra(t2 - .05, 99, "5", "AL BARÇA", "rojo")
-        e.planos([busto(0, p, .7, 4.0), cara(w("esos") - .05, p, -.45), toma(t0 - .15, (4.9, 4.4, 3.2), (4.6, 4.2, 3.8), (.2, 0, 2.2), (.2, 0, 3.1), lente=20), toma(t2 - .15, (-4.8, 4.6, 4.8), (-4.4, 4.4, 5.2), (.6, 0, 3.7), (.6, 0, 4.2), lente=20)], latigos=[0, t0 - .15, t2 - .15])
+        e.planos([dict(busto(0, p, .7, 4.0), fin=2.667), cara(w("esos") - .05, p, -.45), toma(t0 - .15, (4.9, 4.4, 3.2), (4.6, 4.2, 3.8), (.2, 0, 2.2), (.2, 0, 3.1), lente=20), toma(t2 - .15, (-4.8, 4.6, 4.8), (-4.4, 4.4, 5.2), (.6, 0, 3.7), (.6, 0, 4.2), lente=20)], latigos=[0, t0 - .15, t2 - .15])
         return e
 
     def s_cierre(sc, dur):
@@ -136,7 +136,7 @@ if bpy is not None:
         e.cifra(t2, w("cristiano") - .05, str(MES), "MESSI", "celeste")
         e.cifra(t3, 99, "{}", "CRISTIANO", "amarillo", [(t3, 900), (t3 + .7, CRI)])
         e.fx("golpe", t0=t3 + .7, dur=.35)
-        e.planos([busto(0, a, .7, 4.4, 1.6), busto(w("messi") - .1, b, .5, 4.4, 1.6), cara(t2 + .05, b, -.45), esquina(w("cristiano") - .1, c, -1), subiendo(t3 - .25, c, -1), cara(w("noventa") - .1, c, .45), toma(w("dos") + .15, (.2, 11.6, 5.2), (.1, 11.0, 5.6), (0, 0, 5.6), (0, 0, 6.0), lente=25)],
+        e.planos([busto(0, a, .7, 4.4, 1.6), dict(busto(w("messi") - .1, b, .5, 4.4, 1.6), fin=3.4), cara(t2 + .05, b, -.45), esquina(w("cristiano") - .1, c, -1), subiendo(t3 - .25, c, -1), cara(w("noventa") - .1, c, .45), toma(w("dos") + .15, (.2, 11.6, 5.2), (.1, 11.0, 5.6), (0, 0, 5.6), (0, 0, 6.0), lente=25)],
                  latigos=[0, w("messi") - .1, w("cristiano") - .1, t3 - .25, w("dos") + .15], temblores=[(t3 + .7, 10, .06)])
         return e
 

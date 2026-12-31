@@ -55,7 +55,7 @@ if bpy is not None:
         e = m.e
         e.cifra(w("tres") - .05, t1 - .15, "3", "TEMPORADAS JUNTOS", "blanco")
         e.cifra(t1, 99, "{}", "GOLES", "rojo", cl)
-        e.planos([equipo(0, m, 1), enfila(w("tres") - .05, m, 1), cara(w("juntos") - .05, a[1], .45, 1.62, 3.1), cara_de(t1 - .05, a[0], 1, 3.7), detras(t1 + .75, m, -1)], latigos=[t1 - .05], temblores=[(t1 + .9, 9, .05)])
+        e.planos([dict(equipo(0, m, 1), fin=2.833), enfila(w("tres") - .05, m, 1), cara(w("juntos") - .05, a[1], .45, 1.62, 3.1), cara_de(t1 - .05, a[0], 1, 3.7), detras(t1 + .75, m, -1)], latigos=[t1 - .05], temblores=[(t1 + .9, 9, .05)])
         return e
 
     def s_madrid(sc, dur):
@@ -70,7 +70,7 @@ if bpy is not None:
         e = m.e
         e.cifra(t1, t2 - .1, "{}", "GOLES", "celeste", cl)
         e.cifra(t2, 99, "96 MENOS", "", "amarillo")
-        e.planos([equipo(0, m, -1), enfila(w("mismas") + .1, m, -1), cara_de(t1 - .05, b[0], -1, 3.7), detras(t2 - .15, m, 1)], latigos=[t1 - .05, t2 - .15], temblores=[(t2 + .4, 9, .05)])
+        e.planos([dict(equipo(0, m, -1), fin=2.167), enfila(w("mismas") + .1, m, -1), cara_de(t1 - .05, b[0], -1, 3.7), detras(t2 - .15, m, 1)], latigos=[t1 - .05, t2 - .15], temblores=[(t2 + .4, 9, .05)])
         return e
 
     def s_raro(sc, dur):
@@ -86,7 +86,7 @@ if bpy is not None:
         e = m.e
         e.cifra(t1, w("madrid") - .05, "1", "CHAMPIONS", "rojo")
         e.cifra(t2, 99, "2", "CHAMPIONS", "celeste")
-        e.planos([cara_de(0, b[0], -1, 3.7), detras(w("en") - .08, m, 1), equipo(w("barça") - .1, m, 1, 5.3, 1.4), cara_de(w("champions") - .05, a[1], 1, 4.4, 1.85), equipo(w("madrid") - .1, m, -1, 5.3, 1.4)], latigos=[w("barça") - .1, w("madrid") - .1], temblores=[(t2, 9, .05)])
+        e.planos([dict(cara_de(0, b[0], -1, 3.7), fin=2.6), detras(w("en") - .08, m, 1), dict(equipo(w("barça") - .1, m, 1, 5.3, 1.4), fin=4.4), cara_de(w("champions") - .05, a[1], 1, 4.4, 1.85), equipo(w("madrid") - .1, m, -1, 5.3, 1.4)], latigos=[w("barça") - .1, w("madrid") - .1], temblores=[(t2, 9, .05)])
         return e
 
     def s_total(sc, dur):
@@ -99,7 +99,7 @@ if bpy is not None:
         caras(a[0], (t1 + .3, "sorpresa"))
         e = m.e
         e.cifra(t1, 99, "¡4!", "CHAMPIONS JUNTOS", "celeste")
-        e.planos([equipo(0, m, -1, 5.5, 1.55), cara_de(w("madrid") + .1, b[1], -1, 5.4, 2.08), detras(t1 + .35, m, 1, 5.6, 2.6, mz=1.2)], latigos=[0], temblores=[(t1 + .4, 9, .06)])
+        e.planos([dict(equipo(0, m, -1, 5.5, 1.55), fin=1.767), cara_de(w("madrid") + .1, b[1], -1, 5.4, 2.08), detras(t1 + .35, m, 1, 5.6, 2.6, mz=1.2)], latigos=[0], temblores=[(t1 + .4, 9, .06)])
         return e
 
     def s_cierre(sc, dur):

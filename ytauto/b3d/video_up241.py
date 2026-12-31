@@ -53,7 +53,7 @@ if bpy is not None:
         e.cifra(t1, t2 - .1, "49", "PARTIDOS", "celeste")
         e.cifra(t2, 99, "50 EN 49", "MÁS DE UNO POR PARTIDO", "amarillo")
         e.fx("golpe", t0=t1 + .5, dur=.35)
-        e.planos([busto(0, ps[0], .7), toma(t1 - .15, (.6, 11.0, 3.4), (.4, 10.4, 3.0), (.4, 0, 2.3), (.4, 0, 1.4), sigue=con(m, 0), lente=24), bajo(w("partidos") + .05, ps[0], 1.3, 3.7, -1.3, 24), cara(t2 - .05, ps[0], .45), esquina(w("partido") - .15, ps[0], 1, 3.2, 3.1, 2.3, 1.6, -.5, lente=20)], latigos=[0, t1 - .15, t2 - .05, w("partido") - .15], temblores=[(t1 + .5, 9, .06)])
+        e.planos([busto(0, ps[0], .7), dict(toma(t1 - .15, (.6, 11.0, 3.4), (.4, 10.4, 3.0), (.4, 0, 2.3), (.4, 0, 1.4), sigue=con(m, 0), lente=24), fin=4.5), bajo(w("partidos") + .05, ps[0], 1.3, 3.7, -1.3, 24), cara(t2 - .05, ps[0], .45), esquina(w("partido") - .15, ps[0], 1, 3.2, 3.1, 2.3, 1.6, -.5, lente=20)], latigos=[0, t1 - .15, t2 - .05, w("partido") - .15], temblores=[(t1 + .5, 9, .06)])
         return e
 
     def s_messi(sc, dur):
@@ -118,7 +118,7 @@ if bpy is not None:
         e.cifra(t1, w("cristiano") - .05, "129", "MESSI", "celeste")
         e.cifra(t2, 99, "{}", "CRISTIANO", "amarillo", [(t2 - .1, 129), (t2 + .6, 140)])
         e.fx("golpe", t0=t2 + .6, dur=.35)
-        e.planos([busto(0, a, .6), cara(t1, a, -.45), busto(w("cristiano") - .1, c, -.6), toma(t2 - .1, (0, 10.4, 3.8), (0, 9.8, 4.2), (0, 0, 3.6), sigue=con(m, 0), lente=25), cara(t3 - .05, c, .45), esquina(w("más") + .1, a, 1, 3.4, 4.4, .6, 2.6, 1.6, lente=20)], latigos=[0, w("cristiano") - .1, t2 - .1], temblores=[(t2 + .6, 10, .07)])
+        e.planos([dict(busto(0, a, .6), fin=2.1), cara(t1, a, -.45), busto(w("cristiano") - .1, c, -.6), dict(toma(t2 - .1, (0, 10.4, 3.8), (0, 9.8, 4.2), (0, 0, 3.6), sigue=con(m, 0), lente=25), fin=5.5), cara(t3 - .05, c, .45), esquina(w("más") + .1, a, 1, 3.4, 4.4, .6, 2.6, 1.6, lente=20)], latigos=[0, w("cristiano") - .1, t2 - .1], temblores=[(t2 + .6, 10, .07)])
         return e
 
     ESCENAS = {k[2:]: v for k, v in list(globals().items()) if k.startswith("s_")}

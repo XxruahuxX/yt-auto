@@ -46,7 +46,7 @@ if bpy is not None:
         e.cifra(t1, w("nace") - .1, "13 JULIO 2007", "", "blanco")
         nombre(e, w("nace"), t2 - .1, "NACE LAMINE", l, GRB_)
         e.cifra(t2, 99, "0", "GOLES, CLARO", "amarillo")
-        e.planos([toma(0, (.9, 3.4, .3), (.5, 3.0, .3), (0, 0, .55), sigue=l.pos, lente=24), toma(w("dos") - .05, (.8, 2.7, 2.3), (.4, 2.4, 2.2), (0, 0, .45), sigue=l.pos, lente=24), toma(w("nace") - .1, (.5, 3.0, 1.1), (.35, 2.6, 1.05), (0, 0, .72), sigue=l.pos, lente=32),
+        e.planos([toma(0, (.9, 3.4, .3), (.5, 3.0, .3), (0, 0, .55), sigue=l.pos, lente=24), toma(w("dos") - .05, (.8, 2.7, 2.3), (.4, 2.4, 2.2), (0, 0, .45), sigue=l.pos, lente=24), dict(toma(w("nace") - .1, (.5, 3.0, 1.1), (.35, 2.6, 1.05), (0, 0, .72), sigue=l.pos, lente=32), fin=3.467),
                   toma(t2 - .05, (-.4, 2.2, .95), (-.25, 1.9, .92), (0, 0, .76), sigue=l.pos, lente=32)], latigos=[w("nace") - .1])
         return e
 
@@ -61,7 +61,7 @@ if bpy is not None:
         e = m.e
         e.cifra(t1, t2 - .1, "20 AÑOS", "RECIÉN CUMPLIDOS", "blanco")
         e.cifra(t2, 99, "32", "MESSI", "celeste")
-        e.planos([busto(0, a, .7, 4.2), cara(w("cumplir") - .1, a, -.45), ancha(t2 - .15, m, 7.8, 2.5, 1.95)], latigos=[0, t2 - .15])
+        e.planos([dict(busto(0, a, .7, 4.2), fin=2.333), cara(w("cumplir") - .1, a, -.45), ancha(t2 - .15, m, 7.8, 2.5, 1.95)], latigos=[0, t2 - .15])
         return e
 
     def s_cris(sc, dur):
@@ -76,7 +76,7 @@ if bpy is not None:
         e.cifra(t1, t2 - .1, "22 AÑOS", "", "blanco")
         e.cifra(t2, 99, "72", "CRISTIANO", "rojo")
         e.fx("golpe", t0=t2 + .5, dur=.3)
-        e.planos([busto(0, c, .7, 4.2), cara(t1 - .1, c, -.45), ancha(t2 - .15, m, 9.0, 2.7, 2.6)], latigos=[0, t2 - .15], temblores=[(t2 + .5, 8, .05)])
+        e.planos([dict(busto(0, c, .7, 4.2), fin=1.7), cara(t1 - .1, c, -.45), ancha(t2 - .15, m, 9.0, 2.7, 2.6)], latigos=[0, t2 - .15], temblores=[(t2 + .5, 8, .05)])
         return e
 
     def s_raro(sc, dur):
@@ -93,7 +93,7 @@ if bpy is not None:
         e.cifra(t1, t2 - .1, str(LAM), "LAMINE", "rojo")
         e.cifra(t2, 99, f"{LAM} A 72", "¡MÁS QUE AQUEL CRISTIANO!", "amarillo")
         e.fx("golpe", t0=t2, dur=.35)
-        e.planos([busto(0, c, -.7, 4.2), busto(w("lamine") - .15, l, .7, 4.4), rodando(w("diecinueve") - .05, l, 1, -1.0, 4.4), cara(w("ya") - .05, l, -.45), rodando(t1 + .25, l, 1, -2.3, 4.8), carrera(w("cinco") + .15, l, 1), cara(t2 - .05, c, -.45), ancha(w("aquel") + .05, m, 10.2, 2.9, 2.9)],
+        e.planos([busto(0, c, -.7, 4.2), dict(busto(w("lamine") - .15, l, .7, 4.4), fin=3.167), rodando(w("diecinueve") - .05, l, 1, -1.0, 4.4), cara(w("ya") - .05, l, -.45), rodando(t1 + .25, l, 1, -2.3, 4.8), carrera(w("cinco") + .15, l, 1), cara(t2 - .05, c, -.45), ancha(w("aquel") + .05, m, 10.2, 2.9, 2.9)],
                  latigos=[w("lamine") - .15, w("diecinueve") - .05, t1 + .25, t2 - .05], temblores=[(t2, 9, .06)])
         return e
 

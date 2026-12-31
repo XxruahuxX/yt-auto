@@ -53,8 +53,8 @@ if bpy is not None:
         e = m.e
         e.titulo("¿MÁS BALONES DE ORO", "QUE MESSI SOLO?")
         e.fx("golpe", t0=0, dur=.35)
-        e.planos([toma(0, (.6, 11.4, 3.2), (.3, 10.8, 3.4), (0, 0, 2.65), lente=25), cara_de(1.05, ps[1], .8), cara_de(1.7, ps[4], -.8), cara_de(2.4, me, .5, 4.4, 1.62)],
-                 latigos=[1.05, 1.7, 2.4], temblores=[(0, 9, .05)])
+        e.planos([cara(0, me, .45, 1.74), toma(.5, (.6, 11.4, 3.2), (.3, 10.8, 3.4), (0, 0, 2.65), lente=25), cara_de(1.05, ps[1], .8), cara_de(1.7, ps[4], -.8), cara_de(2.4, me, .5, 4.4, 1.62)],
+                 latigos=[.5, 1.05, 1.7, 2.4], temblores=[(0, 9, .05)])
         return e
 
     def s_messi(sc, dur):
@@ -104,7 +104,7 @@ if bpy is not None:
         e.cifra(1.27, 2.35, "5", "SON DE CRISTIANO", "amarillo")
         e.cifra(2.96, 3.5, "7", "ALEMANIA", "blanco")
         e.grito(3.6, 9, "¡TAMBIÉN!", "amarillo", 1100)
-        e.planos([cara_de(0, a, .6, 4.9, 1.6), cara_de(2.38, b, .5, 4.2), toma(3.2, (.5, 7.8, 5.0), (.3, 7.2, 4.8), (0, .4, 3.55), lente=24)], latigos=[2.38, 3.2], temblores=[(3.75, 12, .05)])
+        e.planos([dict(cara_de(0, a, .6, 4.9, 1.6), fin=2.367), toma(1.2, (-1.0, 4.9, 1.0), (-.6, 4.4, 1.0), (0, 0, 1.95), sigue=a.pos, lente=26), cara_de(2.38, b, .5, 4.2), toma(3.2, (.5, 7.8, 5.0), (.3, 7.2, 4.8), (0, .4, 3.55), lente=24)], latigos=[2.38, 3.2], temblores=[(3.75, 12, .05)])
         return e
 
     def s_raro(sc, dur):
@@ -142,7 +142,7 @@ if bpy is not None:
         e.cifra(3.05, 3.72, "8", "TODA FRANCIA", "celeste")
         e.cifra(3.78, 9, "¡EMPATE!", "CON UNO SOLO", "amarillo")
         e.fx("golpe", t0=3.78, dur=.35)
-        e.planos([cara_de(0, ps[0], .7, 4.2), toma(2.95, (.3, 7.2, z + 1.5), (.2, 6.6, z + 1.4), (0, 0, z + .75), lente=25)], latigos=[0, 2.95], temblores=[(3.78, 10, .06)])
+        e.planos([dict(cara_de(0, ps[0], .7, 4.2), fin=2.967)] + [cara_de(t, p, .7 * (-1) ** i, 3.9) for i, (t, p) in enumerate(zip(ts[1:4], ps[1:]), 1)] + [toma(2.95, (.3, 7.2, z + 1.5), (.2, 6.6, z + 1.4), (0, 0, z + .75), lente=25), cara_de(4.28, me, .5, 4.0, 1.5)], latigos=[0, 2.95, 4.28], temblores=[(3.78, 10, .06)])
         return e
 
     ESCENAS = {k[2:]: v for k, v in list(globals().items()) if k.startswith("s_")}

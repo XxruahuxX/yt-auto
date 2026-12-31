@@ -44,7 +44,7 @@ if bpy is not None:
         e = m.e
         e.titulo("¿MENOS GOLES", "QUE MESSI SOLO?")
         e.fx("golpe", t0=0, dur=.35)
-        e.planos([cara(0, ps[2], .45, 1.74), busto(t[0], ps[1], .8), busto(t[1], ps[4], -.8), busto(t[2], ps[2], .5, 4.3, 1.62), toma(w("solo") - .05, (.5, 5.4, 4.2), (.2, 5.0, 4.0), (0, 0, -.2), sigue=ps[2].pos, lente=20)], latigos=t + [w("solo") - .05], temblores=[(0, 9, .05)])
+        e.planos([cara(0, ps[2], .45, 1.74), busto(t[0], ps[1], .8), busto(t[1], ps[4], -.8), dict(busto(t[2], ps[2], .5, 4.3, 1.62), fin=4.567), toma(w("solo") - .05, (.5, 5.4, 4.2), (.2, 5.0, 4.0), (0, 0, -.2), sigue=ps[2].pos, lente=20)], latigos=t + [w("solo") - .05], temblores=[(0, 9, .05)])
         return e
 
     def s_messi(sc, dur):
@@ -59,7 +59,7 @@ if bpy is not None:
         e.cifra(w("dos"), t1 - .15, "LIGA 2011-12", "", "blanco")
         e.cifra(t1, t2 - .1, "50", "GOLES DE MESSI", "amarillo")
         e.grito(t2, 99, "¡SUBE EL AGUA!", "celeste", 1100)
-        e.planos([busto(0, l, .5, 4.2), subiendo(w("once") - .05, l), cara(w("messi") - .1, l, -.45), toma(t1, (.5, 4.8, 3.7), (.2, 4.4, 3.5), (0, 0, -.4), sigue=l.pos, lente=20), toma(t2 - .15, (-2.2, 8.0, 3.0), (-1.8, 7.4, 3.4), (0, 0, 2.8), lente=24)], latigos=[w("once") - .05, t1, t2 - .15])
+        e.planos([dict(busto(0, l, .5, 4.2), fin=3.667), subiendo(w("once") - .05, l), cara(w("messi") - .1, l, -.45), toma(t1, (.5, 4.8, 3.7), (.2, 4.4, 3.5), (0, 0, -.4), sigue=l.pos, lente=20), toma(t2 - .15, (-2.2, 8.0, 3.0), (-1.8, 7.4, 3.4), (0, 0, 2.8), lente=24)], latigos=[w("once") - .05, t1, t2 - .15])
         return e
 
     def s_caen(sc, dur):
@@ -107,7 +107,7 @@ if bpy is not None:
         e = m.e
         e.cifra(t1, t2 - .1, "NI LA LIGA", "SE LLEVÓ", "rojo")
         e.cifra(t2, 99, "121", "GOLES DEL MADRID", "amarillo")
-        e.planos([busto(0, l, .6, 4.2), cara(t1 - .05, l, -.45), toma(t2 - .15, (.5, 9.4, 4.0), (.3, 8.8, 4.2), (0, 0, 3.75), lente=24)], latigos=[0, t2 - .15])
+        e.planos([dict(busto(0, l, .6, 4.2), fin=2.8), cara(t1 - .05, l, -.45), toma(t2 - .15, (.5, 9.4, 4.0), (.3, 8.8, 4.2), (0, 0, 3.75), lente=24)], latigos=[0, t2 - .15])
         return e
 
     def s_cierre(sc, dur):

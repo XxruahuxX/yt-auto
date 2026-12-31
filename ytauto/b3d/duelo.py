@@ -204,7 +204,8 @@ if bpy is not None:
 
         def planos(self, tomas, latigos=(), temblores=()):
             """tomas = [dict(t=inicio, sigue=función(t)->Vector | None, de=(cam0, cam1), mira=(m0, m1), lente=30)].
-            cam y mira son relativos a `sigue`. Clave en cada fotograma: la cámara no se despega de lo que sube."""
+            cam y mira son relativos a `sigue`. Clave en cada fotograma: la cámara no se despega de lo que sube.
+            fin: hasta cuándo duraría el movimiento si no hubiera un corte antes; con él, los fotogramas ya hechos siguen valiendo."""
             from .video_maldicion import temblor
             for f in self.luego:
                 aparta()
@@ -224,7 +225,7 @@ if bpy is not None:
                 if i:
                     self.sc.timeline_markers.new(f"corte{f0}", frame=f0)
                 for f in range(f0, f1 + 1):
-                    u = (f - f0) / max(1, f1 - f0)
+                    u = (f - f0) / max(1, (fr(tm["fin"]) - 1 if "fin" in tm else f1) - f0)
                     u = u * (2 - u) if tm.get("frena") else u
                     base = tm["sigue"]((f - 1) / FPS) if tm.get("sigue") else Vector((0, 0, 0))
                     key(cm, f, location=base + Vector(tm["de"][0]).lerp(Vector(tm["de"][-1]), u))
