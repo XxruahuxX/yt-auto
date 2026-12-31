@@ -245,8 +245,21 @@ def pasada() -> np.ndarray:
     return (_banda(n, 160, 1500) * 0.55 + motor) * env * 0.9
 
 
+def carta() -> np.ndarray:
+    """Tarjeta que cae sobre un montón."""
+    n = int(0.09 * SR)
+    return _banda(n, 1800, 7500) * _cae(n, 60, 0.0008) * 0.30 + _tono(n, 420, 180, 0.02) * _cae(n, 55, 0.001) * 0.35
+
+
+def cohete() -> np.ndarray:
+    """Motor de cohete: un segundo que entra y sale suave. Encadenado cada medio segundo suena seguido."""
+    n = int(1.0 * SR)
+    t = np.arange(n) / SR
+    return (_banda(n, 45, 240) * 0.60 + _banda(n, 500, 2600) * 0.17 * (1 + 0.3 * np.sin(2 * np.pi * 17 * t))) * np.sin(np.pi * t) ** 2
+
+
 SONIDOS = {f.__name__: f for f in (corte, salto, caida, choque, chut, bote, toc, metal, susto, papel, publico, burbuja, pinchazo, escape, resbalon, grillos, silbido, camara, lluvia, fuego,
-                                   hielo, alarma, temblor, pasada)}
+                                   hielo, alarma, temblor, pasada, carta, cohete)}
 SONIDOS.update({k: v for k, v in audio.SFX.items() if k not in SONIDOS})
 
 

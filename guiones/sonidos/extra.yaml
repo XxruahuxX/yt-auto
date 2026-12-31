@@ -89,3 +89,23 @@
   solo: {mas: [[1.25, ding, 0.5], [2.20, resbalon, 0.4]]}
   modric: {mas: [[0.33, temblor, 0.7], [0.36, choque, 0.7], [0.42, metal, 0.35], [0.50, metal, 0.35], [0.58, metal, 0.35], [0.67, metal, 0.35], [0.75, metal, 0.35], [0.83, metal, 0.5], [0.90, publico, 0.6], [1.85, ding, 0.5]]}
   cierre: {mas: [[0.33, tick, 0.5], [0.54, tick, 0.5], [0.75, tick, 0.5], [1.42, pasada, 0.7], [1.77, boom, 0.6]]}
+239:
+  gancho: {mas: [[0.05, publico, 0.35]]}
+  dos: {mas: [[1.95, publico, 0.3]]}
+  bati: {mas: [[2.35, publico, 0.4]]}
+  raro: {mas: [[1.78, ding, 0.5], [2.80, publico, 0.4]]}
+  cierre: {mas: [[2.98, publico, 0.7], [3.12, susto, 0.4]]}
+240:
+  gancho: {mas: [[0.02, silbato, 0.55], [0.05, metal, 0.6], [2.72, metal, 0.35]]}
+  ramos: {mas: [[0.32, silbato, 0.35], [2.40, metal, 0.7], [2.45, temblor, 0.5]]}
+  zidane: {mas: [[0.42, metal, 0.4], [2.10, ding, 0.4]]}
+  cris: {mas: [[0.46, metal, 0.4], [2.05, metal, 0.5]]}
+  raro: {mas: [[1.56, metal, 0.35], [3.72, silbato, 0.55], [3.56, metal, 0.35]]}
+  cierre: {mas: [[3.45, resbalon, 0.6], [3.72, metal, 0.8], [3.78, publico, 0.7]]}
+247:
+  gancho: {mas: [[0.02, fuego, 0.6]]}
+  pele: {mas: [[0.24, fuego, 0.7], [1.05, pasada, 0.4]]}
+  ronaldo: {mas: [[0.84, metal, 0.6], [0.88, fuego, 0.6], [1.80, publico, 0.35]]}
+  cris: {mas: [[0.70, fuego, 0.8], [3.12, pasada, 0.5]]}
+  raro: {mas: [[1.76, metal, 0.3], [1.86, metal, 0.3], [1.96, metal, 0.3], [2.06, metal, 0.3], [2.16, metal, 0.35], [3.42, resbalon, 0.45]]}
+  cierre: {mas: [[1.62, fuego, 0.6], [2.45, pasada, 0.45], [3.32, publico, 0.7]]}
