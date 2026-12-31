@@ -21,25 +21,25 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Cuántos goles llevaba Cristiano el día que nació Lamine Yamal?"
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.05", "whoosh@1.13", "whoosh@2.19"]
   - anim: x_3d_bebe
     say: "Trece de julio de dos mil siete. Nace Lamine. Cero goles, claro."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.15", "whoosh@1.61", "pop@2.47"]
   - anim: x_3d_messi
     say: "Messi acababa de cumplir veinte. Llevaba treinta y dos."
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.61", "pop@2.49"]
   - anim: x_3d_cris
     say: "Y Cristiano, con veintidós, ya tenía setenta y dos."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.83", "pop@1.85", "boom@2.35"]
   - anim: x_3d_raro
     say: "Y aquí viene lo raro. Lamine, con diecinueve, ya lleva setenta y cinco. ¡Más que aquel Cristiano!"
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@1.00", "pop@1.79", "pop@2.91", "whoosh@3.16", "boom@4.41"]
   - anim: x_3d_cierre
     say: "¿Y Cristiano desde aquel día? ¡Novecientos veinte más!"
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@1.73", "ding@2.03", "boom@2.83"]
