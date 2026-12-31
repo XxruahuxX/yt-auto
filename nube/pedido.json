@@ -1,6 +1,6 @@
 {
- "guion": "guiones/231_goles_2026.yaml",
- "modulo": "video_up231",
+ "guion": "guiones/242_messi_vs_equipos.yaml",
+ "modulo": "video_up242",
  "ancho": 1080,
  "alto": 1920,
  "fps": 30,
@@ -8,146 +8,128 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 4.396,
-   "n": 135
-  },
-  {
-   "anim": "x_3d_lamine",
-   "dur": 4.912,
-   "n": 150
-  },
-  {
-   "anim": "x_3d_cris",
-   "dur": 4.881,
-   "n": 149
+   "dur": 4.477,
+   "n": 136
   },
   {
    "anim": "x_3d_messi",
-   "dur": 4.007,
-   "n": 122
+   "dur": 4.492,
+   "n": 137
+  },
+  {
+   "anim": "x_3d_caen",
+   "dur": 4.591,
+   "n": 140
+  },
+  {
+   "anim": "x_3d_athletic",
+   "dur": 4.195,
+   "n": 129
   },
   {
    "anim": "x_3d_raro",
-   "dur": 2.999,
-   "n": 92
+   "dur": 4.072,
+   "n": 125
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 3.869,
-   "n": 119
+   "dur": 3.967,
+   "n": 121
   }
  ],
- "pedido_en": "2026-12-31T20:35:53+00:00",
+ "pedido_en": "2026-12-31T20:36:34+00:00",
  "version": "v3",
- "fotogramas_de": "52934085755",
+ "fotogramas_de": "52934148294",
  "partes": [
   {
    "escena": "gancho",
-   "dur": 4.396,
+   "dur": 4.477,
    "desde": 1,
-   "hasta": 17
+   "hasta": 10
   },
   {
    "escena": "gancho",
-   "dur": 4.396,
-   "desde": 18,
-   "hasta": 34
+   "dur": 4.477,
+   "desde": 11,
+   "hasta": 16
   },
   {
    "escena": "gancho",
-   "dur": 4.396,
-   "desde": 35,
-   "hasta": 50
+   "dur": 4.477,
+   "desde": 103,
+   "hasta": 113
   },
   {
    "escena": "gancho",
-   "dur": 4.396,
-   "desde": 51,
-   "hasta": 66
+   "dur": 4.477,
+   "desde": 114,
+   "hasta": 124
   },
   {
-   "escena": "cris",
-   "dur": 4.881,
-   "desde": 45,
-   "hasta": 61
+   "escena": "gancho",
+   "dur": 4.477,
+   "desde": 125,
+   "hasta": 135
   },
   {
-   "escena": "cris",
-   "dur": 4.881,
-   "desde": 62,
+   "escena": "messi",
+   "dur": 4.492,
+   "desde": 30,
+   "hasta": 41
+  },
+  {
+   "escena": "messi",
+   "dur": 4.492,
+   "desde": 42,
+   "hasta": 53
+  },
+  {
+   "escena": "messi",
+   "dur": 4.492,
+   "desde": 54,
+   "hasta": 65
+  },
+  {
+   "escena": "messi",
+   "dur": 4.492,
+   "desde": 66,
    "hasta": 77
   },
   {
-   "escena": "cris",
-   "dur": 4.881,
+   "escena": "messi",
+   "dur": 4.492,
    "desde": 78,
-   "hasta": 93
-  },
-  {
-   "escena": "cris",
-   "dur": 4.881,
-   "desde": 94,
-   "hasta": 109
+   "hasta": 89
   },
   {
    "escena": "messi",
-   "dur": 4.007,
-   "desde": 55,
-   "hasta": 71
+   "dur": 4.492,
+   "desde": 90,
+   "hasta": 100
   },
   {
    "escena": "messi",
-   "dur": 4.007,
-   "desde": 72,
-   "hasta": 88
+   "dur": 4.492,
+   "desde": 101,
+   "hasta": 111
   },
   {
-   "escena": "messi",
-   "dur": 4.007,
-   "desde": 89,
-   "hasta": 105
+   "escena": "raro",
+   "dur": 4.072,
+   "desde": 50,
+   "hasta": 61
   },
   {
-   "escena": "messi",
-   "dur": 4.007,
-   "desde": 106,
-   "hasta": 121
+   "escena": "raro",
+   "dur": 4.072,
+   "desde": 62,
+   "hasta": 73
   },
   {
-   "escena": "cierre",
-   "dur": 3.869,
-   "desde": 24,
-   "hasta": 39
-  },
-  {
-   "escena": "cierre",
-   "dur": 3.869,
-   "desde": 40,
-   "hasta": 55
-  },
-  {
-   "escena": "cierre",
-   "dur": 3.869,
-   "desde": 56,
-   "hasta": 71
-  },
-  {
-   "escena": "cierre",
-   "dur": 3.869,
-   "desde": 72,
-   "hasta": 87
-  },
-  {
-   "escena": "cierre",
-   "dur": 3.869,
-   "desde": 88,
-   "hasta": 102
-  },
-  {
-   "escena": "cierre",
-   "dur": 3.869,
-   "desde": 103,
-   "hasta": 117
+   "escena": "raro",
+   "dur": 4.072,
+   "desde": 74,
+   "hasta": 85
   }
  ]
 }
