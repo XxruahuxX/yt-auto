@@ -1,6 +1,6 @@
 {
- "guion": "guiones/230_champions_barca.yaml",
- "modulo": "video_champions",
+ "guion": "guiones/242_messi_vs_equipos.yaml",
+ "modulo": "video_up242",
  "ancho": 1080,
  "alto": 1920,
  "fps": 30,
@@ -8,55 +8,34 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 3.58,
-   "n": 110
+   "dur": 4.477,
+   "n": 136
   },
   {
-   "anim": "x_3d_siete",
-   "dur": 4.008,
-   "n": 122
+   "anim": "x_3d_messi",
+   "dur": 4.492,
+   "n": 137
   },
   {
-   "anim": "x_3d_dos",
-   "dur": 2.758,
-   "n": 85
+   "anim": "x_3d_caen",
+   "dur": 4.591,
+   "n": 140
   },
   {
-   "anim": "x_3d_primera",
-   "dur": 2.548,
-   "n": 79
+   "anim": "x_3d_athletic",
+   "dur": 4.195,
+   "n": 129
   },
   {
-   "anim": "x_3d_final",
-   "dur": 3.654,
-   "n": 112
-  },
-  {
-   "anim": "x_3d_cinco",
-   "dur": 3.001,
-   "n": 92
-  },
-  {
-   "anim": "x_3d_tres",
-   "dur": 5.553,
-   "n": 169
-  },
-  {
-   "anim": "x_3d_solo",
-   "dur": 3.213,
-   "n": 99
-  },
-  {
-   "anim": "x_3d_modric",
-   "dur": 2.993,
-   "n": 92
+   "anim": "x_3d_raro",
+   "dur": 4.072,
+   "n": 125
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 2.189,
-   "n": 69
+   "dur": 3.967,
+   "n": 121
   }
  ],
- "pedido_en": "2026-12-30T23:08:23+00:00",
- "version": "v2"
+ "pedido_en": "2026-12-31T08:47:56+00:00"
 }
