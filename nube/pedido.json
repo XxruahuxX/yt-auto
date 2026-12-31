@@ -13,18 +13,18 @@
   },
   {
    "anim": "x_3d_mbappe",
-   "dur": 4.278,
-   "n": 131
+   "dur": 3.886,
+   "n": 119
   },
   {
    "anim": "x_3d_haaland",
-   "dur": 5.556,
-   "n": 169
+   "dur": 4.646,
+   "n": 142
   },
   {
    "anim": "x_3d_lamine",
-   "dur": 4.746,
-   "n": 145
+   "dur": 4.363,
+   "n": 134
   },
   {
    "anim": "x_3d_raro",
@@ -37,7 +37,7 @@
    "n": 171
   }
  ],
- "pedido_en": "2026-12-31T20:37:41+00:00",
+ "pedido_en": "2026-12-31T20:44:13+00:00",
  "version": "v3",
  "fotogramas_de": "52934095859",
  "partes": [
@@ -45,120 +45,126 @@
    "escena": "gancho",
    "dur": 5.075,
    "desde": 1,
-   "hasta": 12
+   "hasta": 23
   },
   {
    "escena": "gancho",
    "dur": 5.075,
-   "desde": 13,
-   "hasta": 24
-  },
-  {
-   "escena": "gancho",
-   "dur": 5.075,
-   "desde": 25,
-   "hasta": 35
-  },
-  {
-   "escena": "gancho",
-   "dur": 5.075,
-   "desde": 36,
+   "desde": 24,
    "hasta": 46
   },
   {
-   "escena": "haaland",
-   "dur": 5.556,
-   "desde": 99,
-   "hasta": 110
+   "escena": "mbappe",
+   "dur": 3.886,
+   "desde": 1,
+   "hasta": 30
+  },
+  {
+   "escena": "mbappe",
+   "dur": 3.886,
+   "desde": 31,
+   "hasta": 60
+  },
+  {
+   "escena": "mbappe",
+   "dur": 3.886,
+   "desde": 61,
+   "hasta": 90
+  },
+  {
+   "escena": "mbappe",
+   "dur": 3.886,
+   "desde": 91,
+   "hasta": 119
   },
   {
    "escena": "haaland",
-   "dur": 5.556,
-   "desde": 111,
-   "hasta": 122
+   "dur": 4.646,
+   "desde": 1,
+   "hasta": 29
   },
   {
    "escena": "haaland",
-   "dur": 5.556,
-   "desde": 123,
-   "hasta": 134
+   "dur": 4.646,
+   "desde": 30,
+   "hasta": 58
   },
   {
-   "escena": "lamine",
-   "dur": 4.746,
-   "desde": 63,
-   "hasta": 75
-  },
-  {
-   "escena": "lamine",
-   "dur": 4.746,
-   "desde": 76,
+   "escena": "haaland",
+   "dur": 4.646,
+   "desde": 59,
    "hasta": 86
   },
   {
-   "escena": "lamine",
-   "dur": 4.746,
-   "desde": 116,
-   "hasta": 129
+   "escena": "haaland",
+   "dur": 4.646,
+   "desde": 87,
+   "hasta": 114
+  },
+  {
+   "escena": "haaland",
+   "dur": 4.646,
+   "desde": 115,
+   "hasta": 142
   },
   {
    "escena": "lamine",
-   "dur": 4.746,
-   "desde": 130,
-   "hasta": 143
+   "dur": 4.363,
+   "desde": 1,
+   "hasta": 27
+  },
+  {
+   "escena": "lamine",
+   "dur": 4.363,
+   "desde": 28,
+   "hasta": 54
+  },
+  {
+   "escena": "lamine",
+   "dur": 4.363,
+   "desde": 55,
+   "hasta": 81
+  },
+  {
+   "escena": "lamine",
+   "dur": 4.363,
+   "desde": 82,
+   "hasta": 108
+  },
+  {
+   "escena": "lamine",
+   "dur": 4.363,
+   "desde": 109,
+   "hasta": 134
   },
   {
    "escena": "raro",
    "dur": 6.22,
    "desde": 30,
-   "hasta": 42
-  },
-  {
-   "escena": "raro",
-   "dur": 6.22,
-   "desde": 43,
    "hasta": 54
   },
   {
    "escena": "raro",
    "dur": 6.22,
    "desde": 161,
-   "hasta": 174
-  },
-  {
-   "escena": "raro",
-   "dur": 6.22,
-   "desde": 175,
    "hasta": 187
   },
   {
    "escena": "cierre",
    "dur": 5.635,
    "desde": 24,
-   "hasta": 36
+   "hasta": 54
   },
   {
    "escena": "cierre",
    "dur": 5.635,
-   "desde": 37,
-   "hasta": 49
-  },
-  {
-   "escena": "cierre",
-   "dur": 5.635,
-   "desde": 50,
+   "desde": 55,
    "hasta": 59
   },
   {
    "escena": "cierre",
    "dur": 5.635,
    "desde": 145,
-   "hasta": 157
-  },
-  {
-   "escena": "cierre",
-   "dur": 5.635,
-   "desde": 158,
    "hasta": 170
   }
  ]
