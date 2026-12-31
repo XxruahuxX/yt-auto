@@ -1,6 +1,6 @@
 {
- "guion": "guiones/235_messi_vs_paises.yaml",
- "modulo": "video_up235",
+ "guion": "guiones/232_cristiano_vs_jovenes.yaml",
+ "modulo": "video_up232",
  "ancho": 1080,
  "alto": 1920,
  "fps": 30,
@@ -8,128 +8,158 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 4.798,
-   "n": 146
+   "dur": 5.075,
+   "n": 155
   },
   {
-   "anim": "x_3d_messi",
-   "dur": 3.157,
-   "n": 97
+   "anim": "x_3d_mbappe",
+   "dur": 4.278,
+   "n": 131
   },
   {
-   "anim": "x_3d_caen",
-   "dur": 5.778,
-   "n": 176
+   "anim": "x_3d_haaland",
+   "dur": 5.556,
+   "n": 169
   },
   {
-   "anim": "x_3d_ecuador",
-   "dur": 3.639,
-   "n": 111
+   "anim": "x_3d_lamine",
+   "dur": 4.746,
+   "n": 145
   },
   {
    "anim": "x_3d_raro",
-   "dur": 5.837,
-   "n": 177
+   "dur": 6.22,
+   "n": 189
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 3.75,
-   "n": 115
+   "dur": 5.635,
+   "n": 171
   }
  ],
- "pedido_en": "2026-12-31T20:37:35+00:00",
+ "pedido_en": "2026-12-31T20:37:41+00:00",
  "version": "v3",
- "fotogramas_de": "52934230276",
+ "fotogramas_de": "52934095859",
  "partes": [
   {
    "escena": "gancho",
-   "dur": 4.798,
+   "dur": 5.075,
    "desde": 1,
    "hasta": 12
   },
   {
    "escena": "gancho",
-   "dur": 4.798,
+   "dur": 5.075,
    "desde": 13,
    "hasta": 24
   },
   {
    "escena": "gancho",
-   "dur": 4.798,
+   "dur": 5.075,
    "desde": 25,
    "hasta": 35
   },
   {
-   "escena": "messi",
-   "dur": 3.157,
-   "desde": 25,
-   "hasta": 35
-  },
-  {
-   "escena": "messi",
-   "dur": 3.157,
+   "escena": "gancho",
+   "dur": 5.075,
    "desde": 36,
-   "hasta": 45
+   "hasta": 46
   },
   {
-   "escena": "messi",
-   "dur": 3.157,
-   "desde": 46,
-   "hasta": 55
+   "escena": "haaland",
+   "dur": 5.556,
+   "desde": 99,
+   "hasta": 110
+  },
+  {
+   "escena": "haaland",
+   "dur": 5.556,
+   "desde": 111,
+   "hasta": 122
+  },
+  {
+   "escena": "haaland",
+   "dur": 5.556,
+   "desde": 123,
+   "hasta": 134
+  },
+  {
+   "escena": "lamine",
+   "dur": 4.746,
+   "desde": 63,
+   "hasta": 75
+  },
+  {
+   "escena": "lamine",
+   "dur": 4.746,
+   "desde": 76,
+   "hasta": 86
+  },
+  {
+   "escena": "lamine",
+   "dur": 4.746,
+   "desde": 116,
+   "hasta": 129
+  },
+  {
+   "escena": "lamine",
+   "dur": 4.746,
+   "desde": 130,
+   "hasta": 143
   },
   {
    "escena": "raro",
-   "dur": 5.837,
-   "desde": 59,
-   "hasta": 69
+   "dur": 6.22,
+   "desde": 30,
+   "hasta": 42
   },
   {
    "escena": "raro",
-   "dur": 5.837,
-   "desde": 70,
-   "hasta": 80
+   "dur": 6.22,
+   "desde": 43,
+   "hasta": 54
   },
   {
    "escena": "raro",
-   "dur": 5.837,
-   "desde": 81,
-   "hasta": 88
+   "dur": 6.22,
+   "desde": 161,
+   "hasta": 174
   },
   {
    "escena": "raro",
-   "dur": 5.837,
-   "desde": 121,
-   "hasta": 132
-  },
-  {
-   "escena": "raro",
-   "dur": 5.837,
-   "desde": 133,
-   "hasta": 144
+   "dur": 6.22,
+   "desde": 175,
+   "hasta": 187
   },
   {
    "escena": "cierre",
-   "dur": 3.75,
-   "desde": 72,
-   "hasta": 82
+   "dur": 5.635,
+   "desde": 24,
+   "hasta": 36
   },
   {
    "escena": "cierre",
-   "dur": 3.75,
-   "desde": 83,
-   "hasta": 93
+   "dur": 5.635,
+   "desde": 37,
+   "hasta": 49
   },
   {
    "escena": "cierre",
-   "dur": 3.75,
-   "desde": 94,
-   "hasta": 103
+   "dur": 5.635,
+   "desde": 50,
+   "hasta": 59
   },
   {
    "escena": "cierre",
-   "dur": 3.75,
-   "desde": 104,
-   "hasta": 113
+   "dur": 5.635,
+   "desde": 145,
+   "hasta": 157
+  },
+  {
+   "escena": "cierre",
+   "dur": 5.635,
+   "desde": 158,
+   "hasta": 170
   }
  ]
 }
