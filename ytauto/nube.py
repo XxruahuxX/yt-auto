@@ -163,14 +163,17 @@ def completar(num: str, version: str, runs: str, *solo: str) -> list[dict]:
     repo = "/".join(_git("remote", "get-url", "origin").removesuffix(".git").split("/")[-2:])
     ids = runs.split(",")
     api = lambda r: json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/actions/runs/{r}"], text=True))      # noqa: E731
-    partes = [j for r in ids for j in api(f"{r}/jobs?per_page=100")["jobs"]]
     sha = api(ids[0])["head_sha"]
     p = json.loads(_git("show", f"{sha}:nube/pedido.json"))
     if numero(p["guion"]) != str(num):
         raise RuntimeError(f"La ejecución {ids[0]} es del {numero(p['guion'])}, no del {num}.")
-    # las que siguen en marcha cuentan como hechas: acabarán antes que las que se piden ahora
-    hechas = {(m[1], f) for j in partes if j["conclusion"] == "success" or j["status"] == "in_progress" for m in [re.match(r"(\S+) (\d+)-(\d+)$", j["name"])] if m
-              for f in range(int(m[2]), int(m[3]) + 1)}
+    hechas = set()
+    for r in ids:
+        guardadas = {a["name"] for a in api(f"{r}/artifacts?per_page=100")["artifacts"] if not a["expired"]}
+        for t in api(f"{r}/jobs?per_page=100")["jobs"]:
+            m = re.match(r"(\S+) (\d+)-(\d+)$", t["name"])         # las que siguen en marcha acabarán antes que las que se piden ahora
+            if m and (f"f-{m[1]}-{m[2]}" in guardadas or t["status"] == "in_progress"):
+                hechas |= {(m[1], f) for f in range(int(m[2]), int(m[3]) + 1)}
     ts, nombres = [], [e["anim"].removeprefix("x_3d_") for e in p["escenas"]]
     huecos = [[f for f in range(1, e["n"] + 1) if (nom in solo if solo else (nom, f) not in hechas)] for nom, e in zip(nombres, p["escenas"])]
     parte = min(MAX_PARTE, max(12, -(-sum(map(len, huecos)) // MAQUINAS)))      # si falta poco, trozos cortos: acaba antes
