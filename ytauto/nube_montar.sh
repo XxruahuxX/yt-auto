@@ -18,16 +18,24 @@ if [ -z "${ORIGEN:-}" ]; then
   if [ "$hechas" -lt "$PARTES" ]; then exit 0; fi
 fi
 
-sudo apt-get update -qq
-sudo apt-get install -y -qq fonts-inter fonts-noto-color-emoji ffmpeg libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
+# si algo se cuelga o falla, el motivo sale como aviso de la ejecución (los registros no se pueden leer mientras corre)
+paso=preparar
+trap 'e=$?; if [ $e -ne 0 ]; then echo "::error title=montaje $NUM::fallo $e en $paso: $(tail -c 1200 paso.log 2>/dev/null | tr "\n" "~")"; fi' EXIT
+
+sudo timeout 300 apt-get update -qq
+sudo timeout 600 apt-get install -y -qq fonts-inter fonts-noto-color-emoji ffmpeg libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
 pip install -q bpy==5.3.1 pillow PyYAML requests numpy   # algunos módulos 3D importan bpy también para los rótulos
 
 rm -rf partes juntas salida
-gh run download "$run" -R "$GITHUB_REPOSITORY" -p 'f-*' -D partes
+paso=descargar
+timeout 900 gh run download "$run" -R "$GITHUB_REPOSITORY" -p 'f-*' -D partes
 mkdir -p juntas
 for d in partes/*/; do cp -r "$d". juntas/; done
 rm -rf partes
-python -m ytauto.nube montar juntas "salida/$NUM.mp4"
+paso=montar
+PYTHONFAULTHANDLER=1 timeout -s ABRT -k 20 1500 python -m ytauto.nube montar juntas "salida/$NUM.mp4" > paso.log 2>&1
+tail -5 paso.log
+paso=guardar
 ffprobe -v error -show_entries format=duration,size -of default=nw=1 "salida/$NUM.mp4"
 
 # sin --target: si la rama ha seguido avanzando, GitHub no deja apuntar a este commit (403) y se pierde el vídeo

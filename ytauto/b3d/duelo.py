@@ -21,6 +21,8 @@ try:
     from mathutils import Vector
 except ImportError:
     bpy = None
+if "--rotulos" in sys.argv:        # solo dibuja encima de los fotogramas: con Blender cargado, los procesos hijos se quedaban colgados en la nube
+    bpy = None
 
 FPS = 30
 W, H = 1080, 1920
