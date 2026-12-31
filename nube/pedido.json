@@ -1,6 +1,6 @@
 {
- "guion": "guiones/243_tridentes.yaml",
- "modulo": "video_up243",
+ "guion": "guiones/237_goles_de_pele.yaml",
+ "modulo": "video_up237",
  "ancho": 1080,
  "alto": 1920,
  "fps": 30,
@@ -8,182 +8,164 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 4.292,
-   "n": 131
+   "dur": 4.331,
+   "n": 132
   },
   {
-   "anim": "x_3d_barca",
-   "dur": 4.653,
-   "n": 142
+   "anim": "x_3d_ejercito",
+   "dur": 2.878,
+   "n": 89
   },
   {
-   "anim": "x_3d_madrid",
-   "dur": 5.103,
-   "n": 155
+   "anim": "x_3d_amistosos",
+   "dur": 2.832,
+   "n": 87
   },
   {
-   "anim": "x_3d_raro",
-   "dur": 5.634,
-   "n": 171
-  },
-  {
-   "anim": "x_3d_total",
-   "dur": 2.505,
+   "anim": "x_3d_oficiales",
+   "dur": 2.491,
    "n": 77
   },
   {
+   "anim": "x_3d_raro",
+   "dur": 5.384,
+   "n": 164
+  },
+  {
    "anim": "x_3d_cierre",
-   "dur": 4.154,
-   "n": 127
+   "dur": 6.545,
+   "n": 199
   }
  ],
- "pedido_en": "2026-12-31T20:34:02+00:00",
+ "pedido_en": "2026-12-31T20:34:50+00:00",
  "version": "v3",
- "fotogramas_de": "52934159490",
+ "fotogramas_de": "52934117801",
  "partes": [
   {
    "escena": "gancho",
-   "dur": 4.292,
-   "desde": 1,
-   "hasta": 22
+   "dur": 4.331,
+   "desde": 32,
+   "hasta": 49
   },
   {
    "escena": "gancho",
-   "dur": 4.292,
-   "desde": 23,
-   "hasta": 44
+   "dur": 4.331,
+   "desde": 50,
+   "hasta": 67
   },
   {
-   "escena": "barca",
-   "dur": 4.653,
-   "desde": 30,
-   "hasta": 47
+   "escena": "gancho",
+   "dur": 4.331,
+   "desde": 68,
+   "hasta": 85
   },
   {
-   "escena": "barca",
-   "dur": 4.653,
-   "desde": 48,
-   "hasta": 65
+   "escena": "gancho",
+   "dur": 4.331,
+   "desde": 86,
+   "hasta": 103
   },
   {
-   "escena": "barca",
-   "dur": 4.653,
-   "desde": 66,
-   "hasta": 83
+   "escena": "ejercito",
+   "dur": 2.878,
+   "desde": 44,
+   "hasta": 56
   },
   {
-   "escena": "barca",
-   "dur": 4.653,
-   "desde": 84,
-   "hasta": 86
+   "escena": "ejercito",
+   "dur": 2.878,
+   "desde": 57,
+   "hasta": 68
   },
   {
-   "escena": "barca",
-   "dur": 4.653,
-   "desde": 109,
-   "hasta": 124
+   "escena": "amistosos",
+   "dur": 2.832,
+   "desde": 27,
+   "hasta": 46
   },
   {
-   "escena": "barca",
-   "dur": 4.653,
-   "desde": 125,
-   "hasta": 140
+   "escena": "amistosos",
+   "dur": 2.832,
+   "desde": 47,
+   "hasta": 66
   },
   {
-   "escena": "madrid",
-   "dur": 5.103,
+   "escena": "amistosos",
+   "dur": 2.832,
+   "desde": 67,
+   "hasta": 85
+  },
+  {
+   "escena": "raro",
+   "dur": 5.384,
    "desde": 33,
    "hasta": 54
   },
   {
-   "escena": "madrid",
-   "dur": 5.103,
+   "escena": "raro",
+   "dur": 5.384,
    "desde": 55,
-   "hasta": 66
-  },
-  {
-   "escena": "madrid",
-   "dur": 5.103,
-   "desde": 104,
-   "hasta": 120
-  },
-  {
-   "escena": "madrid",
-   "dur": 5.103,
-   "desde": 121,
-   "hasta": 137
-  },
-  {
-   "escena": "madrid",
-   "dur": 5.103,
-   "desde": 138,
-   "hasta": 154
-  },
-  {
-   "escena": "raro",
-   "dur": 5.634,
-   "desde": 40,
-   "hasta": 57
-  },
-  {
-   "escena": "raro",
-   "dur": 5.634,
-   "desde": 58,
-   "hasta": 75
-  },
-  {
-   "escena": "raro",
-   "dur": 5.634,
-   "desde": 76,
-   "hasta": 79
-  },
-  {
-   "escena": "raro",
-   "dur": 5.634,
-   "desde": 104,
-   "hasta": 118
-  },
-  {
-   "escena": "raro",
-   "dur": 5.634,
-   "desde": 119,
-   "hasta": 133
-  },
-  {
-   "escena": "total",
-   "dur": 2.505,
-   "desde": 27,
-   "hasta": 43
-  },
-  {
-   "escena": "total",
-   "dur": 2.505,
-   "desde": 44,
-   "hasta": 60
-  },
-  {
-   "escena": "total",
-   "dur": 2.505,
-   "desde": 61,
    "hasta": 76
   },
   {
-   "escena": "cierre",
-   "dur": 4.154,
+   "escena": "raro",
+   "dur": 5.384,
    "desde": 77,
+   "hasta": 98
+  },
+  {
+   "escena": "raro",
+   "dur": 5.384,
+   "desde": 99,
+   "hasta": 120
+  },
+  {
+   "escena": "raro",
+   "dur": 5.384,
+   "desde": 121,
+   "hasta": 141
+  },
+  {
+   "escena": "raro",
+   "dur": 5.384,
+   "desde": 142,
+   "hasta": 162
+  },
+  {
+   "escena": "cierre",
+   "dur": 6.545,
+   "desde": 73,
    "hasta": 93
   },
   {
    "escena": "cierre",
-   "dur": 4.154,
+   "dur": 6.545,
    "desde": 94,
-   "hasta": 109
+   "hasta": 114
   },
   {
    "escena": "cierre",
-   "dur": 4.154,
-   "desde": 110,
-   "hasta": 125
+   "dur": 6.545,
+   "desde": 115,
+   "hasta": 135
+  },
+  {
+   "escena": "cierre",
+   "dur": 6.545,
+   "desde": 136,
+   "hasta": 156
+  },
+  {
+   "escena": "cierre",
+   "dur": 6.545,
+   "desde": 157,
+   "hasta": 177
+  },
+  {
+   "escena": "cierre",
+   "dur": 6.545,
+   "desde": 178,
+   "hasta": 197
   }
  ]
 }
