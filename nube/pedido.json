@@ -1,6 +1,6 @@
 {
- "guion": "guiones/238_cristiano_antes_despues.yaml",
- "modulo": "video_up238",
+ "guion": "guiones/244_cuando_nacio_lamine.yaml",
+ "modulo": "video_up244",
  "ancho": 1080,
  "alto": 1920,
  "fps": 30,
@@ -8,164 +8,164 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 4.561,
-   "n": 139
+   "dur": 3.199,
+   "n": 99
   },
   {
-   "anim": "x_3d_joven",
-   "dur": 5.412,
-   "n": 165
+   "anim": "x_3d_bebe",
+   "dur": 3.362,
+   "n": 104
   },
   {
-   "anim": "x_3d_viejo",
-   "dur": 4.484,
-   "n": 137
+   "anim": "x_3d_messi",
+   "dur": 3.466,
+   "n": 106
   },
   {
-   "anim": "x_3d_empate",
-   "dur": 4.643,
-   "n": 141
+   "anim": "x_3d_cris",
+   "dur": 2.623,
+   "n": 81
   },
   {
    "anim": "x_3d_raro",
-   "dur": 3.858,
-   "n": 119
+   "dur": 5.845,
+   "n": 177
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 5.207,
-   "n": 159
+   "dur": 4.248,
+   "n": 130
   }
  ],
- "pedido_en": "2026-12-31T20:34:56+00:00",
+ "pedido_en": "2026-12-31T20:35:47+00:00",
  "version": "v3",
- "fotogramas_de": "52934129963",
+ "fotogramas_de": "52934172603",
  "partes": [
   {
    "escena": "gancho",
-   "dur": 4.561,
+   "dur": 3.199,
    "desde": 1,
-   "hasta": 19
+   "hasta": 18
   },
   {
    "escena": "gancho",
-   "dur": 4.561,
-   "desde": 20,
-   "hasta": 37
+   "dur": 3.199,
+   "desde": 19,
+   "hasta": 35
   },
   {
-   "escena": "gancho",
-   "dur": 4.561,
-   "desde": 38,
-   "hasta": 55
+   "escena": "bebe",
+   "dur": 3.362,
+   "desde": 1,
+   "hasta": 20
   },
   {
-   "escena": "joven",
-   "dur": 5.412,
-   "desde": 25,
-   "hasta": 45
+   "escena": "bebe",
+   "dur": 3.362,
+   "desde": 21,
+   "hasta": 40
   },
   {
-   "escena": "joven",
-   "dur": 5.412,
-   "desde": 46,
-   "hasta": 66
-  },
-  {
-   "escena": "joven",
-   "dur": 5.412,
-   "desde": 67,
-   "hasta": 80
-  },
-  {
-   "escena": "joven",
-   "dur": 5.412,
-   "desde": 117,
-   "hasta": 140
-  },
-  {
-   "escena": "joven",
-   "dur": 5.412,
-   "desde": 141,
-   "hasta": 163
-  },
-  {
-   "escena": "viejo",
-   "dur": 4.484,
-   "desde": 54,
-   "hasta": 74
-  },
-  {
-   "escena": "viejo",
-   "dur": 4.484,
-   "desde": 75,
-   "hasta": 95
-  },
-  {
-   "escena": "empate",
-   "dur": 4.643,
-   "desde": 27,
+   "escena": "bebe",
+   "dur": 3.362,
+   "desde": 41,
    "hasta": 49
   },
   {
-   "escena": "empate",
-   "dur": 4.643,
-   "desde": 50,
+   "escena": "bebe",
+   "dur": 3.362,
+   "desde": 73,
+   "hasta": 87
+  },
+  {
+   "escena": "bebe",
+   "dur": 3.362,
+   "desde": 88,
+   "hasta": 101
+  },
+  {
+   "escena": "messi",
+   "dur": 3.466,
+   "desde": 33,
+   "hasta": 52
+  },
+  {
+   "escena": "messi",
+   "dur": 3.466,
+   "desde": 53,
+   "hasta": 71
+  },
+  {
+   "escena": "cris",
+   "dur": 2.623,
+   "desde": 22,
+   "hasta": 37
+  },
+  {
+   "escena": "cris",
+   "dur": 2.623,
+   "desde": 38,
+   "hasta": 52
+  },
+  {
+   "escena": "raro",
+   "dur": 5.845,
+   "desde": 52,
    "hasta": 72
   },
   {
-   "escena": "empate",
-   "dur": 4.643,
+   "escena": "raro",
+   "dur": 5.845,
    "desde": 73,
-   "hasta": 95
+   "hasta": 93
   },
   {
-   "escena": "empate",
-   "dur": 4.643,
-   "desde": 96,
-   "hasta": 118
-  },
-  {
-   "escena": "empate",
-   "dur": 4.643,
-   "desde": 119,
-   "hasta": 140
-  },
-  {
-   "escena": "cierre",
-   "dur": 5.207,
-   "desde": 31,
-   "hasta": 53
-  },
-  {
-   "escena": "cierre",
-   "dur": 5.207,
-   "desde": 54,
-   "hasta": 75
-  },
-  {
-   "escena": "cierre",
-   "dur": 5.207,
-   "desde": 76,
-   "hasta": 77
-  },
-  {
-   "escena": "cierre",
-   "dur": 5.207,
+   "escena": "raro",
+   "dur": 5.845,
    "desde": 94,
-   "hasta": 115
+   "hasta": 114
+  },
+  {
+   "escena": "raro",
+   "dur": 5.845,
+   "desde": 115,
+   "hasta": 135
+  },
+  {
+   "escena": "raro",
+   "dur": 5.845,
+   "desde": 136,
+   "hasta": 156
+  },
+  {
+   "escena": "raro",
+   "dur": 5.845,
+   "desde": 157,
+   "hasta": 176
   },
   {
    "escena": "cierre",
-   "dur": 5.207,
-   "desde": 116,
-   "hasta": 136
+   "dur": 4.248,
+   "desde": 52,
+   "hasta": 71
   },
   {
    "escena": "cierre",
-   "dur": 5.207,
-   "desde": 137,
-   "hasta": 157
+   "dur": 4.248,
+   "desde": 72,
+   "hasta": 90
+  },
+  {
+   "escena": "cierre",
+   "dur": 4.248,
+   "desde": 91,
+   "hasta": 109
+  },
+  {
+   "escena": "cierre",
+   "dur": 4.248,
+   "desde": 110,
+   "hasta": 128
   }
  ]
 }
