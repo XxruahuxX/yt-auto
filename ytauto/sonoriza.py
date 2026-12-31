@@ -245,6 +245,11 @@ def pasada() -> np.ndarray:
     return (_banda(n, 160, 1500) * 0.55 + motor) * env * 0.9
 
 
+def _ola(n: int) -> np.ndarray:
+    """Entrada y salida suaves: encadenado cada medio segundo, suena seguido."""
+    return np.sin(np.pi * np.arange(n) / n) ** 2
+
+
 def carta() -> np.ndarray:
     """Tarjeta que cae sobre un montón."""
     n = int(0.09 * SR)
@@ -255,11 +260,39 @@ def cohete() -> np.ndarray:
     """Motor de cohete: un segundo que entra y sale suave. Encadenado cada medio segundo suena seguido."""
     n = int(1.0 * SR)
     t = np.arange(n) / SR
-    return (_banda(n, 45, 240) * 0.60 + _banda(n, 500, 2600) * 0.17 * (1 + 0.3 * np.sin(2 * np.pi * 17 * t))) * np.sin(np.pi * t) ** 2
+    return (_banda(n, 45, 240) * 0.60 + _banda(n, 500, 2600) * 0.17 * (1 + 0.3 * np.sin(2 * np.pi * 17 * t))) * _ola(n)
+
+
+def agua() -> np.ndarray:
+    """Agua que corre y sube, un segundo encadenable."""
+    n = int(1.0 * SR)
+    t = np.arange(n) / SR
+    gor = sum(np.sin(2 * np.pi * (f * t + 1.6 * np.sin(2 * np.pi * v * t))) for f, v in ((310, 7), (430, 5), (560, 9)))
+    return (_banda(n, 160, 800) * 0.42 + _banda(n, 1200, 5200) * 0.12 + gor * 0.035) * _ola(n)
+
+
+def rodar() -> np.ndarray:
+    """Bola de nieve que rueda: bajo que retumba y nieve que cruje, un segundo encadenable."""
+    n = int(1.0 * SR)
+    t = np.arange(n) / SR
+    return (_banda(n, 45, 220) * 0.60 * (1 + 0.35 * np.sin(2 * np.pi * 4 * t)) + _banda(n, 1300, 4800) * 0.22 * np.abs(np.sin(2 * np.pi * 4.5 * t)) ** 3) * _ola(n)
+
+
+def cruje() -> np.ndarray:
+    """Cuerda tensa que cruje: chasquidos cada vez más juntos."""
+    n = int(0.55 * SR)
+    x, t0 = np.zeros(n), 0.0
+    for k in range(17):
+        i, m = int(t0 * SR), int(0.030 * SR)
+        if i + m >= n:
+            break
+        x[i:i + m] += _tono(m, 900 + 40 * k, 520 + 24 * k, 0.008) * _cae(m, 120, 0.0008) * (0.5 + 0.5 * np.sin(np.pi * (k + 1) / 18))
+        t0 += 0.042 - 0.0013 * k
+    return x * 0.42 + _banda(n, 700, 2600) * _ola(n) * 0.05
 
 
 SONIDOS = {f.__name__: f for f in (corte, salto, caida, choque, chut, bote, toc, metal, susto, papel, publico, burbuja, pinchazo, escape, resbalon, grillos, silbido, camara, lluvia, fuego,
-                                   hielo, alarma, temblor, pasada, carta, cohete)}
+                                   hielo, alarma, temblor, pasada, carta, cohete, agua, rodar, cruje)}
 SONIDOS.update({k: v for k, v in audio.SFX.items() if k not in SONIDOS})
 
 
