@@ -57,6 +57,33 @@
    "n": 69
   }
  ],
- "pedido_en": "2026-12-30T23:08:23+00:00",
- "version": "v2"
+ "pedido_en": "2026-12-31T04:49:04+00:00",
+ "version": "v2",
+ "fotogramas_de": "52859168845",
+ "partes": [
+  {
+   "escena": "tres",
+   "dur": 5.553,
+   "desde": 1,
+   "hasta": 43
+  },
+  {
+   "escena": "tres",
+   "dur": 5.553,
+   "desde": 44,
+   "hasta": 85
+  },
+  {
+   "escena": "tres",
+   "dur": 5.553,
+   "desde": 86,
+   "hasta": 127
+  },
+  {
+   "escena": "tres",
+   "dur": 5.553,
+   "desde": 128,
+   "hasta": 169
+  }
+ ]
 }
