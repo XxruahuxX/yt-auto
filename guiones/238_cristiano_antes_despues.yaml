@@ -21,25 +21,25 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Quién metió más goles? ¿Cristiano antes de los treinta... o Cristiano después?"
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.05", "whoosh@1.79", "whoosh@3.48"]
   - anim: x_3d_joven
     say: "El joven jugó trece temporadas. Sporting, United y Madrid: cuatrocientos sesenta y tres."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.89", "pop@1.95", "pop@2.67", "pop@3.35", "pop@3.89"]
   - anim: x_3d_viejo
     say: "El veterano empezó de cero con treinta años. Más Madrid, Juventus, United..."
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@0.90", "pop@1.15", "pop@2.59", "pop@3.19", "pop@3.89"]
   - anim: x_3d_empate
     say: "Y Arabia. Cuatrocientos... cuatrocientos sesenta y tres. ¡Empatados!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.25", "pop@1.01", "pop@1.77", "boom@3.95"]
   - anim: x_3d_raro
     say: "Y aquí viene lo raro. El joven ganó dos Champions. El viejo... ¡tres!"
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@1.09", "pop@1.85", "whoosh@2.62", "boom@3.43"]
   - anim: x_3d_cierre
     say: "Antes de los treinta, cuatrocientos sesenta y tres. Después... ¡quinientos veintinueve!"
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.11", "whoosh@2.52", "ding@3.18", "boom@3.93"]
