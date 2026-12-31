@@ -49,6 +49,14 @@ if bpy is not None:
     def ancha(t, x=0.0, d=9.4, z=2.4, mz=2.35):
         return toma(t, (x + .3, d, z), (x, d - .7, z), (x, 0, mz), lente=24)
 
+    def lado_a(t, z=2.8):
+        """La balanza en diagonal, desde el plato de Brasil."""
+        return toma(t, (4.5, 5.2, z), (4.2, 4.9, z), (.47, 0, 1.92), lente=22)
+
+    def lado_b(t, z=2.8):
+        """Lo mismo, desde el plato de Argentina."""
+        return toma(t, (-3.9, 6.2, z), (-3.6, 5.9, z), (-.75, 0, 2.0), lente=22)
+
     def brasil(m, dur, **k):
         return [en(m, dur, ROM, "rom", 2, alto=1.72, **k), en(m, dur, "nazario", "naz", 3, **k)]
 
@@ -68,7 +76,7 @@ if bpy is not None:
         e = m.e
         e.titulo("¿BRASIL SIN PELÉ O", "ARGENTINA SIN DIEGO?")
         e.fx("golpe", t0=0, dur=.35)
-        e.planos([ancha(0), plato(t1, m, "a", -.5), plato(t2, m, "b", .5)], latigos=[t1, t2], temblores=[(0, 9, .05)])
+        e.planos([cara(0, p, -.45, 1.8), ancha(.5), plato(t1, m, "a", -.5), plato(t2, m, "b", .5), cara(w("maradona") - .05, d, .45, 1.8)], latigos=[.5, t1, t2], temblores=[(0, 9, .05)])
         return e
 
     def s_brasil(sc, dur):
@@ -104,7 +112,7 @@ if bpy is not None:
         e.cifra(t3, t4 - .1, "2", "SIN MARADONA", "celeste")
         e.cifra(t4, 99, "¡EMPATE!", "2 A 2", "blanco")
         e.fx("golpe", t0=t2 + .3, dur=.3)
-        e.planos([plato(0, m, "b", .5), busto(t2 - .2, d, .5, 4.8, 1.8), ancha(t2 + .55, 0, 9.0)], latigos=[0, t2 - .2], temblores=[(t2 + .3, 9, .06)])
+        e.planos([plato(0, m, "b", .5), busto(t2 - .2, d, .5, 4.8, 1.8), ancha(t2 + .55, 0, 9.0), lado_b(t4 - .05)], latigos=[0, t2 - .2], temblores=[(t2 + .3, 9, .06)])
         return e
 
     def s_raro(sc, dur):
@@ -126,9 +134,9 @@ if bpy is not None:
             caras(x, (t2 + .2, "sorpresa"), (t3 + .2, "grito"))
         e = m.e
         e.cifra(t1, t2 - .1, "1962", "MUNDIAL DE CHILE", "blanco")
-        e.cifra(t2, t3 - .1, "LESIONADO", "SEGUNDO PARTIDO", "rojo")
+        e.cifra(t2, t2 + .8, "LESIONADO", "", "rojo")
         e.cifra(t3 + .1, 99, "¡SIN ÉL!", "GARRINCHA Y COMPAÑÍA", "amarillo")
-        e.planos([ancha(0), busto(t1 - .1, p, -.5, 4.2), plato(t3 - .85, m, "a", -.4, 5.4)], latigos=[t1 - .1], temblores=[(t3 + .32, 9, .06)])
+        e.planos([ancha(0), cara(w("raro") - .1, p, .45, 1.74), busto(t1 - .1, p, -.5, 4.2), toma(t2 - .05, (-.6, 3.9, 1.0), (-.4, 3.7, 1.0), (0, 0, 1.02), sigue=p.pos, lente=25), plato(t3 - .85, m, "a", -.4, 5.4), busto(w("sin") - .05, q, .5, 4.6, 1.85)], latigos=[t1 - .1, t3 - .85], temblores=[(t3 + .32, 9, .06)])
         return e
 
     def s_vuelve(sc, dur):
@@ -143,7 +151,7 @@ if bpy is not None:
             caras(x, (t1 + .1, "enfadado"))
         e = m.e
         e.cifra(t1, 99, "3", "BRASIL SIN PELÉ", "amarillo")
-        e.planos([plato(0, m, "a", -.5), ancha(t1 - .15, 0, 9.0)], latigos=[0, t1 - .15], temblores=[(t1 + .25, 9, .05)])
+        e.planos([plato(0, m, "a", -.5), cara(w("vuelve") - .1, g[2], .45, 1.8), ancha(w("brasil") - .05, 0, 9.0)], latigos=[0, w("brasil") - .05], temblores=[(t1 + .25, 9, .05)])
         return e
 
     def s_cierre(sc, dur):
@@ -162,7 +170,7 @@ if bpy is not None:
         e.cifra(t2, t3 - .1, "1", "ARGENTINA", "celeste")
         e.cifra(t3, 99, "3 A 1", "BRASIL SIN PELÉ", "amarillo")
         e.fx("golpe", t0=t3 + .15, dur=.35)
-        e.planos([busto(0, l, .5, 4.6, 1.75), ancha(t1 + .15, 0, 9.4), plato(w("solo") - .05, m, "b", .5, 5.4), ancha(t3 - .15, 0, 9.0)], latigos=[0, w("solo") - .05, t3 - .15], temblores=[(t1 + .3, 9, .06), (t3 + .15, 12, .08)])
+        e.planos([busto(0, l, .5, 4.6, 1.75), cara(w("quitas") - .05, l, -.45, 1.74), ancha(t1 + .15, 0, 9.4), plato(w("solo") - .05, m, "b", .5, 5.4), ancha(t3 - .15, 0, 9.0), lado_a(w("uno", 2) + .1, 2.2)], latigos=[0, w("solo") - .05, t3 - .15], temblores=[(t1 + .3, 9, .06), (t3 + .15, 12, .08)])
         return e
 
     ESCENAS = {k[2:]: v for k, v in list(globals().items()) if k.startswith("s_")}
