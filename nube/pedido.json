@@ -1,6 +1,6 @@
 {
- "guion": "guiones/248_madrid_vs_inglaterra.yaml",
- "modulo": "video_up248",
+ "guion": "guiones/234_penaltis_vs_beckham.yaml",
+ "modulo": "video_up234",
  "ancho": 1080,
  "alto": 1920,
  "fps": 30,
@@ -8,158 +8,152 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 4.105,
-   "n": 126
+   "dur": 4.0,
+   "n": 122
   },
   {
-   "anim": "x_3d_nueve",
-   "dur": 3.504,
-   "n": 107
+   "anim": "x_3d_beckham",
+   "dur": 4.959,
+   "n": 151
   },
   {
-   "anim": "x_3d_trece",
-   "dur": 4.123,
-   "n": 126
+   "anim": "x_3d_total",
+   "dur": 3.605,
+   "n": 111
+  },
+  {
+   "anim": "x_3d_cris",
+   "dur": 5.02,
+   "n": 152
   },
   {
    "anim": "x_3d_raro",
-   "dur": 4.783,
-   "n": 146
-  },
-  {
-   "anim": "x_3d_tiron",
-   "dur": 3.267,
-   "n": 100
+   "dur": 4.998,
+   "n": 152
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 4.272,
-   "n": 131
+   "dur": 5.461,
+   "n": 166
   }
  ],
- "pedido_en": "2026-12-31T08:48:23+00:00",
+ "pedido_en": "2026-12-31T08:48:28+00:00",
  "version": "v2",
- "fotogramas_de": "52872514433",
+ "fotogramas_de": "52857745349",
  "partes": [
   {
-   "escena": "nueve",
-   "dur": 3.504,
+   "escena": "beckham",
+   "dur": 4.959,
    "desde": 1,
-   "hasta": 27
+   "hasta": 14
   },
   {
-   "escena": "nueve",
-   "dur": 3.504,
-   "desde": 28,
-   "hasta": 54
+   "escena": "beckham",
+   "dur": 4.959,
+   "desde": 15,
+   "hasta": 28
   },
   {
-   "escena": "nueve",
-   "dur": 3.504,
-   "desde": 55,
-   "hasta": 81
+   "escena": "beckham",
+   "dur": 4.959,
+   "desde": 29,
+   "hasta": 42
   },
   {
-   "escena": "nueve",
-   "dur": 3.504,
-   "desde": 82,
-   "hasta": 107
+   "escena": "beckham",
+   "dur": 4.959,
+   "desde": 43,
+   "hasta": 56
   },
   {
-   "escena": "trece",
-   "dur": 4.123,
-   "desde": 1,
-   "hasta": 26
+   "escena": "beckham",
+   "dur": 4.959,
+   "desde": 57,
+   "hasta": 70
   },
   {
-   "escena": "trece",
-   "dur": 4.123,
-   "desde": 27,
-   "hasta": 51
+   "escena": "beckham",
+   "dur": 4.959,
+   "desde": 71,
+   "hasta": 84
   },
   {
-   "escena": "trece",
-   "dur": 4.123,
-   "desde": 52,
-   "hasta": 76
-  },
-  {
-   "escena": "trece",
-   "dur": 4.123,
-   "desde": 77,
-   "hasta": 101
-  },
-  {
-   "escena": "trece",
-   "dur": 4.123,
-   "desde": 102,
-   "hasta": 126
-  },
-  {
-   "escena": "raro",
-   "dur": 4.783,
-   "desde": 1,
-   "hasta": 25
-  },
-  {
-   "escena": "raro",
-   "dur": 4.783,
-   "desde": 26,
-   "hasta": 50
-  },
-  {
-   "escena": "raro",
-   "dur": 4.783,
-   "desde": 51,
-   "hasta": 74
-  },
-  {
-   "escena": "raro",
-   "dur": 4.783,
-   "desde": 75,
+   "escena": "beckham",
+   "dur": 4.959,
+   "desde": 85,
    "hasta": 98
   },
   {
-   "escena": "raro",
-   "dur": 4.783,
+   "escena": "beckham",
+   "dur": 4.959,
    "desde": 99,
-   "hasta": 122
+   "hasta": 112
   },
   {
-   "escena": "raro",
-   "dur": 4.783,
-   "desde": 123,
-   "hasta": 146
+   "escena": "beckham",
+   "dur": 4.959,
+   "desde": 113,
+   "hasta": 125
   },
   {
-   "escena": "cierre",
-   "dur": 4.272,
+   "escena": "beckham",
+   "dur": 4.959,
+   "desde": 126,
+   "hasta": 138
+  },
+  {
+   "escena": "beckham",
+   "dur": 4.959,
+   "desde": 139,
+   "hasta": 151
+  },
+  {
+   "escena": "total",
+   "dur": 3.605,
    "desde": 1,
-   "hasta": 27
+   "hasta": 14
   },
   {
-   "escena": "cierre",
-   "dur": 4.272,
-   "desde": 28,
-   "hasta": 53
+   "escena": "total",
+   "dur": 3.605,
+   "desde": 15,
+   "hasta": 28
   },
   {
-   "escena": "cierre",
-   "dur": 4.272,
-   "desde": 54,
-   "hasta": 79
+   "escena": "total",
+   "dur": 3.605,
+   "desde": 29,
+   "hasta": 42
   },
   {
-   "escena": "cierre",
-   "dur": 4.272,
-   "desde": 80,
-   "hasta": 105
+   "escena": "total",
+   "dur": 3.605,
+   "desde": 43,
+   "hasta": 56
   },
   {
-   "escena": "cierre",
-   "dur": 4.272,
-   "desde": 106,
-   "hasta": 131
+   "escena": "total",
+   "dur": 3.605,
+   "desde": 57,
+   "hasta": 70
+  },
+  {
+   "escena": "total",
+   "dur": 3.605,
+   "desde": 71,
+   "hasta": 84
+  },
+  {
+   "escena": "total",
+   "dur": 3.605,
+   "desde": 85,
+   "hasta": 98
+  },
+  {
+   "escena": "total",
+   "dur": 3.605,
+   "desde": 99,
+   "hasta": 111
   }
  ]
 }
