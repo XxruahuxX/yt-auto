@@ -1,0 +1,54 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1380
+mascot: false
+transition: none
+experiment: historia_secreto_3d
+sigueme: ""
+title: "Todos nacían con un NÚMERO en el pecho... menos yo 🤫⚽ #shorts"
+description: |
+  En este pueblo Messi nació con el 10 y Cristiano con el 7. Yo nací sin nada... y tenía un secreto.
+  ¿Y tú, qué número te pintarías? 👇
+  Historia de ficción y animación originales. Parodia: personajes caricaturizados; sin escudos ni logos.
+  #fútbol #messi #cristiano #cr7 #animación3d #historia #shorts
+tags: [messi, cristiano, cr7, futbol, historia, storytime, animación 3d, dorsal, fyp]
+# Referencia de formato: Og6qZl-F5Fk (historia en primera persona con secreto y giro). Historia, imágenes y voz propias.
+scenes:
+  - anim: x_3d_gancho
+    say: "En este pueblo todos nacían con un número en el pecho. Todos... menos yo."
+    highlight: ""
+    sfx: ["boom@0.1", "whoosh@1.3", "glup@3.95"]
+  - anim: x_3d_cracks
+    say: "Messi nació con el diez. Cristiano, con el siete. ¡Y mi perro, con el doce!"
+    highlight: ""
+    sfx: ["pop@1.0", "whoosh@1.45", "hit@2.15", "pop@2.95"]
+  - anim: x_3d_secreto
+    say: "Yo nací sin nada. Así que cada mañana me pintaba un nueve con rotulador."
+    highlight: ""
+    sfx: ["glup@0.95", "whoosh@1.6", "tick@2.4", "tick@2.65", "tick@2.9", "tick@3.15", "ding@3.5"]
+  - anim: x_3d_trato
+    say: "Si te chivas, te mando al banquillo. Si me guardas el secreto, suscríbete."
+    highlight: ""
+    sfx: ["hit@0.35", "boom@1.36", "whoosh@2.05", "pop@3.36", "ding@3.5"]
+  - anim: x_3d_lluvia
+    say: "Pero el día de la final empezó a llover. Y mi nueve... se borró."
+    highlight: ""
+    sfx: ["silbato@0.05", "splash@1.45", "fall@2.05", "glup@3.05"]
+  - anim: x_3d_pillado
+    say: "¡No tiene número! Todo el pueblo me miraba. ¡Tierra, trágame!"
+    highlight: ""
+    sfx: ["hit@0.12", "whoosh@1.4", "fall@3.0"]
+  - anim: x_3d_giro
+    say: "Entonces miré a Messi... y su diez también estaba chorreando."
+    highlight: ""
+    sfx: ["whoosh@0.85", "splash@1.65", "glup@2.65"]
+  - anim: x_3d_todos
+    say: "Y el siete de Cristiano. ¡Y hasta el doce del perro! Todos iban pintados."
+    highlight: ""
+    sfx: ["splash@0.35", "whoosh@1.6", "splash@2.0", "boom@3.0"]
+  - anim: x_3d_cierre
+    say: "Nadie había nacido con número. ¿Y tú? ¿Qué número te pintarías?"
+    pause: 0.7
+    highlight: ""
+    sfx: ["ding@0.1", "whoosh@1.85", "pop@2.4"]
