@@ -5,6 +5,7 @@
     python -m ytauto.nube estrenar guiones/155_x.yaml video_x v2                 -> como pedir, desde la rama actual (sin rama render/155)
     python -m ytauto.nube completar 230 v2 EJECUCIÓN[,OTRA]                      -> si una parte se cortó: rehace solo lo que falta y monta
     python -m ytauto.nube completar 230 v3 EJECUCIÓN gancho cierre:40-95,120-140 -> rehace esa escena y esos fotogramas; el resto, de EJECUCIÓN
+    python -m ytauto.nube completar 232 v3 EJECUCIÓN voz raro:30-54              -> además, rehace las escenas cuya frase se ha regrabado
     python -m ytauto.nube bajar 134 [CARPETA]                                    -> descarga el vídeo terminado (134-v2 si es repetido)
 
 `pedir` necesita que la voz Orus del guion ya esté en la caché (python -m ytauto.tts_gemini guiones/X.yaml):
@@ -105,7 +106,7 @@ def preparar(guion: str, modulo: str, destino: Path, ancho: int = ANCHO, alto: i
     from . import tts_gemini
     spec = yaml.safe_load((RAIZ / guion).read_text(encoding="utf-8"))
     escenas, voces = [], []
-    for sc in spec["scenes"]:
+    for sc in spec["scenes"]:                      # al cambiar esto, mira también `completar … voz`
         if not str(sc.get("anim", "")).startswith("x_3d_"):
             raise ValueError(f"Escena sin animación 3D: {sc.get('anim')}")
         voz = tts_gemini.cached(sc.get("say") or sc["text"], spec.get("voice_style"), spec.get("voice"))
@@ -170,11 +171,22 @@ def repetir(num: str, version: str = "v2", fotogramas_de: str = "") -> dict:
     return p
 
 
+def regrabadas(p: dict, sha: str, destino: Path) -> tuple[dict, list[str]]:
+    """El mismo pedido con las voces y duraciones de ahora (quedan en `destino`), y las escenas cuya frase se ha vuelto a grabar."""
+    from . import tts_gemini
+    q = preparar(p["guion"], p["modulo"], destino, p["ancho"], p["alto"], fps=p["fps"], muestras=p["muestras"])
+    antes = {Path(x).name for x in _git("ls-tree", "-r", "--name-only", sha, "--", str(VOCES)).split()}
+    spec = yaml.safe_load((RAIZ / p["guion"]).read_text(encoding="utf-8"))
+    voz = {sc["anim"]: tts_gemini.cached(sc.get("say") or sc["text"], spec.get("voice_style"), spec.get("voice")).name for sc in spec["scenes"]}
+    return q, [e["anim"].removeprefix("x_3d_") for e in q["escenas"] if voz[e["anim"]] not in antes]
+
+
 def completar(num: str, version: str, runs: str, *solo: str) -> list[dict]:
     """Un render que se quedó a medias: rehace solo los fotogramas que no guardaron las ejecuciones `runs` (una o varias, con comas;
     sus partes duran un día) y monta con los de todas. Mismo pedido, en un commit nuevo de la rama actual. solo: escenas enteras o
     tramos que se rehacen, como «cierre:40-95» (el resto tiene que acabar en `runs` antes que esto): para cambiar unas cámaras sin
-    repetir el vídeo. Si no falta ninguno, solo se repite el montaje."""
+    repetir el vídeo. «voz»: se ha vuelto a grabar alguna frase; esas escenas se rehacen enteras, con su duración nueva, y las demás
+    se aprovechan. Si no falta ninguno, solo se repite el montaje."""
     if _git("status", "--porcelain", "--", "ytauto", "guiones", ".github"):
         raise RuntimeError("Hay cambios sin guardar: haz commit antes de pedir el render.")
     repo = "/".join(_git("remote", "get-url", "origin").removesuffix(".git").split("/")[-2:])
@@ -184,6 +196,11 @@ def completar(num: str, version: str, runs: str, *solo: str) -> list[dict]:
     p = json.loads(_git("show", f"{sha}:nube/pedido.json"))
     if numero(p["guion"]) != str(num):
         raise RuntimeError(f"La ejecución {ids[0]} es del {numero(p['guion'])}, no del {num}.")
+    voces = Path(tempfile.mkdtemp())
+    if "voz" in solo:
+        p, otras = regrabadas(p, sha, voces)
+        solo = [x for x in solo if x != "voz"] + otras
+        print("frases nuevas en:", ", ".join(otras) or "ninguna")
     hechas = set()
     for r in ids:
         guardadas = {a["name"] for a in api(f"{r}/artifacts?per_page=100")["artifacts"] if not a["expired"]}
@@ -206,7 +223,10 @@ def completar(num: str, version: str, runs: str, *solo: str) -> list[dict]:
     p.update(version=version, fotogramas_de=" ".join(ids), partes=ts, pedido_en=datetime.now(timezone.utc).isoformat(timespec="seconds"))
     if (RAIZ / "nube").exists():
         _git("rm", "-r", "-q", "-f", "--ignore-unmatch", "nube")
-    _git("checkout", sha, "--", "nube/voces")
+    if (voces / VOCES).exists():
+        shutil.copytree(voces / VOCES, RAIZ / VOCES, dirs_exist_ok=True)
+    else:
+        _git("checkout", sha, "--", "nube/voces")
     (RAIZ / PEDIDO).write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding="utf-8")
     _git("add", "-f", "nube")
     _git("commit", "-m", f"Render en la nube: {Path(p['guion']).stem} ({version}, lo que faltaba)")
