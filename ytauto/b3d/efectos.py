@@ -97,7 +97,7 @@ def golpe(im, t, t0, dur=0.3, zoom=0.09, sacude=14, semilla=1):
         return im
     z = 1 + zoom * (1 - u) ** 2
     rng = random.Random(semilla * 1000 + int(t * 240))
-    a = sacude * (1 - u) ** 1.5
+    a = sacude * max(0.0, 1 - u) ** 1.5
     return _zoom(im, z, dx=rng.uniform(-a, a), dy=rng.uniform(-a, a))
 
 

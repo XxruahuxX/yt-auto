@@ -22,25 +22,25 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Quién marcó más goles en dos mil veintiséis? ¿Messi, Cristiano... o Lamine Yamal?"
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.05", "whoosh@2.15", "whoosh@2.73", "whoosh@3.50"]
   - anim: x_3d_lamine
     say: "Lamine, con diecinueve años: treinta con el Barça y cinco con España. Treinta y cinco."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.75", "pop@1.75", "pop@2.91", "pop@4.15"]
   - anim: x_3d_cris
     say: "Cristiano, con cuarenta y uno... ¡también treinta y cinco! Empate con uno al que dobla la edad."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.75", "pop@1.61", "boom@2.97", "whoosh@3.59", "whoosh@4.02"]
   - anim: x_3d_messi
     say: "Messi, con treinta y nueve años. Cuarenta y uno. ¡Los pasa a los dos!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.65", "pop@1.97", "boom@2.42", "pop@2.93"]
   - anim: x_3d_raro
     say: "Y aquí viene lo raro: no ganó ninguno de los tres."
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@0.67", "boom@1.81"]
   - anim: x_3d_cierre
     say: "Harry Kane metió cincuenta y seis... ¡y se llevó el Balón de Oro!"
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.91", "boom@2.63"]

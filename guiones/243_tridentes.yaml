@@ -22,25 +22,25 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Qué tridente era mejor? ¿Messi, Suárez y Neymar... o Bale, Benzema y Cristiano?"
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.05", "whoosh@1.43", "whoosh@2.85"]
   - anim: x_3d_barca
     say: "Los del Barça jugaron tres temporadas juntos. ¡Trescientos sesenta y cuatro goles!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.00", "pop@2.87"]
   - anim: x_3d_madrid
     say: "¿Y los del Madrid en esas mismas tres? Doscientos sesenta y ocho. ¡Casi cien menos!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@2.21", "pop@3.61"]
   - anim: x_3d_raro
     say: "Y aquí viene lo raro. En esos tres años, el Barça ganó una Champions... y el Madrid, dos."
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@2.61", "pop@3.27", "whoosh@4.39", "pop@5.07"]
   - anim: x_3d_total
     say: "Y en total, los del Madrid ganaron cuatro juntos."
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.43"]
   - anim: x_3d_cierre
     say: "Más goles, el Barça. Más Champions, el Madrid. ¿Con cuál te quedas?"
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.15", "pop@1.43", "boom@2.67"]

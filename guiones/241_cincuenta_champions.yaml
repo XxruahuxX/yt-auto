@@ -21,25 +21,25 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Quién llegó antes a cincuenta goles en la Champions? ¿Messi, Cristiano, Mbappé o Haaland?"
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.05", "whoosh@2.91", "whoosh@3.53", "whoosh@4.37", "whoosh@5.23"]
   - anim: x_3d_haaland
     say: "Haaland, en cuarenta y nueve partidos. ¡Más de uno por partido!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.37", "boom@1.87", "pop@2.91"]
   - anim: x_3d_messi
     say: "Messi, en sesenta y seis. Mbappé, en setenta y nueve."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.69", "whoosh@1.58", "pop@2.13"]
   - anim: x_3d_cris
     say: "¿Y Cristiano? En noventa y uno. ¡El último de los cuatro!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.27", "pop@2.51"]
   - anim: x_3d_raro
     say: "Y aquí viene lo raro: después ya no paró. Setenta... cien... ciento veinte..."
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@1.77", "pop@3.07", "pop@3.61", "pop@3.97"]
   - anim: x_3d_cierre
     say: "Messi se quedó en ciento veintinueve. Cristiano... ¡ciento cuarenta! Nadie tiene más."
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.01", "whoosh@2.09", "ding@2.63", "boom@3.23"]

@@ -314,7 +314,8 @@ if bpy is not None:
                                 key(o, 1, location=(px, py, zz if hay else zz + 60))
                             elif hay:
                                 key(o, max(1, f - 7), location=(px, py, zz + 60))      # empujan desde abajo: si llovieran, atravesarían a quien va encima
-                                key(o, f - 6, location=(px, py, zz - dz * 1.2))
+                                for h in (6, 4, 2):                              # siempre por debajo del nivel de ese momento
+                                    key(o, f - h, location=(px, py, min(zz, z0((f - h - 1) / FPS) - r * 1.35)))
                                 key(o, f, location=(px, py, zz))
                             else:
                                 key(o, f, location=(px, py, zz))

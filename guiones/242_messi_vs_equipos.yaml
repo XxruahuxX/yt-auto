@@ -21,25 +21,25 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Cuántos equipos enteros metieron menos goles que Messi él solo en una Liga?"
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.05", "whoosh@0.49", "whoosh@1.67", "whoosh@2.62"]
   - anim: x_3d_messi
     say: "Temporada dos mil once, dos mil doce. Messi: cincuenta goles. ¡Sube el agua!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.73", "pop@2.73", "hit@3.81"]
   - anim: x_3d_caen
     say: "Racing, veintiocho. Granada, treinta y cinco. Zaragoza, treinta y seis. ¡Al agua!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.61", "whoosh@1.41", "pop@1.99", "whoosh@2.71", "pop@3.23", "whoosh@3.72", "hit@4.07"]
   - anim: x_3d_athletic
     say: "Betis, Sevilla... ¡al agua! Y el Athletic, cuarenta y nueve. ¡Por un gol!"
     highlight: ""
-    sfx: []
+    sfx: ["hit@1.09", "whoosh@1.89", "pop@2.47", "whoosh@3.35", "boom@3.65"]
   - anim: x_3d_raro
     say: "Y aquí viene lo raro. Messi no ganó esa Liga. La ganó el Madrid de Cristiano."
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.71", "pop@2.95"]
   - anim: x_3d_cierre
     say: "Trece equipos enteros por debajo de un solo jugador. ¡Trece!"
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.10", "whoosh@1.77", "boom@2.97"]

@@ -273,10 +273,13 @@ def montar(carpeta: str, salida: str) -> None:
         orden = [sys.executable, "-m", f"ytauto.b3d.{p['modulo']}", "--rotulos", carpeta, e["anim"].removeprefix("x_3d_")]
         for intento in range(3):                               # con Blender cargado, alguna vez se queda colgado: otra vez
             try:
-                subprocess.run(orden, check=True, timeout=420)
-                return
+                r = subprocess.run(orden, capture_output=True, text=True, timeout=420)
             except subprocess.TimeoutExpired:
                 print(f"rótulos de {e['anim']}: colgados, intento {intento + 1}", flush=True)
+                continue
+            if r.returncode:                                   # el motivo, a la vista: el registro de la nube no se puede leer desde fuera
+                raise RuntimeError(f"rótulos de {e['anim']}: {r.stderr[-900:]}")
+            return
         raise RuntimeError(f"Los rótulos de {e['anim']} no acaban")
     with ThreadPoolExecutor(os.cpu_count() or 2) as ex:        # una escena por núcleo: en serie eran 8 minutos
         list(ex.map(rotula, p["escenas"]))

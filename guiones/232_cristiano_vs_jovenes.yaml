@@ -22,25 +22,25 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Qué pesa más? ¿Los goles de Mbappé, Haaland y Lamine juntos... o los de Cristiano solo?"
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.05", "whoosh@1.53", "whoosh@2.07", "whoosh@2.53", "whoosh@4.09"]
   - anim: x_3d_mbappe
     say: "Mbappé cerró el año con cuatrocientos sesenta y cinco. Cristiano ni se mueve."
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.41", "pop@3.31"]
   - anim: x_3d_haaland
     say: "Haaland, trescientos ochenta y cinco. Entre los dos, ochocientos cincuenta. ¡Esto ya tiembla!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.91", "whoosh@2.15", "pop@3.19", "whoosh@4.44"]
   - anim: x_3d_lamine
     say: "Y Lamine, setenta y cinco con diecinueve años. Novecientos veinticinco entre los tres."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.51", "pop@1.61", "pop@2.95"]
   - anim: x_3d_raro
     say: "Y aquí viene lo raro. Si se baja Cristiano y se sube Messi... novecientos treinta y siete. ¡Tampoco pueden!"
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@1.78", "whoosh@3.13", "pop@3.91", "pop@5.47"]
   - anim: x_3d_cierre
     say: "¿Y Cristiano? ¡Novecientos noventa y dos! Él solo pesa más que los tres."
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.83", "boom@2.83", "ding@3.37"]
