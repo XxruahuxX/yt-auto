@@ -1,0 +1,54 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: ""
+title: "¿CRISTIANO solo de CABEZA o TODOS los goles de ZIDANE? 🤯⚽ #shorts"
+description: |
+  Los goles de cabeza de Cristiano contra todos los goles de la carrera de Zidane. 👇
+  Datos (29-dic-2026), partidos oficiales de clubes y selección absoluta:
+  Zidane, 156: Cannes 6, Burdeos 39, Juventus 31, Real Madrid 49 y Francia 31.
+  Cristiano, 162 de cabeza: 70 con el Real Madrid, 28 con Portugal, 24 con el Manchester United y el resto con Juventus, Al-Nassr y Sporting.
+  Zidane marcó dos goles de cabeza en la final del Mundial de 1998 y fue expulsado por un cabezazo en la de 2006.
+  Fuentes: Wikipedia, FIFA, prensa deportiva.
+  Parodia animada: personajes caricaturizados; sin escudos ni logos.
+  #fútbol #cristiano #zidane #realmadrid #goles #decabeza #animación3d #shorts
+tags: [cristiano ronaldo, zidane, goles de cabeza, real madrid, juventus, francia, portugal, animación 3d, fyp]
+# Referencia de formato: aYEj_YME0mY. Escenario, guion y dato sorpresa propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Qué es más? ¿Los goles de Cristiano solo de cabeza... o todos los de Zidane?"
+    highlight: ""
+    sfx: ["boom@0.1", "hit@1.6"]
+  - anim: x_3d_francia
+    say: "Zidane empieza en Francia: cuarenta y cinco goles entre el Cannes y el Burdeos."
+    highlight: ""
+    sfx: ["ding@2.5"]
+  - anim: x_3d_grandes
+    say: "Treinta y uno con la Juventus y cuarenta y nueve con el Real Madrid."
+    highlight: ""
+    sfx: ["pop@0.5", "pop@1.8"]
+  - anim: x_3d_seleccion
+    say: "Y treinta y uno con su selección. Total: ciento cincuenta y seis."
+    highlight: ""
+    sfx: ["pop@0.4", "boom@1.9"]
+  - anim: x_3d_madrid
+    say: "Ahora Cristiano, pero solo con la cabeza. En el Real Madrid... ¡setenta!"
+    highlight: ""
+    sfx: ["hit@1.62", "ding@3.7"]
+  - anim: x_3d_united
+    say: "Veinticuatro con el United y veintiocho con Portugal. Ya van ciento veintidós."
+    highlight: ""
+    sfx: ["pop@0.2", "pop@1.8", "ding@3.2"]
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. Zidane ganó una final del Mundial con dos goles de cabeza... y en la otra lo echaron por un cabezazo."
+    highlight: ""
+    sfx: ["ding@2.2", "hit@3.15", "hit@3.65", "hit@5.0", "silbato@5.2"]
+  - anim: x_3d_cierre
+    say: "Zidane, ciento cincuenta y seis. Cristiano, de cabeza... ¡ciento sesenta y dos!"
+    pause: 0.7
+    highlight: ""
+    sfx: ["pop@1.0", "boom@3.5"]

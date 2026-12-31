@@ -1,0 +1,45 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Qué PAÍSES tienen MÁS BALONES DE ORO que MESSI solo? 🌕🌊 #shorts"
+description: |
+  El agua sube hasta los ocho de Messi. 👇 ¿Quién será el próximo?
+  Balones de Oro por país, hasta 2026: Francia 8 (Platini 3, Kopa, Papin, Zidane, Benzema y Dembélé), Portugal 7 (Cristiano 5, Eusébio y Figo), Alemania 7, Países Bajos 7, Inglaterra 6, Brasil 5, Italia 5 y España 4.
+  Argentina, 8: todos de Messi. Hasta 1995 solo podían ganarlo jugadores europeos; Di Stéfano cuenta con España.
+  Fuentes: France Football, pnews.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #balondeoro #francia #brasil #argentina #animación3d #shorts
+tags: [fútbol, messi, balondeoro, francia, brasil, argentina, animación 3d, fyp]
+# Formato de referencia: duelos de cifras de Sanson17. Idea, escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Qué países enteros tienen más Balones de Oro que Messi él solo?"
+    highlight: ""
+    sfx: ["boom@0.05", "whoosh@1.05", "whoosh@1.70", "whoosh@2.40"]
+  - anim: x_3d_messi
+    say: "Messi tiene ocho. El agua sube hasta ahí."
+    highlight: ""
+    sfx: ["pop@0.68", "whoosh@1.22"]
+  - anim: x_3d_caen
+    say: "España, cuatro. Italia, cinco. Brasil, cinco. ¡Al agua!"
+    highlight: ""
+    sfx: ["pop@0.68", "whoosh@1.16", "pop@1.62", "whoosh@2.04", "pop@2.48", "hit@2.95"]
+  - anim: x_3d_portugal
+    say: "Portugal, siete... ¡y cinco son de Cristiano! Alemania, siete. ¡También caen!"
+    highlight: ""
+    sfx: ["pop@0.70", "pop@1.27", "whoosh@2.38", "pop@2.96", "whoosh@3.20", "hit@3.60"]
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. Argentina, sin contar a Messi... ¡cero!"
+    highlight: ""
+    sfx: ["pop@1.30", "boom@2.95"]
+  - anim: x_3d_cierre
+    say: "Solo aguanta Francia. Zidane, Platini, Benzema, Dembélé... ocho. ¡Empate con uno solo!"
+    pause: 0.7
+    highlight: ""
+    sfx: ["pop@1.10", "pop@1.60", "pop@2.10", "pop@2.57", "pop@3.05", "boom@3.78"]

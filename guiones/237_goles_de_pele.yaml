@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "PELÉ y sus 1.283 GOLES: ¿cuántos eran OFICIALES? 🤔⚽ #shorts"
+description: |
+  Metemos los goles de Pelé en un tubo y sacamos los que no cuentan. 👇 ¿Tú los contarías?
+  Reparto de La Nación (suma 1.284 con el último amistoso): 757 oficiales (Santos 643, Brasil 77, Cosmos 37), 14 con el ejército, 67 en exhibiciones, homenajes y combinados, y 446 en amistosos con el Santos.
+  En la gira de 1959 el Santos ganó 7-1 al Inter y 5-1 al Barcelona en el Camp Nou.
+  Goles oficiales al cerrar 2026: Messi 937, Cristiano 992.
+  Fuentes: La Nación, IFFHS, ESPN.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #pele #messi #cristianoronaldo #santos #brasil #animación3d #shorts
+tags: [fútbol, pele, messi, cristianoronaldo, santos, brasil, animación 3d, fyp]
+# Formato de referencia: duelos de cifras de Sanson17. Idea, escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "Pelé decía que metió mil doscientos ochenta y tres goles. ¿Cuántos eran de verdad?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_ejercito
+    say: "Catorce fueron con el ejército, contra otros soldados. ¡Fuera!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_amistosos
+    say: "Más de cuatrocientos, en amistosos con el Santos. ¡Fuera!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_oficiales
+    say: "Quedan los oficiales: setecientos cincuenta y siete."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. Esos amistosos no eran pachangas: le metieron siete al Inter... y cinco al Barça."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Pelé, setecientos cincuenta y siete. Messi, novecientos treinta y siete. Cristiano... ¡novecientos noventa y dos!"
+    pause: 0.7
+    highlight: ""
+    sfx: []

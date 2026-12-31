@@ -1,0 +1,50 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: ""
+title: "MESSI vs MBAPPÉ: ¿quién tiene más goles en los MUNDIALES? 🏔️🤯 #shorts"
+description: |
+  Cada gol sube un tramo de la montaña. 👇 ¿Quién llega a la cima?
+  Datos (Mundiales 2006-2026):
+  Messi, 21: 2006 (1), 2010 (0), 2014 (4), 2018 (1), 2022 (7) y 2026 (8).
+  Mbappé, 22: 2018 (4), 2022 (8) y 2026 (10). Es el máximo goleador de la historia de los Mundiales.
+  Mbappé marcó tres goles en la final de 2022 y Francia perdió por penaltis.
+  Fuentes: FIFA, olympics.com, Wikipedia.
+  Parodia animada: personajes caricaturizados; sin escudos ni logos.
+  #fútbol #messi #mbappe #mundial #argentina #francia #animación3d #shorts
+tags: [messi, mbappe, mundial, goles mundiales, argentina, francia, record, animación 3d, fyp]
+# Referencia de formato: YhmOv1NtBP0. Escenario, guion y dato sorpresa propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Quién tiene más goles en los Mundiales? ¿Messi... o Mbappé?"
+    highlight: ""
+    sfx: ["boom@0.1", "whoosh@2.0", "pop@2.7"]
+  - anim: x_3d_uno
+    say: "Messi: uno en Alemania y cero en Sudáfrica. ¡Cero!"
+    highlight: ""
+    sfx: ["pop@0.66", "crac@1.98", "glup@2.6"]
+  - anim: x_3d_trece
+    say: "Cuatro en Brasil, uno en Rusia y siete en Catar. Trece."
+    highlight: ""
+    sfx: ["pop@0.16", "pop@1.0", "ding@2.66"]
+  - anim: x_3d_mbappe
+    say: "Mbappé: cuatro en Rusia y ocho en Catar. Doce, ¡con solo dos Mundiales!"
+    highlight: ""
+    sfx: ["pop@0.68", "pop@1.5", "ding@2.2", "tick@3.1"]
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. Mbappé metió tres goles en una final del Mundial... ¡y la perdió!"
+    highlight: ""
+    sfx: ["hit@1.6", "hit@1.8", "hit@2.0", "ding@2.4", "glup@3.56"]
+  - anim: x_3d_ocho
+    say: "En dos mil veintiséis, Messi mete ocho y llega a veintiuno. ¡Récord!"
+    highlight: ""
+    sfx: ["whoosh@0.95", "boom@2.12", "ding@2.3"]
+  - anim: x_3d_cierre
+    say: "Pero a Mbappé le quedaba un partido. Mete dos más... ¡y veintidós! El récord es suyo."
+    pause: 0.7
+    highlight: ""
+    sfx: ["tick@1.05", "hit@1.72", "hit@2.15", "boom@2.5", "ding@2.9"]

@@ -62,6 +62,7 @@ jobs:
       # la última parte en acabar junta el vídeo aquí mismo: un trabajo nuevo se pondría a la cola detrás de los demás vídeos
       - name: Montar si es la última parte
         continue-on-error: true
+        timeout-minutes: 45
         env:
           GH_TOKEN: ${{ github.token }}
           NUM: ${{ needs.plan.outputs.num }}

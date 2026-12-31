@@ -157,7 +157,7 @@ def repetir(num: str, version: str = "v2", fotogramas_de: str = "") -> dict:
 def completar(num: str, version: str, runs: str, *solo: str) -> list[dict]:
     """Un render que se quedó a medias: rehace solo los fotogramas que no guardaron las ejecuciones `runs` (una o varias, con comas;
     sus partes duran un día) y monta con los de todas. Mismo pedido, en un commit nuevo de la rama actual. solo: escenas que se
-    rehacen enteras (las demás tienen que acabar en `runs` antes que estas)."""
+    rehacen enteras (las demás tienen que acabar en `runs` antes que estas). Si no falta ninguno, solo se repite el montaje."""
     if _git("status", "--porcelain", "--", "ytauto", "guiones", ".github"):
         raise RuntimeError("Hay cambios sin guardar: haz commit antes de pedir el render.")
     repo = "/".join(_git("remote", "get-url", "origin").removesuffix(".git").split("/")[-2:])
@@ -181,8 +181,6 @@ def completar(num: str, version: str, runs: str, *solo: str) -> list[dict]:
                 k += 1
             ts.append(dict(escena=nom, dur=e["dur"], desde=faltan_[0], hasta=faltan_[k - 1]))
             faltan_ = faltan_[k:]
-    if not ts:
-        raise RuntimeError("No falta ningún fotograma: usa repetir con esa ejecución.")
     rama = _git("rev-parse", "--abbrev-ref", "HEAD")
     p.update(version=version, fotogramas_de=" ".join(ids), partes=ts, pedido_en=datetime.now(timezone.utc).isoformat(timespec="seconds"))
     if (RAIZ / "nube").exists():
@@ -245,7 +243,7 @@ def plan() -> None:
         return
     p = _pedido()
     ts = p.get("partes") or ([] if p.get("fotogramas_de") else trozos(p["escenas"]))
-    print("matriz=" + json.dumps({"include": ts}))
+    print("matriz=" + json.dumps({"include": ts or [dict(escena="nada", dur=0, desde=0, hasta=0)]}))
     print(f"partes={len(ts)}")                              # 0: los fotogramas ya están y solo se monta
     print("num=" + numero(p["guion"]) + (f"-{p['version']}" if p.get("version") else ""))
     print("origen=" + str(p.get("fotogramas_de", "")))
@@ -269,8 +267,14 @@ def montar(carpeta: str, salida: str) -> None:
     if huecos:
         raise RuntimeError(f"Faltan {len(huecos)} fotogramas: {huecos[:5]}")
     def rotula(e: dict) -> None:
-        subprocess.run([sys.executable, "-m", f"ytauto.b3d.{p['modulo']}", "--rotulos", carpeta,
-                        e["anim"].removeprefix("x_3d_")], check=True)
+        orden = [sys.executable, "-m", f"ytauto.b3d.{p['modulo']}", "--rotulos", carpeta, e["anim"].removeprefix("x_3d_")]
+        for intento in range(3):                               # con Blender cargado, alguna vez se queda colgado: otra vez
+            try:
+                subprocess.run(orden, check=True, timeout=420)
+                return
+            except subprocess.TimeoutExpired:
+                print(f"rótulos de {e['anim']}: colgados, intento {intento + 1}", flush=True)
+        raise RuntimeError(f"Los rótulos de {e['anim']} no acaban")
     with ThreadPoolExecutor(os.cpu_count() or 2) as ex:        # una escena por núcleo: en serie eran 8 minutos
         list(ex.map(rotula, p["escenas"]))
     # la clave es un relleno: todas las frases salen de nube/voces y, si faltara una, el montaje falla

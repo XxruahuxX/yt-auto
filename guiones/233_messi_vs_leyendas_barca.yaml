@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Más GOLES con el BARÇA: MESSI solo o 5 LEYENDAS juntas? 🔵🔴⚽ #shorts"
+description: |
+  Cada gol es un balón dentro del tubo. 👇 ¿A quién añadirías?
+  Goles en partidos oficiales con el FC Barcelona: Ronaldinho 94, Neymar 105, Rivaldo 130, Eto'o 130 y Luis Suárez 198. Total, 657.
+  Messi, 672. El primero, el 1 de mayo de 2005 contra el Albacete, a pase de Ronaldinho.
+  Alguna fuente da 1 a 3 goles más a Ronaldinho y Rivaldo: Messi sigue por delante.
+  Fuentes: FC Barcelona, Sports Illustrated.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #barcelona #ronaldinho #neymar #luissuarez #animación3d #shorts
+tags: [fútbol, messi, barcelona, ronaldinho, neymar, luissuarez, animación 3d, fyp]
+# Formato de referencia: duelos de cifras de Sanson17. Idea, escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Quién metió más goles con el Barça? ¿Messi solo... o Ronaldinho, Neymar y otras tres leyendas juntas?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_dos
+    say: "Ronaldinho, noventa y cuatro. Neymar, ciento cinco."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cuatro
+    say: "Rivaldo y Eto'o, ciento treinta cada uno. Ya van cuatrocientos cincuenta y nueve."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_suarez
+    say: "Y Luis Suárez, ciento noventa y ocho. ¡Seiscientos cincuenta y siete entre los cinco!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. El primer gol de Messi fue con un pase de Ronaldinho."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Y desde ese día no paró. Quinientos... seiscientos... ¡seiscientos setenta y dos!"
+    pause: 0.7
+    highlight: ""
+    sfx: []

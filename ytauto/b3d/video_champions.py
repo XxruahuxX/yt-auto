@@ -22,6 +22,8 @@ try:
     from mathutils import Matrix, Vector
 except ImportError:
     bpy = None
+if "--rotulos" in sys.argv:                                              # solo dibuja encima de los fotogramas: Blender no hace falta
+    bpy = None
 
 # segundos dentro de la escena en que empieza cada palabra clave (Whisper + 0,15)
 T = {
