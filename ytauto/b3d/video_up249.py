@@ -14,7 +14,7 @@ if bpy is not None:
     KEM = lambda: jug("kempes", ALB, "10", "raya", "castano", "clara", mel=.3, **_ARG)
     _BRA = dict(pan=(30, 90, 200), med=BLA, rib=(0, 140, 70))
     _ARG = dict(pan=(22, 22, 30), med=(245, 245, 250), rib=(120, 185, 235), ray=((120, 185, 235), 15))
-    SITIO = dict(pele=("a", 0, .42), rom=("a", .84, -.12), naz=("a", -.84, -.12), gar=("a", 0, .42), diego=("b", 0, .42), kem=("b", -.84, -.12), messi=("b", .84, -.12))
+    SITIO = dict(pele=("a", 0, .52), rom=("a", .84, -.12), naz=("a", -.84, -.12), gar=("a", 0, .42), diego=("b", 0, .42), kem=("b", -.84, -.12), messi=("b", .84, -.12))
 
     def base(sc, n, dur, giro, ca=None, cb=None):
         m = balanza(sc, n, dur, giro, ETQ, F, "templo", (24, 140, 92))
@@ -114,21 +114,21 @@ if bpy is not None:
         m = base(sc, "raro", dur, [(0, 0), (t2, .02), (t2 + .6, .06), (t3, 0), (t3 + .5, .1)], [(0, 2)], [(0, 2)])
         g = brasil(m, dur)
         argentina(m, dur)
-        p = en(m, dur, "pele", "pele", 1, copas=0, fuera=t3 - .45, cara="feliz")
-        q = en(m, dur, GAR, "gar", 7, t0=t3 - .1, tc=t3 + .25, alto=1.7, cara="grito")
+        p = en(m, dur, "pele", "pele", 1, copas=0, fuera=t3 - .8, cara="feliz")
+        q = en(m, dur, GAR, "gar", 7, t0=t3 - .02, tc=t3 + .33, alto=1.7, cara="grito")
         caras(p, (t2, "sorpresa"), (t2 + .5, "triste"))
         f = fr(t2)
         p.pose(f, hips=(0, 0), knees=(0, 0), lean=0)
-        p.pose(f + 6, hips=(-.9, 0), knees=(1.5, .15), shoulders=((-.95, .1), (-.95, -.1)), elbows=(-.5, -.5), lean=-.28)
+        p.pose(f + 6, hips=(-.9, 0), knees=(1.5, .15), shoulders=((-.95, -.12), (-.95, .12)), elbows=(-.5, -.5), lean=.2)
         for i in range(1, 9):
-            p.pose(f + 6 + 7 * i, hips=(-.9, -.12 * (i % 2)), knees=(1.5, .35 * (i % 2)), shoulders=((-.95, .1), (-.95, -.1)), elbows=(-.5, -.5), lean=-.28 - .04 * (i % 2), pelvis_z=.07 * (i % 2))
+            p.pose(f + 6 + 7 * i, hips=(-.9, -.12 * (i % 2)), knees=(1.5, .35 * (i % 2)), shoulders=((-.95, -.12), (-.95, .12)), elbows=(-.5, -.5), lean=.2 + .04 * (i % 2), pelvis_z=.07 * (i % 2))
         for x in g:
             caras(x, (t2 + .2, "sorpresa"), (t3 + .2, "grito"))
         e = m.e
         e.cifra(t1, t2 - .1, "1962", "MUNDIAL DE CHILE", "blanco")
-        e.cifra(t2, t3 - .4, "LESIONADO", "SEGUNDO PARTIDO", "rojo")
+        e.cifra(t2, t3 - .1, "LESIONADO", "SEGUNDO PARTIDO", "rojo")
         e.cifra(t3 + .1, 99, "¡SIN ÉL!", "GARRINCHA Y COMPAÑÍA", "amarillo")
-        e.planos([ancha(0), busto(t1 - .1, p, -.5, 4.2), plato(t3 - .5, m, "a", -.4, 5.4)], latigos=[t1 - .1], temblores=[(t3 + .24, 9, .06)])
+        e.planos([ancha(0), busto(t1 - .1, p, -.5, 4.2), plato(t3 - .85, m, "a", -.4, 5.4)], latigos=[t1 - .1], temblores=[(t3 + .32, 9, .06)])
         return e
 
     def s_vuelve(sc, dur):
