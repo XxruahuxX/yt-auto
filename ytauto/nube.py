@@ -3,6 +3,7 @@
     python -m ytauto.nube pedir guiones/134_brasil_argentina.yaml video_up134   -> crea y sube la rama render/134
     python -m ytauto.nube repetir 134 v2                                         -> lo rehace con el motor de ahora, desde la rama actual
     python -m ytauto.nube estrenar guiones/155_x.yaml video_x v2                 -> como pedir, desde la rama actual (sin rama render/155)
+    python -m ytauto.nube completar 230 v2 EJECUCIÓN                             -> si una parte se cortó: rehace solo lo que falta y monta
     python -m ytauto.nube bajar 134 [CARPETA]                                    -> descarga el vídeo terminado (134-v2 si es repetido)
 
 `pedir` necesita que la voz Orus del guion ya esté en la caché (python -m ytauto.tts_gemini guiones/X.yaml):
@@ -30,6 +31,7 @@ import yaml
 from .fps3d import SALIDA, fotogramas
 
 MAQUINAS = 18                   # partes en que se divide; en la prueba del 22-dic GitHub dio 8 máquinas a la vez
+MAX_PARTE = 45                  # fotogramas por parte: a 1080x1920 cada uno tarda entre 40 y 150 s, y a las 4 h GitHub corta
 ANCHO, ALTO = 1080, 1920        # nativo: hasta el 29-dic-2026 se hacía a 720x1280 y 24 por segundo
 MUESTRAS = 16                   # a 1080 hay 2,25 veces más píxeles: con el filtro de ruido, 16 bastan
 PEDIDO = Path("nube/pedido.json")
@@ -53,8 +55,7 @@ def duracion(voz: float, escena: dict) -> float:
 def trozos(escenas: list[dict], maquinas: int = MAQUINAS) -> list[dict]:
     """Reparte los fotogramas en bloques parecidos, sin mezclar escenas en un mismo bloque."""
     total = sum(e["n"] for e in escenas)
-    if len(escenas) > maquinas:
-        maquinas = len(escenas)
+    maquinas = max(maquinas, sum(-(-e["n"] // MAX_PARTE) for e in escenas))
     partes = {e["anim"]: 1 for e in escenas}
     for _ in range(maquinas - len(escenas)):          # la siguiente máquina va a la escena con el bloque más largo
         peor = max(escenas, key=lambda e: e["n"] / partes[e["anim"]])
@@ -153,6 +154,45 @@ def repetir(num: str, version: str = "v2", fotogramas_de: str = "") -> dict:
     return p
 
 
+def completar(num: str, version: str, run: str, *solo: str) -> list[dict]:
+    """Un render que se quedó a medias: rehace solo los fotogramas que no guardó la ejecución `run` (sus partes duran un día) y
+    monta con los de las dos. Mismo pedido, en un commit nuevo de la rama actual. solo: escenas que se rehacen enteras (las demás
+    tienen que acabar en `run` antes que estas)."""
+    if _git("status", "--porcelain", "--", "ytauto", "guiones", ".github"):
+        raise RuntimeError("Hay cambios sin guardar: haz commit antes de pedir el render.")
+    repo = "/".join(_git("remote", "get-url", "origin").removesuffix(".git").split("/")[-2:])
+    partes = json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/actions/runs/{run}/jobs?per_page=100"], text=True))["jobs"]
+    sha = json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/actions/runs/{run}"], text=True))["head_sha"]
+    p = json.loads(_git("show", f"{sha}:nube/pedido.json"))
+    if numero(p["guion"]) != str(num):
+        raise RuntimeError(f"La ejecución {run} es del {numero(p['guion'])}, no del {num}.")
+    hechas = {(m[1], f) for j in partes if j["conclusion"] == "success" for m in [re.match(r"(\S+) (\d+)-(\d+)$", j["name"])] if m
+              for f in range(int(m[2]), int(m[3]) + 1)}
+    ts = []
+    for e in p["escenas"]:
+        nom = e["anim"].removeprefix("x_3d_")
+        faltan_ = [f for f in range(1, e["n"] + 1) if (nom in solo if solo else (nom, f) not in hechas)]
+        while faltan_:                                       # tramos seguidos, de MAX_PARTE como mucho
+            k, tope = 1, -(-len(faltan_) // -(-len(faltan_) // MAX_PARTE))
+            while k < min(len(faltan_), tope) and faltan_[k] == faltan_[0] + k:
+                k += 1
+            ts.append(dict(escena=nom, dur=e["dur"], desde=faltan_[0], hasta=faltan_[k - 1]))
+            faltan_ = faltan_[k:]
+    if not ts:
+        raise RuntimeError("No falta ningún fotograma: usa repetir con esa ejecución.")
+    rama = _git("rev-parse", "--abbrev-ref", "HEAD")
+    p.update(version=version, fotogramas_de=str(run), partes=ts, pedido_en=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+    if (RAIZ / "nube").exists():
+        _git("rm", "-r", "-q", "-f", "--ignore-unmatch", "nube")
+    _git("checkout", sha, "--", "nube/voces")
+    (RAIZ / PEDIDO).write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding="utf-8")
+    _git("add", "-f", "nube")
+    _git("commit", "-m", f"Render en la nube: {Path(p['guion']).stem} ({version}, lo que faltaba)")
+    _git("push", "-u", "origin", rama)
+    print(f"{num}-{version} en marcha: {len(ts)} partes, {sum(t['hasta'] - t['desde'] + 1 for t in ts)} fotogramas; el resto, de {run}")
+    return ts
+
+
 def estrenar(guion: str, modulo: str, version: str = "v2") -> dict:
     """Como pedir, pero el pedido va en un commit de la rama actual: para un guion que no tiene rama render/<nº>.
     La voz Orus de todas sus frases tiene que estar en la caché."""
@@ -201,9 +241,9 @@ def plan() -> None:
         print("num=")
         return
     p = _pedido()
-    ts = trozos(p["escenas"])
+    ts = p.get("partes") or ([] if p.get("fotogramas_de") else trozos(p["escenas"]))
     print("matriz=" + json.dumps({"include": ts}))
-    print(f"partes={len(ts)}")
+    print(f"partes={len(ts)}")                              # 0: los fotogramas ya están y solo se monta
     print("num=" + numero(p["guion"]) + (f"-{p['version']}" if p.get("version") else ""))
     print("origen=" + str(p.get("fotogramas_de", "")))
 
@@ -237,7 +277,7 @@ def montar(carpeta: str, salida: str) -> None:
 
 
 if __name__ == "__main__":
-    orden = {"pedir": pedir, "repetir": repetir, "estrenar": estrenar, "bajar": bajar, "plan": plan, "trozo": trozo, "montar": montar}.get(
+    orden = {"pedir": pedir, "repetir": repetir, "estrenar": estrenar, "completar": completar, "bajar": bajar, "plan": plan, "trozo": trozo, "montar": montar}.get(
         sys.argv[1] if len(sys.argv) > 1 else "")
     if orden is None:
         sys.exit(__doc__)
