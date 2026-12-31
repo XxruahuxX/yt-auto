@@ -1,6 +1,6 @@
 {
- "guion": "guiones/230_champions_barca.yaml",
- "modulo": "video_champions",
+ "guion": "guiones/236_cristiano_vs_galacticos.yaml",
+ "modulo": "video_up236",
  "ancho": 1080,
  "alto": 1920,
  "fps": 30,
@@ -8,208 +8,158 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 3.58,
-   "n": 110
-  },
-  {
-   "anim": "x_3d_siete",
-   "dur": 4.008,
-   "n": 122
-  },
-  {
-   "anim": "x_3d_dos",
-   "dur": 2.758,
-   "n": 85
-  },
-  {
-   "anim": "x_3d_primera",
-   "dur": 2.548,
-   "n": 79
-  },
-  {
-   "anim": "x_3d_final",
-   "dur": 3.654,
-   "n": 112
-  },
-  {
-   "anim": "x_3d_cinco",
-   "dur": 3.001,
-   "n": 92
+   "dur": 4.709,
+   "n": 144
   },
   {
    "anim": "x_3d_tres",
-   "dur": 5.553,
-   "n": 169
+   "dur": 3.854,
+   "n": 117
   },
   {
-   "anim": "x_3d_solo",
-   "dur": 3.213,
-   "n": 99
+   "anim": "x_3d_seis",
+   "dur": 4.087,
+   "n": 125
   },
   {
-   "anim": "x_3d_modric",
-   "dur": 2.993,
-   "n": 92
+   "anim": "x_3d_bale",
+   "dur": 4.641,
+   "n": 141
+  },
+  {
+   "anim": "x_3d_raro",
+   "dur": 5.92,
+   "n": 180
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 2.189,
-   "n": 69
+   "dur": 4.983,
+   "n": 152
   }
  ],
- "pedido_en": "2026-12-31T08:31:20+00:00",
+ "pedido_en": "2026-12-31T20:15:23+00:00",
  "version": "v3",
- "fotogramas_de": "52859168845",
+ "fotogramas_de": "52872525378 52934199206",
  "partes": [
   {
-   "escena": "siete",
-   "dur": 4.008,
+   "escena": "gancho",
+   "dur": 4.709,
    "desde": 1,
-   "hasta": 41
+   "hasta": 12
   },
   {
-   "escena": "siete",
-   "dur": 4.008,
-   "desde": 42,
-   "hasta": 82
+   "escena": "gancho",
+   "dur": 4.709,
+   "desde": 13,
+   "hasta": 24
   },
   {
-   "escena": "siete",
-   "dur": 4.008,
-   "desde": 83,
+   "escena": "gancho",
+   "dur": 4.709,
+   "desde": 25,
+   "hasta": 36
+  },
+  {
+   "escena": "gancho",
+   "dur": 4.709,
+   "desde": 37,
+   "hasta": 47
+  },
+  {
+   "escena": "gancho",
+   "dur": 4.709,
+   "desde": 48,
+   "hasta": 58
+  },
+  {
+   "escena": "gancho",
+   "dur": 4.709,
+   "desde": 59,
+   "hasta": 60
+  },
+  {
+   "escena": "gancho",
+   "dur": 4.709,
+   "desde": 90,
+   "hasta": 100
+  },
+  {
+   "escena": "gancho",
+   "dur": 4.709,
+   "desde": 101,
+   "hasta": 111
+  },
+  {
+   "escena": "gancho",
+   "dur": 4.709,
+   "desde": 112,
    "hasta": 122
   },
   {
-   "escena": "dos",
-   "dur": 2.758,
-   "desde": 1,
-   "hasta": 43
+   "escena": "gancho",
+   "dur": 4.709,
+   "desde": 123,
+   "hasta": 132
   },
   {
-   "escena": "dos",
-   "dur": 2.758,
-   "desde": 44,
-   "hasta": 85
+   "escena": "gancho",
+   "dur": 4.709,
+   "desde": 133,
+   "hasta": 142
   },
   {
-   "escena": "primera",
-   "dur": 2.548,
-   "desde": 1,
-   "hasta": 40
+   "escena": "raro",
+   "dur": 5.92,
+   "desde": 143,
+   "hasta": 154
   },
   {
-   "escena": "primera",
-   "dur": 2.548,
-   "desde": 41,
-   "hasta": 79
+   "escena": "raro",
+   "dur": 5.92,
+   "desde": 155,
+   "hasta": 166
   },
   {
-   "escena": "final",
-   "dur": 3.654,
-   "desde": 1,
-   "hasta": 38
-  },
-  {
-   "escena": "final",
-   "dur": 3.654,
-   "desde": 39,
-   "hasta": 75
-  },
-  {
-   "escena": "final",
-   "dur": 3.654,
-   "desde": 76,
-   "hasta": 112
-  },
-  {
-   "escena": "cinco",
-   "dur": 3.001,
-   "desde": 1,
-   "hasta": 31
-  },
-  {
-   "escena": "cinco",
-   "dur": 3.001,
-   "desde": 32,
-   "hasta": 62
-  },
-  {
-   "escena": "cinco",
-   "dur": 3.001,
-   "desde": 63,
-   "hasta": 92
-  },
-  {
-   "escena": "tres",
-   "dur": 5.553,
-   "desde": 1,
-   "hasta": 43
-  },
-  {
-   "escena": "tres",
-   "dur": 5.553,
-   "desde": 44,
-   "hasta": 85
-  },
-  {
-   "escena": "tres",
-   "dur": 5.553,
-   "desde": 86,
-   "hasta": 127
-  },
-  {
-   "escena": "tres",
-   "dur": 5.553,
-   "desde": 128,
-   "hasta": 169
-  },
-  {
-   "escena": "solo",
-   "dur": 3.213,
-   "desde": 1,
-   "hasta": 33
-  },
-  {
-   "escena": "solo",
-   "dur": 3.213,
-   "desde": 34,
-   "hasta": 66
-  },
-  {
-   "escena": "solo",
-   "dur": 3.213,
-   "desde": 67,
-   "hasta": 99
-  },
-  {
-   "escena": "modric",
-   "dur": 2.993,
-   "desde": 1,
-   "hasta": 31
-  },
-  {
-   "escena": "modric",
-   "dur": 2.993,
-   "desde": 32,
-   "hasta": 62
-  },
-  {
-   "escena": "modric",
-   "dur": 2.993,
-   "desde": 63,
-   "hasta": 92
+   "escena": "raro",
+   "dur": 5.92,
+   "desde": 167,
+   "hasta": 178
   },
   {
    "escena": "cierre",
-   "dur": 2.189,
-   "desde": 1,
-   "hasta": 35
+   "dur": 4.983,
+   "desde": 90,
+   "hasta": 100
   },
   {
    "escena": "cierre",
-   "dur": 2.189,
-   "desde": 36,
-   "hasta": 69
+   "dur": 4.983,
+   "desde": 101,
+   "hasta": 110
+  },
+  {
+   "escena": "cierre",
+   "dur": 4.983,
+   "desde": 111,
+   "hasta": 120
+  },
+  {
+   "escena": "cierre",
+   "dur": 4.983,
+   "desde": 121,
+   "hasta": 130
+  },
+  {
+   "escena": "cierre",
+   "dur": 4.983,
+   "desde": 131,
+   "hasta": 140
+  },
+  {
+   "escena": "cierre",
+   "dur": 4.983,
+   "desde": 141,
+   "hasta": 150
   }
  ]
 }
