@@ -456,7 +456,8 @@ def main(escenas):
         rotular(sys.argv[2], sys.argv[3])
         return
     os.environ["B3D_SIN_HIERBA"] = "1"
-    for k in ("B3D_DIRECCION", "B3D_FONDOS", "B3D_FX"):          # el duelo trae sus planos, su escenario y sus efectos
+    # el duelo trae sus planos, su escenario y sus efectos; y sus balones no se chutan: sin esto, quien está sobre un tubo se corría hacia ellos
+    for k in ("B3D_DIRECCION", "B3D_FONDOS", "B3D_FX", "B3D_TOQUES"):
         os.environ.setdefault(k, "0")
     trozo = os.environ.get("B3D_TROZO")
     from .pulido import finalizar

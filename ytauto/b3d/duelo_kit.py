@@ -323,23 +323,17 @@ if bpy is not None:
             key(o, fr(t) + 28, location=(0, 0, -70), scale=(.001,) * 3)
 
     def humo(loc, t, col=(250, 246, 238), n=12, r=.9, semilla=1):
-        """Nubecilla que se abre y desaparece (golpe, aterrizaje, cambio de ropa)."""
-        rng = random.Random(semilla + int(t * 100))
-        m = mat(f"humo{col}", srgb(*col), .95, emit=.15)
-        for i in range(n):
-            a, h = rng.uniform(0, 2 * PI), rng.uniform(0, .5)
-            o = esfera(f"hu{semilla}{int(t * 100)}{i}", (0, 0, -70), (.001,) * 3, m, None, 10)
-            key(o, fr(t) - 1, location=(0, 0, -70), scale=(.001,) * 3)
-            for k in (0, 3, 6, 10, 15, 20):
-                u = k / 20
-                s = r * .34 * math.sin(PI * min(1, .25 + .75 * u)) * rng.uniform(.8, 1.1) + .001
-                key(o, fr(t) + k, location=Vector(loc) + Vector((math.cos(a) * r * (u ** .5), math.sin(a) * r * .6 * (u ** .5), h + .5 * u)), scale=(s,) * 3)
-            key(o, fr(t) + 21, location=(0, 0, -70), scale=(.001,) * 3)
+        """Polvo translúcido que se abre y se deshace (golpe, aterrizaje, cambio de ropa). Opacas y de color carne, las nubes parecían otra cosa."""
+        from .fx import polvo
+        x, y, z = loc
+        suelo_ = z <= .12                                                    # aterrizaje: a ras de suelo; en el aire, más grande y más junto
+        polvo((x, y, 0 if suelo_ else z), fr(t), n=n, r=r * (1.0 if suelo_ else .75), talla=.15 if suelo_ else .24,
+              col=tuple(min(255, int(200 + c * .22)) for c in col), semilla=semilla, a_mano=True)
 
     def cartel(nombre, texto, loc, col, alto=.34, padre=None, ancho=None, tinta=(255, 255, 255)):
         """Placa de color con texto 3D de cara a cámara."""
         w = ancho or (.36 + len(texto) * alto * .68)
-        tx = min(alto, (w - .16) / (len(texto) * .7))
+        tx = min(1.45 * alto, (w - .2) / (len(texto) * .54))
         _caja(nombre + "p", loc, (w, .09, alto * 1.75), mat(f"pl{col}", srgb(*col), .45, coat=.4), padre, bisel=.04)
         _caja(nombre + "m", (loc[0], loc[1] - .02, loc[2]), (w + .1, .07, alto * 1.75 + .1), mat("pl_marco", srgb(255, 255, 255), .5), padre, bisel=.05)
         numero(nombre + "t", texto, (loc[0], loc[1] + .06, loc[2]), tx, mat(f"pl_t{tinta}", srgb(*tinta), .4, emit=.15), parent=padre)
@@ -362,7 +356,7 @@ if bpy is not None:
             from .video_bernabeu import copa_europa
             c = copa_europa(nombre, (0, 0, -70), 1.0)
             for o in c.children:
-                o.data.materials[0] = mat("plata_trofeo", srgb(150, 162, 190), .24, coat=.7)   # más clara se perdía contra el cielo
+                o.data.materials[0] = mat("plata_trofeo", srgb(164, 170, 186), .24, coat=.7)   # más clara se perdía contra el cielo
             return c
         v = _vacio(nombre, (0, 0, -70))
         if tipo == "balon":

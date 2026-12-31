@@ -2,7 +2,7 @@
 # Junta las partes de un render y deja el vídeo en un borrador. Lo ejecuta GitHub Actions (render.yml):
 #  - al final de cada parte: solo sigue la última en acabar, y así el montaje no espera cola;
 #  - en el trabajo «montar», por si ninguna se vio la última.
-# Variables: NUM, PARTES (las de esta ejecución; 0: solo montar), ORIGEN (ejecución anterior de la que sale el resto), GH_TOKEN.
+# Variables: NUM, PARTES (las de esta ejecución; 0: solo montar), ORIGEN (ejecuciones anteriores de las que sale el resto), GH_TOKEN.
 set -euo pipefail
 tag="render-$NUM"
 run="$GITHUB_RUN_ID"
@@ -29,7 +29,7 @@ pip install -q bpy==5.3.1 pillow PyYAML requests numpy   # algunos módulos 3D i
 rm -rf partes juntas salida
 paso=descargar
 mkdir -p juntas
-de=(${ORIGEN:+"$ORIGEN"})                                       # primero lo de antes y encima lo de ahora
+read -ra de <<< "${ORIGEN:-}"                                   # primero lo de antes y encima lo de ahora
 if [ "$PARTES" != 0 ]; then de+=("$run"); fi
 for r in "${de[@]}"; do
   timeout 900 gh run download "$r" -R "$GITHUB_REPOSITORY" -p 'f-*' -D partes

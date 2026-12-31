@@ -297,7 +297,7 @@ def corona(nombre, loc, s=1.0):
 
 
 def _inter():
-    for f in ("/usr/share/fonts/opentype/inter/Inter-Black.otf",
+    for f in ("/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf", "/usr/share/fonts/opentype/inter/Inter-Black.otf",
               "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "C:/Windows/Fonts/ariblk.ttf"):
         if os.path.exists(f):
             return bpy.data.fonts.load(f, check_existing=True)
@@ -305,13 +305,15 @@ def _inter():
 
 
 def numero(nombre, texto, loc, alto, m, yaw=0.0, parent=None):
-    """Texto 3D de pie, de cara a la cámara (+y)."""
+    """Texto 3D de pie, de cara a la cámara (+y). El bisel engorda la letra: con más de 0,01 se cierran los huecos del 0, el 8 o la A
+    y un 2016 parece 2018."""
     cu = bpy.data.curves.new(nombre, "FONT")
     cu.body = texto
     cu.align_x, cu.align_y = "CENTER", "CENTER"
     cu.size = alto
     cu.extrude = alto * 0.12
-    cu.bevel_depth = alto * 0.025
+    cu.bevel_depth = alto * 0.01
+    cu.space_character = 1.04
     cu.bevel_resolution = 2
     fu = _inter()
     if fu:
