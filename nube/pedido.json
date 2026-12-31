@@ -57,45 +57,8 @@
    "n": 69
   }
  ],
- "pedido_en": "2026-12-31T07:26:22+00:00",
+ "pedido_en": "2026-12-31T08:06:40+00:00",
  "version": "v2",
- "fotogramas_de": "52859168845 52904669784",
- "partes": [
-  {
-   "escena": "siete",
-   "dur": 4.008,
-   "desde": 1,
-   "hasta": 11
-  },
-  {
-   "escena": "siete",
-   "dur": 4.008,
-   "desde": 12,
-   "hasta": 21
-  },
-  {
-   "escena": "siete",
-   "dur": 4.008,
-   "desde": 22,
-   "hasta": 31
-  },
-  {
-   "escena": "siete",
-   "dur": 4.008,
-   "desde": 32,
-   "hasta": 41
-  },
-  {
-   "escena": "siete",
-   "dur": 4.008,
-   "desde": 42,
-   "hasta": 51
-  },
-  {
-   "escena": "siete",
-   "dur": 4.008,
-   "desde": 52,
-   "hasta": 61
-  }
- ]
+ "fotogramas_de": "52859168845 52904669784 52923407404",
+ "partes": []
 }
