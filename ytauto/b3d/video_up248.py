@@ -63,7 +63,7 @@ if bpy is not None:
         e.titulo("¿QUIÉN TIENE", "MÁS CHAMPIONS?")
         nombre(e, 1.55, 2.5, "REAL MADRID", c, AZU)
         e.fx("golpe", t0=0, dur=.35)
-        e.planos([frente(0), cara_de(1.5, c, -1, 3.5, 1.72), fila(2.55)], latigos=[1.5, 2.55], temblores=[(0, 9, .04)])
+        e.planos([cara(0, c, -.45, 1.68), enfila(.55, m, 1), detras(1.05, m, -1), cara_de(1.5, c, -1, 3.5, 1.72), fila(2.55)], latigos=[.55, 1.05, 1.5, 2.55], temblores=[(0, 9, .04), (1.05, 12, .03)])
         return e
 
     def llegan(m, quienes, ts, vs, fin, dur):
@@ -132,7 +132,7 @@ if bpy is not None:
         e = m.e
         e.cifra(.2, 1.75, "6 CONTRA 1", "", "rojo")
         e.cifra(2.3, 9, "NI SE MUEVE", "", "celeste")
-        e.planos([fila(0, .2), frente(1.0, 0, 6.5), cara_de(1.8, c, -1, 3.1)], latigos=[1.8], temblores=[(.2, 45, .02)])
+        e.planos([fila(0, .2), detras(1.0, m, -1), cara_de(1.8, c, -1, 3.1)], latigos=[1.8], temblores=[(.2, 45, .02)])
         return e
 
     def s_cierre(sc, dur):
@@ -152,7 +152,7 @@ if bpy is not None:
         e.cifra(2.62, 3.2, "15", "REAL MADRID", "celeste")
         e.cifra(3.28, 9, "¡EMPATE!", "15 A 15", "amarillo")
         e.fx("golpe", t0=3.28, dur=.35)
-        e.planos([fila(0, .2), cara_de(1.9, c, -1, 5.4, 2.15), toma(3.0, (-.1, 7.4, 2.2), (-.1, 6.9, 2.1), (-.1, 0, .85), lente=22)], latigos=[1.9, 3.0], temblores=[(3.28, 14, .08)])
+        e.planos([fila(0, .2), detras(1.12, m, 1, 5.4, 2.4, mx=.7), cara_de(1.9, c, -1, 5.4, 2.15), detras(3.0, m, -1, 5.6, 2.7, .4, .5, 1.0, 3.3, 22)], latigos=[1.9, 3.0], temblores=[(3.28, 14, .08)])
         return e
 
     ESCENAS = {k[2:]: v for k, v in list(globals().items()) if k.startswith("s_")}

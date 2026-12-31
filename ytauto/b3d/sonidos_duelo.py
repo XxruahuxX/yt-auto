@@ -33,7 +33,7 @@ def _espia(m) -> dict:
             carga, sobre = getattr(w, "carga", None), getattr(w, "sobre", None)
             if carga:
                 def apunta(n, cuantas, t0, t1, *aa, **kk):
-                    visto["cargas"].append((cuantas, t0, t1))
+                    visto["cargas"].append((cuantas, t0, t1, "bote" if "balon" in (*aa, kk.get("tipo")) else "carta"))
                     return carga(n, cuantas, t0, t1, *aa, **kk)
                 w.carga = apunta
             if sobre:
@@ -61,11 +61,11 @@ def _propios(visto: dict, dur: float) -> list:
     """Lo que suena por ser la prueba que es."""
     out, w, mundo = [], visto["w"], visto["mundo"]
     vel = lambda f, t: (f(min(dur, t + 0.05)) - f(max(0.0, t - 0.05))) / 0.1                                  # noqa: E731
-    for cuantas, t0, t1 in visto["cargas"]:                             # tarjetas que caen en un plato: tocan 9 fotogramas después
+    for cuantas, t0, t1, suena in visto["cargas"]:                      # tarjetas o balones que caen en un plato: tocan 9 fotogramas después
         if t1 > 0:
             paso, k = max(0.06, (t1 - t0) / max(1, cuantas - 1)), 0
             while t0 + k * paso <= t1 + 0.01:
-                out.append((round(t0 + k * paso + 0.27, 3), "carta", round(0.75 + 0.12 * (k % 3), 2)))
+                out.append((round(t0 + k * paso + 0.27, 3), suena, round(0.75 + 0.12 * (k % 3), 2)))
                 k += 1
     if mundo == "cohetes":
         out += _seguido("cohete", lambda t: 0.25 * (max(z(t) for z in w.zs) > 0.4) + (max(0.0, *(vel(z, t) for z in w.zs)) / 14) ** 0.6, dur, 1.05)

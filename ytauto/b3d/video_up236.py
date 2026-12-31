@@ -41,7 +41,8 @@ if bpy is not None:
         e.titulo("¿MÁS GOLES", "CON EL MADRID?")
         nombre(e, 2.0, 2.95, "CRISTIANO", c, NAR)
         e.fx("golpe", t0=0, dur=.35)
-        e.planos([frente(0), cara_de(1.95, c, -1, 3.5, 1.72), fila(2.98)], latigos=[1.95, 2.98], temblores=[(0, 9, .04)])
+        e.planos([cara(0, c, -.45, 1.68), enfila(.6, m, 1), detras(1.25, m, -1), cara_de(1.95, c, -1, 3.5, 1.72), fila(2.98), detras(3.95, m, -1, 4.7, 1.5, lente=22)],
+                 latigos=[.6, 1.25, 1.95, 2.98], temblores=[(0, 9, .04), (1.25, 20, .03)])
         return e
 
     def s_tres(sc, dur):
@@ -104,7 +105,7 @@ if bpy is not None:
         e.cifra(1.9, 3.85, "438", "PARTIDOS", "blanco")
         e.cifra(3.92, 9, "450", "GOLES", "amarillo")
         e.fx("golpe", t0=3.92, dur=.35)
-        e.planos([cara_de(0, c, -1, 3.8), frente(1.3, -.6, 5.6), cara_de(1.95, c, -1, 3.0), fila(3.1, .2), cara_de(3.88, c, -1, 3.0), frente(4.75, .2, 5.6)], latigos=[0, 3.88], temblores=[(3.92, 9, .06)])
+        e.planos([cara_de(0, c, -1, 3.8), frente(1.3, -.6, 5.6), cara_de(1.95, c, -1, 3.0), fila(3.1, .2), cara_de(3.88, c, -1, 3.0), detras(4.75, m, -1)], latigos=[0, 3.88], temblores=[(3.92, 9, .06)])
         return e
 
     def s_cierre(sc, dur):
@@ -123,7 +124,7 @@ if bpy is not None:
         e.cifra(1.1, 2.4, "382", "LOS SIETE", "morado")
         e.cifra(3.05, 9, "{}", "CRISTIANO SOLO", "amarillo", [(2.5, 0), (3.5, 450)])
         e.fx("golpe", t0=3.38, dur=.35)
-        e.planos([fila(0, .3), cara_de(1.1, g[0], 1, 3.8), cara_de(2.42, c, -1, 3.2), frente(3.0, -.3, 6.0), toma(3.75, (-1.9, 6.6, 2.4), (-2.1, 6.2, 2.2), (-2.05, 0, 1.05), lente=23)], latigos=[1.1, 2.42], temblores=[(3.38, 24, .06)])
+        e.planos([fila(0, .3), cara_de(1.1, g[0], 1, 3.8), cara_de(2.42, c, -1, 3.2), detras(3.0, m, -1, 5.3, 2.5, .3, .5, q=.85), cara(3.88, c, -.45, 1.6), detras(4.4, m, -1, 5.1, 2.1, .4, .3, q=1)], latigos=[1.1, 2.42], temblores=[(3.38, 24, .06)])
         return e
 
     ESCENAS = {k[2:]: v for k, v in list(globals().items()) if k.startswith("s_")}

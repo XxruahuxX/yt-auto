@@ -43,8 +43,8 @@ if bpy is not None:
         nombre(e, t[2] + .06, t[3] - .05, "NEYMAR", b, GRB)
         e.cifra(w("tres"), 99, "5 CONTRA 1", "", "amarillo")
         e.fx("golpe", t0=0, dur=.35)
-        e.planos([toma(0, (.4, 11.2, 4.4), (.2, 10.4, 4.6), (0, 0, 4.4), (0, 0, 4.8), lente=26), busto(t[0], l, .6, 4.2, 1.7), busto(t[1], a, -.6, 4.2, 1.7), toma(t[3], (.3, 10.6, 5.4), (.1, 10.0, 5.6), (0, 0, 5.4), lente=26)],
-                 latigos=[t[0], t[1], t[3]], temblores=[(0, 9, .05)])
+        e.planos([cara(0, l, -.45), toma(.6, (.3, 4.8, 6.6), (0, 4.5, 6.9), (0, 0, 2.3), (0, 0, 2.9), lente=22), esquina(1.2, a, 1), busto(t[0], l, .6, 4.2, 1.7), busto(t[1], a, -.6, 4.2, 1.7), esquina(t[3], l, -1)],
+                 latigos=[.6, 1.2, t[0], t[1], t[3]], temblores=[(0, 9, .05)])
         return e
 
     def s_dos(sc, dur):
@@ -78,7 +78,7 @@ if bpy is not None:
         nombre(e, t1 + .1, t2 - .05, "ETO'O", b, GRB)
         e.cifra(t2, t3 - .1, "130", "CADA UNO", "amarillo")
         e.cifra(t4, 99, "459", "Y FALTA UNO", "blanco")
-        e.planos([busto(0, a, .7, 4.6, 1.7), busto(t1 - .05, b, -.6, 4.6, 1.7), toma(t3 - .1, (.4, 11.0, 4.0), (.2, 10.4, 4.4), (0, 0, 4.3), lente=26)], latigos=[0, t1 - .05, t3 - .1])
+        e.planos([busto(0, a, .7, 4.6, 1.7), busto(t1 - .05, b, -.6, 4.6, 1.7), vertigo(t3 - .1, b), cara(w("cincuenta"), l, .45)], latigos=[0, t1 - .05, t3 - .1, w("cincuenta")])
         return e
 
     def s_suarez(sc, dur):
@@ -95,7 +95,7 @@ if bpy is not None:
         e.cifra(t1, t2 - .1, "+198", "LUIS SUÁREZ", "amarillo")
         e.cifra(t2, 99, "657", "ENTRE LOS CINCO", "rojo")
         e.fx("golpe", t0=t2, dur=.35)
-        e.planos([busto(0, a, .7, 4.6, 1.7), toma(t1 + .35, (.3, 13.0, 4.6), (.2, 12.2, 5.0), (0, 0, 5.4), (0, 0, 5.8), lente=25)], latigos=[0, t1 + .35], temblores=[(t2, 9, .06)])
+        e.planos([dict(busto(0, a, .7, 4.6, 1.7), fin=1.167), subiendo(t1 + .1, a), torre(w("ocho") + .15, 4.6), cara(t2, l, -.45), vertigo(w("siete") - .15, a)], latigos=[0, t1 + .1, t2, w("siete") - .15], temblores=[(t2, 9, .06)])
         return e
 
     def s_raro(sc, dur):
@@ -139,7 +139,8 @@ if bpy is not None:
         e.cifra(t2, t3 - .1, "600", "", "celeste")
         e.cifra(t3, 99, "{}", "MESSI SOLO", "amarillo", [(t3, 640), (t3 + .7, 672)])
         e.fx("golpe", t0=t3 + .7, dur=.35)
-        e.planos([busto(0, l, -.6, 4.6, 1.7), toma(t1 - .3, (.3, 13.4, 5.0), (.2, 13.0, 5.4), (0, 0, 5.8), lente=25), toma(t2 + .3, (0, 8.6, 9.6), (0, 7.8, 9.8), (0, 0, 9.7), lente=26)], latigos=[0, t1 - .3, t2 + .3], temblores=[(t3 + .7, 10, .06)])
+        e.planos([busto(0, l, -.6, 4.6, 1.7), subiendo(t1 - .3, l, -1), esquina(t2 + .3, l, -1), cara(t3 + .05, l, .45), toma(w("setenta") + .25, (0, 8.6, 9.6), (0, 7.8, 9.8), (0, 0, 9.7), lente=26)],
+                 latigos=[0, t1 - .3, t2 + .3, w("setenta") + .25], temblores=[(t3 + .7, 10, .06)])
         return e
 
     ESCENAS = {k[2:]: v for k, v in list(globals().items()) if k.startswith("s_")}

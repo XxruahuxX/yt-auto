@@ -30,10 +30,10 @@ if bpy is not None:
         caras(l, (0, "feliz"), (t1 + .3, "grito"))
         e = m.e
         e.titulo("¿GOLES DE CRISTIANO", "CUANDO NACIÓ LAMINE?")
-        nombre(e, .1, w("día") - .1, "CRISTIANO", c, ROJ)
+        nombre(e, .62, w("día") - .1, "CRISTIANO", c, ROJ)
         nombre(e, t1 + .1, 99, "LAMINE", l, GRB_)
         e.fx("golpe", t0=0, dur=.35)
-        e.planos([ancha(0, m, 7.6, 2.3, 1.75), busto(w("cristiano") - .1, c, .7), toma(t1, (.5, 3.0, 1.1), (.35, 2.7, 1.05), (0, 0, .75), sigue=l.pos, lente=32)], latigos=[w("cristiano") - .1, t1], temblores=[(0, 9, .05)])
+        e.planos([cara(0, c, .45, 1.86), carrera(.55, l, -1, 1.1, .7, 3.0, 3.6), busto(w("cristiano") - .1, c, .7), toma(t1, (.5, 3.0, 1.1), (.35, 2.7, 1.05), (0, 0, .75), sigue=l.pos, lente=32)], latigos=[.55, w("cristiano") - .1, t1], temblores=[(0, 9, .05)])
         return e
 
     def s_bebe(sc, dur):
@@ -46,7 +46,8 @@ if bpy is not None:
         e.cifra(t1, w("nace") - .1, "13 JULIO 2007", "", "blanco")
         nombre(e, w("nace"), t2 - .1, "NACE LAMINE", l, GRB_)
         e.cifra(t2, 99, "0", "GOLES, CLARO", "amarillo")
-        e.planos([toma(0, (1.2, 6.4, 1.5), (.9, 5.6, 1.4), (0, 0, 1.0), sigue=m.centro, lente=26), toma(w("nace") - .1, (.5, 3.0, 1.1), (.35, 2.6, 1.05), (0, 0, .72), sigue=l.pos, lente=32)], latigos=[w("nace") - .1])
+        e.planos([toma(0, (.9, 3.4, .3), (.5, 3.0, .3), (0, 0, .55), sigue=l.pos, lente=24), toma(w("dos") - .05, (.8, 2.7, 2.3), (.4, 2.4, 2.2), (0, 0, .45), sigue=l.pos, lente=24), dict(toma(w("nace") - .1, (.5, 3.0, 1.1), (.35, 2.6, 1.05), (0, 0, .72), sigue=l.pos, lente=32), fin=3.467),
+                  toma(t2 - .05, (-.4, 2.2, .95), (-.25, 1.9, .92), (0, 0, .76), sigue=l.pos, lente=32)], latigos=[w("nace") - .1])
         return e
 
     def s_messi(sc, dur):
@@ -60,7 +61,7 @@ if bpy is not None:
         e = m.e
         e.cifra(t1, t2 - .1, "20 AÑOS", "RECIÉN CUMPLIDOS", "blanco")
         e.cifra(t2, 99, "32", "MESSI", "celeste")
-        e.planos([busto(0, a, .7, 4.2), ancha(t2 - .15, m, 7.8, 2.5, 1.95)], latigos=[0, t2 - .15])
+        e.planos([dict(busto(0, a, .7, 4.2), fin=2.333), cara(w("cumplir") - .1, a, -.45), ancha(t2 - .15, m, 7.8, 2.5, 1.95)], latigos=[0, t2 - .15])
         return e
 
     def s_cris(sc, dur):
@@ -75,7 +76,7 @@ if bpy is not None:
         e.cifra(t1, t2 - .1, "22 AÑOS", "", "blanco")
         e.cifra(t2, 99, "72", "CRISTIANO", "rojo")
         e.fx("golpe", t0=t2 + .5, dur=.3)
-        e.planos([busto(0, c, .7, 4.2), ancha(t2 - .15, m, 9.0, 2.7, 2.6)], latigos=[0, t2 - .15], temblores=[(t2 + .5, 8, .05)])
+        e.planos([dict(busto(0, c, .7, 4.2), fin=1.7), cara(t1 - .1, c, -.45), ancha(t2 - .15, m, 9.0, 2.7, 2.6)], latigos=[0, t2 - .15], temblores=[(t2 + .5, 8, .05)])
         return e
 
     def s_raro(sc, dur):
@@ -92,7 +93,8 @@ if bpy is not None:
         e.cifra(t1, t2 - .1, str(LAM), "LAMINE", "rojo")
         e.cifra(t2, 99, f"{LAM} A 72", "¡MÁS QUE AQUEL CRISTIANO!", "amarillo")
         e.fx("golpe", t0=t2, dur=.35)
-        e.planos([busto(0, c, -.7, 4.2), busto(w("lamine") - .15, l, .7, 4.4), ancha(t1 + .25, m, 10.2, 2.9, 2.9)], latigos=[w("lamine") - .15, t1 + .25], temblores=[(t2, 9, .06)])
+        e.planos([busto(0, c, -.7, 4.2), dict(busto(w("lamine") - .15, l, .7, 4.4), fin=3.167), rodando(w("diecinueve") - .05, l, 1, -1.0, 4.4), cara(w("ya") - .05, l, -.45), rodando(t1 + .25, l, 1, -2.3, 4.8), carrera(w("cinco") + .15, l, 1), cara(t2 - .05, c, -.45), ancha(w("aquel") + .05, m, 10.2, 2.9, 2.9)],
+                 latigos=[w("lamine") - .15, w("diecinueve") - .05, t1 + .25, t2 - .05], temblores=[(t2, 9, .06)])
         return e
 
     def s_cierre(sc, dur):
@@ -110,7 +112,7 @@ if bpy is not None:
         e = m.e
         e.cifra(t1, 99, "+{}", "DESDE AQUEL DÍA", "amarillo", [(t1, 300), (t1 + .8, HOY - 72)])
         e.fx("golpe", t0=t1 + .8, dur=.35)
-        e.planos([busto(0, c, -.7, 4.4), toma(t1 - .3, (.6, 13.0, 3.0), (.4, 17.0, 4.0), (-.4, 0, 3.2), (-.2, 0, 5.0), sigue=m.centro, lente=26)], latigos=[0, t1 - .3], temblores=[(t1 - .2, 34, .04)])
+        e.planos([busto(0, c, -.7, 4.4), esquina(t1 - .3, l, 1, 2.9, 4.2, .6, 2.5, 2.7, lente=17), cara(t1 + .85, c, -.45), toma(t1 + 1.5, (.5, 16.0, 3.6), (.4, 17.5, 4.0), (-.3, 0, 6.2), sigue=m.centro, lente=25)], latigos=[0, t1 - .3, t1 + .85], temblores=[(t1 - .2, 34, .04)])
         return e
 
     ESCENAS = {k[2:]: v for k, v in list(globals().items()) if k.startswith("s_")}

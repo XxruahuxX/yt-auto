@@ -34,8 +34,8 @@ if bpy is not None:
         e = m.e
         e.titulo("¿MENOS GOLES", "QUE MESSI SOLO?")
         e.fx("golpe", t0=0, dur=.35)
-        e.planos([toma(0, (.6, 11.4, 3.0), (.3, 10.8, 3.2), (0, 0, 2.55), lente=25), cara_de(1.15, ps[3], -.9), cara_de(1.95, ps[1], .9), cara_de(2.7, ps[0], .9), cara_de(3.4, me, .5, 4.2, 1.62)],
-                 latigos=[1.15, 1.95, 2.7, 3.4], temblores=[(0, 9, .05)])
+        e.planos([cara(0, me, .45, 1.74), toma(.5, (.6, 11.4, 3.0), (.3, 10.8, 3.2), (0, 0, 2.55), lente=25), cara_de(1.15, ps[3], -.9), cara_de(1.95, ps[1], .9), cara_de(2.7, ps[0], .9), cara_de(3.4, me, .5, 4.2, 1.62)],
+                 latigos=[.5, 1.15, 1.95, 2.7, 3.4], temblores=[(0, 9, .05)])
         return e
 
     def s_messi(sc, dur):
@@ -56,7 +56,7 @@ if bpy is not None:
         e.marcador([(0, 0), (.4, 0), (1.0, 21)], [(0, -1)])
         e.cifra(.85, 1.85, "21", "GOLES EN MUNDIALES", "celeste")
         e.cifra(2.75, 9, "HASTA AQUÍ", "", "amarillo")
-        e.planos([cara_de(0, me, .5, 4.0), toma(1.8, (-2.4, 7.8, 2.4), (-2.0, 7.3, 3.0), (0, 0, 2.7), (0, 0, 2.95), lente=24), toma(2.62, (1.0, 5.2, 4.6), (.8, 4.9, 4.7), (0, 0, 4.0), lente=25)], latigos=[1.8, 2.62])
+        e.planos([dict(cara_de(0, me, .5, 4.0), fin=1.8), cara(.82, me, -.45), toma(1.8, (-2.4, 7.8, 2.4), (-2.0, 7.3, 3.0), (0, 0, 2.7), (0, 0, 2.95), lente=24), toma(2.62, (1.0, 5.2, 4.6), (.8, 4.9, 4.7), (0, 0, 4.0), lente=25)], latigos=[1.8, 2.62])
         return e
 
     def s_caen(sc, dur):
@@ -105,7 +105,7 @@ if bpy is not None:
         e.cifra(3.07, 4.0, "21", "TODO PERÚ", "rojo")
         e.cifra(4.05, 9, "¡EMPATE!", "CON UN SOLO JUGADOR", "amarillo")
         e.fx("golpe", t0=4.05, dur=.35)
-        e.planos([cara_de(0, me, .6, 4.0), cara_de(1.2, p, .7, 4.2), toma(2.9, (.3, 6.6, 5.1), (.2, 6.1, 5.0), (0, 0, 4.35), lente=26), cara_de(4.75, me, .5, 3.8)], latigos=[1.2, 4.75], temblores=[(4.05, 9, .06)])
+        e.planos([cara_de(0, me, .6, 4.0), dict(cara_de(1.2, p, .7, 4.2), fin=2.9), cara(1.97, p, -.45), dict(toma(2.9, (.3, 6.6, 5.1), (.2, 6.1, 5.0), (0, 0, 4.35), lente=26), fin=4.767), cara_de(4.02, p, -.6, 4.0), cara_de(4.75, me, .5, 3.8)], latigos=[1.2, 4.75], temblores=[(4.05, 9, .06)])
         return e
 
     def s_cierre(sc, dur):
@@ -123,7 +123,9 @@ if bpy is not None:
         e.cifra(1.9, 9, "¡POR 1 GOL!", "", "amarillo")
         e.fx("golpe", t0=1.95, dur=.35)
         z = m.z0 + 22 * m.D
-        e.planos([cara_de(0, c, -.8, 4.2), toma(1.55, (.4, 7.4, z + 1.6), (.2, 6.9, z + 1.5), (0, 0, z + .75), lente=25)], latigos=[0], temblores=[(1.95, 9, .06)])
+        x, y = m.xs[0], m.xs[1]
+        e.planos([cara_de(0, c, -.8, 4.2), dict(toma(1.55, (.4, 7.4, z + 1.6), (.2, 6.9, z + 1.5), (0, 0, z + .75), lente=25), fin=3.867), toma(2.4, (x + 1.9, 3.9, z + 1.45), (x + 1.6, 3.7, z + 1.45), (x - 1.4, 0, z + .35), lente=20),
+                  toma(3.02, (y - 1.5, 3.7, z + .4), (y - 1.2, 3.3, z + .4), (y, 0, z + .95), lente=20)], latigos=[0, 2.4, 3.02], temblores=[(1.95, 9, .06)])
         return e
 
     ESCENAS = {k[2:]: v for k, v in list(globals().items()) if k.startswith("s_")}

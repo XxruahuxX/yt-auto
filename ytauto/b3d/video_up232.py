@@ -26,6 +26,13 @@ if bpy is not None:
     def ancha(t, x=0.0, d=9.6, z=2.4, mz=2.15):
         return toma(t, (x + .3, d, z), (x, d - .7, z), (x, 0, mz), lente=24)
 
+    def lado_a(t, z=2.8):
+        """La balanza en diagonal desde el plato de Cristiano (o Messi): él delante y los jóvenes al fondo."""
+        return toma(t, (4.5, 5.2, z), (4.2, 4.9, z), (.47, 0, 1.92), lente=22)
+
+    def lado_b(t):
+        return toma(t, (-3.7, 4.7, 2.6), (-3.4, 4.4, 2.6), (.4, 0, 1.92), lente=22)
+
     def joven(m, i, **k):
         q, dx, dy = TRIO[i]
         return m.sube(q, "b", dx, 11 + i, dy=dy, **k)
@@ -43,7 +50,7 @@ if bpy is not None:
         for p, a, b, x, col in ((g[0], t[0], t[1], "MBAPPÉ", AZU), (g[1], t[1], t[2], "HAALAND", CEL), (g[2], t[2], t[3], "LAMINE", GRB), (c, t[3], 99, "CRISTIANO", ORO)):
             nombre(e, a + .06, b - .04, x, p, col)
         e.fx("golpe", t0=0, dur=.35)
-        e.planos([ancha(0), busto(t[0], g[0], .8), busto(t[1], g[1], -.8), busto(t[2], g[2], .4, 3.8), busto(t[3], c, -.7)], latigos=t, temblores=[(0, 9, .05)])
+        e.planos([cara(0, c, -.45, 1.84), ancha(.5), busto(t[0], g[0], .8), busto(t[1], g[1], -.8), busto(t[2], g[2], .4, 3.8), busto(t[3], c, -.7)], latigos=[.5] + t, temblores=[(0, 9, .05)])
         return e
 
     def s_mbappe(sc, dur):
@@ -79,7 +86,7 @@ if bpy is not None:
         nombre(e, t0 + .4, t1 - .1, "HAALAND", p, CEL)
         e.cifra(t1, w("entre") - .1, str(HAA), "GOLES", "celeste")
         e.cifra(t2, 99, str(DOS), "ENTRE LOS DOS", "amarillo")
-        e.planos([busto(0, p, -.7, 4.6), plato(t1 + .1, m, "b", .6, 5.2, 2.2), ancha(w("entre") - .1, 0, 9.4), busto(t3 - .05, c, -.7)], latigos=[0, w("entre") - .1, t3 - .05], temblores=[(t0 + .34, 9, .06), (t3, 60, .03)])
+        e.planos([busto(0, p, -.7, 4.6), plato(t1 + .1, m, "b", .6, 5.2, 2.2), dict(ancha(w("entre") - .1, 0, 9.4), fin=4.433), lado_b(t2 + .1), busto(t3 - .05, c, -.7)], latigos=[0, w("entre") - .1, t3 - .05], temblores=[(t0 + .34, 9, .06), (t3, 60, .03)])
         return e
 
     def s_lamine(sc, dur):
@@ -99,7 +106,7 @@ if bpy is not None:
         e.cifra(t1, w("con") - .05, str(LAM), "LAMINE", "rojo")
         e.cifra(w("diecinueve"), t2 - .1, "19 AÑOS", "", "blanco")
         e.cifra(t2, 99, "{}", "LOS TRES", "amarillo", cl)
-        e.planos([busto(0, p, .5, 4.4), plato(w("con") - .1, m, "b", .6, 5.0, 2.2), ancha(t2 - .1, 0, 9.4)], latigos=[0, t2 - .1], temblores=[(t0 + .34, 7, .04)])
+        e.planos([busto(0, p, .5, 4.4), dict(plato(w("con") - .1, m, "b", .6, 5.0, 2.2), fin=2.833), cara(w("años") - .1, p, -.45), dict(ancha(t2 - .1, 0, 9.4), fin=4.833), lado_a(w("entre") - .1)], latigos=[0, t2 - .1], temblores=[(t0 + .34, 7, .04)])
         return e
 
     def s_raro(sc, dur):
@@ -119,7 +126,7 @@ if bpy is not None:
         nombre(e, t2 + .45, t3 - .1, "MESSI", l, GRB)
         e.cifra(t3, t4 - .1, "{}", "MESSI", "celeste", [(t3 - .05, 850), (t3 + .9, MES)])
         e.cifra(t4, 99, "¡TAMPOCO!", f"{TRES} CONTRA {MES}", "amarillo")
-        e.planos([busto(0, c, -.7), ancha(w("baja") - .25, 0, 9.4), busto(t2 + .1, l, -.7, 4.4), ancha(t3 + .5, 0, 9.0)], latigos=[0, w("baja") - .25, t2 + .1], temblores=[(t2 + .34, 9, .06), (t4 + .25, 9, .05)])
+        e.planos([dict(busto(0, c, -.7), fin=1.767), cara(w("raro") - .1, c, .45), ancha(w("baja") - .25, 0, 9.4), busto(t2 + .1, l, -.7, 4.4), dict(ancha(t3 + .5, 0, 9.0), fin=6.333), lado_a(t4 - .1, 1.6)], latigos=[0, w("baja") - .25, t2 + .1, t4 - .1], temblores=[(t2 + .34, 9, .06), (t4 + .25, 9, .05)])
         return e
 
     def s_cierre(sc, dur):
@@ -139,7 +146,7 @@ if bpy is not None:
         e.cifra(t1, t2 - .1, "{}", "CRISTIANO", "amarillo", [(t1 - .05, 900), (t1 + .8, CRI)])
         e.cifra(t2 + .1, 99, "1 > 3", f"{CRI} CONTRA {TRES}", "amarillo")
         e.fx("golpe", t0=t1 + 1.0, dur=.35)
-        e.planos([busto(0, c, -.7), ancha(t1 + .1, 0, 9.4), plato(t2 - .1, m, "a", -.6, 5.2, 2.3, 1.2), ancha(w("los") - .2, 0, 9.0)], latigos=[0, t2 - .1], temblores=[(t1 + 1.0, 12, .08)])
+        e.planos([dict(busto(0, c, -.7), fin=1.933), cara(w("cristiano") - .05, c, .45), ancha(t1 + .1, 0, 9.4), plato(t2 - .1, m, "a", -.6, 5.2, 2.3, 1.2), dict(ancha(w("los") - .2, 0, 9.0), fin=5.733), lado_a(w("tres") + .25)], latigos=[0, t1 + .1, t2 - .1], temblores=[(t1 + 1.0, 12, .08)])
         return e
 
     ESCENAS = {k[2:]: v for k, v in list(globals().items()) if k.startswith("s_")}
