@@ -204,8 +204,8 @@ if bpy is not None:
         e.b.expresion(fr(2.6), "picaro")
         for k in range(6):
             esquirlas((XA, XB)[k % 2], (5 + k) * P + 2.3, .1 + k * .5, 5, 50 + k)
-        e.chapa(2.0, 2.6, "MESSI", e.a.root, 2.5, CEL)
-        e.chapa(2.66, 9, "MBAPPÉ", e.b.root, 2.5, AZ)
+        e.chapa(2.0, 2.6, "MESSI", e.a.root, .85, CEL)
+        e.chapa(2.66, 9, "MBAPPÉ", e.b.root, .85, AZ)
         e.fx("golpe", t0=0, dur=.35)
         e.planos([dos(0, e.sm, .2, 1.05), bajo(1.05, e.sm), cara(1.98, e.sa, .3, .22), cara(2.62, e.sb, -.3, .22)], latigos=[1.98, 2.62], temblores=[(0, 9, .05)])
         return e
@@ -293,7 +293,7 @@ if bpy is not None:
         e.cifra(1.62, 2.35, "{}", "GOLES", "amarillo", [(1.6, 1), (1.79, 1), (1.8, 2), (1.99, 2), (2.0, 3)], y=1130)
         e.cifra(2.42, 3.5, "3 GOLES", "EN UNA FINAL", "amarillo", y=1130)
         e.cifra(3.56, 9, "¡Y PERDIÓ!", "", "rojo", y=1130)
-        c0 = dict(t=0, sigue=e.sb, de=((-.4, 3.0, 2.6), (-.25, 2.1, 1.95)), mira=((0, 0, 1.4), (0, 0, 1.45)), lente=40)
+        c0 = dict(t=0, sigue=e.sb, de=((-.4, 3.0, 2.6), (-.25, 2.45, 2.3)), mira=((0, 0, 1.58), (0, 0, 1.68)), lente=36)
         e.planos([c0, alto(1.1, e.sb, -.5, 1.1), alto(2.2, e.sb, .6, 1.0), dos(3.02, e.sm, .2, 1.0), cara(3.52, e.sb, -.2)], latigos=[1.1],
                  temblores=[(1.6, 6, .04), (1.8, 6, .05), (2.0, 8, .06)])
         return e
