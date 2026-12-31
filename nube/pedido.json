@@ -1,6 +1,6 @@
 {
- "guion": "guiones/230_champions_barca.yaml",
- "modulo": "video_champions",
+ "guion": "guiones/240_tarjetas_rojas.yaml",
+ "modulo": "video_up240",
  "ancho": 1080,
  "alto": 1920,
  "fps": 30,
@@ -8,55 +8,34 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 3.58,
-   "n": 110
+   "dur": 5.356,
+   "n": 164
   },
   {
-   "anim": "x_3d_siete",
-   "dur": 4.008,
+   "anim": "x_3d_ramos",
+   "dur": 2.672,
+   "n": 82
+  },
+  {
+   "anim": "x_3d_zidane",
+   "dur": 3.356,
+   "n": 104
+  },
+  {
+   "anim": "x_3d_cris",
+   "dur": 3.982,
    "n": 122
   },
   {
-   "anim": "x_3d_dos",
-   "dur": 2.758,
-   "n": 85
-  },
-  {
-   "anim": "x_3d_primera",
-   "dur": 2.548,
-   "n": 79
-  },
-  {
-   "anim": "x_3d_final",
-   "dur": 3.654,
-   "n": 112
-  },
-  {
-   "anim": "x_3d_cinco",
-   "dur": 3.001,
-   "n": 92
-  },
-  {
-   "anim": "x_3d_tres",
-   "dur": 5.553,
-   "n": 169
-  },
-  {
-   "anim": "x_3d_solo",
-   "dur": 3.213,
-   "n": 99
-  },
-  {
-   "anim": "x_3d_modric",
-   "dur": 2.993,
-   "n": 92
+   "anim": "x_3d_raro",
+   "dur": 5.282,
+   "n": 161
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 2.189,
-   "n": 69
+   "dur": 5.183,
+   "n": 157
   }
  ],
- "pedido_en": "2026-12-30T23:08:23+00:00",
- "version": "v2"
+ "pedido_en": "2026-12-31T00:41:50+00:00"
 }
