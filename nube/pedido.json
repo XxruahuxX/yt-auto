@@ -1,6 +1,6 @@
 {
- "guion": "guiones/237_goles_de_pele.yaml",
- "modulo": "video_up237",
+ "guion": "guiones/238_cristiano_antes_despues.yaml",
+ "modulo": "video_up238",
  "ancho": 1080,
  "alto": 1920,
  "fps": 30,
@@ -8,164 +8,164 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 4.331,
-   "n": 132
+   "dur": 4.561,
+   "n": 139
   },
   {
-   "anim": "x_3d_ejercito",
-   "dur": 2.878,
-   "n": 89
+   "anim": "x_3d_joven",
+   "dur": 5.412,
+   "n": 165
   },
   {
-   "anim": "x_3d_amistosos",
-   "dur": 2.832,
-   "n": 87
+   "anim": "x_3d_viejo",
+   "dur": 4.484,
+   "n": 137
   },
   {
-   "anim": "x_3d_oficiales",
-   "dur": 2.491,
-   "n": 77
+   "anim": "x_3d_empate",
+   "dur": 4.643,
+   "n": 141
   },
   {
    "anim": "x_3d_raro",
-   "dur": 5.384,
-   "n": 164
+   "dur": 3.858,
+   "n": 119
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 6.545,
-   "n": 199
+   "dur": 5.207,
+   "n": 159
   }
  ],
- "pedido_en": "2026-12-31T20:34:50+00:00",
+ "pedido_en": "2026-12-31T20:34:56+00:00",
  "version": "v3",
- "fotogramas_de": "52934117801",
+ "fotogramas_de": "52934129963",
  "partes": [
   {
    "escena": "gancho",
-   "dur": 4.331,
-   "desde": 32,
-   "hasta": 49
+   "dur": 4.561,
+   "desde": 1,
+   "hasta": 19
   },
   {
    "escena": "gancho",
-   "dur": 4.331,
-   "desde": 50,
-   "hasta": 67
+   "dur": 4.561,
+   "desde": 20,
+   "hasta": 37
   },
   {
    "escena": "gancho",
-   "dur": 4.331,
-   "desde": 68,
-   "hasta": 85
+   "dur": 4.561,
+   "desde": 38,
+   "hasta": 55
   },
   {
-   "escena": "gancho",
-   "dur": 4.331,
-   "desde": 86,
-   "hasta": 103
+   "escena": "joven",
+   "dur": 5.412,
+   "desde": 25,
+   "hasta": 45
   },
   {
-   "escena": "ejercito",
-   "dur": 2.878,
-   "desde": 44,
-   "hasta": 56
-  },
-  {
-   "escena": "ejercito",
-   "dur": 2.878,
-   "desde": 57,
-   "hasta": 68
-  },
-  {
-   "escena": "amistosos",
-   "dur": 2.832,
-   "desde": 27,
-   "hasta": 46
-  },
-  {
-   "escena": "amistosos",
-   "dur": 2.832,
-   "desde": 47,
+   "escena": "joven",
+   "dur": 5.412,
+   "desde": 46,
    "hasta": 66
   },
   {
-   "escena": "amistosos",
-   "dur": 2.832,
+   "escena": "joven",
+   "dur": 5.412,
    "desde": 67,
-   "hasta": 85
+   "hasta": 80
   },
   {
-   "escena": "raro",
-   "dur": 5.384,
-   "desde": 33,
-   "hasta": 54
+   "escena": "joven",
+   "dur": 5.412,
+   "desde": 117,
+   "hasta": 140
   },
   {
-   "escena": "raro",
-   "dur": 5.384,
-   "desde": 55,
-   "hasta": 76
+   "escena": "joven",
+   "dur": 5.412,
+   "desde": 141,
+   "hasta": 163
   },
   {
-   "escena": "raro",
-   "dur": 5.384,
-   "desde": 77,
-   "hasta": 98
+   "escena": "viejo",
+   "dur": 4.484,
+   "desde": 54,
+   "hasta": 74
   },
   {
-   "escena": "raro",
-   "dur": 5.384,
-   "desde": 99,
-   "hasta": 120
+   "escena": "viejo",
+   "dur": 4.484,
+   "desde": 75,
+   "hasta": 95
   },
   {
-   "escena": "raro",
-   "dur": 5.384,
-   "desde": 121,
-   "hasta": 141
+   "escena": "empate",
+   "dur": 4.643,
+   "desde": 27,
+   "hasta": 49
   },
   {
-   "escena": "raro",
-   "dur": 5.384,
-   "desde": 142,
-   "hasta": 162
+   "escena": "empate",
+   "dur": 4.643,
+   "desde": 50,
+   "hasta": 72
   },
   {
-   "escena": "cierre",
-   "dur": 6.545,
+   "escena": "empate",
+   "dur": 4.643,
    "desde": 73,
-   "hasta": 93
+   "hasta": 95
+  },
+  {
+   "escena": "empate",
+   "dur": 4.643,
+   "desde": 96,
+   "hasta": 118
+  },
+  {
+   "escena": "empate",
+   "dur": 4.643,
+   "desde": 119,
+   "hasta": 140
   },
   {
    "escena": "cierre",
-   "dur": 6.545,
+   "dur": 5.207,
+   "desde": 31,
+   "hasta": 53
+  },
+  {
+   "escena": "cierre",
+   "dur": 5.207,
+   "desde": 54,
+   "hasta": 75
+  },
+  {
+   "escena": "cierre",
+   "dur": 5.207,
+   "desde": 76,
+   "hasta": 77
+  },
+  {
+   "escena": "cierre",
+   "dur": 5.207,
    "desde": 94,
-   "hasta": 114
+   "hasta": 115
   },
   {
    "escena": "cierre",
-   "dur": 6.545,
-   "desde": 115,
-   "hasta": 135
+   "dur": 5.207,
+   "desde": 116,
+   "hasta": 136
   },
   {
    "escena": "cierre",
-   "dur": 6.545,
-   "desde": 136,
-   "hasta": 156
-  },
-  {
-   "escena": "cierre",
-   "dur": 6.545,
-   "desde": 157,
-   "hasta": 177
-  },
-  {
-   "escena": "cierre",
-   "dur": 6.545,
-   "desde": 178,
-   "hasta": 197
+   "dur": 5.207,
+   "desde": 137,
+   "hasta": 157
   }
  ]
 }
