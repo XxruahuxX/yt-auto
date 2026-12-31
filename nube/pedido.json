@@ -1,6 +1,6 @@
 {
- "guion": "guiones/248_madrid_vs_inglaterra.yaml",
- "modulo": "video_up248",
+ "guion": "guiones/241_cincuenta_champions.yaml",
+ "modulo": "video_up241",
  "ancho": 1080,
  "alto": 1920,
  "fps": 30,
@@ -8,140 +8,164 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 4.105,
-   "n": 126
+   "dur": 5.856,
+   "n": 179
   },
   {
-   "anim": "x_3d_nueve",
-   "dur": 3.504,
-   "n": 107
+   "anim": "x_3d_haaland",
+   "dur": 4.394,
+   "n": 134
   },
   {
-   "anim": "x_3d_trece",
-   "dur": 4.123,
-   "n": 126
+   "anim": "x_3d_messi",
+   "dur": 2.916,
+   "n": 90
+  },
+  {
+   "anim": "x_3d_cris",
+   "dur": 3.676,
+   "n": 112
   },
   {
    "anim": "x_3d_raro",
-   "dur": 4.783,
-   "n": 146
-  },
-  {
-   "anim": "x_3d_tiron",
-   "dur": 3.267,
-   "n": 100
+   "dur": 4.689,
+   "n": 144
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 4.272,
-   "n": 131
+   "dur": 5.399,
+   "n": 165
   }
  ],
- "pedido_en": "2026-12-31T20:15:32+00:00",
+ "pedido_en": "2026-12-31T20:32:14+00:00",
  "version": "v3",
- "fotogramas_de": "52872514433 52934209144",
+ "fotogramas_de": "52934138269",
  "partes": [
   {
    "escena": "gancho",
-   "dur": 4.105,
+   "dur": 5.856,
    "desde": 1,
-   "hasta": 12
+   "hasta": 18
   },
   {
    "escena": "gancho",
-   "dur": 4.105,
-   "desde": 13,
-   "hasta": 24
+   "dur": 5.856,
+   "desde": 19,
+   "hasta": 36
   },
   {
    "escena": "gancho",
-   "dur": 4.105,
-   "desde": 25,
-   "hasta": 35
+   "dur": 5.856,
+   "desde": 37,
+   "hasta": 54
   },
   {
    "escena": "gancho",
-   "dur": 4.105,
-   "desde": 36,
-   "hasta": 46
+   "dur": 5.856,
+   "desde": 55,
+   "hasta": 71
   },
   {
-   "escena": "tiron",
-   "dur": 3.267,
+   "escena": "gancho",
+   "dur": 5.856,
+   "desde": 72,
+   "hasta": 88
+  },
+  {
+   "escena": "haaland",
+   "dur": 4.394,
+   "desde": 68,
+   "hasta": 84
+  },
+  {
+   "escena": "haaland",
+   "dur": 4.394,
+   "desde": 85,
+   "hasta": 100
+  },
+  {
+   "escena": "haaland",
+   "dur": 4.394,
+   "desde": 101,
+   "hasta": 116
+  },
+  {
+   "escena": "haaland",
+   "dur": 4.394,
+   "desde": 117,
+   "hasta": 132
+  },
+  {
+   "escena": "cris",
+   "dur": 3.676,
+   "desde": 35,
+   "hasta": 54
+  },
+  {
+   "escena": "cris",
+   "dur": 3.676,
+   "desde": 55,
+   "hasta": 73
+  },
+  {
+   "escena": "cris",
+   "dur": 3.676,
+   "desde": 74,
+   "hasta": 92
+  },
+  {
+   "escena": "cris",
+   "dur": 3.676,
+   "desde": 93,
+   "hasta": 111
+  },
+  {
+   "escena": "raro",
+   "dur": 4.689,
+   "desde": 1,
+   "hasta": 18
+  },
+  {
+   "escena": "raro",
+   "dur": 4.689,
+   "desde": 19,
+   "hasta": 36
+  },
+  {
+   "escena": "raro",
+   "dur": 4.689,
+   "desde": 37,
+   "hasta": 54
+  },
+  {
+   "escena": "cierre",
+   "dur": 5.399,
    "desde": 30,
-   "hasta": 38
-  },
-  {
-   "escena": "tiron",
-   "dur": 3.267,
-   "desde": 39,
    "hasta": 47
   },
   {
-   "escena": "tiron",
-   "dur": 3.267,
+   "escena": "cierre",
+   "dur": 5.399,
    "desde": 48,
-   "hasta": 55
+   "hasta": 64
   },
   {
    "escena": "cierre",
-   "dur": 4.272,
-   "desde": 1,
-   "hasta": 11
+   "dur": 5.399,
+   "desde": 112,
+   "hasta": 128
   },
   {
    "escena": "cierre",
-   "dur": 4.272,
-   "desde": 12,
-   "hasta": 22
+   "dur": 5.399,
+   "desde": 129,
+   "hasta": 145
   },
   {
    "escena": "cierre",
-   "dur": 4.272,
-   "desde": 23,
-   "hasta": 33
-  },
-  {
-   "escena": "cierre",
-   "dur": 4.272,
-   "desde": 34,
-   "hasta": 44
-  },
-  {
-   "escena": "cierre",
-   "dur": 4.272,
-   "desde": 45,
-   "hasta": 55
-  },
-  {
-   "escena": "cierre",
-   "dur": 4.272,
-   "desde": 56,
-   "hasta": 58
-  },
-  {
-   "escena": "cierre",
-   "dur": 4.272,
-   "desde": 90,
-   "hasta": 99
-  },
-  {
-   "escena": "cierre",
-   "dur": 4.272,
-   "desde": 100,
-   "hasta": 109
-  },
-  {
-   "escena": "cierre",
-   "dur": 4.272,
-   "desde": 110,
-   "hasta": 119
-  },
-  {
-   "escena": "cierre",
-   "dur": 4.272,
-   "desde": 120,
-   "hasta": 129
+   "dur": 5.399,
+   "desde": 146,
+   "hasta": 162
   }
  ]
 }
