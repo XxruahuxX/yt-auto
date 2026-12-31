@@ -197,6 +197,16 @@ def _salto(u):
     return 1 + (c + 1) * (u - 1) ** 3 + c * (u - 1) ** 2
 
 
+def _cifra(nombre, texto, loc, alto, m, parent):
+    """Número pequeño que se lee de lejos: Inter Bold, y el bisel hacia dentro para no cerrar los huecos del 0, el 6, el 8 y el 9."""
+    o = numero(nombre, texto, loc, alto, m, parent=parent)
+    cu, f = o.data, "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
+    if os.path.exists(f):
+        cu.font = bpy.data.fonts.load(f, check_existing=True)
+    cu.extrude, cu.bevel_depth, cu.offset, cu.space_character = alto * 0.06, alto * 0.012, -alto * 0.014, 1.07
+    return o
+
+
 class Torre:
     """Plataforma sobre una columna de copas. base: copas que ya tiene al empezar; subidas: fotograma (24 por segundo) en que sale
     del césped cada una de las siguientes. La más antigua queda arriba, pegada a la plataforma."""
@@ -215,10 +225,10 @@ class Torre:
         for f in range(1, fin + 1):
             m = self.matriz(f)
             key(self.root, f, location=m.translation, rotation_euler=(0, self.ladeo(f), 0))
-        nm = _brilla("cifra_t", (255, 216, 84), 1.1)
+        nm = _brilla("cifra_t", (255, 216, 84), 0.7)
         fs = [1, *self.subidas, None]
         for i, (a, b) in enumerate(zip(fs, fs[1:])):
-            n = numero(f"cuenta_{k}{i}", str(base + i), (0, r + 0.075, TAPA / 2 - 0.01), 0.30, nm, parent=self.root)
+            n = _cifra(f"cuenta_{k}{i}", str(base + i), (0, r + 0.075, TAPA / 2 - 0.01), 0.35, nm, self.root)
             visible(n, a, b)
             if a > 1:
                 for df, e in ((0, 0.4), (3, 1.9), (7, 1.0)):
@@ -231,8 +241,8 @@ class Torre:
     def _placa(self, j, anio):
         fondo, tinta = {"b": ((150, 14, 62), ORO), "m": (BLANCO, MORADO)}.get(self.k) or ((ROJO, BLANCO) if anio == 2008 else (BLANCO, MARINO))
         z = -H * (j + 1) + 0.80
-        _caja(f"placa_{self.k}{j}", (0, 0.36, z), (0.66, 0.05, 0.27), _mat(f"placa_m{fondo}", fondo, 0.4, 0.5), self.root, bisel=0.03)
-        numero(f"anio_{self.k}{j}", str(anio), (0, 0.392, z), 0.205, _brilla(f"anio_m{tinta}", tinta, 0.35 if tinta != MARINO else 0.0), parent=self.root)
+        _caja(f"placa_{self.k}{j}", (0, 0.36, z), (0.88, 0.05, 0.36), _mat(f"placa_m{fondo}", fondo, 0.4, 0.5), self.root, bisel=0.03)
+        _cifra(f"anio_{self.k}{j}", str(anio), (0, 0.392, z), 0.32, _brilla(f"anio_m{tinta}", tinta, 0.25 if tinta != MARINO else 0.0), self.root)
 
     def _estalla(self, f0, i):
         """Sale una copa del césped: polvo, hierba, aro y un destello en la plata."""
@@ -1042,7 +1052,7 @@ def s_cierre(sc, dur):
     vida(mo, dur, 2396)
     s = 2.6
     copa = copa_europa("copa_g", (0, 0, 0), s)
-    x, y, z = 0.05, -3.3, 12.0
+    x, y, z = 0.05, -4.2, 17.0                                          # arriba del todo, fuera de cuadro hasta que cae
     for f in range(1, fin + 1):
         u = min(1.0, max(0.0, (f - (fa - 8)) / 8))
         k = f - fa
@@ -1054,7 +1064,7 @@ def s_cierre(sc, dur):
         fx.onda((x, y, 0.05), fa, r=2.6, dura=9)
     mundo(brazos=0.8, botes=[(1.6, 9, 0.3)])
     vmn.planos(sc, [(32, [(1, (0.95, -4.3, 8.75), (0.0, YM + 0.25, 8.95)), (fc - 1, (0.65, -3.9, 8.8), (0.0, YM + 0.25, 8.95))]),
-                    (26, [(fc, (0.05, 3.2, 6.9), (0.05, Y, 5.6)), (F(dur), (0.05, 4.6, 6.7), (0.05, Y, 5.0))])],
+                    (26, [(fc, (-0.7, 4.1, 8.7), (0.0, Y, 6.01)), (F(dur), (-1.05, 4.6, 8.6), (0.0, Y, 5.92))])],                # cielo arriba para el botón; las 16 copas, sin nada encima
                temblores=[(fa + 1, 9, 0.07)])
 
 
@@ -1064,7 +1074,7 @@ ESCENAS = {"gancho": s_gancho, "siete": s_siete, "dos": s_dos, "primera": s_prim
 def _tiras(e, *filas):
     """Rótulos seguidos: cada uno entra con su palabra y se va justo antes del siguiente. filas: (texto, color, palabra o segundo)."""
     ts = [T[e][x] if isinstance(x, str) else x for _, _, x in filas] + [None]
-    return [(txt, col, a, b and b - 0.04) for (txt, col, _), a, b in zip(filas, ts, ts[1:])]
+    return [(txt, col, a, b and b - 0.12) for (txt, col, _), a, b in zip(filas, ts, ts[1:])]
 
 
 # siempre Barça-Cristiano, como en la pantalla
@@ -1079,7 +1089,7 @@ ROTULOS = {
                    ("¡EMPATE!", "amarillo", "empate")),
     "solo": _tiras("solo", ("ÉL SOLO", "blanco", "solo"), ("5 = 5", "amarillo", "mismas"), ("TODA SU HISTORIA", "amarillo", "toda")),
     "modric": _tiras("modric", ("¿Y ESTE?", "blanco", "arriba"), ("MODRIĆ: 6", "amarillo", "modric")),
-    "cierre": _tiras("cierre", ("CUÉNTALAS", "amarillo", "cuentalas")),
+    "cierre": [],                                                       # sin rótulo: taparía las copas que hay que contar
 }
 
 
