@@ -1,6 +1,6 @@
 {
- "guion": "guiones/230_champions_barca.yaml",
- "modulo": "video_champions",
+ "guion": "guiones/237_goles_de_pele.yaml",
+ "modulo": "video_up237",
  "ancho": 1080,
  "alto": 1920,
  "fps": 30,
@@ -8,55 +8,34 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 3.58,
-   "n": 110
+   "dur": 4.331,
+   "n": 132
   },
   {
-   "anim": "x_3d_siete",
-   "dur": 4.008,
-   "n": 122
+   "anim": "x_3d_ejercito",
+   "dur": 2.878,
+   "n": 89
   },
   {
-   "anim": "x_3d_dos",
-   "dur": 2.758,
-   "n": 85
+   "anim": "x_3d_amistosos",
+   "dur": 2.832,
+   "n": 87
   },
   {
-   "anim": "x_3d_primera",
-   "dur": 2.548,
-   "n": 79
+   "anim": "x_3d_oficiales",
+   "dur": 2.491,
+   "n": 77
   },
   {
-   "anim": "x_3d_final",
-   "dur": 3.654,
-   "n": 112
-  },
-  {
-   "anim": "x_3d_cinco",
-   "dur": 3.001,
-   "n": 92
-  },
-  {
-   "anim": "x_3d_tres",
-   "dur": 5.553,
-   "n": 169
-  },
-  {
-   "anim": "x_3d_solo",
-   "dur": 3.213,
-   "n": 99
-  },
-  {
-   "anim": "x_3d_modric",
-   "dur": 2.993,
-   "n": 92
+   "anim": "x_3d_raro",
+   "dur": 5.384,
+   "n": 164
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 2.189,
-   "n": 69
+   "dur": 6.545,
+   "n": 199
   }
  ],
- "pedido_en": "2026-12-30T23:08:23+00:00",
- "version": "v2"
+ "pedido_en": "2026-12-31T08:47:42+00:00"
 }
