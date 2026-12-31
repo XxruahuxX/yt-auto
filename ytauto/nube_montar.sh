@@ -2,17 +2,17 @@
 # Junta las partes de un render y deja el vídeo en un borrador. Lo ejecuta GitHub Actions (render.yml):
 #  - al final de cada parte: solo sigue la última en acabar, y así el montaje no espera cola;
 #  - en el trabajo «montar», por si ninguna se vio la última.
-# Variables: NUM, PARTES, ORIGEN (ejecución de la que salen los fotogramas; vacía: esta), GH_TOKEN.
+# Variables: NUM, PARTES (las de esta ejecución; 0: solo montar), ORIGEN (ejecución anterior de la que sale el resto), GH_TOKEN.
 set -euo pipefail
 tag="render-$NUM"
-run="${ORIGEN:-$GITHUB_RUN_ID}"
+run="$GITHUB_RUN_ID"
 api="repos/$GITHUB_REPOSITORY"
 
 if gh release view "$tag" --json body -q .body 2>/dev/null | grep -q "$GITHUB_SHA"; then
   echo "$tag ya está montado con este mismo código"
   exit 0
 fi
-if [ -z "${ORIGEN:-}" ]; then
+if [ "$PARTES" != 0 ]; then
   hechas=$(gh api "$api/actions/runs/$run/artifacts?per_page=100" -q '[.artifacts[] | select(.name | startswith("f-"))] | length')
   echo "partes hechas: $hechas de $PARTES"
   if [ "$hechas" -lt "$PARTES" ]; then exit 0; fi
@@ -28,10 +28,14 @@ pip install -q bpy==5.3.1 pillow PyYAML requests numpy   # algunos módulos 3D i
 
 rm -rf partes juntas salida
 paso=descargar
-timeout 900 gh run download "$run" -R "$GITHUB_REPOSITORY" -p 'f-*' -D partes
 mkdir -p juntas
-for d in partes/*/; do cp -r "$d". juntas/; done
-rm -rf partes
+de=(${ORIGEN:+"$ORIGEN"})                                       # primero lo de antes y encima lo de ahora
+if [ "$PARTES" != 0 ]; then de+=("$run"); fi
+for r in "${de[@]}"; do
+  timeout 900 gh run download "$r" -R "$GITHUB_REPOSITORY" -p 'f-*' -D partes
+  for d in partes/*/; do cp -r "$d". juntas/; done
+  rm -rf partes
+done
 paso=montar
 PYTHONFAULTHANDLER=1 timeout -s ABRT -k 20 1500 python -m ytauto.nube montar juntas "salida/$NUM.mp4" > paso.log 2>&1
 tail -5 paso.log

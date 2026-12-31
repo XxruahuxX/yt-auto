@@ -30,9 +30,9 @@ jobs:
 
   render:
     needs: plan
-    if: needs.plan.outputs.num != '' && needs.plan.outputs.origen == ''
+    if: needs.plan.outputs.num != '' && needs.plan.outputs.partes != '0'
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    timeout-minutes: 240
     permissions:
       contents: write
       actions: read
@@ -67,12 +67,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           NUM: ${{ needs.plan.outputs.num }}
           PARTES: ${{ needs.plan.outputs.partes }}
+          ORIGEN: ${{ needs.plan.outputs.origen }}
         run: bash ytauto/nube_montar.sh
 
   montar:
     needs: [plan, render]
-    # con `origen`, los fotogramas salen de una ejecución anterior y solo se repite el montaje
-    if: ${{ !cancelled() && needs.plan.outputs.num != '' && (needs.render.result == 'success' || needs.plan.outputs.origen != '') }}
+    # con `origen`, los fotogramas que falten salen de una ejecución anterior; con cero partes solo se repite el montaje
+    if: ${{ !cancelled() && needs.plan.outputs.num != '' && (needs.render.result == 'success' || needs.plan.outputs.partes == '0') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:

@@ -8,11 +8,12 @@ def _escenas(*ns):
     return [dict(anim=f"x_3d_e{i}", dur=n / 24, n=n) for i, n in enumerate(ns)]
 
 
-@pytest.mark.parametrize("ns", [(100, 60, 80, 90, 70, 75, 110, 95), (30,), (5, 5, 5), (500, 20)])
+@pytest.mark.parametrize("ns", [(100, 60, 80, 90, 70, 75, 110, 95), (30,), (5, 5, 5), (500, 20), (110, 122, 85, 79, 112, 92, 169, 99, 92, 69)])
 def test_trozos_cubren_todo_sin_repetir(ns):
     esc = _escenas(*ns)
     ts = nube.trozos(esc)
-    assert len(ts) <= nube.MAQUINAS
+    assert all(t["hasta"] - t["desde"] < nube.MAX_PARTE for t in ts)          # ninguna parte llega al límite de GitHub
+    assert len(ts) <= max(nube.MAQUINAS, sum(-(-n // nube.MAX_PARTE) for n in ns))
     for e in esc:
         fs = [f for t in ts if "x_3d_" + t["escena"] == e["anim"] for f in range(t["desde"], t["hasta"] + 1)]
         assert fs == list(range(1, e["n"] + 1))
