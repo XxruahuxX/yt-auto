@@ -1,6 +1,6 @@
 {
- "guion": "guiones/230_champions_barca.yaml",
- "modulo": "video_champions",
+ "guion": "guiones/239_messi_vs_tres_argentinos.yaml",
+ "modulo": "video_up239",
  "ancho": 1080,
  "alto": 1920,
  "fps": 30,
@@ -8,55 +8,35 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 3.58,
-   "n": 110
-  },
-  {
-   "anim": "x_3d_siete",
-   "dur": 4.008,
-   "n": 122
+   "dur": 4.682,
+   "n": 142
   },
   {
    "anim": "x_3d_dos",
-   "dur": 2.758,
-   "n": 85
+   "dur": 3.333,
+   "n": 102
   },
   {
-   "anim": "x_3d_primera",
-   "dur": 2.548,
-   "n": 79
+   "anim": "x_3d_bati",
+   "dur": 3.178,
+   "n": 97
   },
   {
-   "anim": "x_3d_final",
-   "dur": 3.654,
-   "n": 112
+   "anim": "x_3d_messi",
+   "dur": 3.848,
+   "n": 117
   },
   {
-   "anim": "x_3d_cinco",
-   "dur": 3.001,
-   "n": 92
-  },
-  {
-   "anim": "x_3d_tres",
-   "dur": 5.553,
-   "n": 169
-  },
-  {
-   "anim": "x_3d_solo",
-   "dur": 3.213,
-   "n": 99
-  },
-  {
-   "anim": "x_3d_modric",
-   "dur": 2.993,
-   "n": 92
+   "anim": "x_3d_raro",
+   "dur": 3.82,
+   "n": 117
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 2.189,
-   "n": 69
+   "dur": 4.945,
+   "n": 151
   }
  ],
- "pedido_en": "2026-12-30T23:08:23+00:00",
- "version": "v2"
+ "pedido_en": "2026-12-31T00:41:15+00:00",
+ "fotogramas_de": "52857736958"
 }
