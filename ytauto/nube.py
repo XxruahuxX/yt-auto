@@ -266,8 +266,10 @@ def montar(carpeta: str, salida: str) -> None:
     if huecos:
         raise RuntimeError(f"Faltan {len(huecos)} fotogramas: {huecos[:5]}")
     def rotula(e: dict) -> None:
-        subprocess.run([sys.executable, "-m", f"ytauto.b3d.{p['modulo']}", "--rotulos", carpeta,
-                        e["anim"].removeprefix("x_3d_")], check=True)
+        r = subprocess.run([sys.executable, "-m", f"ytauto.b3d.{p['modulo']}", "--rotulos", carpeta,
+                            e["anim"].removeprefix("x_3d_")], capture_output=True, text=True)
+        if r.returncode:                                       # el motivo, a la vista: el registro de la nube no se puede leer desde fuera
+            raise RuntimeError(f"rótulos de {e['anim']}: {r.stderr[-900:]}") from None
     with ThreadPoolExecutor(os.cpu_count() or 2) as ex:        # una escena por núcleo: en serie eran 8 minutos
         list(ex.map(rotula, p["escenas"]))
     # la clave es un relleno: todas las frases salen de nube/voces y, si faltara una, el montaje falla
