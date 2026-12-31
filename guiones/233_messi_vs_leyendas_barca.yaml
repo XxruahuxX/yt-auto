@@ -22,25 +22,25 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Quién metió más goles con el Barça? ¿Messi solo... o Ronaldinho, Neymar y otras tres leyendas juntas?"
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.05", "whoosh@1.75", "whoosh@2.85", "whoosh@4.07", "pop@4.31"]
   - anim: x_3d_dos
     say: "Ronaldinho, noventa y cuatro. Neymar, ciento cinco."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.95", "whoosh@1.82", "pop@2.55"]
   - anim: x_3d_cuatro
     say: "Rivaldo y Eto'o, ciento treinta cada uno. Ya van cuatrocientos cincuenta y nueve."
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@0.91", "pop@1.21", "whoosh@2.57", "pop@3.07"]
   - anim: x_3d_suarez
     say: "Y Luis Suárez, ciento noventa y ocho. ¡Seiscientos cincuenta y siete entre los cinco!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.83", "whoosh@1.18", "boom@2.45"]
   - anim: x_3d_raro
     say: "Y aquí viene lo raro. El primer gol de Messi fue con un pase de Ronaldinho."
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@1.33", "pop@1.73", "pop@2.79"]
   - anim: x_3d_cierre
     say: "Y desde ese día no paró. Quinientos... seiscientos... ¡seiscientos setenta y dos!"
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@1.67", "pop@1.97", "pop@2.39", "whoosh@2.69", "ding@3.47", "boom@4.17"]
