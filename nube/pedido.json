@@ -57,8 +57,159 @@
    "n": 69
   }
  ],
- "pedido_en": "2026-12-31T08:06:40+00:00",
- "version": "v2",
- "fotogramas_de": "52859168845 52904669784 52923407404",
- "partes": []
+ "pedido_en": "2026-12-31T08:31:20+00:00",
+ "version": "v3",
+ "fotogramas_de": "52859168845",
+ "partes": [
+  {
+   "escena": "siete",
+   "dur": 4.008,
+   "desde": 1,
+   "hasta": 41
+  },
+  {
+   "escena": "siete",
+   "dur": 4.008,
+   "desde": 42,
+   "hasta": 82
+  },
+  {
+   "escena": "siete",
+   "dur": 4.008,
+   "desde": 83,
+   "hasta": 122
+  },
+  {
+   "escena": "dos",
+   "dur": 2.758,
+   "desde": 1,
+   "hasta": 43
+  },
+  {
+   "escena": "dos",
+   "dur": 2.758,
+   "desde": 44,
+   "hasta": 85
+  },
+  {
+   "escena": "primera",
+   "dur": 2.548,
+   "desde": 1,
+   "hasta": 40
+  },
+  {
+   "escena": "primera",
+   "dur": 2.548,
+   "desde": 41,
+   "hasta": 79
+  },
+  {
+   "escena": "final",
+   "dur": 3.654,
+   "desde": 1,
+   "hasta": 38
+  },
+  {
+   "escena": "final",
+   "dur": 3.654,
+   "desde": 39,
+   "hasta": 75
+  },
+  {
+   "escena": "final",
+   "dur": 3.654,
+   "desde": 76,
+   "hasta": 112
+  },
+  {
+   "escena": "cinco",
+   "dur": 3.001,
+   "desde": 1,
+   "hasta": 31
+  },
+  {
+   "escena": "cinco",
+   "dur": 3.001,
+   "desde": 32,
+   "hasta": 62
+  },
+  {
+   "escena": "cinco",
+   "dur": 3.001,
+   "desde": 63,
+   "hasta": 92
+  },
+  {
+   "escena": "tres",
+   "dur": 5.553,
+   "desde": 1,
+   "hasta": 43
+  },
+  {
+   "escena": "tres",
+   "dur": 5.553,
+   "desde": 44,
+   "hasta": 85
+  },
+  {
+   "escena": "tres",
+   "dur": 5.553,
+   "desde": 86,
+   "hasta": 127
+  },
+  {
+   "escena": "tres",
+   "dur": 5.553,
+   "desde": 128,
+   "hasta": 169
+  },
+  {
+   "escena": "solo",
+   "dur": 3.213,
+   "desde": 1,
+   "hasta": 33
+  },
+  {
+   "escena": "solo",
+   "dur": 3.213,
+   "desde": 34,
+   "hasta": 66
+  },
+  {
+   "escena": "solo",
+   "dur": 3.213,
+   "desde": 67,
+   "hasta": 99
+  },
+  {
+   "escena": "modric",
+   "dur": 2.993,
+   "desde": 1,
+   "hasta": 31
+  },
+  {
+   "escena": "modric",
+   "dur": 2.993,
+   "desde": 32,
+   "hasta": 62
+  },
+  {
+   "escena": "modric",
+   "dur": 2.993,
+   "desde": 63,
+   "hasta": 92
+  },
+  {
+   "escena": "cierre",
+   "dur": 2.189,
+   "desde": 1,
+   "hasta": 35
+  },
+  {
+   "escena": "cierre",
+   "dur": 2.189,
+   "desde": 36,
+   "hasta": 69
+  }
+ ]
 }
