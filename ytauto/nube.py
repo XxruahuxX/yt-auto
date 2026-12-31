@@ -3,7 +3,7 @@
     python -m ytauto.nube pedir guiones/134_brasil_argentina.yaml video_up134   -> crea y sube la rama render/134
     python -m ytauto.nube repetir 134 v2                                         -> lo rehace con el motor de ahora, desde la rama actual
     python -m ytauto.nube estrenar guiones/155_x.yaml video_x v2                 -> como pedir, desde la rama actual (sin rama render/155)
-    python -m ytauto.nube completar 230 v2 EJECUCIÓN                             -> si una parte se cortó: rehace solo lo que falta y monta
+    python -m ytauto.nube completar 230 v2 EJECUCIÓN[,OTRA]                      -> si una parte se cortó: rehace solo lo que falta y monta
     python -m ytauto.nube bajar 134 [CARPETA]                                    -> descarga el vídeo terminado (134-v2 si es repetido)
 
 `pedir` necesita que la voz Orus del guion ya esté en la caché (python -m ytauto.tts_gemini guiones/X.yaml):
@@ -154,26 +154,29 @@ def repetir(num: str, version: str = "v2", fotogramas_de: str = "") -> dict:
     return p
 
 
-def completar(num: str, version: str, run: str, *solo: str) -> list[dict]:
-    """Un render que se quedó a medias: rehace solo los fotogramas que no guardó la ejecución `run` (sus partes duran un día) y
-    monta con los de las dos. Mismo pedido, en un commit nuevo de la rama actual. solo: escenas que se rehacen enteras (las demás
-    tienen que acabar en `run` antes que estas)."""
+def completar(num: str, version: str, runs: str, *solo: str) -> list[dict]:
+    """Un render que se quedó a medias: rehace solo los fotogramas que no guardaron las ejecuciones `runs` (una o varias, con comas;
+    sus partes duran un día) y monta con los de todas. Mismo pedido, en un commit nuevo de la rama actual. solo: escenas que se
+    rehacen enteras (las demás tienen que acabar en `runs` antes que estas)."""
     if _git("status", "--porcelain", "--", "ytauto", "guiones", ".github"):
         raise RuntimeError("Hay cambios sin guardar: haz commit antes de pedir el render.")
     repo = "/".join(_git("remote", "get-url", "origin").removesuffix(".git").split("/")[-2:])
-    partes = json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/actions/runs/{run}/jobs?per_page=100"], text=True))["jobs"]
-    sha = json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/actions/runs/{run}"], text=True))["head_sha"]
+    ids = runs.split(",")
+    api = lambda r: json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/actions/runs/{r}"], text=True))      # noqa: E731
+    partes = [j for r in ids for j in api(f"{r}/jobs?per_page=100")["jobs"]]
+    sha = api(ids[0])["head_sha"]
     p = json.loads(_git("show", f"{sha}:nube/pedido.json"))
     if numero(p["guion"]) != str(num):
-        raise RuntimeError(f"La ejecución {run} es del {numero(p['guion'])}, no del {num}.")
-    hechas = {(m[1], f) for j in partes if j["conclusion"] == "success" for m in [re.match(r"(\S+) (\d+)-(\d+)$", j["name"])] if m
+        raise RuntimeError(f"La ejecución {ids[0]} es del {numero(p['guion'])}, no del {num}.")
+    # las que siguen en marcha cuentan como hechas: acabarán antes que las que se piden ahora
+    hechas = {(m[1], f) for j in partes if j["conclusion"] == "success" or j["status"] == "in_progress" for m in [re.match(r"(\S+) (\d+)-(\d+)$", j["name"])] if m
               for f in range(int(m[2]), int(m[3]) + 1)}
-    ts = []
-    for e in p["escenas"]:
-        nom = e["anim"].removeprefix("x_3d_")
-        faltan_ = [f for f in range(1, e["n"] + 1) if (nom in solo if solo else (nom, f) not in hechas)]
-        while faltan_:                                       # tramos seguidos, de MAX_PARTE como mucho
-            k, tope = 1, -(-len(faltan_) // -(-len(faltan_) // MAX_PARTE))
+    ts, nombres = [], [e["anim"].removeprefix("x_3d_") for e in p["escenas"]]
+    huecos = [[f for f in range(1, e["n"] + 1) if (nom in solo if solo else (nom, f) not in hechas)] for nom, e in zip(nombres, p["escenas"])]
+    parte = min(MAX_PARTE, max(12, -(-sum(map(len, huecos)) // MAQUINAS)))      # si falta poco, trozos cortos: acaba antes
+    for nom, e, faltan_ in zip(nombres, p["escenas"], huecos):
+        while faltan_:                                       # tramos seguidos
+            k, tope = 1, -(-len(faltan_) // -(-len(faltan_) // parte))
             while k < min(len(faltan_), tope) and faltan_[k] == faltan_[0] + k:
                 k += 1
             ts.append(dict(escena=nom, dur=e["dur"], desde=faltan_[0], hasta=faltan_[k - 1]))
@@ -181,7 +184,7 @@ def completar(num: str, version: str, run: str, *solo: str) -> list[dict]:
     if not ts:
         raise RuntimeError("No falta ningún fotograma: usa repetir con esa ejecución.")
     rama = _git("rev-parse", "--abbrev-ref", "HEAD")
-    p.update(version=version, fotogramas_de=str(run), partes=ts, pedido_en=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+    p.update(version=version, fotogramas_de=" ".join(ids), partes=ts, pedido_en=datetime.now(timezone.utc).isoformat(timespec="seconds"))
     if (RAIZ / "nube").exists():
         _git("rm", "-r", "-q", "-f", "--ignore-unmatch", "nube")
     _git("checkout", sha, "--", "nube/voces")
@@ -189,7 +192,7 @@ def completar(num: str, version: str, run: str, *solo: str) -> list[dict]:
     _git("add", "-f", "nube")
     _git("commit", "-m", f"Render en la nube: {Path(p['guion']).stem} ({version}, lo que faltaba)")
     _git("push", "-u", "origin", rama)
-    print(f"{num}-{version} en marcha: {len(ts)} partes, {sum(t['hasta'] - t['desde'] + 1 for t in ts)} fotogramas; el resto, de {run}")
+    print(f"{num}-{version} en marcha: {len(ts)} partes, {sum(t['hasta'] - t['desde'] + 1 for t in ts)} fotogramas; el resto, de {runs}")
     return ts
 
 
