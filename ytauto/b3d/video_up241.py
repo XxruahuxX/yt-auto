@@ -35,8 +35,8 @@ if bpy is not None:
             caras(ps[i], (a, "grito"))
             nombre(e, a + .06, b - .04, tx, ps[i], CO[i])
         e.fx("golpe", t0=0, dur=.35)
-        e.planos([toma(0, (.4, 13.2, 2.8), (.2, 12.4, 2.8), (0, 0, 2.5), sigue=con(m, 0), lente=26), busto(t[0], ps[1], .5), busto(t[1], ps[3], -.6), busto(t[2], ps[2], .5), busto(t[3], ps[0], .6)],
-                 latigos=t, temblores=[(0, 100, .02)])
+        e.planos([toma(0, (.3, 7.2, .5), (.1, 6.7, .5), (0, 0, 2.3), (0, 0, 2.6), lente=19), cara(.62, ps[3], -.4, 1.74), esquina(1.25, ps[3], -1, 3.2, 3.0, 1.8, 2.2, 1.6, lente=20), esquina(2.05, ps[0], 1, 3.2, 3.0, 1.8, 2.2, 1.6, lente=20), busto(t[0], ps[1], .5), busto(t[1], ps[3], -.6), busto(t[2], ps[2], .5), busto(t[3], ps[0], .6)],
+                 latigos=[.62, 1.25, 2.05] + t, temblores=[(0, 100, .02)])
         return e
 
     def s_haaland(sc, dur):
@@ -53,7 +53,7 @@ if bpy is not None:
         e.cifra(t1, t2 - .1, "49", "PARTIDOS", "celeste")
         e.cifra(t2, 99, "50 EN 49", "MÁS DE UNO POR PARTIDO", "amarillo")
         e.fx("golpe", t0=t1 + .5, dur=.35)
-        e.planos([busto(0, ps[0], .7), toma(t1 - .15, (.6, 11.0, 3.4), (.4, 10.4, 3.0), (.4, 0, 2.3), (.4, 0, 1.4), sigue=con(m, 0), lente=24)], latigos=[0, t1 - .15], temblores=[(t1 + .5, 9, .06)])
+        e.planos([busto(0, ps[0], .7), toma(t1 - .15, (.6, 11.0, 3.4), (.4, 10.4, 3.0), (.4, 0, 2.3), (.4, 0, 1.4), sigue=con(m, 0), lente=24), bajo(w("partidos") + .05, ps[0], 1.3, 3.7, -1.3, 24), cara(t2 - .05, ps[0], .45), esquina(w("partido") - .15, ps[0], 1, 3.2, 3.1, 2.3, 1.6, -.5, lente=20)], latigos=[0, t1 - .15, t2 - .05, w("partido") - .15], temblores=[(t1 + .5, 9, .06)])
         return e
 
     def s_messi(sc, dur):
@@ -81,7 +81,7 @@ if bpy is not None:
         nombre(e, .1, t1 - .1, "CRISTIANO", ps[3], ROJ)
         e.cifra(t1, t2 - .15, "91", "PARTIDOS", "rojo")
         e.cifra(t2, 99, "¡EL ÚLTIMO!", "", "rojo")
-        e.planos([busto(0, ps[3], -.6), toma(t1 - .1, (-.4, 11.6, 3.8), (-.2, 11.0, 3.6), (0, 0, 2.6), sigue=con(m, 3), lente=24)], latigos=[0, t1 - .1], temblores=[(t1 + .5, 7, .04)])
+        e.planos([busto(0, ps[3], -.6), bajo(t1 - .1, ps[3], -1.3, 3.7, -1.3, 24), toma(w("uno") - .15, (-.4, 11.6, 3.8), (-.2, 11.0, 3.6), (0, 0, 2.6), sigue=con(m, 3), lente=24), cara(t2 - .05, ps[3], -.4), esquina(w("los") + .05, ps[3], -1, 3.2, 3.0, 1.8, 2.2, 1.6, lente=20)], latigos=[0, t1 - .1, t2 - .05, w("los") + .05], temblores=[(t1 + .5, 7, .04)])
         return e
 
     def s_raro(sc, dur):
@@ -97,7 +97,7 @@ if bpy is not None:
         e.cifra(t[1], t[2] - .05, "70", "", "rojo")
         e.cifra(t[2], t[3] - .05, "100", "", "rojo")
         e.cifra(t[3], 99, "120", "", "rojo")
-        e.planos([toma(0, (0, 11.4, 3.2), (0, 10.8, 3.0), (0, 0, 2.6), sigue=con(m, 3), lente=24), busto(t[0] - .1, ps[3], -.6, 4.4), toma(t[1] + .1, (-1.4, 9.0, .6), (-1.8, 8.4, 1.0), (-2.4, 0, 2.3), sigue=con(m, 3), lente=26), busto(t[3] - .1, ps[3], .7, 4.6)],
+        e.planos([esquina(0, ps[3], -1, 3.2, 3.0, 1.8, 2.2, 1.4, lente=20), cara(w("raro") - .1, ps[3], -.45), busto(t[0] - .1, ps[3], -.6, 4.4), toma(t[1] + .1, (-1.4, 9.0, .6), (-1.8, 8.4, 1.0), (-2.4, 0, 2.3), sigue=con(m, 3), lente=26), busto(t[3] - .1, ps[3], .7, 4.6)],
                  latigos=[t[0] - .1, t[3] - .1], temblores=[(t[1], 90, .03)])
         return e
 
@@ -118,7 +118,7 @@ if bpy is not None:
         e.cifra(t1, w("cristiano") - .05, "129", "MESSI", "celeste")
         e.cifra(t2, 99, "{}", "CRISTIANO", "amarillo", [(t2 - .1, 129), (t2 + .6, 140)])
         e.fx("golpe", t0=t2 + .6, dur=.35)
-        e.planos([busto(0, a, .6), busto(w("cristiano") - .1, c, -.6), toma(t2 - .1, (0, 10.4, 3.8), (0, 9.8, 4.2), (0, 0, 3.6), sigue=con(m, 0), lente=25)], latigos=[0, w("cristiano") - .1, t2 - .1], temblores=[(t2 + .6, 10, .07)])
+        e.planos([busto(0, a, .6), cara(t1, a, -.45), busto(w("cristiano") - .1, c, -.6), toma(t2 - .1, (0, 10.4, 3.8), (0, 9.8, 4.2), (0, 0, 3.6), sigue=con(m, 0), lente=25), cara(t3 - .05, c, .45), esquina(w("más") + .1, a, 1, 3.4, 4.4, .6, 2.6, 1.6, lente=20)], latigos=[0, w("cristiano") - .1, t2 - .1], temblores=[(t2 + .6, 10, .07)])
         return e
 
     ESCENAS = {k[2:]: v for k, v in list(globals().items()) if k.startswith("s_")}

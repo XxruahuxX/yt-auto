@@ -343,6 +343,45 @@ if bpy is not None:
         """Medio cuerpo, con sitio para los contadores arriba y la cifra debajo de la cara."""
         return dict(t=t, sigue=p.pos, de=((lado, d, 1.72), (lado * .7, d - .4, 1.66)), mira=((0, 0, z), (0, 0, z)), lente=lente)
 
+    def cara(t, p, lado=.45, z=1.68, d=2.85, entra=.4, lente=34):
+        """Primerísimo plano que se va acercando, con la cara entre el marcador y los subtítulos. Para abrir un vídeo o partir un plano largo."""
+        return dict(t=t, sigue=p.pos, de=((lado, d, z + .12), (lado * .6, d - entra, z + .06)), mira=((0, 0, z), (0, 0, z)), lente=lente)
+
+    def detras(t, m, lado, lejos=5.2, alto=2.5, entra=.7, mx=.8, mz=.9, y=2.9, lente=24, q=.6):
+        """Tira y afloja en vertical, desde detrás del equipo `lado` (1 = izquierda de la pantalla): él delante y los rivales al fondo, a lo
+        largo de la cuerda. De frente no caben los dos. q: parte del vaivén de la cuerda que sigue la cámara."""
+        return dict(t=t, sigue=lambda u: Vector((q * m.x(u), 0, 0)), de=((lado * lejos, y, alto), (lado * (lejos - entra), y - .2, alto - .2)),
+                    mira=((-lado * mx, 0, mz), (-lado * mx, 0, mz)), lente=lente)
+
+    def enfila(t, m, lado, x=1.2, y=3.3, z=1.55, mx=1.9, mz=1.15, lente=22, q=.8):
+        """Los de un lado de la cuerda, uno detrás de otro y de tres cuartos, desde encima del foso."""
+        return dict(t=t, sigue=lambda u: Vector((q * m.x(u), 0, 0)), de=((-lado * x, y, z), (-lado * (x - .35), y - .35, z - .05)),
+                    mira=((lado * mx, 0, mz), (lado * mx, 0, mz)), lente=lente)
+
+    def esquina(t, p, lado, x=3.0, y=3.6, z=1.2, mx=1.9, mz=.6, entra=.35, lente=21):
+        """Varios en fila (tubos, cohetes, bolas) desde el lado de p: él, en primer término, y los demás en diagonal detrás. Sube con p."""
+        return dict(t=t, sigue=p.pos, de=((lado * x, y, z), (lado * (x - entra), y - .25, z)), mira=((-lado * mx, 0, mz), (-lado * mx, 0, mz)), lente=lente)
+
+    def vertigo(t, p, lado=1, x=1.3, y=3.1, z=3.5, mz=.2, lente=20):
+        """Desde encima de su cabeza: él cerca y, debajo, todo lo que ha subido."""
+        return dict(t=t, sigue=p.pos, de=((lado * x, y, z), (lado * x * .5, y - .3, z - .1)), mira=((0, 0, mz), (0, 0, mz)), lente=lente)
+
+    def subiendo(t, p, lado=1, x=1.4, y=3.2, z=-1.7, mz=1.0, lente=22):
+        """Contrapicado que sube con él: por debajo de los pies, con lo que lo empuja en primer término."""
+        return dict(t=t, sigue=p.pos, de=((lado * x, y, z), (lado * x * .6, y - .3, z + .3)), mira=((0, 0, mz), (0, 0, mz)), lente=lente)
+
+    def rodando(t, p, lado=1, z=-1.6, y=4.6, mz=.4, lente=20):
+        """A ras de nieve, delante de la bola: se viene encima y él va arriba. z: cuánto por debajo de sus pies (radio de la bola)."""
+        return dict(t=t, sigue=p.pos, de=((lado * .9, y + .2, z), (lado * .5, y - .4, z + .1)), mira=((0, 0, mz), (0, 0, mz)), lente=lente)
+
+    def carrera(t, p, lado, z=1.5, mz=.7, x=3.4, y=3.9, mx=2.1, lente=20):
+        """Varios sobre bolas, en diagonal: p, en primer término."""
+        return esquina(t, p, lado, x, y, z, mx, mz, .4, lente)
+
+    def torre(t, mz, x=0.0, d=5.6, lente=17, z=.8):
+        """A ras de suelo, mirando hacia arriba: lo alto que es."""
+        return toma(t, (x, d, z), (x * .7, d - .5, z + .1), (0, 0, mz), lente=lente)
+
     def _metalico(n, col, r=.24):
         m = mat(n, srgb(*col), r)
         m.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = .85

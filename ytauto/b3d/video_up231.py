@@ -35,7 +35,7 @@ if bpy is not None:
         for p, x, y, tx, col in ((a, t[0], t[1], "MESSI", (236, 110, 160)), (b, t[1], t[2], "CRISTIANO", NAR), (c, t[2], 99, "LAMINE", GRA_)):
             nombre(e, x + .06, y - .05, tx, p, col)
         e.fx("golpe", t0=0, dur=.35)
-        e.planos([ancha(0, m, 9.0, 2.5, 1.9), busto(t[0], a, .7), busto(t[1], b, .4), busto(t[2], c, -.7)], latigos=t, temblores=[(0, 9, .05)])
+        e.planos([cara(0, b, -.45, 1.84), carrera(.55, a, 1, 1.4, .9), rodando(1.1, b, 1, -.6, 4.2, .7), carrera(1.62, c, -1, 1.4, .9), busto(t[0], a, .7), busto(t[1], b, .4), busto(t[2], c, -.7)], latigos=[.55, 1.1, 1.62] + t, temblores=[(0, 9, .05)])
         return e
 
     def s_lamine(sc, dur):
@@ -68,7 +68,7 @@ if bpy is not None:
         e.cifra(t1, t2 - .1, str(CRIS), "CRISTIANO", "naranja")
         e.cifra(t2, 99, "¡EMPATE!", "19 AÑOS CONTRA 41", "amarillo")
         e.fx("golpe", t0=t2, dur=.35)
-        e.planos([busto(0, c, -.7, 4.2), ancha(t1 - .1, m, 9.6, 2.7, 2.5), busto(w("uno", 2) - .1, l, .6, 4.2), ancha(w("dobla") - .15, m, 9.2, 2.7, 2.5)], latigos=[0, w("uno", 2) - .1, w("dobla") - .15], temblores=[(t2, 9, .06)])
+        e.planos([busto(0, c, -.7, 4.2), rodando(t1 - .1, c, -1, -1.2), ancha(w("y", 2) - .05, m, 9.6, 2.7, 2.5), carrera(t2 - .1, c, -1), busto(w("uno", 2) - .1, l, .6, 4.2), ancha(w("dobla") - .15, m, 9.2, 2.7, 2.5)], latigos=[0, w("uno", 2) - .1, w("dobla") - .15], temblores=[(t2, 9, .06)])
         return e
 
     def s_messi(sc, dur):
@@ -86,7 +86,7 @@ if bpy is not None:
         e.cifra(t1, t2 - .15, str(MESSI_), "MESSI", "celeste")
         e.cifra(t2 - .1, 99, "¡A LOS DOS!", f"{MESSI_} CONTRA 35", "amarillo")
         e.fx("golpe", t0=t1 + .45, dur=.35)
-        e.planos([busto(0, a, .6, 4.2), ancha(t1 - .15, m, 11.4, 3.0, 3.0)], latigos=[0, t1 - .15], temblores=[(t1 + .45, 9, .06)])
+        e.planos([busto(0, a, .6, 4.2), rodando(t1 - .15, a, 1), carrera(w("los") - .1, l, 1), ancha(w("dos") - .1, m, 11.4, 3.0, 3.0)], latigos=[0, t1 - .15, w("los") - .1], temblores=[(t1 + .45, 9, .06)])
         return e
 
     def s_raro(sc, dur):
@@ -119,7 +119,7 @@ if bpy is not None:
         e.cifra(t1, t2 - .15, str(KANE_), "HARRY KANE", "rojo")
         e.cifra(t2, 99, "BALÓN DE ORO", "", "amarillo")
         e.fx("golpe", t0=t2, dur=.35)
-        e.planos([busto(0, k, -.7, 4.2), ancha(t1 - .1, m, 10.8, 3.0, 3.1), busto(t2 - .1, k, -.6, 5.6, 1.95), ancha(t2 + 1.0, m, 11.4, 3.2, 3.5)], latigos=[0, t2 - .1], temblores=[(t1 + .45, 9, .05), (t2, 9, .06)])
+        e.planos([busto(0, k, -.7, 4.2), rodando(t1 - .1, k, -1, -1.9), carrera(w("seis") + .1, k, -1), busto(t2 - .1, k, -.6, 5.6, 1.95)], latigos=[0, w("seis") + .1, t2 - .1], temblores=[(t1 + .45, 9, .05), (t2, 9, .06)])
         return e
 
     ESCENAS = {k[2:]: v for k, v in list(globals().items()) if k.startswith("s_")}

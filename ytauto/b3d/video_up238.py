@@ -34,7 +34,7 @@ if bpy is not None:
         nombre(e, t1, t2 - .05, "ANTES DE LOS 30", a, ROJ)
         nombre(e, t2 + .05, 99, "DESPUÉS", b, NAR)
         e.fx("golpe", t0=0, dur=.35)
-        e.planos([ancha(0, m, 9.0), busto(t1 - .1, a, .8), busto(t2, b, -.8)], latigos=[t1 - .1, t2], temblores=[(0, 9, .05)])
+        e.planos([cara(0, b, -.45, 1.84), carrera(.6, a, 1, 1.4, .8), rodando(1.2, b, -1, -1.0, 4.4, .5), busto(t1 - .1, a, .8), busto(t2, b, -.8)], latigos=[.6, 1.2, t1 - .1, t2], temblores=[(0, 9, .05)])
         return e
 
     def s_joven(sc, dur):
@@ -54,7 +54,8 @@ if bpy is not None:
         for x, y, tx in ((t[1], t[2], "SPORTING"), (t[2], t[3], "UNITED"), (t[3], t[4], "REAL MADRID")):
             e.cifra(x, y - .05, tx, "", "blanco")
         e.cifra(t[4], 99, "{}", "GOLES", "rojo", [(t[4], 400), (t[4] + .7, ANTES)])
-        e.planos([busto(0, ps[0], .8, 4.6), busto(t[2] - .05, ps[1], -.7, 4.6), busto(t[3] - .05, ps[2], .7, 4.6), ancha(t[4], m, 9.8, 3.0, 3.3)], latigos=[t[2] - .05, t[3] - .05, t[4]])
+        e.planos([busto(0, ps[0], .8, 4.6), cara(t[0] - .05, ps[0], -.45), rodando(t[1] - .05, ps[0], 1, -.35, 4.2, .5), busto(t[2] - .05, ps[1], -.7, 4.6), busto(t[3] - .05, ps[2], .7, 4.6), rodando(t[4], ps[2], -1, -1.8, 4.8, .3), ancha(w("sesenta"), m, 9.8, 3.0, 3.3)],
+                 latigos=[t[2] - .05, t[3] - .05, t[4]])
         return e
 
     def s_viejo(sc, dur):
@@ -74,7 +75,7 @@ if bpy is not None:
         e.cifra(t[0], t[1] - .1, "0", "OTRA VEZ, CON 30 AÑOS", "naranja")
         for x, y, tx in ((t[1], t[2], "MÁS MADRID"), (t[2], t[3], "JUVENTUS"), (t[3], 99, "UNITED OTRA VEZ")):
             e.cifra(x, y - .05, tx, "", "blanco")
-        e.planos([ancha(0, m, 10.2, 2.8, 3.0), busto(t[0] - .25, ps[0], -.7, 4.4), busto(t[2] - .05, ps[1], .7, 4.6), ancha(t[3] - .05, m, 10.2, 2.8, 3.0)], latigos=[t[0] - .25, t[2] - .05, t[3] - .05])
+        e.planos([ancha(0, m, 10.2, 2.8, 3.0), busto(t[0] - .25, ps[0], -.7, 4.4), carrera(w("años") - .05, ps[0], -1, 1.5, 1.5, 3.9, 5.0), cara(t[1] - .12, ps[0], .45), busto(t[2] - .05, ps[1], .7, 4.6), ancha(t[3] - .05, m, 10.2, 2.8, 3.0)], latigos=[t[0] - .25, t[2] - .05, t[3] - .05])
         return e
 
     def s_empate(sc, dur):
@@ -91,7 +92,7 @@ if bpy is not None:
         e.cifra(t[2], t[3] - .05, "463", "", "blanco")
         e.cifra(t[3], 99, "¡EMPATE!", "463 A 463", "amarillo")
         e.fx("golpe", t0=t[3], dur=.35)
-        e.planos([busto(0, b, -.7, 4.4), ancha(t[1] - .1, m, 10.6, 3.0, 3.1)], latigos=[t[1] - .1], temblores=[(t[3], 10, .07)])
+        e.planos([busto(0, b, -.7, 4.4), rodando(t[1] - .1, b, -1), carrera(t[2] - .07, a, 1), carrera(w("sesenta") + .25, b, -1), cara(w("tres") - .05, b, -.45), ancha(t[3] - .1, m, 10.0, 3.0, 3.0)], latigos=[t[1] - .1, t[2] - .07, w("sesenta") + .25, t[3] - .1], temblores=[(t[3], 10, .07)])
         return e
 
     def s_raro(sc, dur):
@@ -125,7 +126,7 @@ if bpy is not None:
         e.cifra(t1, t2 - .1, "463", "ANTES DE LOS 30", "rojo")
         e.cifra(t3 - .05, 99, "{}", "DESPUÉS DE LOS 30", "amarillo", [(t3 - .05, ANTES), (t3 + .7, DESPUES)])
         e.fx("golpe", t0=t3 + .7, dur=.35)
-        e.planos([busto(0, a, .7, 4.4), busto(t2 - .15, b, -.7, 4.4), ancha(t3 - .1, m, 11.2, 3.2, 3.5)], latigos=[t2 - .15, t3 - .1], temblores=[(t3 + .7, 10, .07)])
+        e.planos([busto(0, a, .7, 4.4), rodando(t1 - .06, a, 1, -1.8), cara(w("sesenta") + .1, a, -.45), busto(t2 - .15, b, -.7, 4.4), rodando(t3 - .1, b, -1, -1.8), carrera(w("veintinueve") + .15, b, -1), ancha(t3 + 1.3, m, 11.2, 3.2, 3.5)], latigos=[t2 - .15, t3 - .1, w("veintinueve") + .15], temblores=[(t3 + .7, 10, .07)])
         return e
 
     ESCENAS = {k[2:]: v for k, v in list(globals().items()) if k.startswith("s_")}

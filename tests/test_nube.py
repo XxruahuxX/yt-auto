@@ -70,3 +70,12 @@ def test_plan_dice_cuantas_partes_hay(tmp_path, monkeypatch, capsys):
     nube.plan()
     d = dict(x.split("=", 1) for x in capsys.readouterr().out.strip().splitlines())
     assert int(d["partes"]) == len(json.loads(d["matriz"])["include"]) and d["num"] == "195-v2"
+
+
+def test_elegidos_escena_entera_o_tramos():
+    """Para cambiar unas cámaras sin repetir el vídeo."""
+    esc = _escenas(10, 20)
+    assert nube.elegidos(["e0", "e1:3-5,9-9"], esc) == {("e0", f) for f in range(1, 11)} | {("e1", f) for f in (3, 4, 5, 9)}
+    for mal in ("e2", "e1:15-21", "e1:0-4", "e1:9-7"):
+        with pytest.raises(ValueError):
+            nube.elegidos([mal], esc)

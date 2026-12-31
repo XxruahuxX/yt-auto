@@ -4,6 +4,7 @@
     python -m ytauto.nube repetir 134 v2                                         -> lo rehace con el motor de ahora, desde la rama actual
     python -m ytauto.nube estrenar guiones/155_x.yaml video_x v2                 -> como pedir, desde la rama actual (sin rama render/155)
     python -m ytauto.nube completar 230 v2 EJECUCIÓN[,OTRA]                      -> si una parte se cortó: rehace solo lo que falta y monta
+    python -m ytauto.nube completar 230 v3 EJECUCIÓN gancho cierre:40-95,120-140 -> rehace esa escena y esos fotogramas; el resto, de EJECUCIÓN
     python -m ytauto.nube bajar 134 [CARPETA]                                    -> descarga el vídeo terminado (134-v2 si es repetido)
 
 `pedir` necesita que la voz Orus del guion ya esté en la caché (python -m ytauto.tts_gemini guiones/X.yaml):
@@ -69,6 +70,21 @@ def trozos(escenas: list[dict], maquinas: int = MAQUINAS) -> list[dict]:
             a, b = n * i // k + 1, n * (i + 1) // k
             out.append(dict(escena=e["anim"].removeprefix("x_3d_"), dur=e["dur"], desde=a, hasta=b))
     assert sum(t["hasta"] - t["desde"] + 1 for t in out) == total
+    return out
+
+
+def elegidos(solo, escenas: list[dict]) -> set[tuple[str, int]]:
+    """Qué fotogramas piden «gancho» (la escena entera) o «gancho:1-40,90-120» (solo esos)."""
+    n, out = {e["anim"].removeprefix("x_3d_"): e["n"] for e in escenas}, set()
+    for s in solo:
+        nom, _, tramos = s.partition(":")
+        if nom not in n:
+            raise ValueError(f"No hay ninguna escena «{nom}»: {', '.join(n)}")
+        for tramo in tramos.split(",") if tramos else [f"1-{n[nom]}"]:
+            a, b = (int(x) for x in tramo.split("-"))
+            if not 1 <= a <= b <= n[nom]:
+                raise ValueError(f"{nom} tiene {n[nom]} fotogramas: {tramo} no vale")
+            out |= {(nom, f) for f in range(a, b + 1)}
     return out
 
 
@@ -156,8 +172,9 @@ def repetir(num: str, version: str = "v2", fotogramas_de: str = "") -> dict:
 
 def completar(num: str, version: str, runs: str, *solo: str) -> list[dict]:
     """Un render que se quedó a medias: rehace solo los fotogramas que no guardaron las ejecuciones `runs` (una o varias, con comas;
-    sus partes duran un día) y monta con los de todas. Mismo pedido, en un commit nuevo de la rama actual. solo: escenas que se
-    rehacen enteras (las demás tienen que acabar en `runs` antes que estas). Si no falta ninguno, solo se repite el montaje."""
+    sus partes duran un día) y monta con los de todas. Mismo pedido, en un commit nuevo de la rama actual. solo: escenas enteras o
+    tramos que se rehacen, como «cierre:40-95» (el resto tiene que acabar en `runs` antes que esto): para cambiar unas cámaras sin
+    repetir el vídeo. Si no falta ninguno, solo se repite el montaje."""
     if _git("status", "--porcelain", "--", "ytauto", "guiones", ".github"):
         raise RuntimeError("Hay cambios sin guardar: haz commit antes de pedir el render.")
     repo = "/".join(_git("remote", "get-url", "origin").removesuffix(".git").split("/")[-2:])
@@ -175,7 +192,8 @@ def completar(num: str, version: str, runs: str, *solo: str) -> list[dict]:
             if m and (f"f-{m[1]}-{m[2]}" in guardadas or t["status"] == "in_progress"):
                 hechas |= {(m[1], f) for f in range(int(m[2]), int(m[3]) + 1)}
     ts, nombres = [], [e["anim"].removeprefix("x_3d_") for e in p["escenas"]]
-    huecos = [[f for f in range(1, e["n"] + 1) if (nom in solo if solo else (nom, f) not in hechas)] for nom, e in zip(nombres, p["escenas"])]
+    pedidos = elegidos(solo, p["escenas"])
+    huecos = [[f for f in range(1, e["n"] + 1) if ((nom, f) in pedidos if solo else (nom, f) not in hechas)] for nom, e in zip(nombres, p["escenas"])]
     parte = min(MAX_PARTE, max(12, -(-sum(map(len, huecos)) // MAQUINAS)))      # si falta poco, trozos cortos: acaba antes
     for nom, e, faltan_ in zip(nombres, p["escenas"], huecos):
         while faltan_:                                       # tramos seguidos
