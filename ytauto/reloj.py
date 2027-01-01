@@ -92,6 +92,7 @@ def medir(guion: str) -> None:
     from faster_whisper import WhisperModel
 
     from . import tts_gemini as T
+    from .cifras import no_casan
 
     def leer(p):
         w = wave.open(str(p))
@@ -107,6 +108,9 @@ def medir(guion: str) -> None:
         e = sc["anim"].removeprefix("x_3d_")
         d[e] = {"dur": round(dur, 3), "p": casar(sc["say"], oidas, T._dur(p) + ENTRADA)}
         print(e, round(dur, 2), " ".join(f"{a}@{b}" for a, b in d[e]["p"]))
+        libre, _ = m.transcribe(leer(p), language="es", beam_size=5)      # sin darle el guion: si no, oye lo que espera oír
+        if mal := no_casan(sc["say"], " ".join(x.text for x in libre)):
+            print(f"  ¡OJO! {e}: {mal}. Escúchala o repite esa frase antes de hacer el vídeo.")
     CARPETA.mkdir(parents=True, exist_ok=True)
     num = re.match(r"\d+", Path(guion).name)[0]
     (CARPETA / f"{num}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf8")
