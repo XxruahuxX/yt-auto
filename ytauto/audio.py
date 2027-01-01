@@ -195,6 +195,42 @@ def _place(track: np.ndarray, start: float, sig: np.ndarray) -> None:
         track[p:end] += sig[: end - p]
 
 
+def _nivel(x: np.ndarray, seg: float) -> np.ndarray:
+    """Nivel eficaz en una ventana de `seg` segundos centrada en cada muestra."""
+    m = int(seg * SR)
+    c = np.concatenate([[0.0], np.cumsum(np.pad(x ** 2, (m // 2, m - m // 2)))])
+    return np.sqrt(np.maximum(0, c[m:m + len(x)] - c[:len(x)]) / m)
+
+
+def _deja_oir(voz: np.ndarray, fx: np.ndarray, margen: float) -> np.ndarray:
+    """Recorta los efectos solo entre 300 y 4000 Hz, que es donde se entiende el habla, y solo mientras hay voz: ahí se quedan
+    `margen` dB por debajo. El golpe grave y el aire agudo no se tocan."""
+    f = np.fft.rfftfreq(len(fx), 1 / SR)
+    habla_hz = (f >= 300) & (f <= 4000)
+    medio = np.fft.irfft(np.fft.rfft(fx) * habla_hz, len(fx))
+    v = _nivel(np.fft.irfft(np.fft.rfft(voz) * habla_hz, len(voz)), 0.12)
+    paso = int(0.005 * SR)                              # se apartan 0,1 s antes de que empiece: «Quién» arranca flojo
+    q = np.pad(v[::paso], (0, 20), mode="edge")
+    luego = np.repeat(np.max([q[k:k + len(q) - 20] for k in range(21)], axis=0), paso)[:len(voz)]
+    s = _nivel(medio, 0.04)
+    tope = np.maximum(v, 0.35 * luego) * 10 ** (-margen / 20)
+    g = np.where((luego > 0.2 * np.percentile(v, 90)) & (s > tope), tope / np.maximum(s, 1e-9), 1.0)
+    m = int(0.03 * SR)
+    g = np.convolve(np.pad(np.maximum(g, 0.12), m, mode="edge"), np.ones(m) / m, mode="same")[m:-m]
+    return fx + medio * (g - 1)
+
+
+def bajo_la_voz(voz: np.ndarray, fx: np.ndarray, margen: float = 9.0) -> np.ndarray:
+    """Los efectos acompañan y no tapan: nunca más fuertes que la voz, a la mitad mientras habla y por debajo de ella donde se
+    entiende el habla. Sin esto, el «boom» del inicio se comía la primera palabra del gancho."""
+    pico = np.abs(voz).max()
+    if not pico:
+        return fx
+    env = np.convolve(np.abs(voz), np.ones(2205) / 2205, mode="same")
+    duck = np.convolve(np.where(env > 0.10 * pico, 0.5, 1.0), np.ones(3307) / 3307, mode="same")
+    return _deja_oir(voz, np.tanh(fx * duck / 0.6) * 0.6 * pico * 0.88, margen)
+
+
 def mix(total: float, voices: list[tuple[float, np.ndarray]], sfx: list[tuple[float, str]],
         out: Path, music_gain: float = 0.15, bpm: int = 104) -> None:
     n = int(total * SR)
@@ -211,7 +247,7 @@ def mix(total: float, voices: list[tuple[float, np.ndarray]], sfx: list[tuple[fl
     k = int(0.4 * SR)
     fade[:k] = np.linspace(0, 1, k)
     fade[-k:] = np.linspace(1, 0, k)
-    master = voice + fx + bed * music_gain * duck * fade
+    master = voice + bajo_la_voz(voice, fx) + bed * music_gain * duck * fade
     master /= max(1.0, np.abs(master).max() / 0.95)
     with wave.open(str(out), "wb") as w:
         w.setnchannels(1)

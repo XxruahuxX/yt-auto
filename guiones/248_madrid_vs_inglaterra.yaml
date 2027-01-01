@@ -41,6 +41,6 @@ scenes:
     sfx: ["pop@0.20", "whoosh@1.80", "pop@2.30"]
   - anim: x_3d_cierre
     say: "Inglaterra entera, quince. El Real Madrid... ¡quince! Empate."
-    pause: 0.7
+    pause: 0.5
     highlight: ""
     sfx: ["pop@1.20", "whoosh@1.90", "pop@2.62", "whoosh@3.00", "boom@3.28"]

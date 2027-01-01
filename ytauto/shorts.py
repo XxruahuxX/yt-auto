@@ -608,6 +608,75 @@ def _pretts(spec: dict, tmp: Path) -> list[float] | None:
         return None
 
 
+def _linea(spec: dict, tmp: Path, karaoke: bool) -> tuple[list, list, list, float]:
+    """La línea de tiempo del guion: (segundo, escena, habla, duración), las voces y los efectos con su segundo, y el total."""
+    from . import audio
+
+    linea, voices, sfx, t = [], [], [], 0.0
+    pre = _pretts(spec, tmp)
+    for i, sc in enumerate(spec["scenes"]):
+        wav = tmp / f"{i}.wav"
+        speech = pre[i] if pre else tts(sc.get("say") or sc["text"], wav)
+        dur = speech + sc.get("pause", 0.05 if karaoke else 0.15) + 0.15
+        voices.append((t + 0.15, audio.read_wav(wav)))
+        sfx.append((max(0.0, t - 0.1), "whoosh"))
+        if sc.get("big"):
+            sfx.append((t + 0.1, "pop"))
+        if sc.get("tiles"):
+            n = len(sc["tiles"])
+            span = max(min(speech * 0.6, 0.12 * n), 0.3)
+            sfx += [(t + 0.15 + span * k / n, "tick") for k in range(n)]
+        a = sc.get("anim")
+        if a == "meteorito":
+            sfx.append((t + 0.15, "fall"))
+        elif a == "impacto":
+            sfx += [(t, "fall"), (t + 1.0, "boom")]
+        elif a == "airburst":
+            sfx.append((t + 0.9, "boom"))
+        elif a == "crater":
+            sfx += [(t + 0.6 + k * 0.16, "tick") for k in range(11)]
+        elif a == "mordisco":
+            sfx.append((t + 0.9, "pop"))
+        elif a == "cola":
+            sfx.append((t + 0.35, "pop"))
+        elif a == "presa":
+            sfx += [(t + 0.15 + k * 0.18, "tick") for k in range(12)]
+        elif a == "porteria_cero":
+            sfx.append((t + 0.3, "ding"))
+        elif a == "suspendido":
+            sfx.append((t + 0.55, "pop"))
+        for name in sc.get("sfx", []):
+            if name == "segundos":
+                sfx += [(t + k, "tick") for k in range(1, int(dur))]
+            elif name == "countdown":
+                sfx += [(t + 0.15 + k * speech / 3, "tick") for k in range(3)]
+            else:                                   # «nombre@segundos» fija el instante dentro de la escena
+                nm, _, off = name.partition("@")
+                sfx.append((t + (float(off) if off else 0.15), nm))
+        linea.append((t, sc, speech, dur))
+        t += dur
+    return linea, voices, sfx, t
+
+
+def rehacer_sonido(script_path: str | Path, video: str | Path, salida: str | Path) -> float:
+    """Vuelve a mezclar la voz, la música y los efectos de un vídeo ya montado. La imagen se copia tal cual."""
+    from . import audio
+
+    spec = yaml.safe_load(Path(script_path).read_text(encoding="utf-8"))
+    karaoke = spec.get("style") == "karaoke"
+    hay = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)],
+                               check=True, capture_output=True, text=True).stdout)
+    with tempfile.TemporaryDirectory() as tmp:
+        mixwav = Path(tmp) / "mix.wav"
+        _, voices, sfx, total = _linea(spec, Path(tmp), karaoke)
+        if abs(hay - total) > 0.1:
+            raise RuntimeError(f"El vídeo dura {hay:.2f} s y el guion {total:.2f} s: no son el mismo montaje")
+        audio.mix(total, voices, sfx, mixwav, bpm=124 if karaoke else 104)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-i", str(mixwav), "-map", "0:v", "-map", "1:a",
+                        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(salida)], check=True)
+    return total
+
+
 def render(script_path: str | Path, out_path: str | Path) -> float:
     from . import audio
 
@@ -618,55 +687,15 @@ def render(script_path: str | Path, out_path: str | Path) -> float:
     karaoke = spec.get("style") == "karaoke"
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
-        scenes, voices, sfx, t = [], [], [], 0.0
-        pre = _pretts(spec, tmp)
-        for i, sc in enumerate(spec["scenes"]):
-            wav = tmp / f"{i}.wav"
-            speech = pre[i] if pre else tts(sc.get("say") or sc["text"], wav)
-            dur = speech + sc.get("pause", 0.05 if karaoke else 0.15) + 0.15
-            voices.append((t + 0.15, audio.read_wav(wav)))
-            sfx.append((max(0.0, t - 0.1), "whoosh"))
-            if sc.get("big"):
-                sfx.append((t + 0.1, "pop"))
-            if sc.get("tiles"):
-                n = len(sc["tiles"])
-                span = max(min(speech * 0.6, 0.12 * n), 0.3)
-                sfx += [(t + 0.15 + span * k / n, "tick") for k in range(n)]
-            a = sc.get("anim")
-            if a == "meteorito":
-                sfx.append((t + 0.15, "fall"))
-            elif a == "impacto":
-                sfx += [(t, "fall"), (t + 1.0, "boom")]
-            elif a == "airburst":
-                sfx.append((t + 0.9, "boom"))
-            elif a == "crater":
-                sfx += [(t + 0.6 + k * 0.16, "tick") for k in range(11)]
-            elif a == "mordisco":
-                sfx.append((t + 0.9, "pop"))
-            elif a == "cola":
-                sfx.append((t + 0.35, "pop"))
-            elif a == "presa":
-                sfx += [(t + 0.15 + k * 0.18, "tick") for k in range(12)]
-            elif a == "porteria_cero":
-                sfx.append((t + 0.3, "ding"))
-            elif a == "suspendido":
-                sfx.append((t + 0.55, "pop"))
-            for name in sc.get("sfx", []):
-                if name == "segundos":
-                    sfx += [(t + k, "tick") for k in range(1, int(dur))]
-                elif name == "countdown":
-                    sfx += [(t + 0.15 + k * speech / 3, "tick") for k in range(3)]
-                else:                                   # «nombre@segundos» fija el instante dentro de la escena
-                    nm, _, off = name.partition("@")
-                    sfx.append((t + (float(off) if off else 0.15), nm))
+        linea, voices, sfx, total = _linea(spec, tmp, karaoke)
+        scenes = []
+        for t, sc, speech, dur in linea:
             ks = KScene(sc, speech, dur) if karaoke else Scene(sc, default_label, speech, dur)
             if karaoke:
                 ks.word_mode = spec.get("caption") in ("palabra", "par")
                 ks.pair_mode = spec.get("caption") == "par"
                 ks.cap_y = spec.get("caption_y", 1150)
             scenes.append((t, ks))
-            t += dur
-        total = t
         # retención: golpe de zoom + sonido en cada palabra clave (máx. uno cada 0,7 s)
         punches = []
         if karaoke:
