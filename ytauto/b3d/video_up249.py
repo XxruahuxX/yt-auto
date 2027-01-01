@@ -8,7 +8,7 @@ if bpy is not None:
     from .duelo_kit import *
     from .duelo_mundos import *
 
-    N, F, ETQ = "249", (AMA, ALB), ("BRASIL SIN PELÉ", "ARGENTINA SIN MARADONA")
+    N, F, ETQ = "249", (AMA, ALB), ("BRASIL", "ARGENTINA")
     ROM = lambda: jug("romario", AMA, "11", "rapado", "negro", "morena", **_BRA)
     GAR = lambda: jug("garrincha", AMA, "7", "raya", "negro", "morena", **_BRA)
     KEM = lambda: jug("kempes", ALB, "10", "raya", "castano", "clara", mel=.3, **_ARG)
@@ -51,7 +51,7 @@ if bpy is not None:
 
     def lado_a(t, z=2.8):
         """La balanza en diagonal, desde el plato de Brasil."""
-        return toma(t, (4.5, 5.2, z), (4.2, 4.9, z), (.47, 0, 1.92), lente=22)
+        return toma(t, (3.9, 6.2, z), (3.6, 5.9, z), (.6, 0, 2.0), lente=22)
 
     def lado_b(t, z=2.8):
         """Lo mismo, desde el plato de Argentina."""

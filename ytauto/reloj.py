@@ -41,6 +41,12 @@ def estimar(texto: str, pausa: float = 0.05) -> dict:
     return {"dur": round(t - 0.2 + pausa + 0.1, 2), "p": fuera, "estimado": True}
 
 
+def acierto(texto: str, oidas: list[tuple[str, float]]) -> int:
+    """Cuántas palabras del guion se oyeron. Con el guion de pista, la transcripción a veces se come media frase corta."""
+    a, b = [limpia(p) for p in palabras(texto)], [limpia(p) for p, _ in oidas]
+    return sum(m.size for m in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks())
+
+
 def casar(texto: str, oidas: list[tuple[str, float]], fin: float) -> list[list]:
     """Pone a cada palabra del guion el tiempo de la que se oyó; las que no casan, repartidas entre sus vecinas."""
     suyas = palabras(texto)
@@ -105,10 +111,11 @@ def medir(guion: str) -> None:
         dur = T._dur(p) + sc.get("pause", .05) + .15
         s, _ = m.transcribe(leer(p), language="es", word_timestamps=True, initial_prompt=sc["say"])
         oidas = [(w.word.strip(), w.start + ENTRADA) for x in s for w in x.words]
+        libre = list(m.transcribe(leer(p), language="es", beam_size=5, word_timestamps=True)[0])      # sin darle el guion: si no, oye lo que espera oír
+        oidas = max(oidas, [(w.word.strip(), w.start + ENTRADA) for x in libre for w in x.words], key=lambda o: acierto(sc["say"], o))
         e = sc["anim"].removeprefix("x_3d_")
         d[e] = {"dur": round(dur, 3), "p": casar(sc["say"], oidas, T._dur(p) + ENTRADA)}
         print(e, round(dur, 2), " ".join(f"{a}@{b}" for a, b in d[e]["p"]))
-        libre, _ = m.transcribe(leer(p), language="es", beam_size=5)      # sin darle el guion: si no, oye lo que espera oír
         if mal := no_casan(sc["say"], " ".join(x.text for x in libre)):
             print(f"  ¡OJO! {e}: {mal}. Escúchala o repite esa frase antes de hacer el vídeo.")
     CARPETA.mkdir(parents=True, exist_ok=True)

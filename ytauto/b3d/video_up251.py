@@ -127,7 +127,7 @@ if bpy is not None:
         e.cifra(t1, t2 - .15, "1966", "EN CASA", "blanco")
         e.cifra(t2, 99, "¡CERO!", "INGLATERRA", "rojo")
         e.fx("golpe", t0=t2 + .2, dur=.35)
-        e.planos([busto(0, b, -.6, 4.6, 1.75), toma(t2 - .2, (.5, 8.2, 2.6), (.3, 7.6, 2.4), (0, 0, 1.5), (0, 0, .5), lente=25)], latigos=[0, t2 - .2], temblores=[(t2 + .25, 12, .08)])
+        e.planos([busto(0, b, -.6, 4.6, 1.75), toma(t2 - .2, (.5, 9.0, 2.6), (.3, 8.6, 2.5), (0, 0, 2.0), (0, 0, 1.2), lente=25)], latigos=[0, t2 - .2], temblores=[(t2 + .25, 12, .08)])
         return e
 
     ESCENAS = {k[2:]: v for k, v in list(globals().items()) if k.startswith("s_")}

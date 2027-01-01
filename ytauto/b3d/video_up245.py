@@ -98,7 +98,7 @@ if bpy is not None:
             humo((0, .5, 0.55 + 17.0 * D + 3.0), x, (255, 236, 170), 6, .5, 40 + i)
         fijo = Vector((0, 0, 16.4 * D))
         e = m.e
-        e.cifra(t0 + paso * .62, t1 - .05, "{}", "VECES", "amarillo", [(0, 0)] + ca)
+        e.cifra(t0 + paso * .62, t1 - .05, "{}", "DE 9", "amarillo", [(0, 0)] + ca)
         e.cifra(t1, 99, "OCTAVOS", "8 DE LOS ÚLTIMOS 9", "rojo")
         e.fx("golpe", t0=t1, dur=.35)
         e.planos([busto(0, p, .6, 4.4), cara(w("raro") - .1, p, -.45, 1.74), toma(t0 - .1, (1.0, 8.6, 1.8), (.6, 8.0, 2.0), (0, 0, 2.5), sigue=lambda t: fijo, lente=26),

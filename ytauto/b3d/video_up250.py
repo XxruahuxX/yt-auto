@@ -42,7 +42,7 @@ if bpy is not None:
         nombre(e, t1 + .06, t2 - .05, "MESSI", l, CEL)
         nombre(e, t2 + .06, 99, "CRISTIANO", c, ROJ)
         e.fx("golpe", t0=0, dur=.35)
-        e.planos([cara(0, l, .45, 1.8), arriba(.5, m, 0, 8.4), esquina(w("goles") - .05, c, -1), busto(t1, l, .6, 4.4), busto(t2, c, -.7, 4.4)], latigos=[.5, t1, t2], temblores=[(0, 60, .015)])
+        e.planos([cara(0, l, .45, 1.8), arriba(.5, m, 0, 8.4), esquina(w("goles") + .12, c, -1), busto(t1, l, .6, 4.4), busto(t2, c, -.7, 4.4)], latigos=[.5, t1, t2], temblores=[(0, 60, .015)])
         return e
 
     def s_cris(sc, dur):
@@ -85,7 +85,7 @@ if bpy is not None:
         e = m.e
         nombre(e, .1, t0 - .1, "JUNINHO", j, AZU)
         e.cifra(t1, 99, "{}", "JUNINHO", "celeste", cl)
-        e.planos([busto(0, j, .7, 4.8), toma(t0 - .1, (-1.3, 5.6, .5), (-1.0, 5.3, .7), (0, 0, 1.35), sigue=j.pos, lente=25), arriba(t1 - .35, m, 1, 8.4)], latigos=[0, t1 - .35], temblores=[(t1 + .6, 8, .05)])
+        e.planos([busto(0, j, .7, 4.8), toma(t0 - .1, (-1.3, 6.0, .6), (-1.0, 5.7, .8), (0, 0, 1.8), sigue=j.pos, lente=25), arriba(t1 - .35, m, 1, 8.4)], latigos=[0, t1 - .35], temblores=[(t1 + .6, 8, .05)])
         return e
 
     def s_messi(sc, dur):
@@ -113,7 +113,7 @@ if bpy is not None:
         e = m.e
         e.cifra(t1, t2 - .1, "RÉCORD", "", "amarillo")
         e.cifra(t2, 99, "¿QUIÉN ES?", "", "blanco")
-        e.planos([busto(0, l, .5, 4.4), cara(w("raro") - .1, l, -.45, 1.74), arriba(t1 - .15, m, 1, 9.0, .8), busto(t2 - .1, s, -.6, 4.2)], latigos=[t1 - .15, t2 - .1], temblores=[(t1, 40, .03)])
+        e.planos([busto(0, l, .5, 4.4), cara(w("raro") - .1, l, -.45, 1.74), arriba(t1 - .15, m, 0, 9.0, .8), busto(t2 - .1, s, -.6, 4.2)], latigos=[t1 - .15, t2 - .1], temblores=[(t1, 40, .03)])
         return e
 
     def s_cierre(sc, dur):
