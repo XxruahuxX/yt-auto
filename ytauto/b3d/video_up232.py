@@ -1,9 +1,9 @@
 """232 «¿Qué pesa más: Cristiano solo o Mbappé, Haaland y Lamine juntos?»: una balanza y un kilo por gol.
-Guion: guiones/232_cristiano_vs_jovenes.yaml. Al cerrar 2026: Cristiano 992, Messi 937, Mbappé 465, Haaland 385, Lamine 75."""
+Guion: guiones/232_cristiano_vs_jovenes.yaml. Al cerrar 2026: Cristiano 992, Messi 937, Mbappé 461, Haaland 385, Lamine 75."""
 from . import duelo as du
 from .duelo import bpy
 
-CRI, MES, MBA, HAA, LAM = 992, 937, 465, 385, 75
+CRI, MES, MBA, HAA, LAM = 992, 937, 461, 385, 75
 DOS, TRES = MBA + HAA, MBA + HAA + LAM
 
 if bpy is not None:
@@ -83,10 +83,10 @@ if bpy is not None:
         caras(p, (t1, "picaro"), (t3, "grito"))
         caras(c, (t2, "enfadado"), (t3, "sorpresa"))
         e = m.e
-        nombre(e, t0 + .4, t1 - .1, "HAALAND", p, CEL)
+        nombre(e, t0 + .2, w("ochenta") - .1, "HAALAND", p, CEL)
         e.cifra(t1, w("entre") - .1, str(HAA), "GOLES", "celeste")
         e.cifra(t2, 99, str(DOS), "ENTRE LOS DOS", "amarillo")
-        e.planos([busto(0, p, -.7, 4.6), plato(t1 + .1, m, "b", .6, 5.2, 2.2), dict(ancha(w("entre") - .1, 0, 9.4), fin=4.433), lado_b(t2 + .1), busto(t3 - .05, c, -.7)], latigos=[0, w("entre") - .1, t3 - .05], temblores=[(t0 + .34, 9, .06), (t3, 60, .03)])
+        e.planos([busto(0, p, -.7, 4.6), plato(t1 + .1, m, "b", .6, 5.2, 2.2), ancha(w("entre") - .1, 0, 9.4), lado_b(t2 + .1), busto(t3 - .05, c, -.7)], latigos=[0, w("entre") - .1, t3 - .05], temblores=[(t0 + .34, 9, .06), (t3, 60, .03)])
         return e
 
     def s_lamine(sc, dur):
@@ -106,7 +106,7 @@ if bpy is not None:
         e.cifra(t1, w("con") - .05, str(LAM), "LAMINE", "rojo")
         e.cifra(w("diecinueve"), t2 - .1, "19 AÑOS", "", "blanco")
         e.cifra(t2, 99, "{}", "LOS TRES", "amarillo", cl)
-        e.planos([busto(0, p, .5, 4.4), dict(plato(w("con") - .1, m, "b", .6, 5.0, 2.2), fin=2.833), cara(w("años") - .1, p, -.45), dict(ancha(t2 - .1, 0, 9.4), fin=4.833), lado_a(w("entre") - .1)], latigos=[0, t2 - .1], temblores=[(t0 + .34, 7, .04)])
+        e.planos([busto(0, p, .5, 4.4), plato(w("con") - .1, m, "b", .6, 5.0, 2.2), cara(w("años") - .1, p, -.45), ancha(t2 - .1, 0, 9.4), lado_a(w("entre") - .1)], latigos=[0, t2 - .1], temblores=[(t0 + .34, 7, .04)])
         return e
 
     def s_raro(sc, dur):

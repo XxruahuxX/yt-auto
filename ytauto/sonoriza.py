@@ -321,37 +321,13 @@ def escenas(ruta: Path) -> list:
     return es
 
 
-def _nivel(x: np.ndarray, seg: float) -> np.ndarray:
-    """Nivel eficaz en una ventana de `seg` segundos centrada en cada muestra."""
-    m = int(seg * SR)
-    c = np.concatenate([[0.0], np.cumsum(np.pad(x ** 2, (m // 2, m - m // 2)))])
-    return np.sqrt(np.maximum(0, c[m:m + len(x)] - c[:len(x)]) / m)
-
-
-def _deja_oir(voz: np.ndarray, fx: np.ndarray, margen: float = 6.0) -> np.ndarray:
-    """Recorta los efectos solo entre 300 y 4000 Hz, que es donde se entiende el habla, y solo mientras hay voz: ahí se quedan
-    `margen` dB por debajo. El golpe grave y el aire agudo no se tocan."""
-    f = np.fft.rfftfreq(len(fx), 1 / SR)
-    habla_hz = (f >= 300) & (f <= 4000)
-    medio = np.fft.irfft(np.fft.rfft(fx) * habla_hz, len(fx))
-    v = _nivel(np.fft.irfft(np.fft.rfft(voz) * habla_hz, len(voz)), 0.12)
-    s = _nivel(medio, 0.04)
-    tope = v * 10 ** (-margen / 20)
-    g = np.where((v > 0.2 * np.percentile(v, 90)) & (s > tope), tope / np.maximum(s, 1e-9), 1.0)
-    m = int(0.03 * SR)
-    g = np.convolve(np.pad(np.maximum(g, 0.12), m, mode="edge"), np.ones(m) / m, mode="same")[m:-m]
-    return fx + medio * (g - 1)
-
-
 def mezclar(entrada: Path, escenas: list, salida: Path, solo: Path | None = None) -> dict:
     crudo = subprocess.run(["ffmpeg", "-v", "error", "-i", str(entrada), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], check=True, capture_output=True).stdout
     voz = np.frombuffer(crudo, np.float32).astype(np.float64)
     fx = pista(escenas, len(voz) / SR)[:len(voz)]
     fx = np.pad(fx, (0, len(voz) - len(fx)))
     pico = np.abs(voz).max()
-    env = np.convolve(np.abs(voz), np.ones(2205) / 2205, mode="same")
-    duck = np.convolve(np.where(env > 0.10 * pico, 0.5, 1.0), np.ones(3307) / 3307, mode="same")
-    fx = _deja_oir(voz, np.tanh(fx * duck / 0.6) * 0.6 * pico * 0.88)
+    fx = audio.bajo_la_voz(voz, fx)
     x = voz + fx
     x *= min(1.0, 0.98 / np.abs(x).max())
     if solo:

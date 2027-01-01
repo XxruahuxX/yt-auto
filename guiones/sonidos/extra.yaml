@@ -109,3 +109,54 @@
   cris: {mas: [[0.70, fuego, 0.8], [3.12, pasada, 0.5]]}
   raro: {mas: [[1.76, metal, 0.3], [1.86, metal, 0.3], [1.96, metal, 0.3], [2.06, metal, 0.3], [2.16, metal, 0.35], [3.42, resbalon, 0.45]]}
   cierre: {mas: [[1.62, fuego, 0.6], [2.45, pasada, 0.45], [3.32, publico, 0.7]]}
+231:
+  cierre: {mas: [[2.63, ding, 0.6]]}
+232:
+  gancho: {mas: [[0.02, metal, 0.45], [0.05, publico, 0.3]]}
+  mbappe: {mas: [[0.46, metal, 0.45]]}
+  haaland: {mas: [[0.43, metal, 0.45], [3.80, temblor, 0.5]]}
+  lamine: {mas: [[0.43, metal, 0.4]]}
+  raro: {mas: [[3.37, metal, 0.5]]}
+  cierre: {mas: [[2.80, metal, 0.7]]}
+233:
+  gancho: {mas: [[0.05, publico, 0.3]]}
+234:
+  gancho: {mas: [[0.05, publico, 0.3]]}
+  raro: {mas: [[3.85, ding, 0.4]]}
+235:
+  caen: {mas: [[2.05, burbuja, 0.5], [4.10, burbuja, 0.5]]}
+  ecuador: {mas: [[3.20, burbuja, 0.5]]}
+236:
+  gancho: {mas: [[0.02, silbato, 0.5], [0.05, publico, 0.35]]}
+  bale: {mas: [[3.72, publico, 0.45]]}
+237:
+  gancho: {mas: [[0.05, publico, 0.3]]}
+  ejercito: {mas: [[2.55, escape, 0.7]]}
+  amistosos: {mas: [[2.43, escape, 0.8]]}
+  raro: {mas: [[3.27, publico, 0.35], [4.39, publico, 0.4]]}
+238:
+  empate: {mas: [[3.95, ding, 0.5]]}
+  raro: {mas: [[1.85, metal, 0.35], [3.43, metal, 0.4], [3.45, ding, 0.4]]}
+241:
+  gancho: {mas: [[0.02, fuego, 0.5]]}
+  haaland: {mas: [[1.90, publico, 0.35]]}
+  cierre: {mas: [[2.63, pasada, 0.45]]}
+242:
+  athletic: {mas: [[1.95, burbuja, 0.5]]}
+243:
+  gancho: {mas: [[0.02, silbato, 0.5], [0.05, publico, 0.35]]}
+  barca: {mas: [[3.50, publico, 0.4]]}
+  madrid: {mas: [[3.75, publico, 0.4]]}
+  raro: {mas: [[3.27, metal, 0.4], [5.07, metal, 0.4]]}
+  total: {mas: [[1.43, metal, 0.4], [1.85, publico, 0.4]]}
+244:
+  bebe: {mas: [[1.71, ding, 0.4]]}
+246:
+  gancho: {mas: [[0.05, publico, 0.3]]}
+  messi: {mas: [[0.35, metal, 0.25], [0.50, metal, 0.25], [0.65, metal, 0.3]]}
+  portugal: {mas: [[1.20, metal, 0.25], [1.34, metal, 0.25], [1.48, metal, 0.3]]}
+248:
+  gancho: {mas: [[0.02, silbato, 0.5], [0.05, publico, 0.35]]}
+  nueve: {mas: [[0.75, metal, 0.3], [2.15, metal, 0.3]]}
+  raro: {mas: [[2.37, metal, 0.35]]}
+  cierre: {mas: [[2.65, metal, 0.4]]}
