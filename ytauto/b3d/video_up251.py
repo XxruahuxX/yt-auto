@@ -44,7 +44,7 @@ if bpy is not None:
         e = m.e
         e.titulo("¿Y SIN LOS MUNDIALES", "GANADOS EN CASA?")
         e.fx("golpe", t0=0, dur=.35)
-        e.planos([toma(0, (.6, 11.6, 3.4), (.3, 11.0, 3.6), (0, 0, 2.9), lente=25), busto(t2, ps[4], -.7, 4.6, 1.7)], latigos=[t2], temblores=[(0, 9, .05)])
+        e.planos([cara(0, ps[2], .45, 1.8), toma(.5, (.6, 11.6, 3.4), (.3, 11.0, 3.6), (0, 0, 2.9), lente=25), toma(w("ganados") - .1, (-5.2, 6.4, 2.2), (-4.8, 6.1, 2.6), (-.35, 0, 3.0), lente=22), busto(t2, ps[4], -.7, 4.6, 1.7), cara(w("sin") - .05, ps[4], .45, 1.74)], latigos=[.5, t2], temblores=[(0, 9, .05)])
         return e
 
     def s_uruguay(sc, dur):
@@ -59,7 +59,7 @@ if bpy is not None:
         e = m.e
         e.cifra(w("primero"), w("de") - .1, "1930", "EN CASA", "blanco")
         e.cifra(t2 - .05, 99, "2 → 1", "URUGUAY", "celeste")
-        e.planos([busto(0, u, .6, 5.0, 1.8), toma(w("de") - .1, (.5, 8.6, 3.0), (.3, 8.0, 2.8), (0, 0, 2.5), (0, 0, 2.2), lente=25)], latigos=[0, w("de") - .1], temblores=[(t2 + .28, 9, .07)])
+        e.planos([busto(0, u, .6, 5.0, 1.8), cara(w("primero") - .1, u, -.45, 1.74), toma(w("de") - .1, (.5, 8.6, 3.0), (.3, 8.0, 2.8), (0, 0, 2.5), (0, 0, 2.2), lente=25)], latigos=[0, w("de") - .1], temblores=[(t2 + .28, 9, .07)])
         return e
 
     def s_argentina(sc, dur):
@@ -76,7 +76,7 @@ if bpy is not None:
         e = m.e
         e.cifra(t1 - .05, w("italia") - .1, "3 → 2", "ARGENTINA", "celeste")
         e.cifra(t2 - .1, 99, "4 → 3", "ITALIA Y ALEMANIA", "blanco")
-        e.planos([busto(0, a, .5, 5.0, 1.85), toma(w("italia") - .1, (.4, 9.8, 4.6), (.2, 9.0, 4.2), (0, 0, 4.0), (0, 0, 3.4), lente=25)], latigos=[0, w("italia") - .1], temblores=[(t1 + .28, 9, .06), (t2 + .3, 12, .07)])
+        e.planos([busto(0, a, .5, 5.0, 1.85), toma(t1 - .2, (-1.2, 7.6, 4.4), (-.9, 7.2, 4.0), (0, 0, 3.7), (0, 0, 3.4), lente=25), busto(w("italia") - .1, i, .6, 5.0, 1.8), busto(w("alemania") - .1, g, -.6, 5.0, 1.8), toma(w("cuatro") - .1, (.4, 9.8, 4.6), (.2, 9.0, 4.2), (0, 0, 4.0), (0, 0, 3.4), lente=25)], latigos=[0, w("italia") - .1], temblores=[(t1 + .28, 9, .06), (t2 + .3, 12, .07)])
         return e
 
     def s_raro(sc, dur):
@@ -96,7 +96,8 @@ if bpy is not None:
         e.cifra(t1, t2 - .1, "2", "MUNDIALES EN CASA", "amarillo")
         e.cifra(t2, w("se") - .05, "0", "GANADOS EN CASA", "rojo")
         e.cifra(t3, 99, "5", "NO PIERDE NINGUNO", "amarillo")
-        e.planos([busto(0, b, .6, 4.8, 1.8), toma(w("organizó") - .05, (.5, 9.4, 5.4), (.3, 8.6, 5.4), (0, 0, 4.7), lente=25), busto(t3 - .15, b, -.6, 5.2, 1.95)], latigos=[0, w("organizó") - .05, t3 - .15], temblores=[(t1, int((t2 - t1) * 30), .03)])
+        e.planos([busto(0, b, .6, 4.8, 1.8), cara(w("raro") - .1, b, -.45, 1.74), toma(w("organizó") - .05, (.5, 9.4, 5.4), (.3, 8.6, 5.4), (0, 0, 4.7), lente=25), toma(w("mundiales") - .05, (2.6, 4.6, 2.4), (2.3, 4.3, 2.8), (0, 0, 4.4), lente=20),
+                  busto(w("y", 2) - .05, b, .6, 4.4, 1.8), toma(w("se") - .05, (-1.4, 7.6, 2.6), (-1.0, 7.0, 3.0), (0, 0, 4.4), lente=22), busto(t3 - .15, b, -.6, 5.2, 1.95)], latigos=[0, w("organizó") - .05, t3 - .15], temblores=[(t1, int((t2 - t1) * 30), .03)])
         return e
 
     def s_inglaterra(sc, dur):
@@ -109,7 +110,7 @@ if bpy is not None:
             caras(p, (0, "picaro"))
         e = m.e
         e.cifra(t1, 99, "1", "INGLATERRA", "blanco")
-        e.planos([busto(0, b, -.6, 4.6, 1.75)], latigos=[0])
+        e.planos([busto(0, b, -.6, 4.6, 1.75), toma(w("solo") - .1, (1.6, 7.2, 1.6), (1.2, 6.7, 1.8), (0, 0, 2.75), lente=24)], latigos=[0])
         return e
 
     def s_cierre(sc, dur):
@@ -126,7 +127,7 @@ if bpy is not None:
         e.cifra(t1, t2 - .15, "1966", "EN CASA", "blanco")
         e.cifra(t2, 99, "¡CERO!", "INGLATERRA", "rojo")
         e.fx("golpe", t0=t2 + .2, dur=.35)
-        e.planos([busto(0, b, -.6, 4.6, 1.75), toma(t2 - .2, (.5, 8.2, 2.6), (.3, 7.6, 2.4), (0, 0, 1.5), (0, 0, .5), lente=25)], latigos=[0, t2 - .2], temblores=[(t2 + .25, 12, .08)])
+        e.planos([busto(0, b, -.6, 4.6, 1.75), toma(t2 - .2, (.5, 9.0, 2.6), (.3, 8.6, 2.5), (0, 0, 2.0), (0, 0, 1.2), lente=25)], latigos=[0, t2 - .2], temblores=[(t2 + .25, 12, .08)])
         return e
 
     ESCENAS = {k[2:]: v for k, v in list(globals().items()) if k.startswith("s_")}

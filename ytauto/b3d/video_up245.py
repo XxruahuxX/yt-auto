@@ -31,7 +31,7 @@ if bpy is not None:
         e = m.e
         e.titulo("¿MÁS MUNDIALES", "SIN GANAR NINGUNO?")
         e.fx("golpe", t0=.2, dur=.35)
-        e.planos([toma(0, (.4, 11.6, 3.4), (.2, 11.0, 3.4), (0, 0, 2.9), sigue=con(m), lente=26), busto(t1, ps[1], .6, 4.6, 1.6), toma(t2 - .1, (.2, 10.6, 3.6), (0, 9.8, 3.8), (0, 0, 3.4), sigue=con(m), lente=26)], latigos=[t1, t2 - .1], temblores=[(.2, 70, .03)])
+        e.planos([cara(0, ps[1], .45, 1.8), toma(.5, (.4, 11.6, 3.4), (.2, 11.0, 3.4), (0, 0, 2.9), sigue=con(m), lente=26), esquina(t1, ps[2], -1, 3.2, 3.0, 1.8, 2.2, 1.6, lente=20), toma(t2 - .1, (.2, 10.6, 3.6), (0, 9.8, 3.8), (0, 0, 3.4), sigue=con(m), lente=26)], latigos=[.5, t1, t2 - .1], temblores=[(.2, 70, .03)])
         return e
 
     def s_holanda(sc, dur):
@@ -47,7 +47,7 @@ if bpy is not None:
         e.cifra(t1, w("llegó") - .1, "12", "PAÍSES BAJOS", "naranja")
         e.cifra(t2, t3 - .1, "3 FINALES", "", "amarillo")
         e.grito(t3 + .1, 99, "¡PERDIDAS!", "rojo", 1100)
-        e.planos([toma(0, (1.0, 8.0, 1.0), (.8, 7.4, 1.4), (0, 0, 2.2), sigue=con(m), lente=26), busto(w("llegó") - .1, p, .6, 5.0, 1.85)], latigos=[w("llegó") - .1], temblores=[(0, 40, .03)])
+        e.planos([toma(0, (1.0, 8.0, 1.0), (.8, 7.4, 1.4), (0, 0, 2.2), sigue=con(m), lente=26), busto(w("llegó") - .1, p, .6, 5.0, 1.85), busto(t3 - .1, p, -1.5, 4.4, 1.9)], latigos=[w("llegó") - .1, t3 - .1], temblores=[(0, 40, .03)])
         return e
 
     def s_belgica(sc, dur):
@@ -61,7 +61,7 @@ if bpy is not None:
         e.marcador([(0, 3), (t1 + .4, 15)], [(0, 0)])
         e.cifra(t1, w("lo") - .1, "15", "BÉLGICA", "rojo")
         e.cifra(t2, 99, "TERCERA", "SU MEJOR PUESTO", "blanco")
-        e.planos([busto(0, p, .6, 4.6), toma(t1 - .1, (.3, 9.8, 1.8), (.2, 9.2, 2.0), (0, 0, 2.0), sigue=con(m), lente=25), busto(w("lo") - .1, p, -.6, 4.4)], latigos=[0, t1 - .1, w("lo") - .1], temblores=[(0, 50, .03)])
+        e.planos([busto(0, p, .6, 4.6), toma(t1 - .1, (.3, 9.8, 1.8), (.2, 9.2, 2.0), (0, 0, 2.0), sigue=con(m), lente=25), busto(w("lo") - .1, p, -.6, 4.4), cara(t2 - .05, p, .45, 1.74)], latigos=[0, t1 - .1, w("lo") - .1], temblores=[(0, 50, .03)])
         return e
 
     def s_mexico(sc, dur):
@@ -78,7 +78,7 @@ if bpy is not None:
         e.cifra(t1, t2 - .1, "¡18!", "MÉXICO", "verde")
         e.cifra(w("españa"), 99, "UNO MÁS", "QUE ESPAÑA, FRANCIA E INGLATERRA", "amarillo")
         e.fx("golpe", t0=t1 + .6, dur=.35)
-        e.planos([busto(0, p, .6, 4.4), toma(t1 - .1, (.2, 11.8, 2.4), (.1, 11.2, 2.4), (0, 0, 1.7), sigue=con(m, 1), lente=26), busto(w("españa") - .1, p, -.6, 4.6)], latigos=[0, t1 - .1, w("españa") - .1], temblores=[(t1 + .6, 9, .06)])
+        e.planos([busto(0, p, .6, 4.4), toma(t1 - .1, (.2, 11.8, 2.4), (.1, 11.2, 2.4), (0, 0, 1.7), sigue=con(m, 1), lente=26), busto(w("españa") - .1, p, -.6, 4.6), vertigo(w("francia") - .05, p, 1)], latigos=[0, t1 - .1, w("españa") - .1], temblores=[(t1 + .6, 9, .06)])
         return e
 
     def s_raro(sc, dur):
@@ -98,10 +98,12 @@ if bpy is not None:
             humo((0, .5, 0.55 + 17.0 * D + 3.0), x, (255, 236, 170), 6, .5, 40 + i)
         fijo = Vector((0, 0, 16.4 * D))
         e = m.e
-        e.cifra(t0 + paso * .62, t1 - .05, "{}", "VECES", "amarillo", [(0, 0)] + ca)
+        e.cifra(t0 + paso * .62, t1 - .05, "{}", "DE 9", "amarillo", [(0, 0)] + ca)
         e.cifra(t1, 99, "OCTAVOS", "8 DE LOS ÚLTIMOS 9", "rojo")
         e.fx("golpe", t0=t1, dur=.35)
-        e.planos([busto(0, p, .6, 4.4), toma(t0 - .1, (1.0, 8.6, 1.8), (.6, 8.0, 2.0), (0, 0, 2.5), sigue=lambda t: fijo, lente=26)], latigos=[t0 - .1], temblores=[(t0 + paso * (i + .62), 4, .05) for i in range(8)])
+        e.planos([busto(0, p, .6, 4.4), cara(w("raro") - .1, p, -.45, 1.74), toma(t0 - .1, (1.0, 8.6, 1.8), (.6, 8.0, 2.0), (0, 0, 2.5), sigue=lambda t: fijo, lente=26),
+                  toma(w("acabaron") - .05, (2.9, 4.4, .9), (2.6, 4.1, 1.1), (0, 0, 2.6), sigue=lambda t: fijo, lente=22), toma(w("mismo") - .05, (-1.0, 4.4, 2.9), (-.7, 4.1, 2.8), (0, 0, 2.5), sigue=lambda t: fijo, lente=24), busto(t1 - .05, p, .6, 4.8, 1.9)],
+                 latigos=[t0 - .1, w("acabaron") - .05, t1 - .05], temblores=[(t0 + paso * (i + .62), 4, .05) for i in range(8)])
         return e
 
     def s_cierre(sc, dur):
@@ -117,7 +119,8 @@ if bpy is not None:
         e.cifra(.15, t1 - .1, "18", "DESPEGUES", "verde")
         e.cifra(w("sigue"), t2 - .05, "AHÍ SIGUE", "", "blanco")
         e.cifra(t2, 99, "¿A LA 19.ª?", "", "amarillo")
-        e.planos([busto(0, p, .6, 4.6), toma(t1 - .05, (.8, 9.4, 3.0), (.5, 9.2, 4.2), (0, 0, 3.0), (0, 0, 4.1), sigue=lambda t: Vector((0, 0, 18 * D)), lente=25)], latigos=[0, t1 - .05], temblores=[(t2, 40, .03)])
+        e.planos([busto(0, p, .6, 4.6), toma(t1 - .05, (.8, 9.4, 3.0), (.5, 9.2, 4.2), (0, 0, 3.0), (0, 0, 4.1), sigue=lambda t: Vector((0, 0, 18 * D)), lente=25),
+                  toma(w("ahí") - .05, (1.0, 3.4, 6.6), (.7, 3.2, 6.8), (0, 0, 2.6), sigue=lambda t: Vector((0, 0, 18 * D)), lente=20), subiendo(t2 - .05, p, -1), cara(w("decimonovena") + .6, p, .45, 1.74)], latigos=[0, t1 - .05, t2 - .05], temblores=[(t2, 40, .03)])
         return e
 
     ESCENAS = {k[2:]: v for k, v in list(globals().items()) if k.startswith("s_")}

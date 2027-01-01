@@ -21,25 +21,25 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Quién ha metido más goles de falta? ¿Messi o Cristiano?"
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.05", "whoosh@0.50", "whoosh@1.63", "whoosh@2.37"]
   - anim: x_3d_cris
     say: "Cristiano, piernas abiertas, respira... Sesenta y cuatro."
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@1.66", "pop@2.35", "boom@2.95"]
   - anim: x_3d_juninho
     say: "Juninho, el de las faltas imposibles del Lyon: setenta y dos."
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@1.84", "pop@2.19"]
   - anim: x_3d_messi
     say: "Messi, setenta y seis. ¡Y cincuenta solo con el Barça!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.75", "boom@1.35", "pop@2.01"]
   - anim: x_3d_raro
     say: "Y aquí viene lo raro. El récord es de uno que casi nadie conoce."
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.57", "pop@2.55"]
   - anim: x_3d_cierre
     say: "Marcelinho Carioca, setenta y ocho. A Messi le faltan dos... ¡y sigue jugando!"
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.37", "whoosh@2.47", "pop@3.09", "ding@3.49"]

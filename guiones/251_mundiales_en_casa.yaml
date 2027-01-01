@@ -22,25 +22,25 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Y si no contaran los Mundiales ganados en casa? ¿Quién se quedaría sin nada?"
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.05", "whoosh@0.50", "whoosh@2.53"]
   - anim: x_3d_uruguay
     say: "Uruguay ganó el primero en casa. De dos, a uno."
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.01", "whoosh@1.95", "pop@2.76"]
   - anim: x_3d_argentina
     say: "Argentina, de tres a dos. Italia y Alemania, de cuatro a tres."
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.10", "whoosh@1.63", "pop@3.19"]
   - anim: x_3d_raro
     say: "Y aquí viene lo raro. Brasil organizó dos Mundiales... y no ganó ninguno. ¡Se queda con los cinco!"
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@1.54", "pop@2.05", "pop@3.67", "pop@5.09"]
   - anim: x_3d_inglaterra
     say: "¿E Inglaterra? Solo ha ganado uno."
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.61"]
   - anim: x_3d_cierre
     say: "Y fue en casa. ¡Cero!"
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.51", "whoosh@0.97", "boom@1.37"]

@@ -22,25 +22,25 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Qué país ha jugado más Mundiales sin ganar ninguno?"
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.20", "whoosh@0.50", "whoosh@1.29", "whoosh@2.13"]
   - anim: x_3d_holanda
     say: "Países Bajos, doce. Llegó a tres finales... ¡y perdió las tres!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.13", "whoosh@1.63", "pop@2.05", "hit@3.27"]
   - anim: x_3d_belgica
     say: "Bélgica, quince. Lo más cerca, un tercer puesto."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.73", "whoosh@1.35", "pop@2.29"]
   - anim: x_3d_mexico
     say: "Y México... ¡dieciocho! Más que España, Francia o Inglaterra."
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.19", "boom@1.79", "pop@2.43"]
   - anim: x_3d_raro
     say: "Y aquí viene lo raro. De los últimos nueve, ocho acabaron en el mismo sitio: octavos."
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@1.11", "pop@1.46", "whoosh@2.66", "boom@4.47"]
   - anim: x_3d_cierre
     say: "Dieciocho despegues... y la copa sigue ahí arriba. ¿A la decimonovena?"
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.15", "whoosh@1.36", "pop@2.17", "ding@3.05"]

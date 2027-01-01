@@ -21,25 +21,25 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Quién tendría más Mundiales? ¿Brasil sin Pelé... o Argentina sin Maradona?"
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.05", "whoosh@0.50", "whoosh@1.47", "whoosh@2.69"]
   - anim: x_3d_brasil
     say: "Brasil tiene cinco. Pero tres fueron con Pelé. ¡Fuera! Quedan dos."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.89", "pop@1.65", "boom@2.73", "pop@3.51"]
   - anim: x_3d_argentina
     say: "Argentina tiene tres. Sin el de Maradona, dos. ¡Empate!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.03", "whoosh@1.35", "boom@1.85", "pop@2.65", "pop@3.27"]
   - anim: x_3d_raro
     say: "Y aquí viene lo raro. En el sesenta y dos, Pelé se lesionó en el segundo partido. ¡Lo ganaron sin él!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@2.21", "pop@3.33", "whoosh@4.14", "pop@5.09"]
   - anim: x_3d_vuelve
     say: "Así que ese vuelve. Brasil, tres."
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@1.20", "pop@1.79"]
   - anim: x_3d_cierre
     say: "¿Y si a Argentina le quitas también a Messi? Solo le queda uno. ¡Tres a uno!"
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@2.82", "pop@3.45", "whoosh@3.78", "boom@4.08"]
