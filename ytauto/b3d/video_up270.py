@@ -66,7 +66,7 @@ if bpy is not None:
         e = m.e
         e.cifra(t, t2 - .05, "1980", "A SEGUNDA", "rojo")
         e.cifra(t2, 99, "1982", "¡OTRA VEZ!", "rojo")
-        e.planos([busto(0, ps["milan"], .6, 4.4, 1.6), toma(t - .2, (.5, 8.8, 2.9), (.3, 8.0, 2.7), (.2, 0, 2.4), lente=25), toma(t2 - .15, (-1.6, 6.4, 2.6), (-1.3, 6.0, 2.4), (0, .4, 1.9), lente=25)], latigos=[0, t - .2], temblores=[(t, 12, .05), (t2 + .1, 12, .05)])
+        e.planos([busto(0, ps["milan"], .6, 4.4, 1.6), toma(t - .2, (.5, 8.8, 2.9), (.3, 8.0, 2.7), (.2, 0, 2.4), lente=25), toma(t2 - .15, (-1.3, 8.3, 2.9), (-1.1, 7.7, 2.7), (0, 0, 2.45), lente=25)], latigos=[0, t - .2], temblores=[(t, 12, .05), (t2 + .1, 12, .05)])
         return e
 
     def s_united(sc, dur):
@@ -81,7 +81,7 @@ if bpy is not None:
         e = m.e
         e.cifra(t1, t2 - .05, "1974", "UNITED, A SEGUNDA", "rojo")
         e.cifra(t3, 99, "1968", "CAMPEÓN DE EUROPA", "amarillo")
-        e.planos([toma(0, (.5, 8.6, 3.0), (.3, 8.0, 2.8), (0, 0, 2.6), (0, 0, 2.1), lente=25), toma(t + .75, (-1.3, 5.6, 2.5), (-1.1, 5.2, 2.4), (0, 1.1, 1.15), lente=26), cara(w("setenta") - .05, ps["buffon"], .45, 1.74), busto(t2, u, .6, 4.6, 2.2), toma(t3, (.8, 6.4, 2.9), (.6, 6.0, 2.8), (0, .6, 1.5), lente=25)], latigos=[0, t2], temblores=[(t, 12, .06)])
+        e.planos([toma(0, (.5, 8.6, 3.0), (.3, 8.0, 2.8), (0, 0, 2.6), (0, 0, 2.1), lente=25), toma(t + .75, (-1.3, 5.6, 2.5), (-1.1, 5.2, 2.4), (0, 1.1, 1.15), lente=26), busto(t2, u, .6, 4.6, 2.2), busto(t3, u, -.5, 4.0, 1.75)], latigos=[0, t2], temblores=[(t, 12, .06)])
         return e
 
     def s_raro(sc, dur):
@@ -89,14 +89,14 @@ if bpy is not None:
         t, t2, t3 = w("dos"), w("buffon") - .15, w("campeón") - .05
         m, ps = base(sc, "raro", dur, ("buffon", "flamengo"), "buffon", t, 3, flotan=("river", "milan", "united"), cara="picaro")
         b = ps["buffon"]
-        premios(b, "mundial", 1, t3, dur, s=2.0)
+        premios(b, "mundial", 1, t3, dur, s=1.5)
         caras(ps["flamengo"], (t + .2, "sorpresa"))
         caras(b, (t2, "triste"))
         e = m.e
         e.cifra(t, t2 - .05, "2006", "JUVENTUS, A SEGUNDA", "rojo")
         nombre(e, t2 + .1, t3 - .05, "BUFFON", b, NEG)
         e.cifra(t3, 99, "CAMPEÓN", "DEL MUNDO ESE VERANO", "amarillo")
-        e.planos([busto(0, b, .6, 4.5, 1.6), toma(t - .2, (.5, 8.6, 3.0), (.3, 8.0, 2.8), (.3, 0, 2.6), (.3, 0, 2.0), lente=25), busto(t2, b, -.6, 4.4, 1.9), toma(t3 - .05, (1.9, 6.2, 2.6), (1.6, 5.8, 2.5), (.6, .6, 1.5), lente=25)], latigos=[0, t - .2, t2], temblores=[(t, 12, .06)])
+        e.planos([busto(0, b, .6, 4.5, 1.6), toma(t - .2, (.5, 8.6, 3.0), (.3, 8.0, 2.8), (.3, 0, 2.6), (.3, 0, 2.0), lente=25), busto(t2, b, -.6, 4.4, 1.9), busto(t3 - .05, b, .5, 4.2, 1.85)], latigos=[0, t - .2, t2], temblores=[(t, 12, .06)])
         return e
 
     def s_cierre(sc, dur):

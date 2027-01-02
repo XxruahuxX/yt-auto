@@ -97,14 +97,14 @@ if bpy is not None:
         l, c = m.monta("messi", 0, 3, cara="triste"), m.monta("cr", 1, 4, cara="picaro")
         caras(l, (t1, "picaro"), (t3, "grito"), (t3 + .5, "feliz"))
         caras(c, (t3 + .1, "sorpresa"), (t3 + .9, "triste"))
-        premios(l, "mundial", 1, t3, dur, s=2.6)
+        premios(l, "mundial", 1, t3, dur, s=2.0)
         bota(l, t3 + .35, dur, .25)
         y = m.yt(dur)
         confeti_desde((1.7, y + 1.6, 0), 2.0, 3.6, 130, fr(t3 + .1), fr(dur) + 20, 21)
         e = m.e
         e.cifra(t3, 99, "EL MUNDIAL", "ESO NO SE BORRA", "amarillo")
         e.fx("golpe", t0=t3, dur=.35)
-        e.planos([ancha(0, m, 9.0, 2.5, 2.2), busto(t1, l, .6, 4.2), busto(t2, c, -.6, 4.2), toma(t3 - .05, (.9, 5.8, 1.7), (.7, 5.3, 1.7), (0, 0, 1.15), sigue=l.pos, lente=25), toma(t3 + .95, (.3, 8.4, 2.6), (.1, 7.9, 2.5), (.2, 0, 2.3), sigue=m.centro, lente=26)], latigos=[t1, t2, t3 - .05], temblores=[(t3, 10, .05)])
+        e.planos([ancha(0, m, 9.0, 2.5, 2.2), busto(t1, l, .6, 4.2), busto(t2, c, -.6, 4.2), toma(t3 - .05, (.9, 5.8, 1.7), (.7, 5.3, 1.7), (0, 0, 1.15), sigue=l.pos, lente=25), toma(t3 + .95, (.3, 8.4, 2.6), (.1, 7.9, 2.5), (.2, 0, 2.55), sigue=m.centro, lente=26)], latigos=[t1, t2, t3 - .05], temblores=[(t3, 10, .05)])
         return e
 
     ESCENAS = {k[2:]: v for k, v in list(globals().items()) if k.startswith("s_")}

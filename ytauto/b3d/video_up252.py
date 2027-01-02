@@ -41,17 +41,18 @@ if bpy is not None:
         e.planos([cara(0, g[0], -.45, 1.68), detras(.5, m, 1), enfila(t1, m, -1, x=1.0), tirando(t1 + .95, g[1], -1, 3.6, 1.65), enfila(t2, m, 1), detras(t3, m, -1, 4.8, 1.8, lente=22)], latigos=[.5, t1, t2], temblores=[(0, 9, .05), (t2, 30, .02)])
         return e
 
-    def caen(sc, n, dur, ids, ts, dx, v0, ca, viejos=(), frente=None):
+    def caen(sc, n, dur, ids, ts, dx, v0, ca, viejos=(), frente=None, us=None):
         """Van cayendo del cielo, uno por cifra, y la cuerda cede un poco con cada uno."""
         m = base(sc, n, dur, dx, ca)
         for i in viejos:
             maq(m, i, cara="grito")
         c = goa(m, 0, cara="picaro")
         caras(c, (ts[-1], "sorpresa"))
-        ps = [maq(m, i, t0=max(.03, t - .55), cara="grito") for i, t in zip(ids, ts)]
+        t0s = [max(.03, min(t - .55, u + .02)) for t, u in zip(ts, us or ts)]
+        ps = [maq(m, i, t0=t0, cara="grito") for i, t0 in zip(ids, t0s)]
         e = m.e
-        for p, i, t, t1 in zip(ps, ids, ts, [x - .6 for x in ts[1:]] + [99]):
-            polvo(m, 1, i, max(.03, t - .55))
+        for p, i, t, t0, t1 in zip(ps, ids, ts, t0s, [x - .6 for x in ts[1:]] + [99]):
+            polvo(m, 1, i, t0)
             e.cifra(t, t1, "+" + str(MAQ[i][2]), MAQ[i][1], "blanco")
         return m, c, ps
 
@@ -59,9 +60,9 @@ if bpy is not None:
         w = Reloj(N, "tres")
         t = [w("setecientos"), w("seiscientos"), w("quinientos")]
         ca = [(0, 0), (t[0] - .05, 0), (t[0] + .5, LEW), (t[1] - .05, LEW), (t[1] + .5, LEW + SUA), (t[2] - .05, LEW + SUA), (t[2] + .5, LEW + SUA + IBR)]
-        m, c, ps = caen(sc, "tres", dur, (0, 1, 2), t, [(0, -.3), (t[0], -.3), (t[0] + .5, -.1), (t[1], -.1), (t[1] + .5, .1), (t[2], .1), (t[2] + .5, .35), (dur, .4)], 0, ca)
+        m, c, ps = caen(sc, "tres", dur, (0, 1, 2), t, [(0, -.3), (t[0], -.3), (t[0] + .5, -.1), (t[1], -.1), (t[1] + .5, .1), (t[2], .1), (t[2] + .5, .35), (dur, .4)], 0, ca, us=[0, 99, 99])
         u = [0, w("suárez") - .12, w("ibrahimović") - .12]
-        m.e.planos([tirando(0, ps[0], 1, 3.8), enfila(t[0] + .55, m, 1, x=.9), tirando(u[1], ps[1], 1, 3.8), detras(t[1] + .55, m, 1, 5.0, 2.3), tirando(u[2], ps[2], 1, 4.0, 1.6), enfila(t[2] + .6, m, 1)], latigos=u, temblores=[(max(.03, x - .55) + .34, 9, .05) for x in t])
+        m.e.planos([tirando(0, ps[0], 1, 3.8), enfila(t[0] + .55, m, 1, x=.9), tirando(u[1], ps[1], 1, 3.8), detras(t[1] + .55, m, 1, 5.0, 2.3), tirando(u[2], ps[2], 1, 4.0, 1.6), enfila(t[2] + .6, m, 1)], latigos=u, temblores=[(.37, 9, .05)] + [(x - .21, 9, .05) for x in t[1:]])
         return m.e
 
     def s_cinco(sc, dur):

@@ -23,25 +23,25 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Quién metió más goles? ¿Los cuatro más grandes... o cinco máquinas de marcar?"
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.05", "whoosh@0.50", "whoosh@1.45", "whoosh@2.87"]
   - anim: x_3d_tres
     say: "Lewandowski, setecientos once. Suárez, seiscientos diecisiete. Ibrahimović, quinientos sesenta y uno."
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.07", "whoosh@2.31", "pop@3.13", "whoosh@4.09", "pop@5.09"]
   - anim: x_3d_cinco
     say: "Kane, quinientos veintinueve. Y Benzema, quinientos veinticuatro. ¡Casi tres mil!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.59", "whoosh@1.85", "pop@2.47", "boom@3.89"]
   - anim: x_3d_goat
     say: "Cristiano, novecientos noventa y dos. Messi, novecientos treinta y siete. Pelé, setecientos sesenta y dos."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.83", "whoosh@2.01", "pop@2.79", "whoosh@3.85", "pop@4.53"]
   - anim: x_3d_raro
     say: "Faltan doscientos cincuenta y uno... y solo queda uno por tirar. Maradona."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.49", "whoosh@1.44", "whoosh@2.27", "whoosh@3.87"]
   - anim: x_3d_cierre
     say: "Trescientos cuarenta y cinco. ¡Ganan los cuatro!"
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.15", "whoosh@1.10", "boom@1.45"]
