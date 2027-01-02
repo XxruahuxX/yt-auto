@@ -22,21 +22,21 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Quién metió más goles en Champions? ¿Cristiano solo... o seis Balones de Oro juntos?"
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.05", "whoosh@0.50", "whoosh@1.59", "whoosh@2.61", "whoosh@3.35"]
   - anim: x_3d_tres
     say: "Zidane, catorce. Ronaldo Nazario, catorce. Ronaldinho, dieciocho."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.59", "whoosh@1.09", "pop@2.05", "whoosh@2.55", "pop@3.17"]
   - anim: x_3d_seis
     say: "Figo, veinticuatro. Rivaldo, veintisiete. Y Kaká, treinta. ¡Ciento veintisiete!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.45", "whoosh@1.13", "pop@1.73", "whoosh@2.47", "pop@3.07", "boom@3.77"]
   - anim: x_3d_raro
     say: "Y aquí viene lo raro. Entre los seis ganaron cinco Champions. Cristiano, cinco. Él solo."
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@1.39", "pop@2.09", "whoosh@3.11", "pop@3.87", "whoosh@4.40"]
   - anim: x_3d_cierre
     say: "¿Y en goles? ¡Ciento cuarenta! Les gana a los seis juntos."
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["ding@0.73", "boom@1.68", "whoosh@2.36"]
