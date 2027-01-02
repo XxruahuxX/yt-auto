@@ -1,5 +1,5 @@
-"""273 «¿Más goles con su selección: Messi solo o las tres erres de Brasil?»: tira y afloja sobre un foso con tiburones.
-Guion: guiones/273_messi_vs_tres_erres.yaml. Ronaldo 62, Rivaldo 35 y Ronaldinho 33: 130. Messi, 126."""
+"""278 «¿Más goles con su selección: Messi solo o las tres erres de Brasil?»: tira y afloja sobre un foso con tiburones.
+Guion: guiones/278_messi_vs_tres_erres.yaml. Ronaldo 62, Rivaldo 35 y Ronaldinho 33: 130. Messi, 126."""
 from . import duelo as du
 from .duelo import bpy
 
@@ -11,7 +11,7 @@ if bpy is not None:
     from .duelo_kit2 import *
     from .duelo_mundos import *
 
-    N, F, ETQ = "273", (CEL, VER), ("MESSI", "LAS 3 R")
+    N, F, ETQ = "278", (CEL, VER), ("MESSI", "LAS 3 R")
     ERR = (("nazario", "RONALDO", RON), ("rivaldo_bra", "RIVALDO", RIV), ("ronaldinho_bra", "RONALDINHO", DIN))
     AGUA = (90, 200, 240)
 

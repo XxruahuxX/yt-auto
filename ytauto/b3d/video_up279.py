@@ -1,5 +1,5 @@
-"""274 «¿Más goles en Champions: Cristiano solo o seis Balones de Oro juntos?»: una balanza y un kilo por gol.
-Guion: guiones/274_cristiano_vs_balones_de_oro.yaml. Zidane 14, Ronaldo 14, Ronaldinho 18, Figo 24, Rivaldo 27 y Kaká 30: 127. Cristiano, 140."""
+"""279 «¿Más goles en Champions: Cristiano solo o seis Balones de Oro juntos?»: una balanza y un kilo por gol.
+Guion: guiones/279_cristiano_vs_balones_de_oro.yaml. Zidane 14, Ronaldo 14, Ronaldinho 18, Figo 24, Rivaldo 27 y Kaká 30: 127. Cristiano, 140."""
 from . import duelo as du
 from .duelo import bpy
 
@@ -11,7 +11,7 @@ if bpy is not None:
     from .duelo_kit2 import *
     from .duelo_mundos import *
 
-    N, F = "274", (ROJ, AZU)
+    N, F = "279", (ROJ, AZU)
     # quién, rótulo y sitio en el plato: tres delante y tres detrás, subidos a un cajón, como en la foto de un equipo
     SEL = (("zidane_mad", "ZIDANE", -.92, .32), ("nazario_mad", "RONALDO", 0, .56), ("ronaldinho_bar", "RONALDINHO", .92, .32),
            ("figo", "FIGO", -.88, -.5), ("rivaldo", "RIVALDO", .88, -.5), ("kaka_mil", "KAKÁ", 0, -.56))
