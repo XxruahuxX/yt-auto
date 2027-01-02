@@ -1,33 +1,33 @@
 {
- "num": "208",
+ "num": "207",
  "escenas": [
   {
    "escena": "gancho",
-   "dur": 3.68
+   "dur": 3.88
   },
   {
-   "escena": "cris",
-   "dur": 2.14
+   "escena": "lamine",
+   "dur": 2.57
   },
   {
-   "escena": "cero",
-   "dur": 2.48
+   "escena": "iniesta",
+   "dur": 4.34
   },
   {
-   "escena": "refuerzos",
-   "dur": 5.66
+   "escena": "campos",
+   "dur": 3.99
   },
   {
    "escena": "raro",
-   "dur": 4.19
+   "dur": 4.38
   },
   {
-   "escena": "pele",
-   "dur": 2.93
+   "escena": "ceni",
+   "dur": 4.49
   },
   {
    "escena": "cierre",
-   "dur": 5.01
+   "dur": 4.44
   }
  ]
 }
