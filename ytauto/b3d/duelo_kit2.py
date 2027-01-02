@@ -96,7 +96,9 @@ if bpy is not None:
         for f in range(fr(t0), fr(min(t1, dur)) + 4):
             u = min(1, (f - fr(t0)) / 6)
             key(v, f, location=punto((f - 1) / FPS), scale=(s * (2.2 - 1.2 * u),) * 3)
-        key(v, fr(min(t1, dur)) + 5, location=(0, 0, -70), scale=(.01,) * 3)
+        f = fr(min(t1, dur)) + 5                                       # primero encoge y luego se va: si no, el desenfoque deja una mancha
+        key(v, f, location=punto((f - 1) / FPS), scale=(.01,) * 3)
+        key(v, f + 2, location=(0, 0, -70), scale=(.01,) * 3)
         return v
 
     def de_pie(m, quien, i, sem, **k):

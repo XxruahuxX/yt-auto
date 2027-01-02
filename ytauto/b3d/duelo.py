@@ -417,7 +417,7 @@ def _fotograma(arg):
     for t0, t1, tx, fondo, pos in meta["chapas"]:
         p = pos.get(str(i + 1))
         if p and p[2] > 0 and _pop(t, t0, t1):
-            _chapa(im, tx, fondo, min(W - 170, max(170, p[0])), max(290, p[1]), _pop(t, t0, t1))
+            _chapa(im, tx, fondo, min(W - 170, max(170, p[0])), max(350 if meta["titulo"] and t < meta["titulo"][2] else 290, p[1]), _pop(t, t0, t1))
     if meta["marcador"]:
         _marcador(im, meta, t)
     if meta.get("ranuras"):

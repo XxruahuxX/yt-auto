@@ -250,8 +250,17 @@ if bpy is not None:
         return m
 
     # ================================================================== 3. tubos de balones
-    def tubos(sc, nombre, dur, ls, D, etq, fondos, col=(70, 60, 150), cielo=None, sep=2.05, alto=10.2, marcas=100, tope=None):
-        """ls: [(claves, color)] de izquierda a derecha de la pantalla; cada unidad son D metros de nivel."""
+    def _pieza(tipo, nombre, r):
+        """Moneda o copa de oro del tamaño de un balón de radio r."""
+        b = bpy.data.objects.get("pieza_" + tipo)
+        if b is None:
+            pf = [(0, -.26), (1.2, -.26), (1.28, -.2), (1.28, .2), (1.2, .26), (1.0, .26), (.96, .18), (0, .18)] if tipo == "moneda" else \
+                [(0, -1.2), (.62, -1.2), (.62, -.95), (.24, -.8), (.18, -.35), (.5, 0), (.78, .55), (.86, 1.2), (.74, 1.2), (.6, .5), (0, .1)]
+            b = _torno("pieza_" + tipo, pf, metal("oro_pz", (255, 198, 50), .22), 24, (0, 0, -60))
+        return copia(b, nombre, (0, 0, -60), (r * .82,) * 3)
+
+    def tubos(sc, nombre, dur, ls, D, etq, fondos, col=(70, 60, 150), cielo=None, sep=2.05, alto=10.2, marcas=100, tope=None, pieza="balon"):
+        """ls: [(claves, color)] de izquierda a derecha de la pantalla; cada unidad son D metros de nivel. pieza: "balon", "moneda" o "copa"."""
         e = Escena(sc, nombre, dur, fondos[0], fondos[1], *etq)
         degradado(cielo or NOCHE, 1.0)
         rng = random.Random(6)
@@ -302,9 +311,9 @@ if bpy is not None:
                 for q, (bx, by) in enumerate(capas):
                     zz = .34 + r + k * dz + (.0 if q else .1)
                     g = k * .52
-                    o = pelota(f"p{i}_{k}_{q}", r)
+                    o = pelota(f"p{i}_{k}_{q}", r) if pieza == "balon" else _pieza(pieza, f"p{i}_{k}_{q}", r)
                     px, py = x + bx * math.cos(g) - by * math.sin(g), bx * math.sin(g) + by * math.cos(g)
-                    o.rotation_euler = (rng.uniform(0, 6), rng.uniform(0, 6), rng.uniform(0, 6))
+                    o.rotation_euler = (rng.uniform(0, 6), rng.uniform(0, 6), rng.uniform(0, 6)) if pieza != "copa" else (rng.uniform(-.4, .4), rng.uniform(-.4, .4), rng.uniform(0, 6))
                     lim = zz + r * .55                                            # visible mientras el nivel lo cubra
                     est, f = None, 1
                     while f <= fr(dur) + 4:
