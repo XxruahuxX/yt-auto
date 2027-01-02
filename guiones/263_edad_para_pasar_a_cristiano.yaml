@@ -22,25 +22,25 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Con qué edad pasarían a Cristiano? ¿Mbappé, Haaland... o Lamine?"
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.05", "whoosh@0.50", "whoosh@1.17", "whoosh@1.95", "whoosh@2.59", "whoosh@3.31"]
   - anim: x_3d_regla
     say: "Cristiano lleva novecientos noventa y dos. Pongamos que ellos meten cincuenta cada año."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.71", "whoosh@2.35", "pop@3.45"]
   - anim: x_3d_mbappe
     say: "Mbappé lleva cuatrocientos sesenta y uno. Lo pasaría... con treinta y ocho años."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.81", "pop@2.42", "whoosh@3.32", "boom@3.77"]
   - anim: x_3d_haaland
     say: "Haaland, trescientos ochenta y cinco. También con treinta y ocho."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.58", "pop@1.92", "whoosh@2.16", "boom@2.51"]
   - anim: x_3d_lamine
     say: "¿Y Lamine? Setenta y cinco. Lo pasaría con treinta y siete... ¡en dos mil cuarenta y cinco!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.99", "pop@2.10", "whoosh@2.70", "boom@3.05", "pop@3.93"]
   - anim: x_3d_cierre
     say: "El problema es que Cristiano tiene cuarenta y uno... y sigue marcando."
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@0.69", "pop@1.43", "boom@2.66"]
