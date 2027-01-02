@@ -32,6 +32,19 @@ def fr(t):
     return int(round(1 + t * FPS))
 
 
+def sin_cortos(tomas, dur, minimo=.3):
+    """Quita los planos que durarían menos de `minimo` segundos: al medir la voz real, dos palabras pueden quedar pegadas."""
+    fuera = [tomas[0]]
+    for tm in tomas[1:]:
+        while len(fuera) > 1 and tm["t"] - fuera[-1]["t"] < minimo:
+            fuera.pop()
+        if tm["t"] - fuera[-1]["t"] >= minimo:
+            fuera.append(tm)
+    while len(fuera) > 1 and dur - fuera[-1]["t"] < minimo:
+        fuera.pop()
+    return fuera
+
+
 def valor(claves, t):
     """Contador por tramos [(t, v)] con entrada y salida suaves."""
     if t <= claves[0][0]:
@@ -207,6 +220,9 @@ if bpy is not None:
             cam y mira son relativos a `sigue`. Clave en cada fotograma: la cámara no se despega de lo que sube.
             fin: hasta cuándo duraría el movimiento si no hubiera un corte antes; con él, los fotogramas ya hechos siguen valiendo."""
             from .video_maldicion import temblor
+            todas, tomas = tomas, sin_cortos(tomas, self.dur)
+            quitados = {t["t"] for t in todas} - {t["t"] for t in tomas}
+            latigos = [t for t in latigos if t not in quitados]
             for f in self.luego:
                 aparta()
                 f()
