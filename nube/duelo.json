@@ -1,33 +1,33 @@
 {
- "num": "206",
+ "num": "273",
  "escenas": [
   {
    "escena": "gancho",
-   "dur": 3.3
+   "dur": 3.78
   },
   {
-   "escena": "madrid",
-   "dur": 2.58
+   "escena": "cris",
+   "dur": 4.74
   },
   {
-   "escena": "total",
-   "dur": 4.42
+   "escena": "messi",
+   "dur": 3.96
   },
   {
-   "escena": "memo",
-   "dur": 4.94
-  },
-  {
-   "escena": "clubes",
-   "dur": 4.67
+   "escena": "mexico",
+   "dur": 4.63
   },
   {
    "escena": "raro",
-   "dur": 4.06
+   "dur": 4.14
+  },
+  {
+   "escena": "resto",
+   "dur": 4.41
   },
   {
    "escena": "cierre",
-   "dur": 3.67
+   "dur": 4.66
   }
  ]
 }

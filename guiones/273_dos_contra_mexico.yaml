@@ -1,0 +1,48 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: ""
+title: "¿Más GOLES: MESSI + CRISTIANO o MÉXICO en TODA su HISTORIA? 🇲🇽🤯 #shorts"
+description: |
+  Dos hombres contra un país entero. 👇 Cada balón es un gol.
+  Goles oficiales a 31-dic-2026: Cristiano 992 (450 con el Real Madrid) y Messi 937 (672 con el Barcelona). Juntos, 1.929.
+  México, 1.844 en 1.040 partidos desde 1923, contando también amistosos. Otros recuentos dan algo menos, desde 1.781: el ganador no cambia.
+  Fuentes: eloratings.net, Wikipedia, medios deportivos.
+  Parodia animada: personajes caricaturizados; sin escudos ni logos.
+  #fútbol #messi #cristiano #mexico #seleccionmexicana #goles #animación3d #shorts
+tags: [messi, cristiano ronaldo, mexico, seleccion mexicana, goles, animación 3d, fyp]
+# Referencia de formato: y6c66Vv1fPU. Imágenes, guion y voz propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Quién tiene más goles? ¿Messi y Cristiano juntos... o México en toda su historia?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cris
+    say: "Cristiano, cuatrocientos cincuenta solo con el Madrid. México tardó cincuenta y tres años en meterlos."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_messi
+    say: "Messi, seiscientos setenta y dos con el Barça. Ya van mil ciento veintidós."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_mexico
+    say: "Turno de México. Mundiales, eliminatorias, Copas Oro, amistosos... ¡Mil ochocientos cuarenta y cuatro!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. México necesitó más de cien años y mil cuarenta partidos."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_resto
+    say: "Pero faltan los otros equipos. Cristiano sube a novecientos noventa y dos. Messi, a novecientos treinta y siete."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Total... ¡mil novecientos veintinueve! Dos hombres, más goles que un país."
+    pause: 0.7
+    highlight: ""
+    sfx: []

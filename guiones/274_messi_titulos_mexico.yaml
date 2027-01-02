@@ -1,0 +1,44 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: ""
+title: "¿Más TÍTULOS: MESSI solo o la SELECCIÓN de MÉXICO? 🏆🌊 #shorts"
+description: |
+  Un bloque por cada título. 👇 El que se queda corto, al agua.
+  México, 18 títulos oficiales: 13 de la Concacaf (Copa Oro y su antecesora), Confederaciones 1999, Liga de Naciones 2025, Copa Concacaf 2015 y dos campeonatos de Norteamérica (1947 y 1949).
+  Messi, 46: Barcelona 35, Argentina 4, Inter Miami 4 y PSG 3. No contamos el Mundial sub-20 ni los Juegos Olímpicos. El recuento cambia en uno o dos según la fuente.
+  Fuentes: Wikipedia, FC Barcelona.
+  Parodia animada: personajes caricaturizados; sin escudos ni logos.
+  #fútbol #messi #mexico #seleccionmexicana #titulos #barcelona #animación3d #shorts
+tags: [messi, mexico, seleccion mexicana, titulos, barcelona, animación 3d, fyp]
+# Referencia de formato: Ff1HAaRWZak. Imágenes, guion y voz propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Quién tiene más títulos? ¿Messi solo... o la selección de México en toda su historia?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_mexico
+    say: "México: trece de la Concacaf, una Confederaciones y una Liga de Naciones. Con tres copas más, dieciocho."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_messi
+    say: "Messi, con Argentina, cuatro. Con el París, tres. Con el Miami, cuatro. Once. ¡Al agua!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. Falta el Barça. Diez Ligas, siete Copas del Rey y cuatro Champions: veintiuno."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_solo
+    say: "¡Con un solo club ya le gana a un país entero!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Y aún faltan catorce más. México, dieciocho. Messi... ¡cuarenta y seis!"
+    pause: 0.7
+    highlight: ""
+    sfx: []

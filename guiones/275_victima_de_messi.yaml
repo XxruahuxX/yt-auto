@@ -1,0 +1,48 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: ""
+title: "¿A qué PORTERO le metió MÁS GOLES MESSI? 🧤😱 #shorts"
+description: |
+  Casillas, Courtois, Neuer... y uno que lo sufrió más que nadie. 👇
+  Goles de Messi: a Neuer 2, a Courtois 9, a Casillas 18 (17 con el Real Madrid y 1 con España) y a Diego Alves 21 en 17 partidos, con el Almería y el Valencia.
+  Diego Alves es uno de los grandes parapenaltis de la Liga: le paró tres a Cristiano y uno a Messi.
+  Fuentes: Goal, Sportskeeda, ESPN, Guinness World Records.
+  Parodia animada: personajes caricaturizados; sin escudos ni logos.
+  #fútbol #messi #casillas #courtois #neuer #diegoalves #porteros #animación3d #shorts
+tags: [messi, casillas, courtois, neuer, diego alves, porteros, animación 3d, fyp]
+# Referencia de formato: 334tWF6Pjwo. Imágenes, guion y voz propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿A qué portero le metió más goles Messi? ¿Neuer, Courtois... o Casillas?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_neuer
+    say: "Neuer, dos. ¡Y los dos la misma noche!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_courtois
+    say: "Courtois, nueve. Dos de ellos, entre las piernas."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_casillas
+    say: "Casillas, dieciocho. ¡El doble que Courtois!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. El que más sufrió era el rey de los penaltis. Le paró tres a Cristiano... ¡y uno a Messi!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cuenta
+    say: "Pero Messi le marcó veintiuno... ¡en diecisiete partidos!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Su víctima favorita es... ¡Diego Alves! Más de un gol por partido."
+    pause: 0.7
+    highlight: ""
+    sfx: []

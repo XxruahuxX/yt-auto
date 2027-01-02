@@ -1,0 +1,44 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: ""
+title: "¿Más MUNDIALES: PELÉ solo o MESSI, CRISTIANO, NEYMAR y MBAPPÉ? 🏆✨ #shorts"
+description: |
+  Uno contra cuatro. 👇 Cada Copa enciende una constelación.
+  Mundiales ganados: Pelé 3 (1958, 1962 y 1970), Messi 1 (2022), Mbappé 1 (2018), Cristiano 0 y Neymar 0.
+  Mundiales jugados: Cristiano 6, Messi 6, Neymar 4 y Mbappé 3, 19 entre los cuatro. Pelé, 4. En 1962 se lesionó en el segundo partido.
+  Fuentes: FIFA, Wikipedia.
+  Parodia animada: personajes caricaturizados; sin escudos ni logos.
+  #fútbol #pele #messi #cristiano #neymar #mbappe #mundial #animación3d #shorts
+tags: [pele, messi, cristiano ronaldo, neymar, mbappe, mundial, animación 3d, fyp]
+# Referencia de formato: 6hPuJkxaV-Q. Imágenes, guion y voz propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Quién tiene más Mundiales? ¿Pelé solo... o Messi, Cristiano, Neymar y Mbappé juntos?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_ceros
+    say: "Cristiano jugó seis. Ganó cero. Neymar jugó cuatro. ¡Cero!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_dos
+    say: "Mbappé ganó uno, con diecinueve años. Y Messi, otro, con treinta y cinco. Ya van dos."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_pele
+    say: "Turno de Pelé. El primero, con diecisiete años. El segundo, ¡casi sin jugar! Se lesionó."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. Ellos jugaron diecinueve Mundiales entre los cuatro. Pelé, solo cuatro."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Y en el último... ¡tres! Un solo hombre, más Mundiales que cuatro cracks."
+    pause: 0.7
+    highlight: ""
+    sfx: []

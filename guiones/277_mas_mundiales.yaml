@@ -1,0 +1,44 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: ""
+title: "¿Quién fue a MÁS MUNDIALES: MESSI, CRISTIANO o un MEXICANO? 🇲🇽😳 #shorts"
+description: |
+  Solo tres futbolistas han ido a seis Mundiales. 👇 ¿Adivinas el tercero?
+  Con seis: Messi, Cristiano y Guillermo Ochoa (2006 a 2026). Ochoa fue convocado a los seis y jugó en cuatro: 2014, 2018, 2022 y 2026.
+  Con cinco: Matthäus, Buffon, Modrić, Antonio Carbajal (el primero en lograrlo), Rafa Márquez y Andrés Guardado. Contamos convocatorias.
+  Fuentes: FIFA, TUDN, Fox Sports.
+  Parodia animada: personajes caricaturizados; sin escudos ni logos.
+  #fútbol #mundial #messi #cristiano #memoochoa #mexico #animación3d #shorts
+tags: [mundial, messi, cristiano ronaldo, memo ochoa, mexico, animación 3d, fyp]
+# Referencia de formato: GCWMrEf81eA. Imágenes, guion y voz propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Quién ha ido a más Mundiales? ¿Messi, Cristiano... o un mexicano?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cinco
+    say: "Matthäus, Buffon y Modrić fueron a cinco. ¡Al agua!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_mex
+    say: "Carbajal, cinco: fue el primero en lograrlo. Rafa Márquez y Guardado, también cinco. ¡Al agua!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. Con cinco Mundiales hay tres mexicanos. ¡Y falta otro!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_seis
+    say: "Messi, seis. Cristiano, seis. Solo queda uno más en toda la historia."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "¡Memo Ochoa! Convocado a seis Mundiales... aunque solo jugó en cuatro."
+    pause: 0.7
+    highlight: ""
+    sfx: []
