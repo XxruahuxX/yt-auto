@@ -20,3 +20,10 @@ def test_split_por_pausas_de_parrafo():
     got = [len(p) / g.SR_IN for p in parts]
     for d, e in zip(got, [2.2, 3.45, 1.7]):
         assert abs(d - e) < 0.3, got
+
+
+def test_contenido_cuenta_las_cifras_en_letra_o_en_numero():
+    from ytauto.tts_gemini import _contenido
+    guion = "Lewandowski, setecientos once. Suárez, seiscientos diecisiete. ¡Casi tres mil!"
+    oido = "Lewandowski 711. Suárez 617. Casi 3000."
+    assert sorted(_contenido(guion)) == sorted(_contenido(oido))

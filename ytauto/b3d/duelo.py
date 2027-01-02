@@ -325,7 +325,8 @@ def _marcador(im, meta, t):
         d.rounded_rectangle((x0 + 5, 83, x0 + 463, 213), 26, fill=(*fondo, 255),
                             outline=(255, 214, 0, 255) if gana else (255, 255, 255, 255), width=7)
         ant = int(round(valor(meta["marcador"][i], t - 0.09)))
-        _pega(im, _texto("¿?" if v < 0 else str(v), 84, (255, 255, 255), 7), x0 + 234, 128, 1.1 if ant != v else 1.0)
+        txt = "¿?" if v < 0 else f"{v / 100:.2f}".replace(".", ",") if meta.get("centesimas") else str(v)
+        _pega(im, _texto(txt, 84, (255, 255, 255), 7), x0 + 234, 128, 1.1 if ant != v else 1.0)
         f = _f(25)
         d.text((x0 + 234, 190), meta["nombres"][i], font=f, fill=(255, 255, 255), anchor="mm", stroke_width=3,
                stroke_fill=(22, 16, 40))

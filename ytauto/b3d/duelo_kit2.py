@@ -105,3 +105,48 @@ if bpy is not None:
         for f in range(1, fr(m.e.dur) + 6):
             key(d, f, location=(m.xs[i], 0, z((f - 1) / FPS)))
         return pon(m.e, quien, lambda t: Vector((m.xs[i], 0, z(t) + .1)), m.e.dur, sem, **k)
+
+    def pasos(*ps):
+        """[(t, v)] a claves de marcador que cambian de golpe."""
+        r, v0 = [], None
+        for t, v in ps:
+            if v0 is not None:
+                r.append((t - .01, v0))
+            r.append((t, v))
+            v0 = v
+        return r
+
+    def tirando(t, p, lado, d=3.5, z=1.55, lente=31):
+        """Tira y afloja: tres cuartos de uno del equipo `lado`, con sitio encima para su nombre o su copa."""
+        return dict(t=t, sigue=p.pos, de=((-lado * .9, d, 1.7), (-lado * .7, d - .35, 1.65)), mira=((0, 0, z), (0, 0, z + .02)), lente=lente)
+
+    def polvo(m, lado, i, t):
+        """Polvo al caer el jugador i del equipo `lado` de la cuerda m."""
+        humo((lado * (1.75 + i * 1.16) + m.x(t + .34), .3, .1), t + .32, (214, 190, 160), 10, .6, 3 + i)
+
+    def flota(m, quien, x, y, sem, **k):
+        """Alguien que ya se cayó: flota en la `inundacion` con la cabeza fuera y moviendo los brazos."""
+        p = pon(m.e, quien, lambda t: Vector((x, y, m.nv(t) - 1.02 + .07 * math.sin(t * 5 + sem))), m.e.dur, sem, **k)
+        agita(p, 0, m.e.dur, .16)
+        return p
+
+    _B2 = (20, 20, 26)
+    G.update({                                                                   # uno por club, con su camiseta
+        "koeman": (lambda: jug("koeman", (160, 24, 60), "4", "raya", "rubio", "clara", pan=AZB, med=AZB, ray=((20, 60, 150), 5)), 1.81),
+        "koeman_nar": (lambda: jug("koeman", (250, 120, 24), "4", "raya", "rubio", "clara", rib=AZB), 1.81),
+        "milan": (lambda: jug("milan", (206, 20, 36), "3", "raya", "castano", "clara", pan=BLA, med=_B2, ray=(_B2, 7)), 1.86),
+        "river": (lambda: jug("river", BLA, "9", "raya", "castano", "clara", pan=_B2, med=BLA, rib=(214, 24, 40), mel=.3), 1.80),
+        "united": (lambda: jug("united", (214, 30, 34), "7", "pinchos", "rubio", "clara", pan=BLA, med=_B2), 1.79),
+        "buffon": (lambda: jug("buffon", (250, 206, 40), "1", "raya", "negro", "clara", pan=_B2, med=_B2, rib=_B2, bar=False), 1.92),
+        "flamengo": (lambda: jug("flamengo", (206, 20, 36), "10", "rizos", "negro", "morena", pan=BLA, med=(206, 20, 36), ray=(_B2, 5)), 1.78),
+        "sevilla": (lambda: jug("sevilla", BLA, "9", "pinchos", "negro", "media", rib=(214, 24, 40)), 1.80),
+        "valencia": (lambda: jug("valencia", BLA, "10", "raya", "castano", "clara", pan=_B2, med=_B2, rib=(250, 140, 30), bar=False), 1.84),
+        "atleti": (lambda: jug("atleti", (214, 24, 40), "8", "rizos", "negro", "morena", pan=(30, 60, 150), med=(214, 24, 40), ray=(BLA, 5)), 1.80),
+        "athletic": (lambda: jug("athletic", (214, 24, 40), "11", "raya", "castano", "clara", pan=_B2, med=_B2, ray=(BLA, 7), bar=True), 1.86),
+        "inter": (lambda: jug("inter", (24, 70, 170), "10", "raya", "negro", "media", pan=_B2, med=_B2, ray=(_B2, 7)), 1.82),
+        "bayern": (lambda: jug("bayern", (220, 24, 44), "13", "raya", "castano", "clara", rib=BLA), 1.84),
+        "dortmund": (lambda: jug("dortmund", (252, 218, 30), "10", "rizos", "castano", "clara", pan=_B2, med=(252, 218, 30), rib=_B2), 1.78),
+        "hamburgo": (lambda: jug("hamburgo", BLA, "7", "rizos", "negro", "clara", pan=(214, 24, 40), med=(30, 90, 190), rib=(30, 90, 190)), 1.76),
+        "juve": (lambda: jug("juve", BLA, "10", "raya", "castano", "clara", pan=BLA, med=BLA, ray=(_B2, 7), rib=_B2), 1.82),
+        "xavi": (lambda: jug("xavi", (160, 24, 60), "6", "raya", "negro", "clara", pan=AZB, med=AZB, ray=((20, 60, 150), 5)), 1.76),
+    })
