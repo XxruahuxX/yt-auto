@@ -21,21 +21,21 @@ scenes:
   - anim: x_3d_gancho
     say: "Brasil tiene cinco Mundiales. Pero hay una selección a la que nunca ha ganado."
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.05", "pop@0.62", "whoosh@1.67", "pop@2.88"]
   - anim: x_3d_empate
     say: "Noruega. En mil novecientos ochenta y ocho, empate a uno."
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.03", "whoosh@2.32", "pop@2.69"]
   - anim: x_3d_noventa
     say: "En el noventa y siete, cuatro a dos. Y en el Mundial del noventa y ocho, ¡dos a uno!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.35", "pop@1.17", "whoosh@2.31", "pop@2.87", "pop@3.79"]
   - anim: x_3d_raro
     say: "Mundial de dos mil veintiséis, octavos. Haaland, dos goles. ¡Brasil, a casa!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.91", "whoosh@2.19", "pop@2.81", "boom@3.74"]
   - anim: x_3d_cierre
     say: "Cinco partidos. Brasil no ganó ninguno. Ni con Ronaldo... ni con Neymar."
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.15", "ding@1.63", "whoosh@2.50", "whoosh@3.48"]
