@@ -23,21 +23,21 @@ scenes:
   - anim: x_3d_gancho
     say: "Le borro a Messi la zurda, y a Cristiano la derecha. ¿Quién gana?"
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.05", "whoosh@0.50", "whoosh@0.87", "whoosh@1.91"]
   - anim: x_3d_messi
     say: "Messi tiene novecientos treinta y siete. Sin la zurda... ¡se queda en ciento cuarenta y nueve!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.61", "whoosh@2.09", "whoosh@3.08", "pop@3.43", "boom@4.13"]
   - anim: x_3d_cris
     say: "Cristiano, novecientos noventa y dos. Sin la derecha... ¡trescientos cincuenta y cuatro!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.77", "whoosh@2.17", "whoosh@2.62", "pop@2.97", "boom@3.67"]
   - anim: x_3d_como
     say: "¿Cómo? Ciento ochenta y nueve con la zurda, y ciento sesenta y dos de cabeza."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.67", "pop@2.49"]
   - anim: x_3d_cierre
     say: "Maradona, con las dos piernas: trescientos cuarenta y cinco. ¡Cristiano le gana sin la buena!"
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.53", "ding@3.01", "boom@3.81"]
