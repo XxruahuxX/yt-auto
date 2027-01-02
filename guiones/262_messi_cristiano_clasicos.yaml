@@ -21,21 +21,21 @@ scenes:
   - anim: x_3d_gancho
     say: "En los Clásicos, ¿quién marcó más? ¿Messi... o Cristiano?"
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.05", "whoosh@0.50", "whoosh@1.79", "whoosh@2.35"]
   - anim: x_3d_otros
     say: "Benzema, dieciséis. Di Stéfano, dieciocho. Y Cristiano, también dieciocho."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.67", "whoosh@1.27", "pop@2.07", "whoosh@2.73", "pop@3.67"]
   - anim: x_3d_messi
     say: "Messi... ¡veintiséis! Nadie ha metido más en un Clásico."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.75", "boom@1.20", "whoosh@1.59"]
   - anim: x_3d_raro
     say: "Pero ojo. Messi jugó cuarenta y cinco Clásicos. Cristiano, solo treinta."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.24", "whoosh@0.91", "pop@1.55", "whoosh@3.19", "pop@4.21"]
   - anim: x_3d_cierre
     say: "Goles por partido: Messi, cero coma cincuenta y ocho. Cristiano... ¡cero coma sesenta!"
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@1.03", "pop@1.91", "whoosh@2.73", "boom@4.25"]
