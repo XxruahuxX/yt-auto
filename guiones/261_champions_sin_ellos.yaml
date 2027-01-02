@@ -22,25 +22,25 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Cuántas Champions tendrían el Barça sin Messi, y el Madrid sin Cristiano?"
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.05", "whoosh@0.50", "whoosh@1.27", "whoosh@2.35"]
   - anim: x_3d_hoy
     say: "Hoy el Madrid tiene quince. El Barça, cinco."
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.07", "whoosh@1.65", "pop@2.03"]
   - anim: x_3d_barca
     say: "Borro las de Messi: cuatro. Al Barça le queda... ¡una!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.17", "boom@2.63"]
   - anim: x_3d_madrid
     say: "Borro las de Cristiano con el Madrid: otras cuatro. Le quedan... ¡once!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.81", "boom@3.01"]
   - anim: x_3d_raro
     say: "Once. El siguiente es el Milan, con siete. ¡Sigue primero!"
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@1.29", "pop@1.99", "pop@2.45"]
   - anim: x_3d_cierre
     say: "¿Y la única del Barça sin Messi? Mil novecientos noventa y dos. El gol de Koeman."
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.61", "whoosh@2.77", "boom@3.13"]
