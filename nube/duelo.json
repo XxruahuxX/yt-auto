@@ -1,0 +1,29 @@
+{
+ "num": "205",
+ "escenas": [
+  {
+   "escena": "gancho",
+   "dur": 3.96
+  },
+  {
+   "escena": "salida",
+   "dur": 2.75
+  },
+  {
+   "escena": "pele",
+   "dur": 3.27
+  },
+  {
+   "escena": "treinta",
+   "dur": 6.28
+  },
+  {
+   "escena": "raro",
+   "dur": 6.61
+  },
+  {
+   "escena": "cierre",
+   "dur": 4.97
+  }
+ ]
+}

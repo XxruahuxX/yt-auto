@@ -1,0 +1,78 @@
+name: Duelos en la nube (solo fotogramas)
+
+# Se lanza al subir nube/duelo.json (python nube/duelo.py pedir 205 "gancho 3.96" ...). No usa ninguna clave ni publica nada:
+# deja los fotogramas sin rótulos ni voz en una publicación en borrador; los rótulos, la voz y el montaje se hacen en el PC.
+on:
+  push:
+    paths: ["nube/duelo.json"]
+
+concurrency:
+  group: duelo-${{ github.sha }}
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matriz: ${{ steps.p.outputs.matriz }}
+      num: ${{ steps.p.outputs.num }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: python3 nube/duelo.py plan >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matriz) }}
+    name: ${{ matrix.escena }} ${{ matrix.desde }}-${{ matrix.hasta }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Blender y fuentes
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-inter libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
+          pip install -q bpy==5.3.1 pillow PyYAML requests numpy
+      - name: Renderizar
+        env:
+          B3D_MUESTRAS: "10"
+          B3D_OIDN: rapido
+        run: python nube/duelo.py trozo ${{ needs.plan.outputs.num }} ${{ matrix.escena }} ${{ matrix.dur }} ${{ matrix.desde }} ${{ matrix.hasta }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f-${{ matrix.escena }}-${{ matrix.desde }}
+          path: render
+          retention-days: 2
+          compression-level: 0
+
+  juntar:
+    needs: [plan, render]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: f-*
+          path: juntas
+          merge-multiple: true
+      - name: Comprobar y guardar como borrador
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUM: ${{ needs.plan.outputs.num }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python3 nube/duelo.py juntar juntas "duelo-$NUM.tar"
+          gh release delete "duelo-$NUM" --yes 2>/dev/null || true
+          gh release create "duelo-$NUM" "duelo-$NUM.tar" --draft --title "duelo-$NUM" --notes "Fotogramas sin rótulos ni voz, código $GITHUB_SHA."
