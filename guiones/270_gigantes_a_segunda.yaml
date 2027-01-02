@@ -21,25 +21,25 @@ scenes:
   - anim: x_3d_gancho
     say: "River, Milan, United, Juventus y Flamengo. Solo uno nunca ha bajado a Segunda. ¿Cuál?"
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.05", "whoosh@0.59", "whoosh@1.35", "whoosh@2.09", "whoosh@2.97", "whoosh@3.67"]
   - anim: x_3d_river
     say: "River no. Cayó en dos mil once."
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@0.66", "pop@1.23"]
   - anim: x_3d_milan
     say: "El Milan tampoco. ¡Bajó dos veces en los ochenta!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.35", "pop@2.31"]
   - anim: x_3d_united
     say: "El United cayó en mil novecientos setenta y cuatro. ¡Seis años después de ganar la Copa de Europa!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.04", "whoosh@2.47", "pop@4.03"]
   - anim: x_3d_raro
     say: "Y la Juventus, en dos mil seis... con Buffon recién campeón del mundo."
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.03", "whoosh@1.70", "pop@2.72"]
   - anim: x_3d_cierre
     say: "Queda el Flamengo. ¡Nunca ha bajado! ¿Y tu equipo?"
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.03", "ding@1.95"]
