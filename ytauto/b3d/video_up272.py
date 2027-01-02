@@ -153,7 +153,7 @@ if bpy is not None:
         e.cifra(t1 + .2, t3 - .05, "FUERA PELO", "", "blanco")
         e.cifra(t3 + .1, 99, "MENOS ESTO", "", "amarillo")
         e.fx("golpe", t0=t3, dur=.3)
-        e.planos([toma(0, (.9, 4.6, 1.9), (.6, 4.2, 1.85), (0, 0, 1.6), lente=28), cara(t1 - .05, p, -.35, 1.84, 2.8), toma(w("todo") - .05, (-.9, 2.3, 2.7), (-.5, 2.1, 2.7), (0, -.2, 1.98), lente=30), toma(t3, (.3, 2.3, 2.4), (.1, 1.75, 2.35), (0, -.2, 1.78), lente=32)], latigos=[t3], temblores=[(t1, int((t2 - t1) * 30), .012)])
+        e.planos([toma(0, (.9, 4.6, 1.9), (.6, 4.2, 1.85), (0, 0, 1.6), lente=28), cara(t1 - .05, p, -.35, 1.84, 2.8), toma(w("todo") - .05, (-.9, 2.3, 2.7), (-.5, 2.1, 2.7), (0, -.2, 1.98), lente=30), toma(t3, (.3, 2.3, 2.4), (.1, 1.75, 2.3), (0, -.2, 1.64), lente=31)], latigos=[t3], temblores=[(t1, int((t2 - t1) * 30), .012)])
         return e
 
     def s_raro(sc, dur):
@@ -212,7 +212,7 @@ if bpy is not None:
         k = copa_mundo("mundial", (0, 0, -60), 2.3)
         for f in range(1, fr(dur) + 6):
             t = (f - 1) / FPS
-            key(k, f, location=(C, -1.05, 2.42 + .04 * math.sin(6 * t)) if t >= t3 else (0, 0, -60), rotation_euler=(0, 0, .5 * math.sin(2 * t)))
+            key(k, f, location=(C, -1.05, 2.56 + .04 * math.sin(6 * t)) if t >= t3 else (0, 0, -60), rotation_euler=(0, 0, .5 * math.sin(2 * t)))
         for t in (t3 - .1, dur):
             brazos_arriba(q, fr(t), 2.75)
         caras(q, (t3, "grito"), (t3 + .8, "feliz"))
@@ -224,7 +224,7 @@ if bpy is not None:
         e.cifra(g3, t3 - .03, "2 - 0", "FINAL, ALEMANIA", "amarillo")
         e.cifra(t3 + .1, 99, "¡CAMPEÓN!", "DEL MUNDO", "amarillo")
         e.fx("golpe", t0=t3, dur=.35)
-        e.planos([toma(0, (A + .9, 4.6, 1.2), (A + .8, 4.3, 1.1), (A, -.6, 1.2), lente=26), toma(tk + .1, (G - .8, 2.2, 1.5), (G - .5, 1.3, 1.5), (G + .3, -6.5, 1.35), lente=27), toma(t2, (H + .8, 2.2, 1.5), (H + .4, .6, 1.5), (H, -6.5, 1.35), lente=27), toma(t3, (C + .5, 4.6, 1.8), (C + .3, 4.1, 1.9), (C, -1.2, 2.05), lente=27), busto(t3 + .9, q, .5, 4.4, 2.15)],
+        e.planos([toma(0, (A + .9, 4.6, 1.2), (A + .8, 4.3, 1.1), (A, -.6, 1.2), lente=26), toma(tk + .1, (G - .8, 2.2, 1.5), (G - .5, 1.3, 1.5), (G + .3, -6.5, 1.35), lente=27), toma(t2, (H + .8, 2.2, 1.5), (H + .4, .6, 1.5), (H, -6.5, 1.35), lente=27), toma(t3, (C + .5, 4.6, 1.8), (C + .3, 4.3, 1.9), (C, -1.2, 1.8), lente=26), busto(t3 + .9, q, .4, 5.0, 1.72)],
                  latigos=[tk + .1, t2, t3], temblores=[(g1 + .03, 9, .06), (g2 + .03, 7, .05), (g3 + .03, 7, .05)])
         return e
 
@@ -263,7 +263,7 @@ if bpy is not None:
         e.titulo("PIDIÓ PERDÓN", "POR EL CORTE")
         e.cifra(t1 + .1, t2 - .05, "PERDÓN", "", "blanco")
         e.cifra(t4 + .1, 99, "¿TÚ TE LO HICISTE?", "", "amarillo")
-        e.planos([busto(0, p, .5, 4.2), cara(t1, p, -.35, 1.74, 2.9), toma(t2, (.6, 5.6, 1.9), (.4, 5.1, 1.8), (0, -.4, 1.45), lente=26), toma(t3, (1.1, 3.9, 1.0), (.3, 3.5, 1.0), (.2, 0, 1.0), lente=26), cara(t4, ninos[1], .3, 1.02, 2.0)], latigos=[t2, t4])
+        e.planos([busto(0, p, .5, 4.2), cara(t1, p, -.35, 1.74, 2.9), toma(t2, (.6, 5.6, 1.9), (.4, 5.1, 1.8), (0, -.4, 1.45), lente=26), toma(t3, (1.1, 3.9, 1.0), (.3, 3.5, 1.0), (.2, 0, 1.0), lente=26), cara(t4, ninos[1], 1.0, .9, 2.1)], latigos=[t2, t4])
         return e
 
     ESCENAS = {k[2:]: v for k, v in list(globals().items()) if k.startswith("s_")}

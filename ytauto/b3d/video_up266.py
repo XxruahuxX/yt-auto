@@ -115,7 +115,7 @@ if bpy is not None:
         m.pose(1, hips=(-1.4, -1.4), knees=(1.35, 1.35), shoulders=((-.35, .2), (-.35, -.2)), elbows=(-.5, -.5))
         a = avion("av", 1.0)
         tl = t3 + .75
-        A, B = Vector((X + 3.2, 2.2, 2.7)), Vector((X + .66, -.2, 1.72))
+        A, B = Vector((X + 3.2, 2.2, 2.7)), Vector((X + .86, -.1, 1.6))
         for f in range(1, fr(dur) + 6):
             t = (f - 1) / FPS
             u = max(0, min(1, (t - t3) / (tl - t3)))
