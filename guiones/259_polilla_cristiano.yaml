@@ -22,25 +22,25 @@ scenes:
   - anim: x_3d_gancho
     say: "Cristiano lloraba en plena final... y una polilla se le posó en la cara."
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@0.50", "whoosh@1.92"]
   - anim: x_3d_lesion
     say: "Eurocopa de dos mil dieciséis. Portugal contra Francia. Minuto veinticinco: lesionado y fuera."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.15", "whoosh@1.69", "whoosh@2.97", "boom@3.42", "pop@4.08", "whoosh@4.79"]
   - anim: x_3d_raro
     say: "¿Y por qué había miles de polillas? Porque dejaron los focos encendidos toda la noche."
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@0.59", "whoosh@1.81", "pop@3.07"]
   - anim: x_3d_banda
     say: "Cristiano volvió a la banda, cojeando y gritando como otro entrenador."
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@1.52", "whoosh@2.24", "whoosh@2.81", "pop@3.08"]
   - anim: x_3d_gol
     say: "Minuto ciento nueve. Éder... ¡gol de Portugal!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.10", "whoosh@0.60", "whoosh@1.23", "boom@1.55"]
   - anim: x_3d_cierre
     say: "Y Cristiano volvió a llorar. Esta vez, con la copa."
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@1.13", "boom@2.00"]
