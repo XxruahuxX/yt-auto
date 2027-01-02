@@ -1,33 +1,33 @@
 {
- "num": "209",
+ "num": "208",
  "escenas": [
   {
    "escena": "gancho",
-   "dur": 4.19
+   "dur": 3.68
   },
   {
    "escena": "cris",
-   "dur": 2.74
+   "dur": 2.14
   },
   {
-   "escena": "mbappe",
+   "escena": "cero",
+   "dur": 2.48
+  },
+  {
+   "escena": "refuerzos",
    "dur": 5.66
   },
   {
-   "escena": "messi",
-   "dur": 4.0
-  },
-  {
    "escena": "raro",
-   "dur": 5.15
+   "dur": 4.19
   },
   {
-   "escena": "seleccion",
-   "dur": 3.99
+   "escena": "pele",
+   "dur": 2.93
   },
   {
    "escena": "cierre",
-   "dur": 5.34
+   "dur": 5.01
   }
  ]
 }
