@@ -286,7 +286,7 @@ if bpy is not None:
             key(ca, fr(t), location=(0, 2.2, z))
         for k in range(6):
             key(ca, fr(1.95) + k * 4, rotation_euler=(0, .1 * (-1) ** k / (1 + k * .6), 0))
-        e.cifra(3.4, 9, "¡PROHIBIDO!", "PARA PELÉ Y MARADONA", "rojo", y=1180)
+        e.cifra(3.4, 9, "¡PROHIBIDO!", "PARA PELÉ Y MARADONA", "rojo", y=1090)
         c = Vector((0, .9, 0))
         cara = dict(t=0, sigue=a.pos, de=((.3, 3.5, 1.75), (.12, 2.3, 1.65)), mira=((0, 0, 1.52), (0, 0, 1.6)), lente=40)
         j = lambda t, d, z, al: dict(t=t, sigue=lambda _: c, de=((.7, d, z), (.2, d - .7, z)), mira=((0, 0, al), (0, 0, al)), lente=28)
