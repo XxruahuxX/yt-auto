@@ -21,25 +21,25 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Quién tiene más Mundiales? ¿Europa... o Sudamérica?"
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.05", "whoosh@0.50", "whoosh@1.81", "whoosh@2.55"]
   - anim: x_3d_inicio
     say: "Empieza ganando Uruguay. Italia gana dos seguidos. Y Uruguay empata en Maracaná."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.93", "whoosh@1.39", "pop@2.29", "whoosh@3.19", "pop@3.75"]
   - anim: x_3d_empate
     say: "Luego Pelé, tres. Maradona, otro. Y en mil novecientos noventa... ¡siete a siete!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.79", "whoosh@1.35", "pop@2.05", "pop@2.77", "boom@4.29"]
   - anim: x_3d_dosmildos
     say: "Dos mil dos. Ronaldo pone a Sudamérica por delante: nueve a ocho."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.15", "whoosh@1.42", "pop@2.85"]
   - anim: x_3d_raro
     say: "Y nunca más. Italia, España, Alemania y Francia. ¡Cuatro seguidos para Europa!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.09", "pop@1.77", "pop@2.41", "pop@3.03", "pop@3.73"]
   - anim: x_3d_cierre
     say: "Messi tira en Catar. Pero en dos mil veintiséis gana España. ¡Trece a diez!"
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.17", "whoosh@1.70", "pop@2.05", "whoosh@3.45", "boom@4.03"]
