@@ -1,0 +1,42 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Más GOLES en CHAMPIONS: CRISTIANO solo o 6 BALONES DE ORO juntos? ⚖️🏆 #shorts"
+description: |
+  Una balanza y un kilo por cada gol en la Champions. 👇 ¿Quién falta?
+  Zidane 14, Ronaldo Nazario 14, Ronaldinho 18, Figo 24, Rivaldo 27 y Kaká 30. Total, 127. Cristiano, 140.
+  Goles en la Liga de Campeones sin contar las rondas previas.
+  Champions ganadas como jugador: Zidane, Figo, Ronaldinho, Rivaldo y Kaká, una cada uno; Ronaldo Nazario, ninguna. Cristiano, 5.
+  Fuentes: UEFA, Wikipedia, Sky Sport, Goal.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #cristianoronaldo #champions #zidane #ronaldinho #kaka #balondeoro #animación3d #shorts
+tags: [fútbol, cristianoronaldo, champions, zidane, ronaldinho, kaka, balón de oro, animación 3d, fyp]
+# Idea vista en duelos de cifras de otras cuentas (oct-dic 2026). Escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Quién metió más goles en Champions? ¿Cristiano solo... o seis Balones de Oro juntos?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_tres
+    say: "Zidane, catorce. Ronaldo Nazario, catorce. Ronaldinho, dieciocho."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_seis
+    say: "Figo, veinticuatro. Rivaldo, veintisiete. Y Kaká, treinta. ¡Ciento veintisiete!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. Entre los seis ganaron cinco Champions. Cristiano, cinco. Él solo."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "¿Y en goles? ¡Ciento cuarenta! Les gana a los seis juntos."
+    pause: 0.7
+    highlight: ""
+    sfx: []

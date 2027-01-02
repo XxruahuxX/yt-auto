@@ -1,0 +1,45 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Más GOLES con su SELECCIÓN: MESSI solo o las 3 R de BRASIL? 🇦🇷🇧🇷 #shorts"
+description: |
+  Messi contra Ronaldo, Rivaldo y Ronaldinho, tirando de la misma cuerda. 👇 ¿Quién falta?
+  Goles con la selección absoluta. Brasil: Ronaldo 62, Rivaldo 35 y Ronaldinho 33. Total, 130. Messi con Argentina: 126 al cerrar 2026.
+  El triplete de Messi a Brasil: Argentina 4-3 Brasil, amistoso del 9 de junio de 2012.
+  Fuentes: Placar, Goal, La Nación.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #ronaldo #ronaldinho #rivaldo #brasil #argentina #animación3d #shorts
+tags: [fútbol, messi, ronaldo, ronaldinho, rivaldo, brasil, argentina, animación 3d, fyp]
+# Idea vista en duelos de cifras de otras cuentas (oct-dic 2026). Escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Quién metió más goles con su selección? ¿Messi solo... o las tres erres de Brasil?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_dos
+    say: "Ronaldo, sesenta y dos. Rivaldo, treinta y cinco."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_tres
+    say: "Y Ronaldinho, treinta y tres. ¡Ciento treinta entre los tres!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_messi
+    say: "Tira Messi. Pasa a Ronaldinho... pasa a Rivaldo... ¡y mete el doble que Ronaldo!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. Tres de esos goles se los metió a Brasil... el mismo día."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Pero en total... ciento veintiséis contra ciento treinta. ¡Ganan las tres erres!"
+    pause: 0.7
+    highlight: ""
+    sfx: []

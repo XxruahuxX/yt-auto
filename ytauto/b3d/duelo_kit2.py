@@ -28,6 +28,7 @@ if bpy is not None:
         "kubala": (lambda: jug("kubala", AZB, "10", "raya", "rubio", "clara", **_B), 1.77),
         "samitier": (lambda: jug("samitier", AZB, "8", "raya", "negro", "clara", **_B), 1.74),
         "ronaldinho_bra": (lambda: jug("ronaldinho", AMA, "10", "rizos", (20, 14, 10), (120, 78, 50), mel=.32, **_BR), 1.80),
+        "rivaldo_bra": (lambda: jug("rivaldo", AMA, "10", "raya", "negro", "media", **_BR), 1.84),
         "figo_por": (lambda: jug("figo", POR, "7", "raya", "negro", "media", pan=(20, 100, 60), med=POR, rib=(20, 110, 60)), 1.80),
     })
 
@@ -134,6 +135,7 @@ if bpy is not None:
     G.update({                                                                   # uno por club, con su camiseta
         "koeman": (lambda: jug("koeman", (160, 24, 60), "4", "raya", "rubio", "clara", pan=AZB, med=AZB, ray=((20, 60, 150), 5)), 1.81),
         "koeman_nar": (lambda: jug("koeman", (250, 120, 24), "4", "raya", "rubio", "clara", rib=AZB), 1.81),
+        "kaka_mil": (lambda: jug("kaka", (206, 20, 36), "22", "raya", "castano", "clara", pan=BLA, med=_B2, ray=(_B2, 7)), 1.84),
         "milan": (lambda: jug("milan", (206, 20, 36), "3", "raya", "castano", "clara", pan=BLA, med=_B2, ray=(_B2, 7)), 1.86),
         "river": (lambda: jug("river", BLA, "9", "raya", "castano", "clara", pan=_B2, med=BLA, rib=(214, 24, 40), mel=.3), 1.80),
         "united": (lambda: jug("united", (214, 30, 34), "7", "pinchos", "rubio", "clara", pan=BLA, med=_B2), 1.79),
