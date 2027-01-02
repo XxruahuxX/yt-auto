@@ -22,21 +22,21 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Qué es más? ¿Los goles de Cristiano con la pierna mala... o todos los de una leyenda?"
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.05", "whoosh@0.50", "whoosh@1.59", "whoosh@2.35", "whoosh@3.47"]
   - anim: x_3d_beckham
     say: "Beckham, en toda su carrera: ciento cuarenta y seis."
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.77"]
   - anim: x_3d_zidane
     say: "Zidane, ciento cincuenta y seis. Y Figo, ciento sesenta y nueve."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.75", "whoosh@2.09", "pop@2.69"]
   - anim: x_3d_raro
     say: "Cristiano es diestro. Solo con la zurda lleva... ¡ciento ochenta y nueve!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.07", "whoosh@1.61", "whoosh@2.59", "pop@3.17", "boom@4.17"]
   - anim: x_3d_cierre
     say: "¿Y con la buena? Seiscientos treinta y ocho. ¡Más que Luis Suárez en toda su vida!"
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.63", "ding@2.77", "boom@3.45"]
