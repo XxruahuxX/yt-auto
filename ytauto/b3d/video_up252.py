@@ -108,7 +108,7 @@ if bpy is not None:
         e = m.e
         e.cifra(t1, t2 - .05, "FALTAN 251", "PARA EMPATAR", "blanco")
         nombre(e, t3 + .12, 99, "MARADONA", d, NAR)
-        e.planos([tirando(0, g[0], -1, 3.6), detras(t1 - .05, m, -1, 5.1, 2.4), tirando(t2, q[0], 1, 3.7), enfila(w("queda") + .2, m, -1, mx=2.9), tirando(t3 - .2, d, -1, 3.9)], latigos=[t2, t3 - .2], temblores=[(t3 + .1, 9, .06)])
+        e.planos([tirando(0, g[0], -1, 3.6), detras(t1 - .05, m, -1, 5.1, 2.4), tirando(t1 + .95, g[1], 1, 3.6), tirando(t2, q[0], 1, 3.7), enfila(w("queda") + .2, m, -1, mx=2.9), tirando(t3 - .2, d, -1, 3.9)], latigos=[t1 + .95, t2, t3 - .2], temblores=[(t3 + .1, 9, .06)])
         return e
 
     def s_cierre(sc, dur):

@@ -99,6 +99,34 @@ def _norm(w: str) -> str:
     return re.sub(r"[^\wáéíóúüñ]", "", w.lower())
 
 
+_U = ("cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho "
+      "diecinueve veinte veintiuno veintidós veintitrés veinticuatro veinticinco veintiséis veintisiete veintiocho veintinueve").split()
+_D = "treinta cuarenta cincuenta sesenta setenta ochenta noventa".split()
+_C = "ciento doscientos trescientos cuatrocientos quinientos seiscientos setecientos ochocientos novecientos".split()
+
+
+def _en_letra(n: int) -> list[str]:
+    """Número (hasta 999.999) en palabras: Whisper escribe «2016» donde el guion dice «dos mil dieciséis»."""
+    if n < 30:
+        return [_U[n]]
+    if n < 100:
+        return [_D[n // 10 - 3]] + (["y", _U[n % 10]] if n % 10 else [])
+    if n < 1000:
+        return ["cien"] if n == 100 else [_C[n // 100 - 1]] + (_en_letra(n % 100) if n % 100 else [])
+    return ([] if n // 1000 == 1 else _en_letra(n // 1000)) + ["mil"] + (_en_letra(n % 1000) if n % 1000 else [])
+
+
+def _oido(heard) -> list[tuple[str, float, float]]:
+    """Palabras oídas (palabra, inicio, fin), con las cifras pasadas a letra y el tiempo repartido entre ellas."""
+    out = []
+    for w in heard:
+        q = _norm(w.word)
+        ps = _en_letra(int(q)) if q.isdecimal() and len(q) < 7 else [q]
+        d = (w.end - w.start) / len(ps)
+        out += [(p, w.start + i * d, w.start + (i + 1) * d) for i, p in enumerate(ps)]
+    return out
+
+
 def _word_cuts(x: np.ndarray, texts: list[str]) -> list[int]:
     """Fronteras exactas con Whisper: transcribe con marcas de tiempo por palabra (usando el
     propio guion como pista), alinea las palabras con el guion y corta en el hueco entre la
@@ -113,20 +141,32 @@ def _word_cuts(x: np.ndarray, texts: list[str]) -> list[int]:
     y = np.interp(np.arange(0, len(x), SR_IN / 16000), np.arange(len(x)), x).astype(np.float32)
     segs, _ = _whisper.transcribe(y, language="es", word_timestamps=True,
                                   initial_prompt=" ".join(texts))
-    heard = [w for sg in segs for w in sg.words]
+    return _fronteras(x, texts, _oido([w for sg in segs for w in sg.words]))
+
+
+def _fronteras(x: np.ndarray, texts: list[str], heard: list[tuple[str, float, float]]) -> list[int]:
+    """Corta entre la última palabra de una escena y la primera de la siguiente. Si alguna de las dos no se ha
+    reconocido (un nombre mal oído), corta en la pausa más larga entre las reconocidas más cercanas."""
     script = [_norm(w) for t in texts for w in t.split()]
     starts = np.cumsum([len(t.split()) for t in texts])[:-1]  # índice de la 1.ª palabra de cada escena
-    m = difflib.SequenceMatcher(a=script, b=[_norm(w.word) for w in heard], autojunk=False)
+    m = difflib.SequenceMatcher(a=script, b=[w[0] for w in heard], autojunk=False)
     a2b = {}
     for blk in m.get_matching_blocks():
         for k in range(blk.size):
             a2b[blk.a + k] = blk.b + k
-    cuts = []
+    cuts, pausas = [], _silences(x, 0.12)
     for k in starts:
-        nxt = next((a2b[j] for j in range(k, len(script)) if j in a2b), None)
-        if nxt is None or nxt == 0:
+        nxt = next((j for j in range(k, len(script)) if j in a2b), None)
+        prv = next((j for j in range(k - 1, -1, -1) if j in a2b), None)
+        if nxt is None or prv is None:
             raise RuntimeError("No pude alinear la voz con el guion")
-        a, b = heard[nxt - 1].end, heard[nxt].start
+        a, b = heard[a2b[prv]][2], heard[a2b[nxt]][1]
+        if (nxt, prv) != (k, k - 1) or a2b[nxt] != a2b[prv] + 1:
+            hueco = [(q - p, p, q) for p, q in pausas if p >= (a - .12) * SR_IN and q <= (b + .12) * SR_IN]
+            if hueco:
+                _, p, q = max(hueco)
+                cuts.append((p + q) // 2)
+                continue
         lo, hi = int(a * SR_IN), max(int(b * SR_IN), int(a * SR_IN) + 1)
         # dentro del hueco, el punto más silencioso (ventanas de 10 ms)
         win = int(0.01 * SR_IN)

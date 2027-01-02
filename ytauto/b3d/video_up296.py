@@ -75,7 +75,7 @@ if bpy is not None:
         ca = [(0, BAR), (t1 - .05, BAR), (t1 + .6, MES), (99, MES)]
         m = base(sc, "cierre", dur, ca, [(0, DOS)], ca, [(0, DOS)])
         l = m.encima("messi", 0, 3, cara="enfadado")
-        p, d = m.encima("pele", 1, 5, cara="picaro", dx=.34), m.encima("maradona", 1, 6, cara="picaro", dx=-.34)
+        p, d = m.encima("pele", 1, 5, cara="picaro", dx=.56), m.encima("maradona", 1, 6, cara="picaro", dx=-.56)
         caras(l, (t1, "grito"), (t2, "feliz"))
         for q in (p, d):
             caras(q, (t1 + .4, "sorpresa"), (t3 + .2, "triste"))

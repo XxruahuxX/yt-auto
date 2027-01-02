@@ -79,7 +79,7 @@ if bpy is not None:
         w = Reloj(N, "mbappe")
         t0, t1, t2 = w("cuatrocientos"), w("lo") - .05, w("treinta")
         m, e, p, c = sube(sc, "mbappe", dur, "mbappe", 3, "MBAPPÉ", AZU, "celeste", MBA, 28, 38, t0, t1, t2)
-        e.planos([busto(0, p, .6, 4.3), junto(t0 + .2, m, 0, 8.6, 2.0, 2.6, .9), subiendo(t1, p, 1), junto(t2 - .25, m, 0, 9.4, 3.2, 3.1)], latigos=[0, t1, t2 - .25], temblores=[(t1, int((t2 - t1 + .3) * 30), .03)])
+        e.planos([busto(0, p, .6, 4.3), junto(t0 + .2, m, 0, 8.6, 2.0, 2.6, .9), subiendo(t1, p, 1), junto(t2 - .25, m, 0, 9.4, 3.2, 3.1), busto(t2 + .85, p, -.6, 4.3)], latigos=[0, t1, t2 - .25, t2 + .85], temblores=[(t1, int((t2 - t1 + .3) * 30), .03)])
         return e
 
     def s_haaland(sc, dur):

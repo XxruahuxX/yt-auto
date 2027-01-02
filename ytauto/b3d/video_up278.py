@@ -52,7 +52,7 @@ if bpy is not None:
         caras(c, (t[1], "sorpresa"))
         for i in range(2):
             e.cifra(t[i], (u if i == 0 else 99) - .04, "+" + str(ERR[i][2]), ERR[i][1], "verde")
-        e.planos([tirando(0, g[0], -1, 3.7), detras(t[0] + .5, m, 1, 5.0, 2.3), tirando(u, g[1], -1, 3.8), enfila(t[1] + .5, m, -1, x=.9)], latigos=[0, u], temblores=[(max(.03, x - .55) + .34, 9, .05) for x in t])
+        e.planos([tirando(0, g[0], -1, 3.7), detras(t[0] + .5, m, 1, 5.0, 2.3), tirando(u, g[1], -1, 3.8), enfila(t[1] + .5, m, -1, x=.9), tirando(t[1] + 1.6, c, 1, 3.6)], latigos=[0, u, t[1] + 1.6], temblores=[(max(.03, x - .55) + .34, 9, .05) for x in t])
         return e
 
     def s_tres(sc, dur):
