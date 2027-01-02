@@ -1,33 +1,29 @@
 {
- "num": "273",
+ "num": "274",
  "escenas": [
   {
    "escena": "gancho",
-   "dur": 3.78
-  },
-  {
-   "escena": "cris",
-   "dur": 4.74
-  },
-  {
-   "escena": "messi",
-   "dur": 3.96
+   "dur": 3.74
   },
   {
    "escena": "mexico",
-   "dur": 4.63
+   "dur": 5.0
+  },
+  {
+   "escena": "messi",
+   "dur": 4.26
   },
   {
    "escena": "raro",
-   "dur": 4.14
+   "dur": 5.43
   },
   {
-   "escena": "resto",
-   "dur": 4.41
+   "escena": "solo",
+   "dur": 2.25
   },
   {
    "escena": "cierre",
-   "dur": 4.66
+   "dur": 4.64
   }
  ]
 }
