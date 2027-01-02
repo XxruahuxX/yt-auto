@@ -71,7 +71,7 @@ if bpy is not None:
         yc = lambda t: min(t, ch) - ch
         c = sale(e, "cr", lambda t: Vector((.35, -1.0 + 1.5 * yc(t), 0 if t < ch + .12 else -.43 * min(1, (t - ch - .12) / .16) if t < t4 else 0)) + Vector((1.5 * max(0, t - t4), 0, 0)), 4, [llanto(t3, dur)],
                  cara="enfadado", giro=lambda t: PI if t < t4 else PI / 2 + .5)
-        f = sale(e, FRA, lambda t: Vector((-.5 - 1.7 * max(0, ch - t) ** 1.0 + (-.9 * min(1, max(0, t - ch) / .6)), -1.0 + 1.0 * yc(t), 0)), 6, alto=1.76, cara="enfadado", giro=lambda t: PI if t < .01 else PI - .9 * (1 if t < ch else .3))
+        f = sale(e, FRA, lambda t: Vector((-.6 - 1.7 * max(0, ch - t) ** 1.0 + (-.9 * min(1, max(0, t - ch) / .6)), -1.0 + 1.0 * yc(t), 0)), 6, alto=1.76, cara="enfadado", giro=lambda t: PI if t < .01 else PI - .9 * (1 if t < ch else .3))
         corre(c, 0, ch - .04, 3.2)
         corre(f, 0, ch, 3.6)
         sentado(c, ch + .26, .5, .1)
