@@ -1,0 +1,47 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: duelo_3d
+sigueme: "Más duelos"
+title: "Messi vs Cristiano en 4 PRUEBAS: ¡acaba EMPATE! 😳 #shorts"
+description: |
+  Cabeza, tiro lejano, pierna mala y faltas. 👇
+  Datos: recuentos de diciembre de 2026; cambian algo según la fuente. De cabeza: Cristiano 151-158, Messi 26-32. Desde fuera del área: Messi 105, Cristiano 68-72. Con la pierna menos buena: Cristiano 158-186 con la izquierda, Messi 95-113 con la derecha. De falta: Messi 65-69, Cristiano 63-64. El ganador de cada prueba es el mismo en todas las fuentes.
+  Fuentes: messixronaldo.com, messivsronaldo.football, footballerrank.com.
+  Parodia animada: personajes caricaturizados; sin escudos ni logos.
+  #fútbol #messi #cristiano #duelo #golazo #animación3d #shorts
+tags: [messi, cristiano ronaldo, de cabeza, tiros libres, duelo, comparación, animación 3d, fyp]
+# La voz usa «unos» y «más de» porque las fuentes no coinciden en la cifra exacta.
+# Módulo: dos personajes y marcador; reutiliza la falta de video_falta.py y el salto de video_chilena.py.
+scenes:
+  # Imagen: los dos frente a frente y un marcador 0-0 gigante
+  - anim: x_3d_gancho
+    say: "Messi contra Cristiano en cuatro pruebas. El resultado no te lo esperas."
+    highlight: "cuatro pruebas resultado"
+  # Imagen: Cristiano salta y remata muy por encima de Messi
+  - anim: x_3d_cabeza
+    pause: 0.3
+    say: "De cabeza: Cristiano, más de ciento cincuenta goles. Messi, unos treinta. Uno a cero."
+    highlight: "cabeza ciento cincuenta treinta"
+  # Imagen: Messi chuta desde lejos y el balón entra por la escuadra
+  - anim: x_3d_lejos
+    pause: 0.3
+    say: "Desde fuera del área: Messi, unos cien. Cristiano, unos setenta. Empate."
+    highlight: "fuera cien setenta Empate"
+  # Imagen: la bota izquierda de Cristiano brilla y sale el disparo
+  - anim: x_3d_mala
+    pause: 0.3
+    say: "Con la pierna mala gana Cristiano: más de ciento cincuenta con la izquierda."
+    highlight: "pierna mala Cristiano izquierda"
+  # Imagen: la falta de Messi pasa sobre la barrera; marcador 2-2
+  - anim: x_3d_falta
+    pause: 0.3
+    say: "Y de falta gana Messi, por muy poco. Dos a dos."
+    highlight: "falta Messi Dos"
+  # Imagen: los dos miran a cámara con el marcador 2-2 y un hueco vacío para el punto final
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "El desempate lo pones tú: ¿Messi o Cristiano?"
+    highlight: "desempate Messi Cristiano"

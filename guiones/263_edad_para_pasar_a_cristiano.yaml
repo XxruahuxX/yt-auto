@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Con qué EDAD pasarían a CRISTIANO? MBAPPÉ, HAALAND y LAMINE 👴🚀 #shorts"
+description: |
+  Una cuenta de la vieja: todos a 50 goles por año. 👇 ¿Quién lo consigue?
+  Goles oficiales al cerrar 2026: Cristiano 992, Mbappé 461, Haaland 385 y Lamine Yamal 75.
+  Para llegar a 993: a Mbappé le faltan 532 (10,6 años), a Haaland 608 (12,2) y a Lamine 918 (18,4).
+  Mbappé y Haaland tendrían 38 años y Lamine, 37, ya en 2045. Cristiano tiene 41 y sigue jugando.
+  Fuentes: IFFHS, Real Madrid, NBC Sports, yamalgoals.com.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #cristianoronaldo #mbappe #haaland #lamineyamal #goles #animación3d #shorts
+tags: [fútbol, cristianoronaldo, mbappe, haaland, lamineyamal, goles, animación 3d, fyp]
+# Idea vista en duelos de cifras de otras cuentas (oct-dic 2026). Escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Con qué edad pasarían a Cristiano? ¿Mbappé, Haaland... o Lamine?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_regla
+    say: "Cristiano lleva novecientos noventa y dos. Pongamos que ellos meten cincuenta cada año."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_mbappe
+    say: "Mbappé lleva cuatrocientos sesenta y uno. Lo pasaría... con treinta y ocho años."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_haaland
+    say: "Haaland, trescientos ochenta y cinco. También con treinta y ocho."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_lamine
+    say: "¿Y Lamine? Setenta y cinco. Lo pasaría con treinta y siete... ¡en dos mil cuarenta y cinco!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "El problema es que Cristiano tiene cuarenta y uno... y sigue marcando."
+    pause: 0.7
+    highlight: ""
+    sfx: []

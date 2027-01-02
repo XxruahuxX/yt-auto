@@ -1,0 +1,53 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: mapa_fichas_3d
+title: "¿Y si ESPAÑA y PORTUGAL fueran UN SOLO PAÍS? 🇪🇸🇵🇹 #shorts"
+description: |
+  Juntamos las selecciones de España y Portugal y sumamos sus títulos. 👇
+  Datos reales: Eurocopas España 4 (1964, 2008, 2012, 2024) + Portugal 1 (2016) = 5; Alemania tiene 3. Nations League: Portugal 2019 y 2025, España 2023 (3 de las 4 ediciones jugadas). Mundiales: España 2010 y 2026 (1-0 a Argentina en la prórroga). Cristiano Ronaldo tiene 41 años y Lamine Yamal, 19.
+  Parodia animada: personajes caricaturizados.
+  #fútbol #españa #portugal #eurocopa #nationsleague #mundial #cristiano #lamineyamal #animación3d #shorts
+tags: [españa, portugal, iberia, eurocopa, nations league, mundial 2026, cristiano ronaldo, lamine yamal, animación 3d, fyp]
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Y si España y Portugal fueran un solo país? Su selección daría miedo."
+    highlight: "España Portugal miedo"
+    sfx: ["whoosh@0", "pop@0.35", "pop@0.87", "pop@1.81", "whoosh@2.75", "boom@3.61"]
+  - anim: x_3d_mapa
+    pause: 0.3
+    say: "Quitamos la frontera: una península, una selección."
+    highlight: "frontera una selección"
+    sfx: ["whoosh@0.55", "ding@1.33", "pop@2.27"]
+  - anim: x_3d_euros
+    pause: 0.3
+    say: "Eurocopas: España tiene cuatro y Portugal, una. Juntas, cinco."
+    highlight: "cuatro una cinco"
+    sfx: ["pop@0.95", "pop@1.12", "pop@1.29", "pop@1.46", "pop@2.25", "whoosh@2.83", "ding@3.21"]
+  - anim: x_3d_alemania
+    pause: 0.3
+    say: "Más que nadie: Alemania, la siguiente, se queda en tres."
+    highlight: "nadie Alemania tres"
+    sfx: ["pop@0.65", "whoosh@1.23", "pop@1.45", "pop@1.6", "pop@1.75", "fall@2.73"]
+  - anim: x_3d_nations
+    pause: 0.3
+    say: "Nations League: de cuatro ediciones, habrían ganado tres."
+    highlight: "cuatro tres"
+    sfx: ["pop@1.0", "pop@1.1", "pop@1.2", "pop@1.3", "pop@1.95", "pop@2.2", "pop@2.45", "ding@2.89"]
+  - anim: x_3d_mundiales
+    pause: 0.3
+    say: "Y los Mundiales de España: 2010 y 2026."
+    highlight: "2010 2026"
+    sfx: ["pop@1.35", "ding@1.4", "pop@2.19", "boom@2.22"]
+  - anim: x_3d_equipo
+    pause: 0.3
+    say: "En el campo: Cristiano, con 41 años, y Lamine, con 19."
+    highlight: "Cristiano 41 Lamine 19"
+    sfx: ["pop@1.49", "pop@2.99"]
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Quién sería el capitán? Comenta."
+    highlight: "capitán Comenta"
+    sfx: ["pop@0.81"]

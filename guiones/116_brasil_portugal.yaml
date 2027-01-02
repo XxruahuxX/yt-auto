@@ -1,0 +1,42 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: mapa_fichas_3d
+title: "¿Y si BRASIL y PORTUGAL fueran UN SOLO PAÍS? 🇧🇷🇵🇹 #shorts"
+description: |
+  Juntamos las selecciones de Brasil y Portugal. 👇
+  Datos reales: entre 1815 y 1822 Brasil y Portugal formaron un mismo reino (Reino Unido de Portugal, Brasil y los Algarves), con la corte en Río de Janeiro. Mundiales: Brasil 5 (1958, 1962, 1970, 1994 y 2002) y Portugal 0, aunque Portugal ganó la Eurocopa 2016 y dos Ligas de Naciones (2019 y 2025). Cristiano Ronaldo es el máximo goleador de la historia de las selecciones. El último Mundial (2026) lo ganó España.
+  Fuentes: FIFA, UEFA, Wikipedia.
+  Parodia animada: personajes caricaturizados.
+  #fútbol #brasil #portugal #mundial #cristiano #vinicius #animación3d #shorts
+tags: [brasil, portugal, mundial, cristiano ronaldo, vinicius, eurocopa 2016, animación 3d, fyp]
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Y si Brasil y Portugal fueran un solo país? Su selección daría miedo."
+    highlight: "Brasil Portugal miedo"
+  - anim: x_3d_mapa
+    pause: 0.3
+    say: "Quitamos el océano: un país, una selección."
+    highlight: "océano una selección"
+  - anim: x_3d_historia
+    pause: 0.3
+    say: "Y en 1815 ya lo fueron: un mismo reino, con la corte en Río de Janeiro."
+    highlight: "1815 mismo reino"
+  - anim: x_3d_mundiales
+    pause: 0.3
+    say: "Mundiales: Brasil tiene cinco. Portugal, ninguno... pero ganó la Eurocopa de 2016."
+    highlight: "cinco ninguno Eurocopa"
+  - anim: x_3d_cristiano
+    pause: 0.3
+    say: "Arriba tendrían a Cristiano, el máximo goleador de la historia de las selecciones."
+    highlight: "Cristiano máximo goleador"
+  - anim: x_3d_vini
+    pause: 0.3
+    say: "Y a su lado, Vinícius."
+    highlight: "Vinícius"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Quién sería el capitán? Comenta."
+    highlight: "capitán Comenta"

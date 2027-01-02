@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: jugada_leyenda_3d
+title: "El GOL de FALTA que parecía IMPOSIBLE 🤯⚽ #shorts"
+description: |
+  La falta de Roberto Carlos contra Francia: el balón se fue fuera... y volvió. 👇
+  Datos: 3 de junio de 1997, Torneo de Francia en Lyon, Brasil 1-1 Francia. Roberto Carlos lanzó una falta desde unos 35 metros con el exterior de la zurda; el balón salió muy abierto por fuera de la barrera y se cerró de golpe hasta entrar junto al palo. Barthez no se movió. En 2010, físicos de la École Polytechnique (Dupeux, Le Goff, Quéré y Clanet, New Journal of Physics) explicaron esa curva: no fue suerte.
+  Fuentes: Phys.org, NBC News, ESPN. La distancia varía según la fuente (30-35 m).
+  Parodia animada: personajes caricaturizados.
+  #fútbol #robertocarlos #brasil #francia #falta #golazo #animación3d #shorts
+tags: [roberto carlos, falta, gol de falta, brasil, francia, barthez, 1997, efecto, animación 3d, fyp]
+scenes:
+  - anim: x_3d_gancho
+    say: "Este gol parecía imposible: el balón se iba fuera... y volvió."
+    highlight: "imposible fuera volvió"
+  - anim: x_3d_contexto
+    pause: 0.3
+    say: "Francia, 1997. Brasil contra Francia, en un torneo amistoso."
+    highlight: "1997 Brasil Francia"
+  - anim: x_3d_carrerilla
+    pause: 0.3
+    say: "Falta a unos treinta y cinco metros. Roberto Carlos coge muchísima carrerilla."
+    highlight: "treinta y cinco Roberto Carlos carrerilla"
+  - anim: x_3d_disparo
+    pause: 0.3
+    say: "Golpea con el exterior de la zurda y el balón sale muy abierto."
+    highlight: "exterior zurda abierto"
+  - anim: x_3d_curva
+    pause: 0.3
+    say: "Pero de repente gira y entra pegado al palo."
+    highlight: "gira palo"
+  - anim: x_3d_barthez
+    pause: 0.3
+    say: "Barthez ni se mueve."
+    highlight: "Barthez mueve"
+  - anim: x_3d_ciencia
+    pause: 0.3
+    say: "Años después, unos físicos franceses lo explicaron: no fue suerte."
+    highlight: "físicos suerte"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿El mejor gol de falta de la historia? Comenta."
+    highlight: "mejor falta Comenta"

@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Qué TRIDENTE era MEJOR: MESSI-SUÁREZ-NEYMAR o BALE-BENZEMA-CRISTIANO? 💪 #shorts"
+description: |
+  Tira y afloja entre los dos mejores ataques de la década. 👇 ¿Con cuál te quedas?
+  Messi, Suárez y Neymar, de 2014 a 2017: 364 goles oficiales (122, 131 y 111).
+  Bale, Benzema y Cristiano, esas mismas tres temporadas: 268. En sus cinco juntos, 442.
+  Champions: Barcelona 2015; Real Madrid 2014, 2016, 2017 y 2018.
+  Fuentes: MESGazette, sportzpoint, UEFA.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #cristianoronaldo #neymar #benzema #champions #animación3d #shorts
+tags: [fútbol, messi, cristianoronaldo, neymar, benzema, champions, animación 3d, fyp]
+# Formato de referencia: duelos de cifras de Sanson17. Idea, escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Qué tridente era mejor? ¿Messi, Suárez y Neymar... o Bale, Benzema y Cristiano?"
+    highlight: ""
+    sfx: ["boom@0.05", "whoosh@1.43", "whoosh@2.85"]
+  - anim: x_3d_barca
+    say: "Los del Barça jugaron tres temporadas juntos. ¡Trescientos sesenta y cuatro goles!"
+    highlight: ""
+    sfx: ["pop@1.00", "pop@2.87"]
+  - anim: x_3d_madrid
+    say: "¿Y los del Madrid en esas mismas tres? Doscientos sesenta y ocho. ¡Casi cien menos!"
+    highlight: ""
+    sfx: ["pop@2.21", "pop@3.61"]
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. En esos tres años, el Barça ganó una Champions... y el Madrid, dos."
+    highlight: ""
+    sfx: ["whoosh@2.61", "pop@3.27", "whoosh@4.39", "pop@5.07"]
+  - anim: x_3d_total
+    say: "Y en total, los del Madrid ganaron cuatro juntos."
+    highlight: ""
+    sfx: ["pop@1.43"]
+  - anim: x_3d_cierre
+    say: "Más goles, el Barça. Más Champions, el Madrid. ¿Con cuál te quedas?"
+    pause: 0.7
+    highlight: ""
+    sfx: ["pop@0.15", "pop@1.43", "boom@2.67"]

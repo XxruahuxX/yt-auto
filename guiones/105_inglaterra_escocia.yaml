@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: mapa_fichas_3d
+title: "¿Y si INGLATERRA y ESCOCIA fueran UN SOLO PAÍS? 🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁳󠁣󠁴󠁿 #shorts"
+description: |
+  Juntamos las selecciones de Inglaterra y Escocia. 👇
+  Datos reales: el primer partido oficial entre selecciones de la historia fue Escocia 0-0 Inglaterra, el 30 de noviembre de 1872 en Hamilton Crescent (Glasgow), reconocido por la FIFA. Mundiales: Inglaterra 1 (1966) y Escocia 0. Harry Kane es el máximo goleador de la historia de Inglaterra y Scott McTominay fue elegido MVP de la Serie A 2024-25 con el Nápoles.
+  Fuentes: The FA, Wikipedia («1872 Scotland v England football match»), ESPN (MVP de la Serie A).
+  Parodia animada: personajes caricaturizados.
+  #fútbol #inglaterra #escocia #mundial #kane #mctominay #animación3d #shorts
+tags: [inglaterra, escocia, reino unido, mundial, 1872, harry kane, mctominay, animación 3d, fyp]
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Y si Inglaterra y Escocia fueran un solo país? Su selección daría miedo."
+    highlight: "Inglaterra Escocia miedo"
+  - anim: x_3d_mapa
+    pause: 0.3
+    say: "Quitamos la frontera: un país, una selección."
+    highlight: "frontera una selección"
+  - anim: x_3d_historia
+    pause: 0.3
+    say: "Ellas jugaron el primer partido entre selecciones de la historia, en 1872."
+    highlight: "primer partido 1872"
+  - anim: x_3d_empate
+    pause: 0.3
+    say: "Y acabó cero a cero."
+    highlight: "cero cero"
+  - anim: x_3d_mundiales
+    pause: 0.3
+    say: "Mundiales: Inglaterra tiene uno, el de 1966. Escocia, ninguno."
+    highlight: "uno 1966 ninguno"
+  - anim: x_3d_kane
+    pause: 0.3
+    say: "Pero arriba tendrían a Kane, el máximo goleador de la historia de Inglaterra."
+    highlight: "Kane máximo goleador"
+  - anim: x_3d_mctominay
+    pause: 0.3
+    say: "Y en el medio, McTominay, elegido mejor jugador de la liga italiana."
+    highlight: "McTominay mejor jugador"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Quién sería el capitán? Comenta."
+    highlight: "capitán Comenta"

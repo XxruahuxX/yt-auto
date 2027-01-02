@@ -1,0 +1,37 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: comedia_3d
+sigueme: "Sígueme, capitán"
+title: "¿Y si MESSI y MARADONA jugaran JUNTOS? 🔟🔟 #shorts"
+description: |
+  Dos dieces en el mismo equipo. ¿Cuántos Mundiales ganarían juntos? 👇
+  Dato: Maradona ganó el Mundial de México 1986 y Messi, el de Catar 2022. Los dos, con el 10 y de capitanes.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #maradona #argentina #ysi #humor #shorts
+tags: [messi, maradona, argentina, diez, mundial, y si, humor, parodia, animación 3d, fyp]
+# Referencia: idea 31 del banco; «When Maradona Was Messi's Bodyguard» tiene 10,9 M de vistas (YouTube, 23-dic-2026).
+scenes:
+  # Imagen: Messi y Maradona, los dos con el 10, de frente; un balón cae entre ellos y se abrazan
+  - anim: x_3d_gancho
+    say: "¿Y si Messi y Maradona jugaran en el mismo equipo?"
+    highlight: "Messi Maradona mismo equipo"
+  # Imagen: de espaldas, uno lleva un 1 y el otro un 0; se juntan y forman el 10
+  - anim: x_3d_diez
+    say: "El diez, a medias: Leo el uno y Diego el cero."
+    highlight: "diez medias uno cero"
+  # Imagen: un defensa barre a Messi; aparece Diego y el defensa sale corriendo
+  - anim: x_3d_guarda
+    say: "¿Le pegan a Leo? Contesta Diego."
+    highlight: "pegan Leo Diego"
+  # Imagen: un autobús rojo tapa la portería; el balón pasa por debajo y entra
+  - anim: x_3d_bus
+    say: "El rival aparca el autobús. No sirve."
+    highlight: "autobús No sirve"
+  # Imagen: cada uno levanta su copa; empiezan a caer más copas y se quedan mirando arriba (enlaza con el gancho)
+  - anim: x_3d_cierre
+    pause: 0.4
+    say: "Un Mundial cada uno. ¿Cuántos ganarían juntos?"
+    highlight: "Mundial cuántos juntos"

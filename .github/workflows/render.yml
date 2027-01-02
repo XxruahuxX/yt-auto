@@ -1,0 +1,93 @@
+name: Render en la nube
+
+# Se lanza al subir un nube/pedido.json nuevo (python -m ytauto.nube pedir). No usa ninguna clave.
+on:
+  push:
+    paths: ["nube/pedido.json"]
+
+# cada pedido es un commit: varios vídeos pueden ir a la vez desde la misma rama y ninguno corta a otro
+concurrency:
+  group: render-${{ github.sha }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matriz: ${{ steps.p.outputs.matriz }}
+      num: ${{ steps.p.outputs.num }}
+      origen: ${{ steps.p.outputs.origen }}
+      partes: ${{ steps.p.outputs.partes }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --break-system-packages PyYAML
+      - id: p
+        run: python3 -m ytauto.nube plan >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: plan
+    if: needs.plan.outputs.num != '' && needs.plan.outputs.partes != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    permissions:
+      contents: write
+      actions: read
+    strategy:
+      fail-fast: true
+      matrix: ${{ fromJSON(needs.plan.outputs.matriz) }}
+    name: ${{ matrix.escena }} ${{ matrix.desde }}-${{ matrix.hasta }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Blender y fuentes
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-inter libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
+          test -f /usr/share/fonts/opentype/inter/Inter-Black.otf
+          pip install -q bpy==5.3.1 pillow PyYAML requests
+      - name: Renderizar
+        run: python -m ytauto.nube trozo ${{ matrix.escena }} ${{ matrix.dur }} ${{ matrix.desde }} ${{ matrix.hasta }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f-${{ matrix.escena }}-${{ matrix.desde }}
+          path: render/x_3d_*
+          retention-days: 1
+          compression-level: 0
+      # la última parte en acabar junta el vídeo aquí mismo: un trabajo nuevo se pondría a la cola detrás de los demás vídeos
+      - name: Montar si es la última parte
+        continue-on-error: true
+        timeout-minutes: 45
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUM: ${{ needs.plan.outputs.num }}
+          PARTES: ${{ needs.plan.outputs.partes }}
+          ORIGEN: ${{ needs.plan.outputs.origen }}
+        run: bash ytauto/nube_montar.sh
+
+  montar:
+    needs: [plan, render]
+    # con `origen`, los fotogramas que falten salen de una ejecución anterior; con cero partes solo se repite el montaje
+    if: ${{ !cancelled() && needs.plan.outputs.num != '' && (needs.render.result == 'success' || needs.plan.outputs.partes == '0') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Montar con la voz Orus del pedido y guardar como borrador (no es público)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUM: ${{ needs.plan.outputs.num }}
+          PARTES: ${{ needs.plan.outputs.partes }}
+          ORIGEN: ${{ needs.plan.outputs.origen }}
+        run: bash ytauto/nube_montar.sh

@@ -1,0 +1,43 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+sigueme: "y no te pierdas la próxima pareja"
+experiment: mapa_fichas_3d
+title: "¿Y si ALEMANIA y POLONIA fueran UN SOLO PAÍS? 🇩🇪🇵🇱 #shorts"
+description: |
+  Juntamos las selecciones de Alemania y Polonia: Musiala, Klose, Lewandowski y Boniek en el mismo equipo. 👇
+  Datos reales: Alemania tiene 4 Mundiales (1954, 1974, 1990 y 2014); Polonia fue tercera en 1974 y en 1982. Klose marcó 16 goles en Mundiales y Lewandowski es el máximo goleador de la historia de Polonia. Zbigniew Boniek fue la estrella polaca del Mundial 82.
+  Fuentes: FIFA, UEFA, Wikipedia.
+  Parodia animada: personajes caricaturizados.
+  #fútbol #alemania #polonia #musiala #klose #lewandowski #boniek #animación3d #shorts
+tags: [alemania, polonia, mundial, musiala, klose, lewandowski, boniek, animación 3d, fyp]
+scenes:
+  - anim: x_3d_golpe
+    say: "Musiala, Klose, Lewandowski y Boniek... en el mismo equipo."
+    highlight: "Musiala Klose Lewandowski Boniek"
+  - anim: x_3d_mapa
+    pause: 0.3
+    say: "Quitamos la frontera: un país, una selección."
+    highlight: "frontera una selección"
+  - anim: x_3d_mundiales
+    pause: 0.3
+    say: "Alemania tiene cuatro Mundiales. Polonia fue tercera dos veces: en 1974 y en 1982."
+    highlight: "cuatro tercera 1974 1982"
+  - anim: x_3d_klose
+    pause: 0.3
+    say: "Klose marcó dieciséis goles en Mundiales."
+    highlight: "dieciséis goles"
+  - anim: x_3d_alemanes
+    pause: 0.3
+    say: "Por Alemania: Musiala y Klose."
+    highlight: "Musiala Klose"
+  - anim: x_3d_polacos
+    pause: 0.3
+    say: "Por Polonia: Lewandowski, su máximo goleador, y la leyenda Boniek."
+    highlight: "Lewandowski Boniek"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Quién sería el capitán? Comenta."
+    highlight: "capitán Comenta"

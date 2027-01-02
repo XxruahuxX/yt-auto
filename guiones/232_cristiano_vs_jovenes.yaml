@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Qué PESA más: CRISTIANO solo o MBAPPÉ + HAALAND + LAMINE? ⚖️⚽ #shorts"
+description: |
+  Una balanza y un kilo por cada gol. 👇 ¿Quién llegará antes a esa cifra?
+  Goles oficiales con el primer equipo y la selección absoluta al cerrar 2026:
+  Mbappé, 461: 394 en clubes y 67 con Francia. Haaland, 385: 317 en clubes y 68 con Noruega. Lamine Yamal, 75: 64 con el Barcelona y 11 con España. Total, 921.
+  Messi, 937. Cristiano, 992.
+  Fuentes: Real Madrid, El Gráfico, NBC Sports, yamalgoals.com, messivsronaldo.app.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #cristianoronaldo #mbappe #haaland #lamineyamal #messi #animación3d #shorts
+tags: [fútbol, cristianoronaldo, mbappe, haaland, lamineyamal, messi, animación 3d, fyp]
+# Formato de referencia: duelos de cifras de Sanson17. Idea, escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Qué pesa más? ¿Los goles de Mbappé, Haaland y Lamine juntos... o los de Cristiano solo?"
+    highlight: ""
+    sfx: ["boom@0.05", "whoosh@1.53", "whoosh@2.07", "whoosh@2.53", "whoosh@4.09"]
+  - anim: x_3d_mbappe
+    say: "Mbappé cerró el año con cuatrocientos sesenta y uno. Cristiano ni se mueve."
+    highlight: ""
+    sfx: ["pop@1.13", "pop@2.83"]
+  - anim: x_3d_haaland
+    say: "Haaland, trescientos ochenta y cinco. Entre los dos, ochocientos cuarenta y seis. ¡Esto ya tiembla!"
+    highlight: ""
+    sfx: ["pop@0.59", "whoosh@1.75", "pop@2.55", "whoosh@3.68"]
+  - anim: x_3d_lamine
+    say: "Y Lamine, setenta y cinco con diecinueve años. Novecientos veintiuno entre los tres."
+    highlight: ""
+    sfx: ["pop@0.65", "pop@1.73", "pop@2.79"]
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. Si se baja Cristiano y se sube Messi... novecientos treinta y siete. ¡Tampoco pueden!"
+    highlight: ""
+    sfx: ["whoosh@1.78", "whoosh@3.13", "pop@3.91", "pop@5.47"]
+  - anim: x_3d_cierre
+    say: "¿Y Cristiano? ¡Novecientos noventa y dos! Él solo pesa más que los tres."
+    pause: 0.7
+    highlight: ""
+    sfx: ["pop@1.83", "boom@2.83", "ding@3.37"]

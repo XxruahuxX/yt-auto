@@ -1,0 +1,58 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: ""
+title: "¿Goles de CRISTIANO o goles que le metieron a BUFFON? 🎈🤯 #shorts"
+description: |
+  ¿Qué es más: los goles que ha metido Cristiano o los que encajó Buffon en toda su carrera? Cada gol sube un poco su globo. 👇
+  Datos (29-dic-2026), solo partidos oficiales de clubes y selección absoluta:
+  Buffon, 971 encajados: Parma 261, Juventus 539, PSG 25 e Italia 146.
+  Cristiano, 992 marcados: Real Madrid 450, Manchester United 145, Juventus 101, Sporting 5, Portugal 146 y Al-Nassr 145.
+  Cristiano le marcó nueve a Buffon, todos en la Champions con el Real Madrid; el de chilena fue en Turín, en 2018.
+  Fuentes: Wikipedia (estadísticas de Buffon y de Cristiano), UEFA, ESPN.
+  Parodia animada: personajes caricaturizados; sin escudos ni logos.
+  #fútbol #cristiano #buffon #realmadrid #juventus #goles #animación3d #shorts
+tags: [cristiano ronaldo, buffon, goles cristiano, juventus, real madrid, portugal, italia, animación 3d, fyp]
+# Referencia de formato: duelos de cifras (_Y-zcPsEWHY). Escenario, guion, orden y dato sorpresa propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Qué es más? ¿Los goles de Cristiano... o todos los que le metieron a Buffon?"
+    highlight: ""
+    sfx: ["boom@0.1"]
+  - anim: x_3d_parma
+    say: "Buffon, con el Parma: doscientos sesenta y uno."
+    highlight: ""
+    sfx: ["pop@1.4"]
+  - anim: x_3d_juve
+    say: "Con la Juventus, quinientos treinta y nueve más. ¡Ochocientos justos!"
+    highlight: ""
+    sfx: ["pop@1.2", "ding@3.2"]
+  - anim: x_3d_italia
+    say: "Suma el París y la selección italiana... novecientos setenta y uno."
+    highlight: ""
+    sfx: ["pop@1.0", "boom@2.6"]
+  - anim: x_3d_madrid
+    say: "Ahora, Cristiano. Solo con el Real Madrid, cuatrocientos cincuenta."
+    highlight: ""
+    sfx: ["pop@2.0"]
+  - anim: x_3d_clubes
+    say: "United, Juventus y Sporting: doscientos cincuenta y uno más."
+    highlight: ""
+    sfx: ["pop@1.6"]
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. Con Portugal metió ciento cuarenta y seis. Con Italia, a Buffon le metieron... ¡ciento cuarenta y seis!"
+    highlight: ""
+    sfx: ["ding@6.0"]
+  - anim: x_3d_chilena
+    say: "Y nueve se los metió él mismo. Uno, de chilena."
+    highlight: ""
+    sfx: ["hit@2.4"]
+  - anim: x_3d_cierre
+    say: "A Buffon, novecientos setenta y uno. Cristiano, con los de Arabia... ¡novecientos noventa y dos!"
+    pause: 0.7
+    highlight: ""
+    sfx: ["ding@5.0"]

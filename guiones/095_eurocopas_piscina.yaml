@@ -1,0 +1,50 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: piscina_3d
+title: "¿Quién tiene más EUROCOPAS? 🏆🌊 #shorts"
+description: |
+  Seis selecciones en una piscina y el agua sube: cuantas menos Eurocopas, antes se hunden. ¿Quién queda en pie? 👇
+  Datos reales: España 4 (1964, 2008, 2012, 2024), Alemania 3 (1972, 1980, 1996), Italia 2 (1968, 2020), Francia 2 (1984, 2000), Portugal 1 (2016), Inglaterra 0 (finalista en 2020 y 2024).
+  Parodia animada: personajes caricaturizados e historia de ficción.
+  #fútbol #eurocopa #animación3d #lamineyamal #cristiano #mbappe #kane #shorts
+tags: [eurocopa, quién tiene más eurocopas, selección española, españa campeona, cristiano ronaldo, mbappé, harry kane, lamine yamal, animación 3d, parodia, fyp]
+scenes:
+  - anim: x_3d_gancho
+    say: "Seis selecciones, una piscina y el agua no para de subir. ¿Quién tiene más Eurocopas?"
+    highlight: "piscina subir Eurocopas"
+    sfx: ["whoosh@0"]
+  - anim: x_3d_reglas
+    say: "Regla fácil: cuantas menos Eurocopas, antes te hundes."
+    highlight: "menos hundes"
+  - anim: x_3d_inglaterra
+    pause: 0.5
+    say: "Inglaterra: dos finales seguidas… y cero Eurocopas. ¡Glup!"
+    highlight: "cero Glup"
+    sfx: ["pop@1.85", "splash@2.6", "glup@2.9"]
+  - anim: x_3d_portugal
+    pause: 0.35
+    say: "Portugal ganó la de 2016. Solo una… así que abajo."
+    highlight: "2016 una abajo"
+    sfx: ["splash@3.3", "glup@3.6"]
+  - anim: x_3d_empate
+    pause: 0.4
+    say: "Francia e Italia, con dos cada una, se pelean por el flotador… y se hunden las dos."
+    highlight: "dos flotador hunden"
+    sfx: ["splash@3.65", "glup@3.95"]
+  - anim: x_3d_alemania
+    pause: 0.5
+    say: "Alemania aguanta con tres… pero tres no bastan."
+    highlight: "tres bastan"
+    sfx: ["splash@2.2", "glup@2.5"]
+  - anim: x_3d_espana
+    pause: 0.6
+    say: "La última en pie es España: cuatro Eurocopas, la última en 2024."
+    highlight: "España cuatro 2024"
+    sfx: ["ding@1.2"]
+  - anim: x_3d_cierre
+    pause: 0.7
+    say: "¿Llegará la quinta en 2028? Comenta sí o no."
+    highlight: "quinta 2028 sí no"

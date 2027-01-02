@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: mano_dios_3d
+title: "Este GOL lo marcó... CON LA MANO 🤚😱 #shorts"
+description: |
+  La «mano de Dios» de Maradona: el gol más polémico de la historia. 👇
+  Datos: 22 de junio de 1986, Estadio Azteca (Ciudad de México), cuartos de final del Mundial: Argentina 2-1 Inglaterra. En el minuto 51 Maradona saltó con el portero Peter Shilton, mucho más alto que él, y metió el balón con la mano; el árbitro dio el gol. Después del partido dijo que fue «un poco con la cabeza de Maradona y otro poco con la mano de Dios». Cuatro minutos después marcó el «gol del siglo», regateando a medio equipo inglés. Argentina ganó ese Mundial. El último Mundial (2026) lo ganó España.
+  Fuentes: FIFA, UEFA, ESPN, Wikipedia («Argentina v England (1986 FIFA World Cup)»).
+  Parodia animada: personajes caricaturizados.
+  #fútbol #maradona #manodedios #mundial #argentina #inglaterra #animación3d #shorts
+tags: [maradona, mano de dios, mundial 1986, argentina, inglaterra, gol del siglo, animación 3d, fyp]
+scenes:
+  - anim: x_3d_gancho
+    say: "Este gol lo marcó... con la mano."
+    highlight: "gol mano"
+  - anim: x_3d_azteca
+    pause: 0.3
+    say: "Mundial 86, cuartos de final: Argentina contra Inglaterra."
+    highlight: "86 Argentina Inglaterra"
+  - anim: x_3d_salto
+    pause: 0.3
+    say: "Minuto 51. Maradona salta con el portero, mucho más alto que él..."
+    highlight: "51 Maradona portero alto"
+  - anim: x_3d_mano
+    pause: 0.2
+    say: "...y la mete con la mano. ¡Y el árbitro da el gol!"
+    highlight: "mano árbitro gol"
+  - anim: x_3d_dios
+    pause: 0.3
+    say: "Después dijo que fue «la mano de Dios»."
+    highlight: "mano de Dios"
+  - anim: x_3d_siglo
+    pause: 0.3
+    say: "Y cuatro minutos más tarde, el gol del siglo: regateó a medio equipo."
+    highlight: "cuatro minutos gol del siglo"
+  - anim: x_3d_campeon
+    pause: 0.3
+    say: "Argentina ganó dos a uno... y acabó campeona del mundo."
+    highlight: "dos a uno campeona"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Trampa o genialidad? Comenta."
+    highlight: "Trampa genialidad Comenta"

@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: mapa_fichas_3d
+title: "¿Y si ARGENTINA y PORTUGAL fueran UN SOLO PAÍS? 🇦🇷🇵🇹 #shorts"
+description: |
+  Juntamos las selecciones de Argentina y Portugal: Messi y Cristiano en el mismo equipo. 👇
+  Datos reales: Messi tiene 8 Balones de Oro y Cristiano 5 (13 entre los dos). Cristiano es el máximo goleador de la historia de las selecciones (146 goles con Portugal) y Messi pasó de los 120 con Argentina. Mundiales: Argentina 3 (1978, 1986 y 2022) y Portugal 0, aunque Portugal ganó la Eurocopa 2016 y dos Ligas de Naciones (2019 y 2025). El último Mundial (2026) lo ganó España, 1-0 a Argentina en la final.
+  Fuentes: FIFA, UEFA, France Football, Wikipedia.
+  Parodia animada: personajes caricaturizados.
+  #fútbol #argentina #portugal #messi #cristiano #mundial #animación3d #shorts
+tags: [argentina, portugal, messi, cristiano ronaldo, balón de oro, mundial, animación 3d, fyp]
+scenes:
+  - anim: x_3d_golpe
+    say: "Messi y Cristiano, en el mismo equipo."
+    highlight: "Messi Cristiano"
+  - anim: x_3d_mapa
+    pause: 0.3
+    say: "Quitamos el océano: un país, una selección."
+    highlight: "océano una selección"
+  - anim: x_3d_balones
+    pause: 0.3
+    say: "Juntos suman trece Balones de Oro: ocho de Messi y cinco de Cristiano."
+    highlight: "trece ocho cinco"
+  - anim: x_3d_goles
+    pause: 0.3
+    say: "Cristiano marcó ciento cuarenta y seis goles con Portugal. Messi, más de ciento veinte con Argentina."
+    highlight: "ciento cuarenta y seis ciento veinte"
+  - anim: x_3d_mundiales
+    pause: 0.3
+    say: "Mundiales: Argentina tiene tres. Portugal, ninguno... pero ganó la Eurocopa de 2016."
+    highlight: "tres ninguno Eurocopa"
+  - anim: x_3d_messi
+    pause: 0.3
+    say: "Arriba tendrían a Messi..."
+    highlight: "Messi"
+  - anim: x_3d_cristiano
+    pause: 0.3
+    say: "...y a su lado, Cristiano."
+    highlight: "Cristiano"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Quién sería el capitán? Comenta."
+    highlight: "capitán Comenta"

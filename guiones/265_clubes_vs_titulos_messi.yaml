@@ -1,0 +1,45 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Qué EQUIPOS de ESPAÑA tienen MÁS TÍTULOS que MESSI? 🏆🌊 #shorts"
+description: |
+  El agua sube hasta los títulos de Messi. 👇 ¿Cuántos se salvan?
+  Títulos oficiales hasta la temporada 2025-26: Real Madrid 106, Barcelona 104, Athletic 36, Atlético 34, Valencia 23 y Sevilla 15.
+  Messi, 46 con el primer equipo y la selección absoluta; 35 fueron con el Barcelona. El recuento cambia en uno o dos según la fuente.
+  Fuentes: Wikipedia, FC Barcelona.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #barcelona #realmadrid #atleticodemadrid #titulos #animación3d #shorts
+tags: [fútbol, messi, barcelona, realmadrid, atleticodemadrid, titulos, animación 3d, fyp]
+# Idea vista en duelos de cifras de otras cuentas (oct-dic 2026). Escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "Messi tiene cuarenta y seis títulos. ¿Qué equipos de España tienen más?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_sevilla
+    say: "El Sevilla, quince. El Valencia, veintitrés. ¡Al agua!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_atletico
+    say: "El Atlético, treinta y cuatro. El Athletic, treinta y seis. ¡Tampoco!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_quedan
+    say: "Solo se salvan dos. El Barça, ciento cuatro. Y el Madrid, ciento seis."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y de esos ciento cuatro del Barça, treinta y cinco los ganó Messi."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Uno de cada tres títulos... en ciento veintisiete años de historia."
+    pause: 0.7
+    highlight: ""
+    sfx: []

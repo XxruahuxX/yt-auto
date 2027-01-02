@@ -1,0 +1,44 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: ysi_3d
+sigueme: "Sígueme"
+title: "¿Y si CRISTIANO jugara en 1990? 📼😱 #shorts"
+description: |
+  Mándaselo al que siempre dice que antes se jugaba mejor. 👇
+  Datos: en 1990 el portero aún podía coger con la mano el pase de un compañero (se prohibió en 1992), la entrada por detrás no era roja automática (lo fue desde el Mundial de 1998) y el VAR llegó a los Mundiales en 2018.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #cristianoronaldo #cr7 #anos90 #ysi #retro #shorts
+tags: [cristiano ronaldo, cr7, 1990, años 90, fútbol antiguo, y si, var, reglas, animación 3d, fyp]
+# Referencia: «If Football Players From The 90's Played Today» (7,7 M en Biggy Bailey; YouTube, 23-dic-2026).
+# Idea dada la vuelta: es Cristiano quien viaja a 1990; el guion, los gags y las escenas son nuestros.
+# Fuentes: El Observador (UY, 2018), Cambio Colombia (jul-2026) y la nota de la FIFA de marzo de 1998 sobre la entrada por detrás.
+scenes:
+  # Imagen: le cae encima una camiseta gigante; detrás, tres defensas con bigote
+  - anim: x_3d_gancho
+    say: "¿Y si Cristiano jugara en mil novecientos noventa?"
+    highlight: "Cristiano mil novecientos noventa"
+  # Imagen: se la dan por detrás, vuela y cae de cara; el árbitro dice que sigan
+  - anim: x_3d_patada
+    say: "Patada por detrás. ¿Roja? Faltan ocho años."
+    highlight: "patada roja ocho años"
+  # Imagen: dibuja la pantalla en el aire; el árbitro no entiende nada y le saca amarilla
+  - anim: x_3d_var
+    say: "Pide el VAR. Faltan veintiocho."
+    highlight: "VAR veintiocho"
+  # Imagen: el portero recoge con la mano el pase de su defensa y se ríe
+  - anim: x_3d_portero
+    say: "El portero coge el pase con la mano, y es legal."
+    highlight: "portero mano legal"
+  # Imagen: gol de cabeza por encima de los bigotes; grita y pasa una planta rodadora
+  - anim: x_3d_gol
+    pause: 0.3
+    say: "Mete un golazo, grita «¡siuuu!» y nadie contesta."
+    highlight: "golazo siuuu nadie contesta"
+  # Imagen: Cristiano con bigote y melena, bailando con los defensas al lado del radiocasete
+  - anim: x_3d_cierre
+    pause: 0.4
+    say: "Mándaselo al que dice que antes se jugaba mejor."
+    highlight: "mándaselo antes mejor"

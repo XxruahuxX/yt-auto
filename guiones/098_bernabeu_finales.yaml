@@ -1,0 +1,52 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: podio_finales_3d
+title: "El ÚNICO estadio con estas 4 FINALES 🏟️🏆 #shorts"
+description: |
+  Mundial, Eurocopa, Copa de Europa y Libertadores: el Santiago Bernabéu es el único estadio que ha acogido finales de las cuatro. 👇
+  Datos reales (web del Real Madrid): Copa de Europa 1957 Real Madrid 2-0 Fiorentina · Eurocopa 1964 España 2-1 URSS · Copa de Europa 1969 Milan 4-1 Ajax · Copa de Europa 1980 Nottingham Forest 1-0 Hamburgo · Mundial 1982 Italia 3-1 RFA · Champions 2010 Inter 2-0 Bayern · Libertadores 2018 River 3-1 Boca (vuelta de la final, primera fuera de América).
+  Parodia animada: personajes y trofeos caricaturizados.
+  #fútbol #bernabeu #realmadrid #mundial #eurocopa #championsleague #libertadores #animación3d #shorts
+tags: [santiago bernabéu, finales, mundial 1982, eurocopa 1964, copa de europa, champions league, libertadores 2018, river boca madrid, animación 3d, fyp]
+scenes:
+  - anim: x_3d_gancho
+    say: "Solo un estadio ha acogido finales de Mundial, Eurocopa, Copa de Europa… y Libertadores: el Bernabéu."
+    highlight: "Mundial Eurocopa Europa Libertadores Bernabéu"
+    sfx: ["whoosh@0", "pop@2.27", "pop@2.87", "pop@3.53", "pop@4.57", "ding@5.65", "boom@5.8"]
+  - anim: x_3d_f1957
+    pause: 0.3
+    say: "1957: primera final de Copa de Europa allí. El Real Madrid gana 2-0 a la Fiorentina."
+    highlight: "1957 2-0"
+    sfx: ["ding@3.5", "boom@3.55"]
+  - anim: x_3d_f1964
+    pause: 0.3
+    say: "1964: Eurocopa. España gana su primer título: 2-1 a la URSS."
+    highlight: "1964 primer 2-1"
+    sfx: ["ding@2.7", "boom@2.75"]
+  - anim: x_3d_f6980
+    pause: 0.3
+    say: "Dos finales más de Copa de Europa: el Milan en 1969 y el Nottingham Forest en 1980."
+    highlight: "1969 1980"
+    sfx: ["pop@1.75", "ding@1.8", "pop@3.75", "ding@3.8"]
+  - anim: x_3d_f1982
+    pause: 0.3
+    say: "1982: final del Mundial. Italia 3, Alemania Federal 1."
+    highlight: "1982 Italia 3"
+    sfx: ["ding@2.8", "boom@2.85"]
+  - anim: x_3d_f2010
+    pause: 0.3
+    say: "2010: final de Champions. El Inter gana 2-0 al Bayern."
+    highlight: "2010 2-0"
+    sfx: ["ding@2.2", "boom@2.25"]
+  - anim: x_3d_f2018
+    pause: 0.4
+    say: "Y en 2018, la final de la Libertadores salió por primera vez de América: River 3, Boca 1, en Madrid."
+    highlight: "2018 primera América 3 Madrid"
+    sfx: ["whoosh@2.3", "ding@4.15", "boom@4.2"]
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Qué final te habría gustado ver allí? Comenta."
+    highlight: "final Comenta"

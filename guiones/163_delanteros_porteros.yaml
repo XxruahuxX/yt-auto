@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: datos_3d
+sigueme: "Sígueme, portero"
+title: "Metió TRES GOLES... y acabó de PORTERO 🧤😱 #shorts"
+description: |
+  Kane, Giroud y Pelé se pusieron los guantes. Uno la lió. 👇
+  Datos: Harry Kane marcó tres goles en el Tottenham - Asteras Tripolis (5-1) del 23 de octubre de 2014; expulsaron a Lloris en el 87', se puso de portero y se le escapó la primera falta. Olivier Giroud paró en el 90+14 del Genoa - Milan (0-1) del 7 de octubre de 2023, y la Serie A lo eligió portero de la semana. Pelé jugó de portero en cuatro partidos del Santos y no encajó ningún gol, según el centro de estadística del club.
+  Fuentes: 90min, ESPN, Gazeta Esportiva, Planet Football.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #kane #giroud #pelé #portero #messi #cristiano #animación3d #shorts
+tags: [harry kane, giroud, pele, portero, delanteros porteros, messi, cristiano ronaldo, animación 3d, fyp]
+# Referencia: «When Strikers Become Goalkeepers» (KqtlVv3hl0k), 3,5 M de vistas.
+scenes:
+  # Imagen: Kane con tres balones bajo el brazo; le cae encima un par de guantes gigantes
+  - anim: x_3d_gancho
+    say: "Metió tres goles... y acabó de portero."
+    highlight: "tres goles portero"
+  # Imagen: tarjeta roja al portero; Kane se pone los guantes, que le quedan enormes
+  - anim: x_3d_kane
+    say: "Expulsan al portero del Tottenham y Harry Kane se pone los guantes."
+    highlight: "Expulsan Harry Kane guantes"
+  # Imagen: la falta va floja al centro y se le cuela entre los brazos
+  - anim: x_3d_falta
+    say: "Primer tiro... y se le escapa."
+    highlight: "escapa"
+  # Imagen: Giroud se lanza a los pies del delantero; reloj en 90+14
+  - anim: x_3d_giroud
+    say: "Giroud, con el Milan, minuto ciento cuatro: se lanza y salva la victoria."
+    highlight: "Giroud ciento cuatro salva"
+  # Imagen: Giroud en un podio con guantes de oro
+  - anim: x_3d_semana
+    say: "La liga italiana lo eligió portero de la semana."
+    highlight: "portero semana"
+  # Imagen: Pelé con guantes delante de la portería y un cero gigante
+  - anim: x_3d_pele
+    say: "¿Y Pelé? Cuatro partidos de portero. Goles encajados: cero."
+    highlight: "Pelé Cuatro cero"
+  # Imagen: Messi y Cristiano, cada uno en una portería, con guantes enormes
+  - anim: x_3d_cierre
+    pause: 0.4
+    say: "Entre Messi y Cristiano... ¿a quién pondrías tú?"
+    highlight: "Messi Cristiano quién"

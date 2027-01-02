@@ -22,8 +22,12 @@ import yaml
 from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS = 1080, 1920, 30
-BOLD = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
-SEMI = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
+def _primera(*cands: str) -> str:
+    return next((c for c in cands if os.path.exists(c)), cands[0])
+
+
+BOLD = _primera("/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf", "C:/Windows/Fonts/ariblk.ttf")
+SEMI = _primera("/usr/share/fonts/opentype/inter/Inter-Bold.otf", "C:/Windows/Fonts/arialbd.ttf")
 GREEN_D, STRIPE, LINE = (6, 46, 28), (9, 56, 34), (40, 110, 70)
 YELLOW, WHITE = (255, 214, 10), (255, 255, 255)
 HANDLE = "@DatoCrackFutboll"
@@ -420,6 +424,10 @@ class KScene:
         if captions:
             self.draw_caption(img, t)
 
+    def _altura_subtitulo(self, t: float) -> int:
+        """`caption_ys` de la escena: [[desde, hasta, y], ...] en segundos, para que el subtítulo no tape una cara."""
+        return next((y for a, b, y in self.sc.get("caption_ys", []) if a <= t < b), getattr(self, "cap_y", 1150))
+
     def draw_caption(self, img: Image.Image, t: float) -> None:
         d = ImageDraw.Draw(img)
         # subtítulo karaoke
@@ -434,7 +442,7 @@ class KScene:
                 f = ImageFont.truetype(BOLD, int(92 * (W - 100) / lw))
                 lw = d.textlength(txt, font=f)
             k = min(1.0, (t - self.times[i0]) / 0.1)
-            y = getattr(self, "cap_y", 1150) + 8 * (1 - k)
+            y = self._altura_subtitulo(t) + 8 * (1 - k)
             d.text(((W - lw) / 2 + 4, y + 6), txt, font=f, fill=(0, 0, 0), stroke_width=11, stroke_fill=(0, 0, 0))
             d.text(((W - lw) / 2, y), txt, font=f, fill=WHITE, stroke_width=10, stroke_fill=(8, 8, 12))
             return
@@ -525,18 +533,49 @@ def _hook_layout(hook: str, font):
     return f, lines
 
 
-def _hook_bar(img: Image.Image, hook: str, t: float, font) -> None:
-    """Pregunta gancho fija arriba durante todo el vídeo."""
+def _hook_bar(img: Image.Image, hook: str, t: float, font, t_fin: float | None = None) -> None:
+    """Pregunta gancho fija arriba durante todo el vídeo (o hasta t_fin: entonces sube y se va en 0,3 s,
+    para no tapar los rótulos 3D que van arriba del plano)."""
     d = ImageDraw.Draw(img)
     font, lines = _hook_layout(hook, font)
     lh = font.size * 1.2
     h = lh * len(lines) + 50
     k = _ease_out_back(t / 0.4)
     y0 = -h + (200 + h) * k
+    if t_fin is not None and t > t_fin:
+        s = min(1.0, (t - t_fin) / 0.3)
+        if s >= 1.0:
+            return
+        y0 = 200 - (200 + h) * s * s
     d.rounded_rectangle([70, y0, W - 70, y0 + h], 34, fill=WHITE)
     for j, l in enumerate(lines):
         lw = d.textlength(l, font=font)
         d.text(((W - lw) / 2, y0 + 22 + j * lh), l, font=font, fill=INK)
+
+
+def _sigueme_img(texto: str) -> Image.Image:
+    """Botón rojo «SÍGUEME» con una línea debajo (campo `sigueme` del guion)."""
+    fb, ft = ImageFont.truetype(BOLD, 74), ImageFont.truetype(BOLD, 46)
+    d = ImageDraw.Draw(Image.new("RGB", (4, 4)))
+    while d.textlength(texto, font=ft) > W - 220 and ft.size > 24:
+        ft = ImageFont.truetype(BOLD, ft.size - 2)
+    bw = int(d.textlength("SÍGUEME", font=fb)) + 110
+    w = max(bw, int(d.textlength(texto, font=ft))) + 40
+    im = Image.new("RGBA", (w, 230), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    x0 = (w - bw) // 2
+    d.rounded_rectangle([x0, 14, x0 + bw, 134], 60, fill=(0, 0, 0, 110))
+    d.rounded_rectangle([x0, 4, x0 + bw, 124], 60, fill=(230, 28, 36), outline=WHITE, width=6)
+    d.text((w / 2, 64), "SÍGUEME", font=fb, fill=WHITE, anchor="mm")
+    d.text((w / 2, 178), texto, font=ft, fill=WHITE, anchor="mm", stroke_width=7, stroke_fill=(8, 8, 12))
+    return im
+
+
+def _sigueme_escala(local: float, dur: float) -> float:
+    """Entra a los 0,5 s de la última escena y se va 0,2 s antes del final, para no ensuciar el bucle."""
+    if local < 0.5 or local > dur - 0.2:
+        return 0.0
+    return min(_ease_out_back((local - 0.5) / 0.3), max(0.0, (dur - 0.2 - local) / 0.12))
 
 
 GEMINI_ENV = os.environ.get("GEMINI_ENV", "/mnt/project-files/yt-auto/secrets/gemini.env")
@@ -569,6 +608,75 @@ def _pretts(spec: dict, tmp: Path) -> list[float] | None:
         return None
 
 
+def _linea(spec: dict, tmp: Path, karaoke: bool) -> tuple[list, list, list, float]:
+    """La línea de tiempo del guion: (segundo, escena, habla, duración), las voces y los efectos con su segundo, y el total."""
+    from . import audio
+
+    linea, voices, sfx, t = [], [], [], 0.0
+    pre = _pretts(spec, tmp)
+    for i, sc in enumerate(spec["scenes"]):
+        wav = tmp / f"{i}.wav"
+        speech = pre[i] if pre else tts(sc.get("say") or sc["text"], wav)
+        dur = speech + sc.get("pause", 0.05 if karaoke else 0.15) + 0.15
+        voices.append((t + 0.15, audio.read_wav(wav)))
+        sfx.append((max(0.0, t - 0.1), "whoosh"))
+        if sc.get("big"):
+            sfx.append((t + 0.1, "pop"))
+        if sc.get("tiles"):
+            n = len(sc["tiles"])
+            span = max(min(speech * 0.6, 0.12 * n), 0.3)
+            sfx += [(t + 0.15 + span * k / n, "tick") for k in range(n)]
+        a = sc.get("anim")
+        if a == "meteorito":
+            sfx.append((t + 0.15, "fall"))
+        elif a == "impacto":
+            sfx += [(t, "fall"), (t + 1.0, "boom")]
+        elif a == "airburst":
+            sfx.append((t + 0.9, "boom"))
+        elif a == "crater":
+            sfx += [(t + 0.6 + k * 0.16, "tick") for k in range(11)]
+        elif a == "mordisco":
+            sfx.append((t + 0.9, "pop"))
+        elif a == "cola":
+            sfx.append((t + 0.35, "pop"))
+        elif a == "presa":
+            sfx += [(t + 0.15 + k * 0.18, "tick") for k in range(12)]
+        elif a == "porteria_cero":
+            sfx.append((t + 0.3, "ding"))
+        elif a == "suspendido":
+            sfx.append((t + 0.55, "pop"))
+        for name in sc.get("sfx", []):
+            if name == "segundos":
+                sfx += [(t + k, "tick") for k in range(1, int(dur))]
+            elif name == "countdown":
+                sfx += [(t + 0.15 + k * speech / 3, "tick") for k in range(3)]
+            else:                                   # «nombre@segundos» fija el instante dentro de la escena
+                nm, _, off = name.partition("@")
+                sfx.append((t + (float(off) if off else 0.15), nm))
+        linea.append((t, sc, speech, dur))
+        t += dur
+    return linea, voices, sfx, t
+
+
+def rehacer_sonido(script_path: str | Path, video: str | Path, salida: str | Path) -> float:
+    """Vuelve a mezclar la voz, la música y los efectos de un vídeo ya montado. La imagen se copia tal cual."""
+    from . import audio
+
+    spec = yaml.safe_load(Path(script_path).read_text(encoding="utf-8"))
+    karaoke = spec.get("style") == "karaoke"
+    hay = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)],
+                               check=True, capture_output=True, text=True).stdout)
+    with tempfile.TemporaryDirectory() as tmp:
+        mixwav = Path(tmp) / "mix.wav"
+        _, voices, sfx, total = _linea(spec, Path(tmp), karaoke)
+        if abs(hay - total) > 0.1:
+            raise RuntimeError(f"El vídeo dura {hay:.2f} s y el guion {total:.2f} s: no son el mismo montaje")
+        audio.mix(total, voices, sfx, mixwav, bpm=124 if karaoke else 104)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-i", str(mixwav), "-map", "0:v", "-map", "1:a",
+                        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(salida)], check=True)
+    return total
+
+
 def render(script_path: str | Path, out_path: str | Path) -> float:
     from . import audio
 
@@ -579,55 +687,15 @@ def render(script_path: str | Path, out_path: str | Path) -> float:
     karaoke = spec.get("style") == "karaoke"
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
-        scenes, voices, sfx, t = [], [], [], 0.0
-        pre = _pretts(spec, tmp)
-        for i, sc in enumerate(spec["scenes"]):
-            wav = tmp / f"{i}.wav"
-            speech = pre[i] if pre else tts(sc.get("say") or sc["text"], wav)
-            dur = speech + sc.get("pause", 0.05 if karaoke else 0.15) + 0.15
-            voices.append((t + 0.15, audio.read_wav(wav)))
-            sfx.append((max(0.0, t - 0.1), "whoosh"))
-            if sc.get("big"):
-                sfx.append((t + 0.1, "pop"))
-            if sc.get("tiles"):
-                n = len(sc["tiles"])
-                span = max(min(speech * 0.6, 0.12 * n), 0.3)
-                sfx += [(t + 0.15 + span * k / n, "tick") for k in range(n)]
-            a = sc.get("anim")
-            if a == "meteorito":
-                sfx.append((t + 0.15, "fall"))
-            elif a == "impacto":
-                sfx += [(t, "fall"), (t + 1.0, "boom")]
-            elif a == "airburst":
-                sfx.append((t + 0.9, "boom"))
-            elif a == "crater":
-                sfx += [(t + 0.6 + k * 0.16, "tick") for k in range(11)]
-            elif a == "mordisco":
-                sfx.append((t + 0.9, "pop"))
-            elif a == "cola":
-                sfx.append((t + 0.35, "pop"))
-            elif a == "presa":
-                sfx += [(t + 0.15 + k * 0.18, "tick") for k in range(12)]
-            elif a == "porteria_cero":
-                sfx.append((t + 0.3, "ding"))
-            elif a == "suspendido":
-                sfx.append((t + 0.55, "pop"))
-            for name in sc.get("sfx", []):
-                if name == "segundos":
-                    sfx += [(t + k, "tick") for k in range(1, int(dur))]
-                elif name == "countdown":
-                    sfx += [(t + 0.15 + k * speech / 3, "tick") for k in range(3)]
-                else:                                   # «nombre@segundos» fija el instante dentro de la escena
-                    nm, _, off = name.partition("@")
-                    sfx.append((t + (float(off) if off else 0.15), nm))
+        linea, voices, sfx, total = _linea(spec, tmp, karaoke)
+        scenes = []
+        for t, sc, speech, dur in linea:
             ks = KScene(sc, speech, dur) if karaoke else Scene(sc, default_label, speech, dur)
             if karaoke:
                 ks.word_mode = spec.get("caption") in ("palabra", "par")
                 ks.pair_mode = spec.get("caption") == "par"
                 ks.cap_y = spec.get("caption_y", 1150)
             scenes.append((t, ks))
-            t += dur
-        total = t
         # retención: golpe de zoom + sonido en cada palabra clave (máx. uno cada 0,7 s)
         punches = []
         if karaoke:
@@ -651,6 +719,7 @@ def render(script_path: str | Path, out_path: str | Path) -> float:
         bg = KBackground() if karaoke else Background()
         hf = ImageFont.truetype(SEMI, 48)
         hookf = ImageFont.truetype(BOLD, 62)
+        boton = _sigueme_img(spec["sigueme"]) if spec.get("sigueme") else None
         proc = subprocess.Popen(
             ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
              "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", str(mixwav),
@@ -686,7 +755,16 @@ def render(script_path: str | Path, out_path: str | Path) -> float:
                 img = img.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((W, H), Image.BICUBIC)
                 scene.draw_caption(img, local)
             elif karaoke and spec.get("hook"):
-                _hook_bar(img, spec["hook"], now, hookf)
+                n_hook = spec.get("hook_escenas")          # solo durante las N primeras escenas
+                t_fin = scenes[n_hook][0] if n_hook and n_hook < len(scenes) else None
+                _hook_bar(img, spec["hook"], now, hookf, t_fin)
+            if boton is not None and idx == len(scenes) - 1:
+                k = _sigueme_escala(local, total - start)
+                if k > 0.05:
+                    b = boton if abs(k - 1) < 0.01 else boton.resize(
+                        (max(1, int(boton.width * k)), max(1, int(boton.height * k))), Image.BILINEAR)
+                    # a la altura del pecho, encima del rótulo: arriba tapaba los ojos en los primeros planos
+                    img.paste(b, (int(W / 2 - b.width / 2), int(spec.get("sigueme_y", 1110) - b.height / 2)), b)
             if punches:
                 lp = max([p for p in punches if p <= now] or [-9])
                 a = now - lp
@@ -703,7 +781,7 @@ def render(script_path: str | Path, out_path: str | Path) -> float:
             # transición: barrido lateral con desenfoque de movimiento entre escenas
             if karaoke and idx != last_idx:
                 last_prev, last_idx = last_frame, idx
-            if karaoke and idx > 0 and local < 0.28 and last_prev is not None:
+            if karaoke and idx > 0 and local < 0.28 and last_prev is not None and spec.get("transition") != "none":
                 p = 1 - (1 - local / 0.28) ** 3
                 off = int(W * p)
                 comp = Image.new("RGB", (W, H))

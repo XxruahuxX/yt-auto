@@ -1,0 +1,42 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: comedia_3d
+sigueme: "Sígueme y decide"
+title: "¿Y si MESSI nunca se hubiera ido del BARÇA? 😢➡️😎 #shorts"
+description: |
+  Dos zurdos, una banda y un solo sitio: ¿a quién sientas, a Messi o a Lamine? 👇
+  Dato: Messi marcó 672 goles con el Barcelona. Desde que se fue ha metido 32 con el PSG y 107 con el Inter Miami (hasta diciembre de 2026): 672 + 32 + 107 = 811. Lamine Yamal lleva el 10 del Barcelona desde julio de 2025.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #lamineyamal #barcelona #ysi #humor #shorts
+tags: [messi, lamine yamal, barcelona, barça, y si, humor, parodia, animación 3d, fyp]
+# Referencia: idea 25 del banco, 0,34 M de vistas.
+# Fuentes: thesoccerkits.com (20-dic-2026) y messistat.com (22-dic-2026) para el reparto de goles; La Nación (16-jul-2025) para el 10 de Lamine.
+scenes:
+  # Imagen: Messi de azulgrana llora con el pañuelo en el atril; las lágrimas suben, tira el pañuelo y se queda
+  - anim: x_3d_gancho
+    say: "¿Y si Messi nunca se hubiera ido del Barça?"
+    highlight: "Messi nunca Barça"
+  # Imagen: dos camisetas colgadas, la 30 azul marino y la 10 rosa; un aspa roja cae sobre cada una
+  - anim: x_3d_cancelado
+    say: "París, cancelado. Miami, cancelado."
+    highlight: "París Miami cancelado"
+  # Imagen: Messi celebra mirando al cielo; el número de oro sube 672, 704, 811
+  - anim: x_3d_goles
+    say: "Con los que metió fuera, llevaría ochocientos once goles."
+    highlight: "ochocientos once goles"
+  # Imagen: Messi de espaldas con el 10; Lamine va a tocarlo y Messi se gira
+  - anim: x_3d_diez
+    say: "Y el diez de Lamine... seguiría siendo de Messi."
+    highlight: "diez Lamine Messi"
+  # Imagen: los dos corren pegados por el mismo carril y chocan
+  - anim: x_3d_banda
+    say: "Dos zurdos para la misma banda."
+    highlight: "zurdos misma banda"
+  # Imagen: un asiento de banquillo entre los dos; se señalan; Messi saca el pañuelo (enlaza con el gancho)
+  - anim: x_3d_cierre
+    pause: 0.4
+    say: "Solo juega uno. ¿A quién sientas?"
+    highlight: "uno quién sientas"

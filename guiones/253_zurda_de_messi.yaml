@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿La ZURDA de MESSI o TODOS los goles de PELÉ? 🦶🤯 #shorts"
+description: |
+  Cada gol sube un poco el cohete. 👇 ¿Te lo esperabas?
+  Goles oficiales de Messi al cerrar 2026: 937. Con la zurda 788, con la derecha 113, de cabeza 32 y otros 4.
+  Carreras enteras, club y selección absoluta (IFFHS a 23-12-2026): Pelé 762, Lewandowski 711, Ibrahimović 561 y Benzema 524.
+  El reparto por pierna cambia algo según la fuente: con 900 goles eran 756 con la zurda.
+  Fuentes: messivsronaldo.app, beIN Sports, IFFHS.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #pele #lewandowski #benzema #goles #animación3d #shorts
+tags: [fútbol, messi, pele, lewandowski, benzema, goles, animación 3d, fyp]
+# Idea vista en duelos de cifras de otras cuentas (oct-dic 2026). Escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Qué es más? ¿Los goles de Messi solo con la zurda... o todos los goles de Pelé?"
+    highlight: ""
+    sfx: ["boom@0.05", "whoosh@0.50", "whoosh@1.55", "whoosh@2.59", "whoosh@3.33"]
+  - anim: x_3d_benzema
+    say: "Solo con la zurda, Messi ya pasa a Benzema: quinientos veinticuatro."
+    highlight: ""
+    sfx: ["whoosh@1.84", "pop@2.73"]
+  - anim: x_3d_lewa
+    say: "Pasa a Lewandowski: setecientos once. ¡Con un solo pie!"
+    highlight: ""
+    sfx: ["pop@1.27", "whoosh@2.47"]
+  - anim: x_3d_pele
+    say: "Queda Pelé. Setecientos sesenta y dos, con las dos piernas y de cabeza."
+    highlight: ""
+    sfx: ["pop@1.25", "whoosh@2.56"]
+  - anim: x_3d_cierre
+    say: "La zurda de Messi... ¡setecientos ochenta y ocho!"
+    highlight: ""
+    sfx: ["pop@1.31", "boom@2.79"]
+  - anim: x_3d_raro
+    say: "Y aún le sobran ciento cuarenta y nueve goles."
+    pause: 0.7
+    highlight: ""
+    sfx: ["ding@0.91"]

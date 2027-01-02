@@ -1,0 +1,45 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Más ASISTENCIAS de MESSI o GOLES de RONALDO NAZARIO? 🌉🤯 #shorts"
+description: |
+  Cada pase de gol de Messi es una tabla del puente. 👇 ¿Quién llega más lejos?
+  Goles de toda la carrera, club y selección absoluta: Ronaldinho 299 (266 y 33), Maradona 345 y Ronaldo Nazario 414 (352 y 62).
+  Messi, 428 asistencias y 937 goles al cerrar 2026. Las asistencias van de 426 a 432 según la fuente.
+  Fuentes: messivsronaldo.app, Opta, Wikipedia, Goal.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #ronaldo #maradona #ronaldinho #asistencias #animación3d #shorts
+tags: [fútbol, messi, ronaldo, maradona, ronaldinho, asistencias, animación 3d, fyp]
+# Idea vista en duelos de cifras de otras cuentas (oct-dic 2026). Escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Qué es más? ¿Los pases de gol de Messi... o los goles de Ronaldo Nazario?"
+    highlight: ""
+    sfx: ["boom@0.05", "whoosh@0.50", "whoosh@1.71", "whoosh@2.51", "whoosh@3.03"]
+  - anim: x_3d_ronaldinho
+    say: "Ronaldinho metió doscientos noventa y nueve. Messi ha dado más."
+    highlight: ""
+    sfx: ["pop@0.95", "whoosh@2.19", "pop@3.17"]
+  - anim: x_3d_maradona
+    say: "Maradona, trescientos cuarenta y cinco. Messi ha dado más."
+    highlight: ""
+    sfx: ["pop@0.99", "whoosh@2.31", "pop@3.25"]
+  - anim: x_3d_ronaldo
+    say: "¿Y Ronaldo? Cuatrocientos catorce goles en toda su carrera."
+    highlight: ""
+    sfx: ["pop@1.13", "boom@1.93", "whoosh@2.74"]
+  - anim: x_3d_cierre
+    say: "Messi... ¡cuatrocientas veintiocho asistencias!"
+    highlight: ""
+    sfx: ["pop@0.93", "boom@2.57"]
+  - anim: x_3d_raro
+    say: "Y además metió novecientos treinta y siete."
+    pause: 0.7
+    highlight: ""
+    sfx: ["ding@1.16"]

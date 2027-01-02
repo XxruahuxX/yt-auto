@@ -1,0 +1,45 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Quién metió más: CRISTIANO ANTES o DESPUÉS de los 30? 👴⚽ #shorts"
+description: |
+  Dos Cristianos y dos bolas de nieve. 👇 ¿Con cuál te quedas?
+  Goles oficiales: 463 hasta el 5 de febrero de 2015, cuando cumplió 30 años, y 529 desde entonces (992 al cerrar 2026).
+  Champions: 2008 y 2014 antes de los 30; 2016, 2017 y 2018 después.
+  Fuentes: BeSoccer, El Comercio, messivsronaldo.app.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #cristianoronaldo #realmadrid #juventus #alnassr #champions #animación3d #shorts
+tags: [fútbol, cristianoronaldo, realmadrid, juventus, alnassr, champions, animación 3d, fyp]
+# Formato de referencia: duelos de cifras de Sanson17. Idea, escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Quién metió más goles? ¿Cristiano antes de los treinta... o Cristiano después?"
+    highlight: ""
+    sfx: ["boom@0.05", "whoosh@1.79", "whoosh@3.48"]
+  - anim: x_3d_joven
+    say: "El joven jugó trece temporadas. Sporting, United y Madrid: cuatrocientos sesenta y tres."
+    highlight: ""
+    sfx: ["pop@0.89", "pop@1.95", "pop@2.67", "pop@3.35", "pop@3.89"]
+  - anim: x_3d_viejo
+    say: "El veterano empezó de cero con treinta años. Más Madrid, Juventus, United..."
+    highlight: ""
+    sfx: ["whoosh@0.90", "pop@1.15", "pop@2.59", "pop@3.19", "pop@3.89"]
+  - anim: x_3d_empate
+    say: "Y Arabia. Cuatrocientos... cuatrocientos sesenta y tres. ¡Empatados!"
+    highlight: ""
+    sfx: ["pop@0.25", "pop@1.01", "pop@1.77", "boom@3.95"]
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. El joven ganó dos Champions. El viejo... ¡tres!"
+    highlight: ""
+    sfx: ["whoosh@1.09", "pop@1.85", "whoosh@2.62", "boom@3.43"]
+  - anim: x_3d_cierre
+    say: "Antes de los treinta, cuatrocientos sesenta y tres. Después... ¡quinientos veintinueve!"
+    pause: 0.7
+    highlight: ""
+    sfx: ["pop@1.11", "whoosh@2.52", "ding@3.18", "boom@3.93"]

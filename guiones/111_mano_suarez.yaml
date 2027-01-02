@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: jugada_leyenda_3d
+title: "La MANO de SUÁREZ que cambió un MUNDIAL ✋⚽ #shorts"
+description: |
+  La parada más polémica de la historia de los Mundiales. 👇
+  Datos: cuartos de final del Mundial 2010, 2 de julio, Soccer City de Johannesburgo: Uruguay 1-1 Ghana. En el último minuto de la prórroga, Luis Suárez paró con las manos un balón que entraba; vio la roja y Asamoah Gyan estrelló el penalti en el larguero. Uruguay ganó la tanda 4-2 y pasó a semifinales.
+  Fuentes: FIFA, ESPN, Wikipedia.
+  Parodia animada: personajes caricaturizados.
+  #fútbol #suárez #uruguay #ghana #mundial2010 #animación3d #shorts
+tags: [luis suárez, mano, ghana, uruguay, mundial 2010, gyan, penalti, animación 3d, fyp]
+scenes:
+  - anim: x_3d_gancho
+    say: "Un delantero hizo la mejor parada del Mundial... con las manos."
+    highlight: "mejor parada manos"
+  - anim: x_3d_partido
+    pause: 0.3
+    say: "Mundial 2010, cuartos de final. Uruguay contra Ghana, uno a uno."
+    highlight: "2010 Uruguay Ghana"
+  - anim: x_3d_mano
+    pause: 0.3
+    say: "Último minuto de la prórroga: Ghana remata y Suárez la saca con la mano."
+    highlight: "último minuto mano"
+  - anim: x_3d_roja
+    pause: 0.3
+    say: "Tarjeta roja y penalti."
+    highlight: "roja penalti"
+  - anim: x_3d_gyan
+    pause: 0.3
+    say: "Gyan dispara... y la estrella en el larguero."
+    highlight: "larguero"
+  - anim: x_3d_celebra
+    pause: 0.3
+    say: "Suárez lo celebra en el túnel como un gol."
+    highlight: "celebra gol"
+  - anim: x_3d_tanda
+    pause: 0.3
+    say: "Y en los penaltis, Uruguay ganó y pasó a semifinales."
+    highlight: "Uruguay semifinales"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Trampa o héroe? Comenta."
+    highlight: "Trampa héroe"

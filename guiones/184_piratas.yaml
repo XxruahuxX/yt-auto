@@ -1,0 +1,43 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: comedia_3d
+sigueme: "Sígueme, grumete"
+title: "¿Y si los FUTBOLISTAS fueran PIRATAS? 🏴‍☠️⚽ #shorts"
+description: |
+  ¿En qué barco te subes, en el de Messi o en el de Cristiano? 👇
+  Dato: Cristiano tiene 41 años (nació el 5 de febrero de 1985) y sigue jugando.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #piratas #messi #cristianoronaldo #haaland #neymar #ysi #shorts
+tags: [piratas, messi, cristiano ronaldo, haaland, neymar, mbappé, y si, humor, parodia, animación 3d, fyp]
+# Referencia: «What If Football Stars Were in One Piece?» (14,0 M en zxpic7; YouTube, 23-dic-2026).
+# Idea (futbolistas piratas); sin personajes ni nada de esa serie. El guion y las escenas son nuestros.
+scenes:
+  # Imagen: un barco pirata entero en alta mar, con los cinco a bordo; bandera con un balón y dos tibias
+  - anim: x_3d_gancho
+    say: "¿Y si los futbolistas fueran piratas?"
+    highlight: "futbolistas piratas"
+  # Imagen: Cristiano al timón con sombrero de capitán; Mbappé intenta cogerlo y lo aparta con el codo
+  - anim: x_3d_capitan
+    say: "Cristiano, el capitán. Y con cuarenta y uno, no suelta el timón."
+    highlight: "Cristiano capitán timón"
+  # Imagen: Haaland chuta una bala de cañón y hunde un barco a lo lejos
+  - anim: x_3d_canon
+    pause: 0.6
+    say: "Haaland sería el cañón."
+    highlight: "Haaland cañón"
+  # Imagen: un loro le roza y Neymar rueda por la cubierta hasta caer al agua
+  - anim: x_3d_agua
+    say: "Neymar se caería al agua... él solito."
+    highlight: "Neymar agua solito"
+  # Imagen: isla; Messi llega andando tranquilo y abre el cofre: la copa
+  - anim: x_3d_tesoro
+    say: "¿Y el tesoro? Lo encuentra Messi. Andando."
+    highlight: "tesoro Messi andando"
+  # Imagen: dos barcos frente a frente, uno de vela celeste y otro de vela roja
+  - anim: x_3d_cierre
+    pause: 0.4
+    say: "¿En qué barco te subes tú?"
+    highlight: "qué barco subes"

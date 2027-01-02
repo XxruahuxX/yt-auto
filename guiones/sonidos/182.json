@@ -1,0 +1,82 @@
+[
+ {
+  "escena": "gancho",
+  "dur": 3.125,
+  "sonidos": []
+ },
+ {
+  "escena": "aqui",
+  "dur": 1.974,
+  "sonidos": [
+   [
+    0.35,
+    "burbuja",
+    0.5
+   ],
+   [
+    0.367,
+    "salto",
+    0.62
+   ],
+   [
+    0.733,
+    "caida",
+    0.64
+   ],
+   [
+    1.1,
+    "corte",
+    0.8
+   ],
+   [
+    1.733,
+    "susto",
+    0.6
+   ]
+  ]
+ },
+ {
+  "escena": "messi",
+  "dur": 2.765,
+  "sonidos": [
+   [
+    2.133,
+    "burbuja",
+    0.5
+   ]
+  ]
+ },
+ {
+  "escena": "arbitro",
+  "dur": 1.134,
+  "sonidos": [
+   [
+    0.51,
+    "burbuja",
+    0.5
+   ]
+  ]
+ },
+ {
+  "escena": "haaland",
+  "dur": 3.159,
+  "sonidos": [
+   [
+    2.667,
+    "burbuja",
+    0.5
+   ]
+  ]
+ },
+ {
+  "escena": "cierre",
+  "dur": 3.205,
+  "sonidos": [
+   [
+    0.15,
+    "burbuja",
+    0.5
+   ]
+  ]
+ }
+]

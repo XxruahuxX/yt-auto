@@ -1,0 +1,42 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: comedia_3d
+sigueme: "Sígueme y vota"
+title: "¿Y si NEYMAR nunca se hubiera LESIONADO? 😢⚽ #shorts"
+description: |
+  240 partidos perdidos por lesión. ¿Cuántos goles son? 👇 ¿Habría ganado el Balón de Oro?
+  Datos: 37 lesiones, 240 partidos y 1.385 días de baja (Transfermarkt, vía Soccerway, 2026). 457 goles en 764 partidos hasta el Mundial de 2026 (FutDados): 0,6 por partido. Cálculo nuestro: 240 partidos más a ese ritmo son unos 143 goles.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #neymar #brasil #messi #cristianoronaldo #ysi #humor #shorts
+tags: [neymar, lesiones, brasil, y si, balón de oro, humor, parodia, animación 3d, fyp]
+# Referencia: idea 31 del banco; «WHAT IF neymar never got injured» tiene 0,65 M de vistas (YouTube, 23-dic-2026).
+# 457/764 × 240 = 143,6 → 457 + 143 = 600.
+scenes:
+  # Imagen: Neymar con escayola, muletas y venda; todo revienta y se pone a dar toques
+  - anim: x_3d_gancho
+    say: "¿Y si Neymar nunca se hubiera lesionado?"
+    highlight: "Neymar nunca lesionado"
+  # Imagen: en el banquillo con la pierna en alto; pasan los días y las noches y sube el contador
+  - anim: x_3d_partidos
+    say: "Se ha perdido doscientos cuarenta partidos."
+    highlight: "doscientos cuarenta partidos"
+  # Imagen: una montaña de balones crece bajo sus pies; el contador sube de 457 a 600
+  - anim: x_3d_goles
+    say: "Con ellos, tendría unos seiscientos goles."
+    highlight: "seiscientos goles"
+  # Imagen: el médico en una tumbona, con gafas de sol y un coco
+  - anim: x_3d_medico
+    say: "Y su médico, en la playa."
+    highlight: "médico playa"
+  # Imagen: Neymar rueda por el campo; Messi y Cristiano lo saltan
+  - anim: x_3d_rodar
+    say: "Eso sí: rodar, rodaría igual."
+    highlight: "rodar rodaría igual"
+  # Imagen: levanta el Balón de Oro, se le cae en el pie y vuelve la escayola (enlaza con el gancho)
+  - anim: x_3d_cierre
+    pause: 0.4
+    say: "¿Tendría un Balón de Oro? ¿Sí o no?"
+    highlight: "Balón Oro sí no"

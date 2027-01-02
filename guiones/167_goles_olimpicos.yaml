@@ -1,0 +1,42 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: datos_3d
+sigueme: "Sígueme sin mirar"
+title: "El gol que MESSI y CRISTIANO NUNCA han metido 😳 #shorts"
+description: |
+  ¿Quién lo mete antes: Messi o Cristiano? 👇
+  Gol olímpico: entra directo desde el córner, sin que nadie más toque el balón. Messi lo ha rozado varias veces (en septiembre de 2026, al palo contra el Atlanta United), pero a 23 de diciembre de 2026 no consta ninguno suyo ni de Cristiano. Neymar metió el suyo con el Santos en febrero de 2025. El más famoso de un Mundial es de Marcos Coll (Colombia 4-4 URSS, 1962), a Yashin. A Şükrü Gülesin se le atribuyen 32.
+  Fuentes: World Soccer Talk, La Nación, FIFA, Wikipedia.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #cristianoronaldo #gololimpico #neymar #colombia #shorts
+tags: [gol olimpico, messi, cristiano ronaldo, neymar, marcos coll, colombia, yashin, animación 3d, fyp]
+# Referencia: «solo contasen los goles olímpicos» (8_S2Af-kGIg), 1,45 M de vistas.
+scenes:
+  # Imagen: el balón sale del córner, dibuja una curva enorme y entra; Messi y Cristiano, con la boca abierta
+  - anim: x_3d_gancho
+    say: "Messi y Cristiano nunca han metido un gol así."
+    highlight: "Messi Cristiano nunca así"
+  # Imagen: la trayectoria pintada desde el banderín; sobre los dos cae un 0 de oro
+  - anim: x_3d_cero
+    say: "Directo de córner: gol olímpico. Los dos llevan cero."
+    highlight: "córner olímpico cero"
+  # Imagen: Neymar saca el córner y se lleva la mano a la oreja
+  - anim: x_3d_neymar
+    say: "Neymar sí: lo clavó con el Santos."
+    highlight: "Neymar Santos"
+  # Imagen: portero de negro que se estira y no llega; jugador colombiano de 1962
+  - anim: x_3d_mundial
+    say: "En un Mundial lo metió un colombiano, en 1962... ¡a Yashin!"
+    highlight: "Mundial colombiano 1962 Yashin"
+  # Imagen: jugador turco sentado en una montaña de balones con corona
+  - anim: x_3d_rey
+    say: "El rey es un turco, Gülesin: le cuentan treinta y dos."
+    highlight: "rey turco treinta y dos"
+  # Imagen: Messi y Cristiano se pelean por el banderín del córner
+  - anim: x_3d_cierre
+    pause: 0.4
+    say: "¿Quién mete antes el suyo: Messi o Cristiano?"
+    highlight: "antes Messi Cristiano"

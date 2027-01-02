@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: jugada_leyenda_3d
+title: "La EXPULSIÓN que BECKHAM jamás olvidó 🟥⚽ #shorts"
+description: |
+  La tarjeta roja más famosa de Inglaterra. 👇
+  Datos: octavos de final del Mundial 1998, 30 de junio, Saint-Étienne: Argentina 2-2 Inglaterra. Al empezar la segunda parte, Simeone derribó a Beckham y, desde el suelo, Beckham le dio una patadita; el árbitro Kim Milton Nielsen le sacó la roja. Inglaterra aguantó con diez, pero cayó en los penaltis (4-3). Cuatro años después, en 2002, Beckham marcó de penalti el 1-0 contra Argentina.
+  Fuentes: FIFA, ESPN, Wikipedia.
+  Parodia animada: personajes caricaturizados.
+  #fútbol #beckham #inglaterra #argentina #mundial1998 #animación3d #shorts
+tags: [beckham, simeone, tarjeta roja, inglaterra, argentina, mundial 1998, animación 3d, fyp]
+scenes:
+  - anim: x_3d_gancho
+    say: "Una patadita de nada... y toda Inglaterra le culpó."
+    highlight: "patadita culpó"
+  - anim: x_3d_partido
+    pause: 0.3
+    say: "Mundial 1998, octavos de final. Argentina contra Inglaterra, dos a dos."
+    highlight: "1998 dos a dos"
+  - anim: x_3d_falta
+    pause: 0.3
+    say: "Simeone derriba a Beckham por detrás."
+    highlight: "derriba"
+  - anim: x_3d_patada
+    pause: 0.3
+    say: "Y desde el suelo, Beckham le suelta una patadita."
+    highlight: "patadita"
+  - anim: x_3d_roja
+    pause: 0.3
+    say: "Tarjeta roja."
+    highlight: "roja"
+  - anim: x_3d_penaltis
+    pause: 0.3
+    say: "Inglaterra aguantó con diez, pero cayó en los penaltis."
+    highlight: "cayó penaltis"
+  - anim: x_3d_venganza
+    pause: 0.3
+    say: "Cuatro años después, Beckham le marcó un penalti a Argentina."
+    highlight: "penalti Argentina"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Fue justa la roja? Comenta."
+    highlight: "justa Comenta"

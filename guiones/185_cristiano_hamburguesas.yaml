@@ -1,0 +1,42 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: historia_3d
+sigueme: "Sígueme"
+title: "CRISTIANO pedía HAMBURGUESAS que sobraban 🥹🍔 #shorts"
+description: |
+  Mándaselo a quien te ayudó cuando no tenías nada. 👇
+  Historia real: con 12 años, recién llegado a Lisboa, iba hacia las 22 o 23 h con otros chicos a pedir las hamburguesas que sobraban. Lo contó él en 2019 y dijo que quería invitar a cenar a las empleadas (Observador, 18-sep-2019). Una de ellas, Paula Leça, lo confirmó (Diário de Notícias, 19-sep-2019). Su patrimonio: 1.400 millones de dólares (Bloomberg, octubre de 2025).
+  Parodia animada: personajes caricaturizados e historia de ficción en los detalles; sin escudos ni logos.
+  #fútbol #cristianoronaldo #cr7 #historiareal #motivación #lisboa #shorts
+tags: [cristiano ronaldo, cr7, hamburguesas, infancia, lisboa, madeira, historia real, motivación, superación, animación 3d, fyp]
+# Referencia: «They saw the house. Never the rock» (13,5 M en Em Be EMon; YouTube, 23-dic-2026): el antes y el después de Cristiano.
+# Idea (de no tener nada a tenerlo todo); la historia, el guion y las escenas son nuestros. No se dice que la cena ocurriera.
+scenes:
+  # Imagen: de noche, una hamburguesería a punto de cerrar; Cristiano de niño, con las manos en la barriga
+  - anim: x_3d_gancho
+    say: "Con doce años, Cristiano pedía las hamburguesas que sobraban."
+    highlight: "doce Cristiano hamburguesas sobraban"
+  # Imagen: sentado en el bordillo con un balón; en la nube del pensamiento, su madre
+  - anim: x_3d_madre
+    say: "Vivía en Lisboa, a casi mil kilómetros de su madre."
+    highlight: "Lisboa mil kilómetros madre"
+  # Imagen: la empleada le pone la última hamburguesa en las manos
+  - anim: x_3d_regalo
+    say: "Y unas empleadas se las daban gratis."
+    highlight: "empleadas gratis"
+  # Imagen: Cristiano adulto, de traje, en un salón con balones de oro; mira una hamburguesa
+  - anim: x_3d_hoy
+    say: "Hoy tiene más de mil millones."
+    highlight: "mil millones"
+  # Imagen: mesa para cenar con tres sitios reservados y una hamburguesa en cada plato; él espera
+  - anim: x_3d_cena
+    say: "Y más de veinte años después, las buscó para invitarlas a cenar."
+    highlight: "veinte años buscó cenar"
+  # Imagen: la misma calle de noche; el Cristiano adulto, junto al niño, comen los dos (enlaza con el gancho)
+  - anim: x_3d_cierre
+    pause: 0.4
+    say: "Mándaselo a quien te ayudó cuando no tenías nada."
+    highlight: "mándaselo ayudó nada"

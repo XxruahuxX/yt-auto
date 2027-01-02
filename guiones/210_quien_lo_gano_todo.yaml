@@ -1,0 +1,47 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: ""
+title: "¿Quién lo ganó TODO: CRISTIANO, ZIDANE o RONALDINHO? 🏆🤯 #shorts"
+description: |
+  Mundial, Champions, título continental, Balón de Oro y oro olímpico: los cinco a la vez. 👇 ¿Se te ocurre otro?
+  Zidane: le falta el oro olímpico. Ronaldinho: bronce en Pekín 2008. Di María: le falta el Balón de Oro. Messi: los cinco.
+  Fuentes: FIFA, La Nación, Wikipedia.
+  Parodia animada: personajes caricaturizados; sin escudos ni logos.
+  #fútbol #messi #cristiano #zidane #ronaldinho #shorts
+tags: [messi, cristiano ronaldo, zidane, ronaldinho, di maria, balon de oro, animación 3d, fyp]
+# Referencia de formato: 90APs1iwLPI. Imágenes, guion y voz propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Quién lo ganó todo? ¿Cristiano, Zidane... o Ronaldinho?"
+    highlight: ""
+    sfx: ["boom@0.1", "pop@1.35", "pop@2.19", "pop@3.0"]
+  - anim: x_3d_cris
+    say: "Cristiano: Champions, Eurocopa, Balón de Oro... ¿Y el Mundial? ¡Fuera!"
+    highlight: ""
+    sfx: ["pop@0.9", "pop@1.55", "ding@2.2", "glup@3.1", "whoosh@3.53"]
+  - anim: x_3d_zidane
+    say: "Zidane llega a cuatro. Le falta el oro olímpico."
+    highlight: ""
+    sfx: ["whoosh@0.3", "ding@0.75", "glup@1.8", "fall@2.05"]
+  - anim: x_3d_dinho
+    say: "Ronaldinho, también cuatro. ¿Y en los Juegos? ¡Bronce!"
+    highlight: ""
+    sfx: ["whoosh@0.55", "ding@1.17", "glup@2.7", "boom@2.95"]
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. Di María sí tiene ese oro. Y el Mundial, la Champions y la Copa América."
+    highlight: ""
+    sfx: ["pop@0.69", "ding@2.4", "ding@3.1", "ding@3.87", "boom@4.65"]
+  - anim: x_3d_falta
+    say: "¿Qué le falta? El Balón de Oro. Se lo llevaba su compañero."
+    highlight: ""
+    sfx: ["pop@0.3", "glup@1.0", "boom@2.02"]
+  - anim: x_3d_cierre
+    say: "Cinco trofeos, un solo hombre... ¡Messi!"
+    pause: 0.7
+    highlight: ""
+    sfx: ["pop@0.15", "pop@0.4", "pop@0.63", "pop@0.87", "ding@1.1", "boom@2.93"]

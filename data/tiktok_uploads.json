@@ -284,5 +284,41 @@
     "publish_id": "v_inbox_file~v2.7715416411513964566",
     "modo": "borrador",
     "at": 1796385419
+  },
+  "095_eurocopas_piscina": {
+    "publish_id": "v_inbox_file~v2.7715527552223332355",
+    "modo": "borrador",
+    "at": 1796411264,
+    "archivo": "095_eurocopas_piscina.mp4"
+  },
+  "096_maldicion_22_junio": {
+    "publish_id": "v_inbox_file~v2.7715527552223594499",
+    "modo": "borrador",
+    "at": 1796411270,
+    "archivo": "096_maldicion_22_junio.mp4"
+  },
+  "097_temblor_camp_nou": {
+    "publish_id": "v_inbox_file~v2.7715527531346003990",
+    "modo": "borrador",
+    "at": 1796411275,
+    "archivo": "097_temblor_camp_nou.mp4"
+  },
+  "098_bernabeu_finales": {
+    "publish_id": "v_inbox_file~v2.7715527567549466646",
+    "modo": "borrador",
+    "at": 1796411282,
+    "archivo": "098_bernabeu_finales_v2.mp4"
+  },
+  "099_espana_portugal": {
+    "publish_id": "v_inbox_file~v2.7715527600177186838",
+    "modo": "borrador",
+    "at": 1796411286,
+    "archivo": "099_espana_portugal.mp4"
+  },
+  "100_mexico_texas_california": {
+    "publish_id": "v_inbox_file~v2.7715527654367938582",
+    "modo": "borrador",
+    "at": 1796411290,
+    "archivo": "100_mexico_texas_california.mp4"
   }
 }

@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: letras_mundiales_3d
+title: "¿Qué LETRA tiene MÁS MUNDIALES? 🤔🏆 #shorts"
+description: |
+  Sumamos los Mundiales de los países que empiezan por cada letra (en español). 👇
+  Datos (9-dic-2026): A = Alemania 4 + Argentina 3 = 7. B = Brasil 5. I = Italia 4 + Inglaterra 1 = 5. E = España 2 (2010 y 2026), F = Francia 2, U = Uruguay 2.
+  Fuentes: FIFA, NPR (final del Mundial 2026).
+  Parodia animada: personajes caricaturizados.
+  #fútbol #mundial #quiz #brasil #alemania #argentina #italia #animación3d #shorts
+tags: [mundiales, quiz fútbol, letra, alemania, argentina, brasil, italia, curiosidades, animación 3d, fyp]
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Qué letra tiene más Mundiales? Piénsalo bien, porque no es la que crees."
+    highlight: "letra Mundiales crees"
+  - anim: x_3d_b
+    pause: 0.3
+    say: "La B, de Brasil, tiene cinco."
+    highlight: "B Brasil cinco"
+  - anim: x_3d_i
+    pause: 0.3
+    say: "La I suma Italia, cuatro, e Inglaterra, uno: también cinco."
+    highlight: "I cuatro uno cinco"
+  - anim: x_3d_otras
+    pause: 0.3
+    say: "La E de España, la F de Francia y la U de Uruguay tienen dos cada una."
+    highlight: "E F U dos"
+  - anim: x_3d_a
+    pause: 0.3
+    say: "Pero gana la A: Alemania, cuatro, y Argentina, tres."
+    highlight: "A cuatro tres"
+  - anim: x_3d_siete
+    pause: 0.3
+    say: "¡Siete Mundiales! Más que Brasil."
+    highlight: "Siete"
+  - anim: x_3d_podio
+    pause: 0.3
+    say: "Ninguna otra letra se le acerca: ni la B ni la I."
+    highlight: "Ninguna acerca"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Lo sabías? Comenta qué letra habías pensado."
+    highlight: "sabías Comenta"

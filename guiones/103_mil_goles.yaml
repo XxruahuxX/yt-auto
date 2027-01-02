@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: carrera_goles_3d
+title: "La VERDAD sobre los 1.000 GOLES de PELÉ 😳⚽ #shorts"
+description: |
+  Pelé y Romário presumían de 1.000 goles... pero contaban amistosos. Contamos solo goles OFICIALES. 👇
+  Datos (8-dic-2026): Cristiano Ronaldo 988, Lionel Messi 937, Pelé 757 (recuento de ESPN Stats & Info; él decía 1.283 con amistosos), Romário unos 750 según la fuente (él celebró el «gol 1.000» en 2007 contando amistosos y juveniles).
+  Fuentes: ESPN (goal tracker de Cristiano y recuento de Pelé), RSSSF (Prolific Scorers) y estadísticas de Messi a 8-dic-2026. Las cifras cambian según cómo se cuente cada partido.
+  Parodia animada: personajes caricaturizados.
+  #fútbol #cristiano #messi #pelé #romário #goles #1000goles #animación3d #shorts
+tags: [cristiano ronaldo, messi, pelé, romário, 1000 goles, goles oficiales, récord, máximo goleador, animación 3d, fyp]
+scenes:
+  - anim: x_3d_gancho
+    say: "Pelé y Romário dijeron que marcaron mil goles. Pero había trampa."
+    highlight: "Pelé Romário mil trampa"
+  - anim: x_3d_carrera
+    pause: 0.3
+    say: "Contamos solo goles oficiales. Empieza la carrera."
+    highlight: "oficiales carrera"
+  - anim: x_3d_romario
+    pause: 0.3
+    say: "Romário se queda en unos setecientos cincuenta."
+    highlight: "Romário setecientos cincuenta"
+  - anim: x_3d_pele
+    pause: 0.3
+    say: "Pelé llega a 757. Sus mil incluían amistosos."
+    highlight: "Pelé 757 amistosos"
+  - anim: x_3d_messi
+    pause: 0.3
+    say: "Messi los adelanta a los dos: ya lleva 937."
+    highlight: "Messi 937"
+  - anim: x_3d_cristiano
+    pause: 0.3
+    say: "Pero el líder es Cristiano, con 988."
+    highlight: "Cristiano 988"
+  - anim: x_3d_meta
+    pause: 0.3
+    say: "Le faltan solo doce para mil goles oficiales."
+    highlight: "doce mil"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Llegará a los mil? Comenta."
+    highlight: "mil Comenta"

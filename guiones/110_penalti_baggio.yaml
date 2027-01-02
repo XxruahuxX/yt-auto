@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: jugada_leyenda_3d
+title: "La INJUSTA historia del PENALTI de BAGGIO 💔⚽ #shorts"
+description: |
+  El penalti más famoso de la historia de los Mundiales. 👇
+  Datos: final del Mundial 1994, 17 de julio, Rose Bowl de Pasadena: Brasil 0-0 Italia y penaltis (3-2 para Brasil). Antes de Baggio fallaron Franco Baresi y Daniele Massaro; Roberto Baggio, con 5 goles en el torneo, mandó el último por encima del larguero y Brasil fue campeón.
+  Fuentes: FIFA, Wikipedia («1994 FIFA World Cup final»).
+  Parodia animada: personajes caricaturizados.
+  #fútbol #baggio #italia #brasil #mundial1994 #penalti #animación3d #shorts
+tags: [roberto baggio, penalti, mundial 1994, italia, brasil, pasadena, baresi, final, animación 3d, fyp]
+scenes:
+  - anim: x_3d_gancho
+    say: "El mejor jugador de Italia falló el penalti más famoso de la historia."
+    highlight: "falló penalti famoso"
+  - anim: x_3d_final
+    pause: 0.3
+    say: "Final del Mundial de 1994, en Pasadena. Brasil contra Italia, cero a cero."
+    highlight: "1994 Brasil Italia cero"
+  - anim: x_3d_baggio
+    pause: 0.3
+    say: "Roberto Baggio había llevado a Italia hasta la final con cinco goles."
+    highlight: "Baggio cinco goles"
+  - anim: x_3d_penaltis
+    pause: 0.3
+    say: "En los penaltis, Baresi y Massaro ya habían fallado."
+    highlight: "Baresi Massaro fallado"
+  - anim: x_3d_tiro
+    pause: 0.3
+    say: "Baggio dispara... y el balón se va por encima del larguero."
+    highlight: "encima larguero"
+  - anim: x_3d_brasil
+    pause: 0.3
+    say: "Brasil, campeón del mundo."
+    highlight: "Brasil campeón"
+  - anim: x_3d_injusto
+    pause: 0.3
+    say: "Y aun así, casi todos recuerdan solo su fallo."
+    highlight: "recuerdan fallo"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Es justo? Comenta."
+    highlight: "justo Comenta"

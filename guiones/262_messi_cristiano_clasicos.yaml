@@ -1,0 +1,41 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Quién MARCÓ MÁS en los CLÁSICOS: MESSI o CRISTIANO? 🔥⚽ #shorts"
+description: |
+  Cada balón es un gol en un Barça-Madrid oficial. 👇 ¿Con quién te quedas?
+  Messi, 26 goles en 45 partidos: 0,58 por partido. Cristiano, 18 en 30: 0,60.
+  Di Stéfano, 18. Benzema, 16.
+  Fuentes: FootballTransfers, Goal, ESPN.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #cristianoronaldo #clasico #realmadrid #barcelona #animación3d #shorts
+tags: [fútbol, messi, cristianoronaldo, clasico, realmadrid, barcelona, animación 3d, fyp]
+# Idea vista en duelos de cifras de otras cuentas (oct-dic 2026). Escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "En los Clásicos, ¿quién marcó más? ¿Messi... o Cristiano?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_otros
+    say: "Benzema, dieciséis. Di Stéfano, dieciocho. Y Cristiano, también dieciocho."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_messi
+    say: "Messi... ¡veintiséis! Nadie ha metido más en un Clásico."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Pero ojo. Messi jugó cuarenta y cinco Clásicos. Cristiano, solo treinta."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Goles por partido: Messi, cero coma cincuenta y ocho. Cristiano... ¡cero coma sesenta!"
+    pause: 0.7
+    highlight: ""
+    sfx: []

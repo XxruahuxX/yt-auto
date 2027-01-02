@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Más CHAMPIONS: el REAL MADRID o TODA INGLATERRA? 💪🏆 #shorts"
+description: |
+  Tira y afloja: uno contra un país entero. 👇 ¿Quién ganará la siguiente?
+  Copas de Europa y Champions hasta 2026: Real Madrid 15.
+  Inglaterra 15: Liverpool 6, Manchester United 3, Chelsea 2, Nottingham Forest 2, Aston Villa 1 y Manchester City 1.
+  El Nottingham Forest solo ha ganado una Liga inglesa (1978) y tiene dos Copas de Europa (1979 y 1980).
+  Fuentes: UEFA.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #realmadrid #champions #liverpool #inglaterra #premierleague #animación3d #shorts
+tags: [fútbol, realmadrid, champions, liverpool, inglaterra, premierleague, animación 3d, fyp]
+# Formato de referencia: duelos de cifras de Sanson17. Idea, escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Quién tiene más Champions? ¿El Real Madrid solo... o toda Inglaterra junta?"
+    highlight: ""
+    sfx: ["boom@0.05", "whoosh@1.50", "whoosh@2.55"]
+  - anim: x_3d_nueve
+    say: "Liverpool, seis. Manchester United, tres. Ya van nueve."
+    highlight: ""
+    sfx: ["pop@0.70", "whoosh@1.64", "pop@2.12", "pop@3.05"]
+  - anim: x_3d_trece
+    say: "Chelsea, dos. Aston Villa, una. Manchester City, una. ¡Trece!"
+    highlight: ""
+    sfx: ["pop@0.60", "whoosh@1.34", "pop@1.82", "whoosh@2.57", "pop@3.05", "pop@3.68"]
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. El Nottingham Forest tiene dos. ¡Más Champions que Ligas!"
+    highlight: ""
+    sfx: ["whoosh@1.00", "pop@2.37", "pop@3.72"]
+  - anim: x_3d_tiron
+    say: "Seis equipos tirando a la vez... ¡y el Madrid no se mueve!"
+    highlight: ""
+    sfx: ["pop@0.20", "whoosh@1.80", "pop@2.30"]
+  - anim: x_3d_cierre
+    say: "Inglaterra entera, quince. El Real Madrid... ¡quince! Empate."
+    pause: 0.5
+    highlight: ""
+    sfx: ["pop@1.20", "whoosh@1.90", "pop@2.62", "whoosh@3.00", "boom@3.28"]

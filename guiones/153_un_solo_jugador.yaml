@@ -1,0 +1,42 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: fusion_3d
+sigueme: "Más fusiones"
+title: "¿Y si MESSI y CRISTIANO fueran UN SOLO JUGADOR? 🤯 #shorts"
+description: |
+  El jugador perfecto existe... en 3D. 👇
+  Datos: a 20-dic-2026, Messi suma 937 goles oficiales y Cristiano 991: 1.928. Balones de Oro: 8 y 5. Champions: 4 y 5. En 2019, contra la Sampdoria, Cristiano remató de cabeza a 2,56 metros de altura.
+  Fuentes: Canal 26, messixronaldo.com, Goal, UEFA.
+  Parodia animada: personajes caricaturizados; sin escudos ni logos.
+  #fútbol #messi #cristiano #fusión #ysi #animación3d #shorts
+tags: [messi, cristiano ronaldo, fusión, y si, jugador perfecto, animación 3d, fyp]
+# Referencia: un Short vietnamita con esta idea (JOTQloKA6Qo) tiene 3,08 M de vistas.
+# El fusionado es un personaje nuevo: pelo de Cristiano, barba de Messi, camiseta partida en dos colores y dorsal 17. No usar una foto real.
+scenes:
+  # Imagen: los dos corren uno hacia el otro, destello blanco y aparece el fusionado
+  - anim: x_3d_gancho
+    say: "Messi y Cristiano se fusionan... y sale esto."
+    highlight: "fusionan esto"
+  # Imagen: los números 937 y 991 chocan y forman 1.928
+  - anim: x_3d_goles
+    pause: 0.3
+    say: "Tendría más de mil novecientos goles."
+    highlight: "mil novecientos goles"
+  # Imagen: trece balones dorados y nueve copas genéricas caen a su alrededor
+  - anim: x_3d_trofeos
+    pause: 0.3
+    say: "Trece Balones de Oro y nueve Champions."
+    highlight: "Trece nueve Champions"
+  # Imagen: regate con la zurda y salto con una regla que marca 2,56 m
+  - anim: x_3d_poderes
+    pause: 0.3
+    say: "La zurda de Messi... y el salto de Cristiano, que remató a dos metros y medio de altura."
+    highlight: "zurda salto metros altura"
+  # Imagen: el fusionado solo contra un equipo entero que retrocede
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Quién podría pararlo? Comenta un nombre."
+    highlight: "pararlo nombre"

@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: datos_3d
+sigueme: "Sígueme de cabeza"
+title: "¿Y si SOLO valieran los GOLES DE CABEZA? 🤯 #shorts"
+description: |
+  ¿Quién es el mejor cabeceador que has visto? 👇
+  Datos (diciembre de 2026): de cabeza, Messi lleva 30-31 goles de 937 y Cristiano entre 151 y 158 de 991, según la fuente. Messi marcó de cabeza en la final de la Champions de 2009. Klose tiene el récord de goles de cabeza en Mundiales: 7, y los 5 que metió en 2002 fueron todos de cabeza.
+  Fuentes: Guinness World Records, messixronaldo.com, Bolavip.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #cristianoronaldo #klose #golazo #animación3d #shorts
+tags: [goles de cabeza, messi, cristiano ronaldo, klose, mundial, datos de fútbol, animación 3d, fyp]
+# Referencia: idea 11 del banco, 1,78 M de vistas.
+scenes:
+  # Imagen: Messi chuta un golazo y el marcador lo tacha: NO VALE
+  - anim: x_3d_gancho
+    say: "¿Y si solo valieran los goles de cabeza?"
+    highlight: "solo cabeza"
+  # Imagen: el contador de Messi se desploma de 937 a 30
+  - anim: x_3d_messi
+    say: "Messi pasaría de novecientos treinta y siete... a unos treinta."
+    highlight: "Messi novecientos treinta"
+  # Imagen: Messi flota y cabecea en la final de 2009
+  - anim: x_3d_final
+    say: "Aunque uno lo metió en una final de Champions."
+    highlight: "final Champions"
+  # Imagen: Cristiano cabecea balón tras balón y el contador se queda en +150
+  - anim: x_3d_cristiano
+    say: "Cristiano conservaría más de ciento cincuenta."
+    highlight: "Cristiano ciento cincuenta"
+  # Imagen: Klose baja de una nube con una corona
+  - anim: x_3d_klose
+    say: "Pero en los Mundiales el rey es Klose: siete."
+    highlight: "Mundiales rey Klose siete"
+  # Imagen: cinco balones seguidos, cinco cabezazos
+  - anim: x_3d_cinco
+    say: "En 2002 marcó cinco goles. Los cinco, de cabeza."
+    highlight: "cinco cabeza"
+  # Imagen: Messi, Cristiano y Klose miran un balón que baja del cielo, mismo encuadre que el gancho
+  - anim: x_3d_cierre
+    pause: 0.4
+    say: "¿Quién es el mejor de cabeza que has visto?"
+    highlight: "mejor cabeza"

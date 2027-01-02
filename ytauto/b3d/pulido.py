@@ -44,9 +44,21 @@ def interpolar(sc):
                 kp.handle_left_type = kp.handle_right_type = "AUTO_CLAMPED"
                 if i + 1 < len(kps):
                     nf = kps[i + 1].co.x
-                    if any(kp.co.x < c and c <= nf <= c + 1 for c in cuts):
+                    if any(kp.co.x < c and c <= nf <= c + 1 for c in cuts) and not _sigue(kps, i):
                         kp.interpolation = "CONSTANT"
             fc.update()
+
+
+def _sigue(kps, i):
+    """La clave del corte es una más de un movimiento muestreado cada pocos fotogramas (trozos que vuelan, un tira y afloja):
+    no hay cambio de sitio que esconder, así que no se para antes del corte."""
+    if i == 0 or i + 2 >= len(kps):
+        return False
+    a, b, c, d = (kps[j].co for j in range(i - 1, i + 3))
+    h = c.x - b.x
+    if not (1 < h <= 5 and abs(b.x - a.x - h) <= 1 and abs(d.x - c.x - h) <= 1):
+        return False
+    return abs(c.y - b.y) <= 2.0 * max(abs(b.y - a.y), abs(d.y - c.y)) + 1e-4
 
 
 def _es_fisica(o):
@@ -357,15 +369,19 @@ def render(sc, muestras=28, mblur=True, shutter=0.45):
     try:
         c.denoiser = "OPENIMAGEDENOISE"
         c.denoising_input_passes = "RGB_ALBEDO_NORMAL"
-        c.denoising_prefilter = "ACCURATE"
-        c.denoising_quality = "HIGH"
+        rapido = os.environ.get("B3D_OIDN") == "rapido"          # B3D_OIDN=rapido: denoise más ligero
+        c.denoising_prefilter = "FAST" if rapido else "ACCURATE"
+        c.denoising_quality = "BALANCED" if rapido else "HIGH"
     except (TypeError, AttributeError):
         pass
     c.max_bounces, c.diffuse_bounces, c.glossy_bounces = 6, 3, 3
+    c.transparent_max_bounces = 64                # polvo, humo y haces se apilan: con 8 salían manchas negras
     c.sample_clamp_indirect = 6.0
     c.blur_glossy = 1.0
     if hasattr(c, "use_light_tree"):
-        c.use_light_tree = True
+        c.use_light_tree = False                  # son cinco soles: sin árbol de luces y con el BVH dividido, un 28 % menos de tiempo
+    if hasattr(c, "debug_use_spatial_splits"):
+        c.debug_use_spatial_splits = True         # y la misma imagen (medido el 31-dic-2026: la diferencia es el ruido de otra semilla)
     sc.render.filter_size = 1.2
     sc.render.use_motion_blur = mblur
     sc.render.motion_blur_shutter = shutter
@@ -376,12 +392,33 @@ def render(sc, muestras=28, mblur=True, shutter=0.45):
     except (AttributeError, TypeError):
         pass
     sc.render.film_transparent = False
+    usar_gpu(sc)
     sc.view_settings.view_transform = "AgX"
     try:
         sc.view_settings.look = "AgX - Medium High Contrast"
     except TypeError:
         pass
     _compositor(sc)
+
+
+def usar_gpu(sc):
+    """B3D_GPU=CUDA|OPTIX|HIP|ONEAPI: renderiza con la tarjeta gráfica (p. ej. en el PC con Windows). Si no hay
+    dispositivo de ese tipo, se queda en CPU."""
+    tipo = os.environ.get("B3D_GPU")
+    if not tipo:
+        return
+    try:
+        pr = bpy.context.preferences.addons["cycles"].preferences
+        pr.compute_device_type = tipo
+        pr.get_devices()
+        devs = [d for d in pr.devices if d.type == tipo]
+        for d in pr.devices:
+            d.use = d.type == tipo
+        if devs:
+            sc.cycles.device = "GPU"
+            print("GPU:", [d.name for d in devs], flush=True)
+    except Exception as e:  # noqa: BLE001
+        print("sin GPU:", e, flush=True)
 
 
 def _compositor(sc, vineta=0.2):
@@ -454,6 +491,12 @@ def _sujetos():
                     for dx, dy in ((r0, 0), (-r0, 0), (0, r0), (0, -r0))])
     for o in bpy.data.objects:
         if o.type != "MESH" or not (o.get("encuadre") or "balon" in o.name.lower() or o.name == "gigante"):
+            continue
+        pts.append([o.matrix_world @ Vector(c) for c in o.bound_box])
+    for o in bpy.data.objects:                          # rótulos 3D: siempre dentro del plano mientras se ven
+        if o.type != "FONT" or o.get("encuadre") is False:
+            continue
+        if o.matrix_world.to_scale().x < 0.3:            # aún no ha aparecido (entra con escala 0 -> 1)
             continue
         pts.append([o.matrix_world @ Vector(c) for c in o.bound_box])
     return pts
@@ -652,15 +695,40 @@ def _raiz_de(o):
 
 
 # ------------------------------------------------------------------ todo junto
+def cuaterniones():
+    """Un giro y su opuesto son el mismo, pero al interpolar entre los dos el objeto da un latigazo: se dejan todos del mismo lado."""
+    from .core import all_fcurves
+    for o in bpy.data.objects:
+        cs = sorted((c for c in all_fcurves(o) if c.data_path == "rotation_quaternion"), key=lambda c: c.array_index)
+        if len(cs) != 4 or len({len(c.keyframe_points) for c in cs}) != 1:
+            continue
+        antes = None
+        for i in range(len(cs[0].keyframe_points)):
+            q = [c.keyframe_points[i].co.y for c in cs]
+            if antes and sum(a * b for a, b in zip(antes, q)) < 0:
+                q = [-a for a in q]
+                for c, a in zip(cs, q):
+                    c.keyframe_points[i].co.y = a
+            antes = q
+        for c in cs:
+            c.update()
+
+
 def finalizar(sc, fps, n, rw, rh, muestras_antiguas=14, pro=None, hierba_en=None, contacto=None,
               encuadre_auto=True):
     """Sustituye el bloque «interpolación + setup_render» de los main() de cada escena.
     contacto: función opcional que ajusta apoyos con el suelo; se llama con la animación ya definitiva
     (después del follow-through), para que lo que se mide sea lo que se renderiza."""
+    from . import decorado, detalle, direccion, estilo, fondos, fx, vida
     from .core import setup_render
     pro = PRO if pro is None else pro
+    vivo = pro and vida.activa()                # B3D_VIDA=0: movimiento y 24 fps de antes
+    if vivo:
+        decorado.montar(sc, n)                  # interiores y exteriores que no son estadio: objetos, haces de luz, paredes
+    cuaterniones()
+    estilo.si_toca(sc, look=False)              # vinilo por defecto: proporciones antes de colisiones y encuadre
     interpolar(sc)
-    if pro:
+    if pro and not vivo:                        # con vida, el retraso de brazos y cabeza lo ponen los muelles
         overlap()
         interpolar(sc)
     if contacto is not None:
@@ -672,9 +740,20 @@ def finalizar(sc, fps, n, rw, rh, muestras_antiguas=14, pro=None, hierba_en=None
             print(f"colisiones pasada {it + 1} (m):", {k: round(v, 3) for k, v in pen.items()}, flush=True)
             if max(pen.values(), default=0) < 0.012:
                 break
+    if vivo:
+        fps, n = vida.a_fps(sc, fps, n)         # de aquí en adelante, todo a 30 fps
+        movido = vida.animar(sc, fps, n)
+        dirige = direccion.activa()
+        plan = direccion.aplicar(sc, fps, n, movido) if dirige else None       # cortes, primeros planos, cámara en mano y foco
+        movido["camara"] = plan["C"] if plan else None
+        fx.auto(sc, fps, n, movido)
+        if plan:
+            fx.despeja(plan)
     if pro:
-        micro()
-        camaras(sc, fps, n)
+        if not vivo:
+            micro()
+        if not (vivo and dirige):
+            camaras(sc, fps, n)
         luces()
         materiales()
         if hierba_en is not None:
@@ -686,3 +765,15 @@ def finalizar(sc, fps, n, rw, rh, muestras_antiguas=14, pro=None, hierba_en=None
         if ENCUADRE and encuadre_auto:          # después de fijar la resolución: el recorte depende del formato
             print("encuadre:", encuadre(sc, fps, n), flush=True)
         render(sc)
+    estilo.si_toca(sc, formas=False)            # luz, materiales y color al final, con la cámara ya puesta
+    if vivo:
+        fondos.final(sc, fps, n)                # cielo, césped y luz del ambiente de la escena
+        decorado.luz(sc)                        # y la de los demás sitios
+        detalle.materiales()                    # ojos, colorete y pliegues
+    vida.apunta_fps(sc, fps)                    # deja fps.txt junto a los fotogramas: rótulos y montaje lo leen
+    if os.environ.get("B3D_GUARDA"):            # B3D_GUARDA=x.blend: guarda la escena montada, para probar luz y fondos
+        bpy.ops.wm.save_as_mainfile(filepath=os.environ["B3D_GUARDA"], check_existing=False)
+    trozo = os.environ.get("B3D_TROZO")         # B3D_TROZO=41-80: solo esos fotogramas (render repartido en la nube)
+    if trozo:
+        a, b = (int(x) for x in trozo.split("-"))
+        sc.frame_start, sc.frame_end = max(1, a), min(n, b)

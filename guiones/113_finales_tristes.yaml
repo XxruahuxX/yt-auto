@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: carrera_columnas_3d
+title: "Las SELECCIONES más TRISTES en las FINALES 😢🏆 #shorts"
+description: |
+  Las selecciones que más finales del Mundial han perdido. 👇
+  Datos: Países Bajos ha jugado 3 finales (1974, 1978 y 2010) y las ha perdido todas. Hungría (1938 y 1954) y Checoslovaquia (1934 y 1962) perdieron sus 2. Alemania ha perdido 4 finales (1966, 1982, 1986 y 2002) y Argentina también 4 (1930, 1990, 2014 y 2026, 1-0 contra España en la prórroga).
+  Fuentes: FIFA, Wikipedia («List of FIFA World Cup finals»).
+  Parodia animada: personajes caricaturizados.
+  #fútbol #mundial #final #países bajos #alemania #argentina #animación3d #shorts
+tags: [finales, mundial, países bajos, holanda, alemania, argentina, hungría, récord, animación 3d, fyp]
+scenes:
+  - anim: x_3d_gancho
+    say: "Llegar a la final del Mundial... y perderla. Una y otra vez."
+    highlight: "perderla otra vez"
+  - anim: x_3d_hungria
+    pause: 0.3
+    say: "Hungría jugó dos finales y perdió las dos."
+    highlight: "perdió dos"
+  - anim: x_3d_holanda
+    pause: 0.3
+    say: "Países Bajos: tres finales, tres derrotas."
+    highlight: "tres derrotas"
+  - anim: x_3d_nunca
+    pause: 0.3
+    say: "Nunca ha ganado un Mundial."
+    highlight: "Nunca"
+  - anim: x_3d_alemania
+    pause: 0.3
+    say: "Alemania ha perdido cuatro finales."
+    highlight: "cuatro"
+  - anim: x_3d_argentina
+    pause: 0.3
+    say: "Y Argentina, con la de 2026 contra España, también cuatro."
+    highlight: "2026 cuatro"
+  - anim: x_3d_ranking
+    pause: 0.3
+    say: "Pero la más triste es Países Bajos: cero de tres."
+    highlight: "cero tres"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Qué final te dolió más? Comenta."
+    highlight: "dolió Comenta"

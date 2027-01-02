@@ -1,0 +1,42 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: ysi_3d
+sigueme: "Sígueme"
+title: "MESSI de HIELO contra CRISTIANO de FUEGO 🧊🔥 ¿Quién gana? #shorts"
+description: |
+  ¿Hielo o fuego? 👇 Escríbelo.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #cristianoronaldo #hielo #fuego #ysi #shorts
+tags: [messi, cristiano ronaldo, hielo, fuego, poderes, y si, batalla, animación 3d, fyp]
+# Referencia: «Messi: the Ice Version and the Fire Version» (5,8 M en PIPA Funny Game; YouTube, 1-nov-2026).
+# Idea (hielo y fuego); el duelo, el portero, la lluvia y las escenas son nuestros.
+scenes:
+  # Imagen: medio campo helado y medio ardiendo; los dos de frente, con su balón
+  - anim: x_3d_gancho
+    say: "Messi es de hielo. Cristiano es de fuego."
+    highlight: "Messi hielo Cristiano fuego"
+  # Imagen: Messi chuta; el balón deja un rastro helado y el portero se queda dentro de un cubito
+  - anim: x_3d_hielo
+    say: "Messi chuta y congela al portero."
+    highlight: "chuta congela portero"
+  # Imagen: Cristiano chuta; arden los guantes y la red
+  - anim: x_3d_fuego
+    say: "Cristiano chuta y quema la red."
+    highlight: "chuta quema red"
+  # Imagen: de perfil, chutan a la vez y los balones chocan en el centro: nube de vapor
+  - anim: x_3d_choque
+    say: "Pero si chutan a la vez..."
+    highlight: "a la vez"
+  # Imagen: llueve; Messi se derrite, a Cristiano se le apaga el pelo y el portero abre un paraguas
+  - anim: x_3d_lluvia
+    pause: 0.2
+    say: "¡se pone a llover, y gana el portero!"
+    highlight: "llover gana portero"
+  # Imagen: se vuelven a encender y a helar, de frente (enlaza con el gancho)
+  - anim: x_3d_cierre
+    pause: 0.4
+    say: "Escribe hielo o fuego, porque..."
+    highlight: "escribe hielo fuego"

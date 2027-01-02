@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: historia_3d
+sigueme: "Más historias"
+title: "La SERVILLETA que vale casi 1 MILLÓN 😳 #shorts"
+description: |
+  El primer contrato de Messi no estaba en un papel normal. 👇
+  Datos: el 14 de diciembre de 2000, Carles Rexach escribió en una servilleta el compromiso del Barcelona de fichar a Messi, que tenía 13 años. También firmaron Josep Minguella y Horacio Gaggioli. En mayo de 2024 se vendió en Bonhams por 889.000 euros (969.000 dólares). Messi marcó 672 goles con el Barcelona.
+  Fuentes: Soccerway, NPR, messixronaldo.com.
+  Parodia animada: personajes caricaturizados; sin escudos ni logos.
+  #fútbol #messi #barcelona #servilleta #historia #animación3d #shorts
+tags: [messi, barcelona, servilleta, rexach, contrato, subasta, historia, animación 3d, fyp]
+# Messi de niño: ropa de calle y gesto alegre. Nada de jeringuillas ni de tratamiento médico.
+scenes:
+  # Imagen: una servilleta dentro de una vitrina con láseres
+  - anim: x_3d_gancho
+    say: "Esta servilleta vale casi un millón de dólares."
+    highlight: "servilleta millón dólares"
+  # Imagen: Messi niño sentado, con los pies colgando y un reloj detrás
+  - anim: x_3d_club
+    pause: 0.3
+    say: "Año 2000. Messi tiene trece años y el Barça no se decide."
+    highlight: "2000 trece Barça"
+  # Imagen: una mano aparta un plato y escribe en la servilleta
+  - anim: x_3d_firma
+    pause: 0.3
+    say: "En una comida, un directivo coge lo que tiene a mano... y firma el fichaje ahí."
+    highlight: "comida mano firma"
+  # Imagen: la servilleta se dobla sola y se convierte en un balón que entra en la portería
+  - anim: x_3d_goles
+    pause: 0.3
+    say: "Aquel chico marcó 672 goles con el Barça."
+    highlight: "672 goles Barça"
+  # Imagen: martillazo de subasta y lluvia de billetes
+  - anim: x_3d_subasta
+    pause: 0.3
+    say: "Y en 2024 la servilleta se vendió por casi un millón."
+    highlight: "2024 vendió millón"
+  # Imagen: una servilleta arrugada cae hacia la papelera; Messi se lanza y la atrapa
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "Mira bien antes de tirar la próxima."
+    highlight: "tirar próxima"

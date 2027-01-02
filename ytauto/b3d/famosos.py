@@ -14,25 +14,50 @@ from .personaje import HEAD_C, HEAD_R, Personaje
 
 
 # ------------------------------------------------------------------ piezas
+def _recorta(bm, f):
+    """Deja la parte de la malla con f(co) < 0 y lleva su borde justo a f = 0, para que no haga escalones."""
+    bmesh.ops.triangulate(bm, faces=bm.faces[:])                    # así todo vértice de fuera toca a uno de dentro
+    val = {v: f(v.co) for v in bm.verts}
+    borde = {}
+    for v in bm.verts:
+        if val[v] < 0:
+            continue
+        dentro = [e.other_vert(v) for e in v.link_edges if val[e.other_vert(v)] < 0]
+        if not dentro:
+            continue
+        w = min(dentro, key=lambda q: val[v] / (val[v] - val[q]))
+        a, b = 0.0, 1.0                                             # a: fuera; b: dentro
+        for _ in range(12):
+            t = (a + b) / 2
+            a, b = (t, b) if f(v.co.lerp(w.co, t)) >= 0 else (a, t)
+        borde[v] = v.co.lerp(w.co, b)
+    bmesh.ops.delete(bm, geom=[k for k in bm.faces if all(val[v] >= 0 for v in k.verts)], context="FACES_ONLY")
+    for v, co in borde.items():
+        v.co = co
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
+
+
 def barba(p, col, grosor=0.018, bigote=True, perilla=False, densa=True):
-    """Concha de barba sobre la mandíbula con hueco para la boca."""
+    """Concha de barba sobre la mandíbula con hueco redondeado para la boca, que va por encima."""
     c, R = HEAD_C, HEAD_R
     me = bpy.data.meshes.new(p.n + "_barba")
     bm = bmesh.new()
     bmesh.ops.create_uvsphere(bm, u_segments=128, v_segments=64, radius=1.0)
-    top = -0.1 if densa else -0.3
 
-    def fuera(v):
-        x, y, z = v.co
-        if z > top or y > 0.35:
-            return True
-        if y < -0.2 and abs(x) < 0.3 and -0.72 < z < -0.3:     # boca
-            return True
-        if not densa and abs(x) > 0.55 and z > -0.55:           # barba fina: solo mentón y bigote
-            return True
-        return False
+    def fuera(co):
+        x, y, z = abs(co.x), co.y, co.z
+        # la línea de la mejilla baja de la patilla y vuelve a subir hacia el bigote
+        if densa:
+            top = -0.1 - 0.15 * math.exp(-((x - 0.52) / 0.2) ** 2)
+        else:                                               # barba fina: solo mentón y bigote
+            t = min(1.0, max(0.0, (x - 0.3) / 0.36))
+            top = -0.3 - 0.42 * t * t * (3 - 2 * t)
+        d = max(z - top, y - 0.35)
+        if y < 0:                                               # boca
+            d = max(d, 1 - (x / 0.31) ** 3 - (abs(z + 0.51) / 0.215) ** 3)
+        return d
 
-    bmesh.ops.delete(bm, geom=[v for v in bm.verts if fuera(v)], context="VERTS")
+    _recorta(bm, fuera)
     bm.to_mesh(me)
     bm.free()
     o = bpy.data.objects.new(p.n + "_barba", me)
@@ -44,6 +69,8 @@ def barba(p, col, grosor=0.018, bigote=True, perilla=False, densa=True):
     smooth(o)
     sol = o.modifiers.new("grosor", "SOLIDIFY")
     sol.thickness = grosor / (R + 0.012)
+    for b in getattr(p, "mouth", ()):                           # la boca, encima de la barba: antes le comía las comisuras
+        b.location.y -= 0.013
     if bigote:
         for sx in (-1, 1):
             b = sphere(f"{p.n}_bigote{sx}", (sx * 0.05, -R + 0.006, c.z - 0.098), (0.06, 0.022, 0.018), m, p.neck)
@@ -110,6 +137,14 @@ def NEYMAR(n="ney"):
     p = Personaje(n, kit=(252, 214, 30), num="10", pelo="rizos", pelo_col=(48, 32, 20), piel=(196, 140, 100),
                   ojos=(60, 40, 24), pantalon=(20, 60, 160), medias=(250, 250, 250), ribete=(0, 140, 70)).build()
     barba(p, (40, 28, 18), grosor=0.01, densa=False, perilla=True)
+    return p
+
+
+def MARADONA(n="diego"):
+    """Rizos negros abundantes, albiceleste con el 10, bajito (1,65 en _alto)."""
+    p = Personaje(n, kit=(245, 245, 250), num="10", pelo="rizos", pelo_col=(16, 12, 10), piel=(214, 164, 124),
+                  ojos=(40, 26, 16), pantalon=(22, 22, 30), medias=(245, 245, 250), ribete=(120, 185, 235)).build()
+    rayas(p, (245, 245, 250), (120, 185, 235), n=15)
     return p
 
 
@@ -424,6 +459,14 @@ def ZIDANE(n="zidane"):
     p = _p(n, kit=(22, 36, 92), num="10", pelo="calvo", pelo_col=(60, 46, 34), piel=(226, 182, 146), ojos=(60, 44, 28),
            pantalon=(245, 245, 250), medias=(200, 20, 40), ribete=(200, 20, 40))
     coronilla(p, (60, 46, 34))
+    return p
+
+
+def INIESTA(n="iniesta"):
+    """Muy pálido, entradas y coronilla (pelo castaño claro solo en los lados), roja de España con el 6."""
+    p = _p(n, kit=(190, 18, 32), num="6", pelo="calvo", pelo_col=(120, 86, 56), piel=(246, 214, 192), ojos=(70, 50, 30),
+           pantalon=(20, 30, 80), medias=(20, 30, 80), ribete=(250, 196, 0))
+    coronilla(p, (120, 86, 56))
     return p
 
 

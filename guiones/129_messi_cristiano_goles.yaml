@@ -1,0 +1,42 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: duelo_filtros_3d
+title: "Messi vs Cristiano: sus goles con la selección SIN AMISTOSOS 😱 #shorts"
+description: |
+  ¿Quién tiene más goles con su selección, Messi o Cristiano? Depende de lo que cuentes. 👇
+  Datos reales: Cristiano marcó 146 goles con Portugal y Messi 126 con Argentina. En amistosos, Cristiano marcó 22 y Messi 55, así que sin amistosos quedan 124 contra 71. Pero en los grandes torneos gana Messi: 21 goles en Mundiales y 14 en Copa América (35) contra 11 de Cristiano en Mundiales y 14 en Eurocopas (25).
+  Fuentes: FIFA, UEFA, CONMEBOL, Wikipedia.
+  Parodia animada: personajes caricaturizados.
+  #fútbol #messi #cristiano #cristianoronaldo #mundial #goles #animación3d #shorts
+tags: [messi, cristiano ronaldo, messi vs cristiano, goles con la selección, sin amistosos, mundial, copa américa, eurocopa, animación 3d, fyp]
+scenes:
+  - anim: x_3d_golpe
+    say: "Ciento cuarenta y seis contra ciento veintiséis."
+    highlight: "ciento cuarenta y seis"
+  - anim: x_3d_total
+    pause: 0.3
+    say: "Son los goles de Cristiano y de Messi con su selección. Gana Cristiano."
+    highlight: "Gana Cristiano"
+  - anim: x_3d_amistosos
+    pause: 0.3
+    say: "Pero quitamos los amistosos: Cristiano se queda en ciento veinticuatro... y Messi, en setenta y uno."
+    highlight: "amistosos setenta y uno"
+  - anim: x_3d_torneos
+    pause: 0.3
+    say: "Ahora, solo Mundiales, Copa América y Eurocopa: Messi, treinta y cinco. Cristiano, veinticinco."
+    highlight: "treinta y cinco veinticinco"
+  - anim: x_3d_mundiales
+    pause: 0.3
+    say: "Y solo en Mundiales: Messi, veintiuno. Cristiano, once."
+    highlight: "veintiuno once"
+  - anim: x_3d_messi
+    pause: 0.3
+    say: "El marcador cambia de dueño."
+    highlight: "cambia de dueño"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Quién es mejor con su selección? Comenta."
+    highlight: "Comenta"

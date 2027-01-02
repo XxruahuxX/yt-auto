@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: escorpion_3d
+title: "Lo que hizo este PORTERO es una LOCURA 🦂😱 #shorts"
+description: |
+  El escorpión de René Higuita: la parada más loca de la historia. 👇
+  Datos: 6 de septiembre de 1995, Wembley, amistoso Inglaterra 0-0 Colombia. Jamie Redknapp mandó un balón bombeado a portería e Higuita, en vez de cogerlo, saltó hacia delante y lo despejó con los talones por encima de la cabeza. La jugada ya estaba parada por fuera de juego. Higuita marcó más de 40 goles en su carrera siendo portero.
+  Fuentes: FIFA («Colombia's Scorpion King, 25 years on»), Britannica y Wikipedia (René Higuita).
+  Parodia animada: personajes caricaturizados.
+  #fútbol #higuita #escorpión #colombia #wembley #portero #animación3d #shorts
+tags: [higuita, escorpión, rené higuita, colombia, inglaterra, wembley, portero, parada, animación 3d, fyp]
+scenes:
+  - anim: x_3d_gancho
+    say: "Este portero paró un balón de espaldas... con los talones."
+    highlight: "portero espaldas talones"
+  - anim: x_3d_wembley
+    pause: 0.3
+    say: "Wembley, 1995. Inglaterra contra Colombia, en un amistoso."
+    highlight: "Wembley 1995 Inglaterra Colombia"
+  - anim: x_3d_centro
+    pause: 0.3
+    say: "Redknapp manda un balón bombeado a la portería."
+    highlight: "Redknapp portería"
+  - anim: x_3d_salto
+    pause: 0.3
+    say: "René Higuita no usa las manos: salta hacia delante."
+    highlight: "Higuita manos delante"
+  - anim: x_3d_escorpion
+    pause: 0.3
+    say: "Y la despeja con los talones por encima de la cabeza. ¡El escorpión!"
+    highlight: "talones cabeza escorpión"
+  - anim: x_3d_fuera
+    pause: 0.3
+    say: "Ya habían pitado fuera de juego, pero daba igual."
+    highlight: "fuera de juego igual"
+  - anim: x_3d_goles
+    pause: 0.3
+    say: "Y aún hay más: Higuita marcó más de cuarenta goles siendo portero."
+    highlight: "cuarenta goles portero"
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Loco o genio? Comenta."
+    highlight: "Loco genio Comenta"

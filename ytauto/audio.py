@@ -120,7 +120,63 @@ def clang() -> np.ndarray:
     return (ring * 0.2 + thump * 0.5) * np.clip(t / 0.001, 0, 1)
 
 
-SFX = {"hit": hit, "clang": clang, "whoosh": whoosh, "pop": pop, "tick": tick, "ding": ding, "boom": boom, "fall": fall}
+def splash() -> np.ndarray:
+    """Chapuzón: ruido filtrado que se abre y cae, con un golpe grave al entrar en el agua."""
+    n = int(0.8 * SR)
+    t = np.arange(n) / SR
+    noise = _rng.standard_normal(n)
+    lp = np.convolve(noise, np.ones(6) / 6, mode="same")
+    body = np.sin(2 * np.pi * np.cumsum(70 + 160 * np.exp(-20 * t)) / SR) * np.exp(-12 * t)
+    return (lp * _env(n, 0.004, 5.5) * 0.55 + body * 0.35) * 0.8
+
+
+def glup() -> np.ndarray:
+    """Burbujas «glu-glup»: cuatro gotas con el tono subiendo, cada vez más rápidas."""
+    out = np.zeros(int(0.7 * SR))
+    for k, (st, f0) in enumerate(((0.0, 380), (0.17, 460), (0.31, 540), (0.42, 300))):
+        n = int(0.11 * SR)
+        t = np.arange(n) / SR
+        f = f0 * (1 + 2.2 * t / 0.11)
+        blip = np.sin(2 * np.pi * np.cumsum(f) / SR) * _env(n, 0.003, 26)
+        p = int(st * SR)
+        out[p:p + n] += blip * (0.5 if k < 3 else 0.65)
+    return out * 0.6
+
+
+def rebobinar() -> np.ndarray:
+    """Cinta rebobinando: chirrido que sube de tono a saltos, con siseo, 0,6 s."""
+    n = int(0.6 * SR)
+    t = np.arange(n) / SR
+    f = 500 + 2600 * (t / 0.6) ** 1.5 + 180 * np.sin(2 * np.pi * 23 * t)
+    x = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.12 + 0.08 * _rng.standard_normal(n)
+    x = np.convolve(x, np.ones(5) / 5, mode="same")
+    return x * np.clip(t / 0.03, 0, 1) * np.clip((0.6 - t) / 0.08, 0, 1) * 0.8
+
+
+def silbato() -> np.ndarray:
+    """Silbato de árbitro: tono agudo con trino (bola dentro), 0,5 s."""
+    n = int(0.5 * SR)
+    t = np.arange(n) / SR
+    f = 2900 + 120 * np.sign(np.sin(2 * np.pi * 34 * t))
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.15 * _rng.standard_normal(n)
+    return x * np.clip(t / 0.02, 0, 1) * np.clip((0.5 - t) / 0.06, 0, 1) * 0.22
+
+
+def crac() -> np.ndarray:
+    """Cristal que se raja: chasquidos secos muy juntos + golpe grave."""
+    n = int(0.5 * SR)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    for k, st in enumerate((0.0, 0.018, 0.04, 0.07, 0.11)):
+        p = int(st * SR)
+        m = int(0.03 * SR)
+        x[p:p + m] += _rng.standard_normal(m) * _env(m, 0.0003, 160) * (1 - 0.15 * k)
+    thump = np.sin(2 * np.pi * np.cumsum(70 + 120 * np.exp(-30 * t)) / SR) * np.exp(-16 * t)
+    return (x * 0.55 + thump * 0.45) * 0.55
+
+
+SFX = {"rebobinar": rebobinar, "silbato": silbato, "crac": crac, "hit": hit, "clang": clang, "whoosh": whoosh, "pop": pop, "tick": tick, "ding": ding, "boom": boom, "fall": fall,
+       "splash": splash, "glup": glup}
 
 
 def read_wav(path: Path) -> np.ndarray:
@@ -139,6 +195,42 @@ def _place(track: np.ndarray, start: float, sig: np.ndarray) -> None:
         track[p:end] += sig[: end - p]
 
 
+def _nivel(x: np.ndarray, seg: float) -> np.ndarray:
+    """Nivel eficaz en una ventana de `seg` segundos centrada en cada muestra."""
+    m = int(seg * SR)
+    c = np.concatenate([[0.0], np.cumsum(np.pad(x ** 2, (m // 2, m - m // 2)))])
+    return np.sqrt(np.maximum(0, c[m:m + len(x)] - c[:len(x)]) / m)
+
+
+def _deja_oir(voz: np.ndarray, fx: np.ndarray, margen: float) -> np.ndarray:
+    """Recorta los efectos solo entre 300 y 4000 Hz, que es donde se entiende el habla, y solo mientras hay voz: ahí se quedan
+    `margen` dB por debajo. El golpe grave y el aire agudo no se tocan."""
+    f = np.fft.rfftfreq(len(fx), 1 / SR)
+    habla_hz = (f >= 300) & (f <= 4000)
+    medio = np.fft.irfft(np.fft.rfft(fx) * habla_hz, len(fx))
+    v = _nivel(np.fft.irfft(np.fft.rfft(voz) * habla_hz, len(voz)), 0.12)
+    paso = int(0.005 * SR)                              # se apartan 0,1 s antes de que empiece: «Quién» arranca flojo
+    q = np.pad(v[::paso], (0, 20), mode="edge")
+    luego = np.repeat(np.max([q[k:k + len(q) - 20] for k in range(21)], axis=0), paso)[:len(voz)]
+    s = _nivel(medio, 0.04)
+    tope = np.maximum(v, 0.35 * luego) * 10 ** (-margen / 20)
+    g = np.where((luego > 0.2 * np.percentile(v, 90)) & (s > tope), tope / np.maximum(s, 1e-9), 1.0)
+    m = int(0.03 * SR)
+    g = np.convolve(np.pad(np.maximum(g, 0.12), m, mode="edge"), np.ones(m) / m, mode="same")[m:-m]
+    return fx + medio * (g - 1)
+
+
+def bajo_la_voz(voz: np.ndarray, fx: np.ndarray, margen: float = 9.0) -> np.ndarray:
+    """Los efectos acompañan y no tapan: nunca más fuertes que la voz, a la mitad mientras habla y por debajo de ella donde se
+    entiende el habla. Sin esto, el «boom» del inicio se comía la primera palabra del gancho."""
+    pico = np.abs(voz).max()
+    if not pico:
+        return fx
+    env = np.convolve(np.abs(voz), np.ones(2205) / 2205, mode="same")
+    duck = np.convolve(np.where(env > 0.10 * pico, 0.5, 1.0), np.ones(3307) / 3307, mode="same")
+    return _deja_oir(voz, np.tanh(fx * duck / 0.6) * 0.6 * pico * 0.88, margen)
+
+
 def mix(total: float, voices: list[tuple[float, np.ndarray]], sfx: list[tuple[float, str]],
         out: Path, music_gain: float = 0.15, bpm: int = 104) -> None:
     n = int(total * SR)
@@ -155,7 +247,7 @@ def mix(total: float, voices: list[tuple[float, np.ndarray]], sfx: list[tuple[fl
     k = int(0.4 * SR)
     fade[:k] = np.linspace(0, 1, k)
     fade[-k:] = np.linspace(1, 0, k)
-    master = voice + fx + bed * music_gain * duck * fade
+    master = voice + bajo_la_voz(voice, fx) + bed * music_gain * duck * fade
     master /= max(1.0, np.abs(master).max() / 0.95)
     with wave.open(str(out), "wb") as w:
         w.setnchannels(1)

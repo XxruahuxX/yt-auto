@@ -1,0 +1,41 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "La SELECCIÓN a la que BRASIL NUNCA ha GANADO 🇧🇷❄️ #shorts"
+description: |
+  Cada partido, la bola de nieve de Noruega crece. 👇 ¿Lo sabías?
+  Brasil-Noruega, cinco partidos: 1-1 (1988), 4-2 para Noruega (1997), 2-1 para Noruega (Mundial 1998), 1-1 (2006) y 2-1 para Noruega (octavos del Mundial 2026, con dos goles de Haaland).
+  Noruega, tres victorias y dos empates.
+  Fuentes: 11v11, Flashscore, beIN Sports.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #brasil #noruega #haaland #mundial #ronaldo #animación3d #shorts
+tags: [fútbol, brasil, noruega, haaland, mundial, ronaldo, animación 3d, fyp]
+# Idea vista en duelos de cifras de otras cuentas (oct-dic 2026). Escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "Brasil tiene cinco Mundiales. Pero hay una selección a la que nunca ha ganado."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_empate
+    say: "Noruega. En mil novecientos ochenta y ocho, empate a uno."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_noventa
+    say: "En el noventa y siete, cuatro a dos. Y en el Mundial del noventa y ocho, ¡dos a uno!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Mundial de dos mil veintiséis, octavos. Haaland, dos goles. ¡Brasil, a casa!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Cinco partidos. Brasil no ganó ninguno. Ni con Ronaldo... ni con Neymar."
+    pause: 0.7
+    highlight: ""
+    sfx: []

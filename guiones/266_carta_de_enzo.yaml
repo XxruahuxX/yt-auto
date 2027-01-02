@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "Le ESCRIBIÓ una CARTA a MESSI con 15 AÑOS... y mira cómo ACABÓ ✉️🥹 #shorts"
+description: |
+  Junio de 2016: Messi pierde otra final y anuncia que deja la selección. 👇 ¿Tú también lo habrías hecho?
+  Enzo Fernández, de 15 años y juvenil de River, publicó una carta pidiéndole que se quedara y que jugara para divertirse.
+  Messi volvió ese mismo año. En Catar 2022 le dio a Enzo el pase del gol a México y ganaron juntos el Mundial.
+  En 2023 Enzo contó en ESPN: «Escribí un poco yo y otro poco copiado de Google».
+  Fuentes: El Gráfico, El Litoral, MDZ, Canal 26.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #enzofernandez #argentina #mundial #historia #animación3d #shorts
+tags: [fútbol, messi, enzofernandez, argentina, mundial, historia, animación 3d, fyp]
+# Historia real contada en clave de parodia. Escenas y guion propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "Un chico de quince años le escribió una carta a Messi. Mira cómo acabó."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_adios
+    say: "Dos mil dieciséis. Messi pierde otra final y dice que deja la selección."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_carta
+    say: "Enzo, un juvenil de River, le escribe: quédate, y juega para divertirte."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_gol
+    say: "Seis años después, Mundial de Catar. Messi se la pasa a Enzo... ¡y gol!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_copa
+    say: "Y acaban levantando juntos la Copa del Mundo."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "¿Lo mejor? Luego confesó que media carta... ¡la copió de Google!"
+    pause: 0.7
+    highlight: ""
+    sfx: []

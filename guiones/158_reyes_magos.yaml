@@ -1,0 +1,42 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: humor_3d
+sigueme: "Más locuras"
+title: "Si MESSI, CRISTIANO y NEYMAR fueran los REYES MAGOS 👑🎁 #shorts"
+description: |
+  ¿A quién le escribes la carta? 👇
+  Datos: Messi tiene 8 Balones de Oro y Cristiano ha ganado 5 Champions. Neymar es el máximo goleador de la historia de Brasil.
+  Fuentes: UEFA, La Gaceta.
+  Parodia animada: personajes caricaturizados; sin escudos ni logos.
+  #fútbol #messi #cristiano #neymar #reyesmagos #animación3d #shorts
+tags: [messi, cristiano ronaldo, neymar, reyes magos, 6 de enero, humor, animación 3d, fyp]
+# FECHA: 5 de enero, a las 14:00 o a las 21:00 de Madrid.
+# Neymar no hace de Baltasar con la cara pintada: los tres llevan solo capa y corona sobre su aspecto normal.
+scenes:
+  # Imagen: los tres con capa y corona sobre camellos, de noche y con una estrella con forma de balón
+  - anim: x_3d_gancho
+    say: "Messi, Cristiano y Neymar... son los Reyes Magos."
+    highlight: "Reyes Magos"
+  # Imagen: Messi saca un balón dorado del saco y se le caen más
+  - anim: x_3d_messi
+    pause: 0.3
+    say: "Messi te trae un Balón de Oro. Le sobran: tiene ocho."
+    highlight: "Messi Oro ocho"
+  # Imagen: Cristiano aparta la copa genérica y señala el suelo
+  - anim: x_3d_cristiano
+    pause: 0.3
+    say: "Cristiano te trae una Champions. Pero antes, cien abdominales."
+    highlight: "Cristiano Champions cien"
+  # Imagen: Neymar rueda por la arena mientras el camello lo mira
+  - anim: x_3d_neymar
+    pause: 0.3
+    say: "Y Neymar... se ha caído del camello."
+    highlight: "Neymar caído camello"
+  # Imagen: los tres alargan la mano hacia una carta en primer plano
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿A cuál le escribes la carta?"
+    highlight: "carta"

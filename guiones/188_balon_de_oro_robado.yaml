@@ -1,0 +1,43 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: historia_3d
+sigueme: "Sígueme, detective"
+title: "¿Quién ROBÓ el BALÓN DE ORO de MESSI? 🕵️🏆 #shorts"
+description: |
+  Escribe quién ha sido. 👇 Pista: mira las barrigas del final.
+  Parodia animada: personajes caricaturizados e historia de ficción; nadie ha robado nada. Sin escudos ni logos.
+  #fútbol #messi #cristianoronaldo #haaland #neymar #misterio #shorts
+tags: [messi, balón de oro, cristiano ronaldo, haaland, neymar, misterio, detective, adivina, animación 3d, fyp]
+# Referencia: «Who stole Mbappe's Mango» (7,0 M en Funimation01; YouTube, 23-dic-2026).
+# Idea (un robo con sospechosos); el caso, las pistas, el doble final y las escenas son nuestros.
+# Dato: Messi tiene ocho Balones de Oro; por eso hay ocho huecos en la vitrina.
+# Solución (para fijar en comentarios al día siguiente): Cristiano, lo lleva debajo de la camiseta.
+scenes:
+  # Imagen: vitrina con ocho huecos y uno vacío; luz roja de alarma; Messi con las manos en la cabeza
+  - anim: x_3d_gancho
+    say: "¡A Messi le han robado un Balón de Oro!"
+    highlight: "Messi robado Balón Oro"
+  # Imagen: Messi, con gorra de detective y lupa, encuentra una huella enorme
+  - anim: x_3d_huella
+    say: "Primera pista: una huella gigante."
+    highlight: "pista huella gigante"
+  # Imagen: Neymar y Cristiano pisan la huella y les sobra media; Haaland la llena
+  - anim: x_3d_sospechosos
+    say: "Neymar, no. Cristiano, tampoco. ¿Haaland? ¡Sí!"
+    highlight: "Neymar Cristiano Haaland sí"
+  # Imagen: Haaland, a la mesa, muerde el balón entre quesos; Messi asoma con la lupa
+  - anim: x_3d_queso
+    say: "Creía que era un queso."
+    highlight: "queso"
+  # Imagen: Messi lo devuelve a su sitio; detrás, Cristiano se lleva otro
+  - anim: x_3d_otro
+    say: "Caso resuelto. Espera: ¡falta otro!"
+    highlight: "resuelto falta otro"
+  # Imagen: los tres silban; uno tiene barriga. Messi mira a cámara (enlaza con el gancho)
+  - anim: x_3d_cierre
+    pause: 0.4
+    say: "Escribe quién ha sido, porque..."
+    highlight: "escribe quién"

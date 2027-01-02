@@ -1,0 +1,22 @@
+format: serie
+style: karaoke
+title: lote
+scenes:
+  - anim: x_3d_golpe118
+    say: "Alemania contra Alemania... y ganó la pequeña."
+  - anim: x_3d_golpe119
+    say: "Dieciocho Mundiales... y Keylor Navas en la portería."
+  - anim: x_3d_golpe120
+    say: "Mbappé y De Bruyne, en el mismo equipo."
+  - anim: x_3d_golpe121
+    say: "Van Dijk y Lukaku, en la misma selección."
+  - anim: x_3d_golpe122
+    say: "Esta selección tendría al Balón de Oro Modrić."
+  - anim: x_3d_golpe123
+    say: "Haaland e Isak, en el mismo ataque."
+  - anim: x_3d_golpe124
+    say: "Esta selección ya organizó un Mundial."
+  - anim: x_3d_golpe125
+    say: "George Best y Roy Keane, en el mismo equipo."
+  - anim: x_3d_golpe126
+    say: "Diecisiete Copas América. Más que Argentina."
