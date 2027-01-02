@@ -241,6 +241,12 @@ def _palabras(t: str) -> list[str]:
     return re.findall(r"[a-zñ0-9]+", t)
 
 
+def _contenido(t: str) -> list[str]:
+    """Palabras y cifras de una frase, las cifras siempre en número: el guion dice «setecientos once» y el transcriptor escribe «711»."""
+    from .cifras import VALE, cifras  # noqa: PLC0415
+    return [p for p in _palabras(t) if p not in VALE and p not in ("mil", "y") and not p.isdigit()] + [str(n) for n in cifras(t)]
+
+
 def verificar(x: np.ndarray, texto: str) -> tuple[bool, str]:
     """Transcribe el audio con faster-whisper y comprueba que dice el texto (y no las notas de
     dirección: Gemini a veces lee el estilo en voz alta). Sin faster-whisper, solo mira la duración."""
@@ -266,8 +272,8 @@ def verificar(x: np.ndarray, texto: str) -> tuple[bool, str]:
     if any(f in low for f in (" ".join(_palabras(w)) for w in _FUGA)) and not any(
             f in " ".join(esperado) for f in (" ".join(_palabras(w)) for w in _FUGA)):
         return False, "ha leído las notas de dirección: " + oido[:80]
-    oi = set(_palabras(oido))
-    cubiertas = sum(w in oi for w in esperado) / max(1, len(esperado))
+    oi, debe = set(_contenido(oido)), _contenido(texto)
+    cubiertas = sum(w in oi for w in debe) / max(1, len(debe))
     if cubiertas < 0.6:
         return False, f"solo coincide el {cubiertas:.0%} del texto: " + oido[:80]
     return True, f"{cubiertas:.0%}"

@@ -22,25 +22,25 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Qué es más? ¿Los goles de Messi solo con la zurda... o todos los goles de Pelé?"
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.05", "whoosh@0.50", "whoosh@1.55", "whoosh@2.59", "whoosh@3.33"]
   - anim: x_3d_benzema
     say: "Solo con la zurda, Messi ya pasa a Benzema: quinientos veinticuatro."
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@1.84", "pop@2.73"]
   - anim: x_3d_lewa
     say: "Pasa a Lewandowski: setecientos once. ¡Con un solo pie!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.27", "whoosh@2.47"]
   - anim: x_3d_pele
     say: "Queda Pelé. Setecientos sesenta y dos, con las dos piernas y de cabeza."
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.25", "whoosh@2.56"]
   - anim: x_3d_cierre
     say: "La zurda de Messi... ¡setecientos ochenta y ocho!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.31", "boom@2.79"]
   - anim: x_3d_raro
     say: "Y aún le sobran ciento cuarenta y nueve goles."
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["ding@0.91"]
