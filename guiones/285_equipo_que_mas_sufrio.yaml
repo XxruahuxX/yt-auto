@@ -1,0 +1,45 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Qué EQUIPO ha SUFRIDO MÁS a MESSI y CRISTIANO? 😭❄️ #shorts"
+description: |
+  La bola crece con cada gol encajado. 👇 ¿Cuántos le metieron a tu equipo?
+  Goles de Messi y de Cristiano, sumados: Getafe 44 (21 y 23), Atlético de Madrid 57 (32 y 25) y Sevilla 65 (38 y 27).
+  El Sevilla es el rival al que más goles le ha metido cada uno de los dos.
+  Fuentes: ESPN, Bolavip.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #cristianoronaldo #sevilla #atleticodemadrid #getafe #laliga #animación3d #shorts
+tags: [fútbol, messi, cristianoronaldo, sevilla, atleticodemadrid, getafe, laliga, animación 3d, fyp]
+# Idea vista en duelos de cifras de otras cuentas (oct-dic 2026). Escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Qué equipo ha sufrido más a Messi y a Cristiano? Sumamos los goles de los dos."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_getafe
+    say: "El Getafe, cuarenta y cuatro. Pobrecillo."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_atleti
+    say: "El Atlético, cincuenta y siete. Treinta y dos de Messi... y veinticinco de Cristiano."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_sevilla
+    say: "Y el peor parado, el Sevilla. ¡Sesenta y cinco!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. Es la víctima favorita de Messi... y también la de Cristiano."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Treinta y ocho de uno, veintisiete del otro. ¿Y a tu equipo?"
+    pause: 0.7
+    highlight: ""
+    sfx: []

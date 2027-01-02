@@ -1,0 +1,45 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Qué LEYENDAS metieron MENOS goles que los TRIPLETES de CRISTIANO? 🎩🌊 #shorts"
+description: |
+  El agua sube solo con los goles que Cristiano metió en sus tripletes. 👇 ¿Quién se salva?
+  Cristiano, 67 tripletes: 56 de tres goles, 9 de cuatro y 2 de cinco. Total, 214 goles. Messi, 62 tripletes.
+  Carreras enteras, club y selección absoluta: Beckham 146, Zidane 156, Figo 169 y Gerrard 212 (Liverpool 186, LA Galaxy 5 e Inglaterra 21).
+  Fuentes: World Soccer Talk, Liverpool FC, Wikipedia.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #cristianoronaldo #beckham #zidane #figo #gerrard #hattrick #animación3d #shorts
+tags: [fútbol, cristianoronaldo, beckham, zidane, figo, gerrard, hattrick, animación 3d, fyp]
+# Idea vista en duelos de cifras de otras cuentas (oct-dic 2026). Escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "Solo con sus tripletes, Cristiano lleva doscientos catorce goles. ¿Quién metió menos en toda su carrera?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_dos
+    say: "Beckham, ciento cuarenta y seis. Zidane, ciento cincuenta y seis. ¡Al agua!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_figo
+    say: "Figo, ciento sesenta y nueve. ¡También!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_gerrard
+    say: "Y Gerrard, doscientos doce. ¡Por dos goles!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. Dos de esos días... metió cinco."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Sesenta y siete tripletes. Messi, sesenta y dos."
+    pause: 0.7
+    highlight: ""
+    sfx: []

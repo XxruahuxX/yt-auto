@@ -1,0 +1,42 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Más GOLES con PORTUGAL: CRISTIANO solo o 4 LEYENDAS? 🇵🇹⚖️ #shorts"
+description: |
+  Una balanza y un kilo por cada gol con Portugal. 👇 ¿Los pasará?
+  Pauleta 47, Eusébio 41, Figo 32 y Nuno Gomes 29. Total, 149.
+  Cristiano, 146 al cerrar 2026.
+  Pauleta jugó en España y en Francia, pero nunca en la primera división de Portugal.
+  Fuentes: FIFA, Flashscore, messivsronaldo.app.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #cristianoronaldo #portugal #eusebio #figo #pauleta #animación3d #shorts
+tags: [fútbol, cristianoronaldo, portugal, eusebio, figo, pauleta, animación 3d, fyp]
+# Idea vista en duelos de cifras de otras cuentas (oct-dic 2026). Escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Quién metió más goles con Portugal? ¿Cristiano solo... o cuatro leyendas juntas?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_dos
+    say: "Pauleta, cuarenta y siete. Eusébio, cuarenta y uno."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cuatro
+    say: "Figo, treinta y dos. Y Nuno Gomes, veintinueve. ¡Ciento cuarenta y nueve!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. Pauleta nunca jugó en la primera división de Portugal."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Y Cristiano... ciento cuarenta y seis. ¡Le faltan tres!"
+    pause: 0.7
+    highlight: ""
+    sfx: []

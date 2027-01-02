@@ -1,0 +1,45 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Quién tuvo el MEJOR AÑO de la HISTORIA? 🚀⚽ #shorts"
+description: |
+  Un cohete por cada año de récord. 👇 ¿Alguien lo pasará?
+  Goles en un año natural, club y selección absoluta: Messi 91 (2012), Gerd Müller 85 (1972), Pelé 75 (1958), Cristiano 69 (2013), Lewandowski 69 (2021) y Mbappé 66 (2025).
+  Algunas listas dan otra cifra a Zico (1979) y a Pelé, porque suman partidos no oficiales.
+  Fuentes: Guinness World Records, Wikipedia, Sports Illustrated.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #cristianoronaldo #mbappe #pele #lewandowski #muller #animación3d #shorts
+tags: [fútbol, messi, cristianoronaldo, mbappe, pele, lewandowski, muller, animación 3d, fyp]
+# Idea vista en duelos de cifras de otras cuentas (oct-dic 2026). Escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Quién ha metido más goles en un solo año? El primero da miedo."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_tres
+    say: "Mbappé, sesenta y seis. Lewandowski, sesenta y nueve. Y Cristiano, también sesenta y nueve."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_pele
+    say: "Pelé, setenta y cinco. Y empezó ese año con diecisiete."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_muller
+    say: "Y el alemán Müller, ochenta y cinco. Cuarenta años sin que nadie lo tocara."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_messi
+    say: "Hasta dos mil doce. Messi... ¡noventa y uno!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Un gol cada cuatro días. Durante un año entero."
+    pause: 0.7
+    highlight: ""
+    sfx: []

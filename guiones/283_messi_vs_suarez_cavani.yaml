@@ -1,0 +1,42 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Más GOLES con su SELECCIÓN: MESSI solo o SUÁREZ + CAVANI? 🇦🇷🇺🇾 #shorts"
+description: |
+  Una balanza y un kilo por cada gol con la selección. 👇 ¿De quién eres?
+  Uruguay: Luis Suárez 69 goles en 143 partidos y Edinson Cavani 58 en 136. Total, 127.
+  Messi con Argentina: 126 goles. Los tres han dejado ya la selección.
+  Suárez nació en Salto el 24 de enero de 1987 y Cavani, también en Salto, el 14 de febrero.
+  Fuentes: FIFA, ESPN, La Nación.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #luissuarez #cavani #argentina #uruguay #animación3d #shorts
+tags: [fútbol, messi, luissuarez, cavani, argentina, uruguay, animación 3d, fyp]
+# Idea vista en duelos de cifras de otras cuentas (oct-dic 2026). Escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Quién metió más goles con su selección? ¿Messi solo... o Suárez y Cavani juntos?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_dos
+    say: "Luis Suárez, sesenta y nueve. Cavani, cincuenta y ocho. ¡Ciento veintisiete!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. Los dos nacieron en la misma ciudad... con veintiún días de diferencia."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_messi
+    say: "Y ahora, Messi. Cincuenta... cien... ¡no para!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Ciento veintiséis contra ciento veintisiete. ¡Uruguay, por un gol!"
+    pause: 0.7
+    highlight: ""
+    sfx: []

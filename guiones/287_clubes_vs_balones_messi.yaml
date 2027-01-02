@@ -1,0 +1,45 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Qué CLUBES tienen MÁS BALONES DE ORO que MESSI solo? 🏆🌉 #shorts"
+description: |
+  Cada tabla del puente es un Balón de Oro. 👇 ¿Y tu equipo?
+  Balones de Oro por club hasta 2026: Real Madrid 12, Barcelona 12, Milan 8, Juventus 8, Bayern 6 y Manchester United 4. Messi, 8.
+  Barcelona: Luis Suárez, Cruyff 2, Stoichkov, Rivaldo, Ronaldinho y Messi 6.
+  Fuentes: France Football, pnews.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #balondeoro #barcelona #realmadrid #juventus #milan #animación3d #shorts
+tags: [fútbol, messi, balondeoro, barcelona, realmadrid, juventus, milan, animación 3d, fyp]
+# Idea vista en duelos de cifras de otras cuentas (oct-dic 2026). Escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "Messi tiene ocho Balones de Oro. ¿Qué clubes enteros tienen más que él solo?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_dos
+    say: "Manchester United, cuatro. Bayern, seis. ¡No llegan!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_ocho
+    say: "Juventus, ocho. Milan, ocho. ¡Empatan con él!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_doce
+    say: "Solo dos lo pasan. Madrid, doce. Y Barça, doce."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Pero ojo. Seis de los doce del Barça... son de Messi."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Sin él, se queda en seis. Solo el Madrid puede con Messi."
+    pause: 0.7
+    highlight: ""
+    sfx: []

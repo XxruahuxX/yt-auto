@@ -1,0 +1,45 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "MESSI vs CRISTIANO: ¿quién GANÓ MÁS cara a cara? ⚔️🚀 #shorts"
+description: |
+  Cada victoria sube el cohete. 👇 ¿Cuál fue el mejor?
+  36 partidos entre 2008 y 2023: 16 victorias de Messi, 11 de Cristiano y 9 empates.
+  Goles en esos partidos: Messi 22 y Cristiano 21.
+  Fuentes: Goal, Sports Illustrated.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #cristianoronaldo #clasico #barcelona #realmadrid #animación3d #shorts
+tags: [fútbol, messi, cristianoronaldo, clasico, barcelona, realmadrid, animación 3d, fyp]
+# Idea vista en duelos de cifras de otras cuentas (oct-dic 2026). Escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "Messi y Cristiano se enfrentaron treinta y seis veces. ¿Quién ganó más?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cris
+    say: "Cristiano ganó once."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_empates
+    say: "Nueve acabaron en empate."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_messi
+    say: "Y Messi ganó... ¡dieciséis!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. En goles, veintidós a veintiuno."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Treinta y seis partidos... y los separa un solo gol."
+    pause: 0.7
+    highlight: ""
+    sfx: []

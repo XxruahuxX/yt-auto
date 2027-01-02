@@ -1,0 +1,42 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿MESSI + CRISTIANO o los 4 MÁXIMOS GOLEADORES de BRASIL? 🇧🇷⚖️ #shorts"
+description: |
+  Una balanza y un kilo por cada gol con la selección. 👇 ¿Quién falta?
+  Brasil: Neymar 80, Pelé 77, Ronaldo 62 y Romário 55. Total, 274.
+  Cristiano con Portugal 146 al cerrar 2026 y Messi con Argentina 126. Total, 272.
+  Mundiales: Pelé 3, Ronaldo 2 y Romário 1. Messi, 1.
+  Fuentes: FIFA, A Bola, Placar.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #cristianoronaldo #neymar #pele #romario #brasil #animación3d #shorts
+tags: [fútbol, messi, cristianoronaldo, neymar, pele, romario, brasil, animación 3d, fyp]
+# Idea vista en duelos de cifras de otras cuentas (oct-dic 2026). Escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Quién metió más goles con su selección? ¿Messi y Cristiano... o los cuatro mejores de Brasil?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_dos
+    say: "Neymar, ochenta. Pelé, setenta y siete."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cuatro
+    say: "Ronaldo, sesenta y dos. Y Romário, cincuenta y cinco. ¡Doscientos setenta y cuatro!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. Los de Brasil suman seis Mundiales. Messi y Cristiano... uno."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "¿Y en goles? Doscientos setenta y dos. ¡Gana Brasil, por dos!"
+    pause: 0.7
+    highlight: ""
+    sfx: []

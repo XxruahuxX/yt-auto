@@ -1,0 +1,44 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Más GOLES: el CRISTIANO del MADRID o los OTROS 5 CRISTIANOS? 🤯💪 #shorts"
+description: |
+  Seis Cristianos tirando de la misma cuerda. 👇 ¿Con cuál te quedas?
+  Goles al cerrar 2026: Real Madrid 450, Portugal 146, Manchester United 145, Al Nassr 145, Juventus 101 y Sporting 5. Sin el Madrid, 542.
+  Fuentes: World Soccer Talk, messivsronaldo.app.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #cristianoronaldo #realmadrid #portugal #alnassr #juventus #manchesterunited #animación3d #shorts
+tags: [fútbol, cristianoronaldo, realmadrid, portugal, alnassr, juventus, manchesterunited, animación 3d, fyp]
+# Idea vista en duelos de cifras de otras cuentas (oct-dic 2026). Escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Qué Cristiano metió más goles? ¿El del Madrid... o todos los demás juntos?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_madrid
+    say: "El del Madrid, cuatrocientos cincuenta. En solo nueve temporadas."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_dos
+    say: "El de Portugal, ciento cuarenta y seis. El del United, ciento cuarenta y cinco."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. El de Arabia, ciento cuarenta y cinco. ¡Los mismos que en el United!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_juve
+    say: "El de la Juventus, ciento uno. Y el niño del Sporting, cinco."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "¡Quinientos cuarenta y dos! Ganan los otros Cristianos."
+    pause: 0.7
+    highlight: ""
+    sfx: []

@@ -1,0 +1,45 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Qué CLUBES ENTEROS tienen MENOS CHAMPIONS que CRISTIANO solo? 🏆🌊 #shorts"
+description: |
+  El agua sube hasta las cinco de Cristiano. 👇 ¿Tu equipo se salva?
+  Copas de Europa y Champions hasta 2026: Juventus 2, Chelsea 2, Manchester United 3, Inter 3, Ajax 4, Barcelona 5, Liverpool 6, Bayern 6, Milan 7 y Real Madrid 15.
+  Cristiano, 5: 2008 (Manchester United), 2014, 2016, 2017 y 2018 (Real Madrid).
+  Fuente: UEFA.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #cristianoronaldo #champions #barcelona #realmadrid #juventus #ajax #animación3d #shorts
+tags: [fútbol, cristianoronaldo, champions, barcelona, realmadrid, juventus, ajax, animación 3d, fyp]
+# Idea vista en duelos de cifras de otras cuentas (oct-dic 2026). Escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "Cristiano tiene cinco Champions. ¿Qué clubes enteros tienen menos que él solo?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_dos
+    say: "La Juventus, dos. El Chelsea, dos. ¡Al agua!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_tres
+    say: "Manchester United, tres. Inter, tres. ¡Tampoco!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_ajax
+    say: "Y el Ajax, cuatro. ¡Por una!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. El Barça, en toda su historia, cinco. ¡Empata con un jugador!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Solo cuatro clubes tienen más. Liverpool, Bayern, Milan... y el Madrid, con quince."
+    pause: 0.7
+    highlight: ""
+    sfx: []

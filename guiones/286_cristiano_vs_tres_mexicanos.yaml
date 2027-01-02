@@ -1,0 +1,42 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Más GOLES con su SELECCIÓN: CRISTIANO o los 3 MEJORES de MÉXICO? 🇲🇽🇵🇹 #shorts"
+description: |
+  Uno contra tres, tirando de la misma cuerda. 👇 ¿Quién falta?
+  México: Javier Chicharito Hernández 52 goles, Raúl Jiménez 47 (con el del Mundial 2026 a Ecuador) y Jared Borgetti 46. Total, 145.
+  Cristiano con Portugal: 146 al cerrar 2026.
+  Chicharito y Cristiano coincidieron en el Real Madrid en la temporada 2014-15.
+  Fuentes: Récord, FIFA, messivsronaldo.app.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #cristianoronaldo #mexico #chicharito #rauljimenez #borgetti #portugal #animación3d #shorts
+tags: [fútbol, cristianoronaldo, mexico, chicharito, rauljimenez, borgetti, portugal, animación 3d, fyp]
+# Idea vista en duelos de cifras de otras cuentas (oct-dic 2026). Escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Quién metió más goles con su selección? ¿Cristiano solo... o los tres mejores de México?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_dos
+    say: "Chicharito, cincuenta y dos. Raúl Jiménez, cuarenta y siete."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_tres
+    say: "Y Borgetti, cuarenta y seis. ¡Ciento cuarenta y cinco entre los tres!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. Chicharito y Cristiano... fueron compañeros en el Madrid."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Y Cristiano... ¡ciento cuarenta y seis! Gana por un solo gol."
+    pause: 0.7
+    highlight: ""
+    sfx: []

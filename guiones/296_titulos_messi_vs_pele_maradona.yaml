@@ -1,0 +1,41 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Más TÍTULOS: MESSI solo o PELÉ + MARADONA juntos? 🏆🤯 #shorts"
+description: |
+  Un trofeo por cada título. 👇 ¿Quién es el más grande?
+  Títulos oficiales con el primer equipo y la selección absoluta: Messi 46 (35 con el Barcelona), Pelé 29 y Maradona 11.
+  El recuento cambia un poco según la fuente, sobre todo el de Pelé.
+  Fuentes: Goal, FC Barcelona, Wikipedia.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #pele #maradona #argentina #brasil #animación3d #shorts
+tags: [fútbol, messi, pele, maradona, argentina, brasil, animación 3d, fyp]
+# Idea vista en duelos de cifras de otras cuentas (oct-dic 2026). Escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Quién ganó más títulos? ¿Messi solo... o Pelé y Maradona juntos?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_pele
+    say: "Pelé, veintinueve. Y tres son Mundiales."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_mara
+    say: "Maradona, once. ¡Cuarenta entre los dos!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. Messi, solo con el Barça, ganó treinta y cinco."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Y en total... ¡cuarenta y seis! Les gana a los dos."
+    pause: 0.7
+    highlight: ""
+    sfx: []

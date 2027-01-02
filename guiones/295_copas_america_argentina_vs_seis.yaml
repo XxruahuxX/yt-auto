@@ -1,0 +1,41 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Más COPAS AMÉRICA: ARGENTINA sola o 6 PAÍSES juntos? 🏆🇦🇷 #shorts"
+description: |
+  Uno contra seis, tirando de la misma cuerda. 👇 ¿Está tu país?
+  Copas América hasta 2024: Argentina 16, Uruguay 15, Brasil 9, Paraguay 2, Chile 2, Perú 2, Colombia 1 y Bolivia 1.
+  Brasil, Paraguay, Chile, Perú, Colombia y Bolivia suman 17.
+  Fuentes: Conmebol, TUDN.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #copaamerica #argentina #brasil #chile #peru #colombia #animación3d #shorts
+tags: [fútbol, copaamerica, argentina, brasil, chile, peru, colombia, animación 3d, fyp]
+# Idea vista en duelos de cifras de otras cuentas (oct-dic 2026). Escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Quién tiene más Copas América? ¿Argentina sola... o seis países juntos?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_dos
+    say: "Brasil, nueve. Paraguay, dos. Chile, dos."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_seis
+    say: "Perú, dos. Colombia, una. Y Bolivia, una. ¡Diecisiete entre los seis!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "¿Y por qué no está Uruguay? Porque él solo... ¡ya tiene quince!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Y Argentina... dieciséis. ¡Pierde por una Copa!"
+    pause: 0.7
+    highlight: ""
+    sfx: []

@@ -1,0 +1,41 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Quién COBRA MÁS: CRISTIANO solo o 5 EQUIPOS de la LIGA? 💰🤯 #shorts"
+description: |
+  Cada moneda del tubo son millones. 👇 ¿Te parece normal?
+  Lo que cada club puede gastar en su plantilla esta temporada (límite de LaLiga 2026-27, en millones de euros): Sevilla 20,1, Málaga 33,6, Alavés 43,2, Levante 45,5 y Racing 53,1. Total, 195,5.
+  Cristiano, unos 200 millones de euros al año en Al Nassr, según la prensa (Bloomberg Línea da 244 millones de dólares).
+  Fuentes: LaLiga, Bloomberg Línea.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #cristianoronaldo #laliga #sevilla #malaga #racing #alnassr #animación3d #shorts
+tags: [fútbol, cristianoronaldo, laliga, sevilla, malaga, racing, alnassr, animación 3d, fyp]
+# Idea vista en duelos de cifras de otras cuentas (oct-dic 2026). Escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Quién cobra más? ¿Cristiano solo... o cinco equipos enteros de la Liga?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_tres
+    say: "Esto pueden gastar en toda su plantilla. Sevilla, veinte millones. Málaga, treinta y cuatro. Alavés, cuarenta y tres."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cinco
+    say: "Levante, cuarenta y cinco. Y Racing, cincuenta y tres. ¡Ciento noventa y cinco millones!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. Ahí hay más de cien futbolistas. Aquí... uno."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Y Cristiano cobra unos doscientos millones. ¡Él solo, cada año!"
+    pause: 0.7
+    highlight: ""
+    sfx: []

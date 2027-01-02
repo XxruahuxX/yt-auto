@@ -1,0 +1,41 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Más SEGUIDORES: CRISTIANO solo o los 8 CLUBES MÁS GRANDES? 📱🚀 #shorts"
+description: |
+  Cada tramo del cohete son millones de seguidores en Instagram. 👇 ¿Tú a quién sigues?
+  Octubre de 2026, en millones: Real Madrid 181, Barcelona 149, PSG 67, Manchester United 66, Juventus 59, Manchester City 57, Liverpool 48 y Bayern 46. Total, 674.
+  Cristiano, 680 millones en diciembre de 2026.
+  Fuentes: FootGoal, Instagram.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #cristianoronaldo #instagram #realmadrid #barcelona #psg #liverpool #animación3d #shorts
+tags: [fútbol, cristianoronaldo, instagram, realmadrid, barcelona, psg, liverpool, animación 3d, fyp]
+# Idea vista en duelos de cifras de otras cuentas (oct-dic 2026). Escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Quién tiene más seguidores? ¿Cristiano solo... o los ocho clubes más seguidos del mundo?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_dos
+    say: "El Madrid, ciento ochenta y un millones. El Barça, ciento cuarenta y nueve."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_ocho
+    say: "Súmale seis más. PSG, United, Juventus, City, Liverpool y Bayern. ¡Seiscientos setenta y cuatro!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y aquí viene lo raro. A Cristiano lo sigue como una de cada doce personas del planeta."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Son... ¡seiscientos ochenta millones! Gana él solo."
+    pause: 0.7
+    highlight: ""
+    sfx: []
