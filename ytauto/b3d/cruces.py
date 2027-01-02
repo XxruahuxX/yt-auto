@@ -82,6 +82,10 @@ def main() -> None:
 
     from .pulido import finalizar
     m = importlib.import_module("ytauto.b3d." + sys.argv[1])
+    if not hasattr(m, "ESCENAS"):                                        # plantilla video_unpais: las escenas están en CFG
+        from . import video_unpais as U
+        m._set_out = U._set_out
+        m.ESCENAS = {n: (lambda sc, dur, tp=tp, t=t: U.TIPOS[tp](m.CFG, sc, dur, t)) for n, (tp, t) in m.CFG["escenas"].items()}
     if "--pedido" in sys.argv:
         t = subprocess.run(["git", "show", f"origin/{sys.argv[sys.argv.index('--pedido') + 1]}:nube/pedido.json"], check=True, capture_output=True, text=True).stdout
         escenas = [(e["anim"].removeprefix("x_3d_"), e["dur"]) for e in json.loads(t)["escenas"]]

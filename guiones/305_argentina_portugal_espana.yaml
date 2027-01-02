@@ -1,0 +1,40 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: mapa_fichas_3d
+sigueme: "Más países"
+title: "¿Y si ARGENTINA, PORTUGAL y ESPAÑA fueran UN SOLO PAÍS? 🇦🇷🇵🇹🇪🇸 #shorts"
+description: |
+  Messi, Maradona, Cristiano y Lamine Yamal, juntos. 👇 ¿Quién se queda en el banquillo?
+  Datos: Mundiales: Argentina 3 (1978, 1986 y 2022), España 2 (2010 y 2026) y Portugal 0. Balones de Oro: Messi 8 y Cristiano 5.
+  Fuentes: FIFA, France Football.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #argentina #portugal #españa #messi #cristiano #lamineyamal #animación3d #shorts
+tags: [argentina, portugal, españa, messi, cristiano ronaldo, lamine yamal, maradona, un solo país, animación 3d, fyp]
+# Módulo: configuración de video_unpais.py, como el 154.
+scenes:
+  - anim: x_3d_golpe
+    say: "Messi, Maradona, Cristiano y Lamine Yamal... en la misma selección."
+    highlight: ""
+  - anim: x_3d_mapa
+    pause: 0.3
+    say: "Quitamos el océano: un país, una selección."
+    highlight: ""
+  - anim: x_3d_mundiales
+    pause: 0.3
+    say: "Argentina pone tres Mundiales. España y Portugal, dos. Juntos, cinco."
+    highlight: ""
+  - anim: x_3d_balones
+    pause: 0.3
+    say: "Y en Balones de Oro... Messi, ocho. Cristiano, cinco. ¡Trece!"
+    highlight: ""
+  - anim: x_3d_pareja
+    pause: 0.3
+    say: "Arriba, Cristiano. Y por la banda, Lamine Yamal."
+    highlight: ""
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Quién se queda en el banquillo? Comenta."
+    highlight: ""

@@ -1,0 +1,40 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: mapa_fichas_3d
+sigueme: "Más países"
+title: "¿Y si ARGENTINA y MÉXICO fueran UN SOLO PAÍS? 🇦🇷🇲🇽 #shorts"
+description: |
+  Messi y Memo Ochoa, en el mismo equipo. 👇 ¿Quién sería el capitán?
+  Datos: Mundiales: Argentina 3 (1978, 1986 y 2022) y México 0. Argentina tiene 16 Copas América y México, 13 Copas Oro (incluye los campeonatos de la Concacaf anteriores a 1991). En el Mundial de 2022, el 26 de noviembre, Argentina ganó 2-0 a México y Messi le marcó a Ochoa desde fuera del área.
+  Fuentes: FIFA, Conmebol, Concacaf.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #argentina #mexico #messi #memoochoa #animación3d #shorts
+tags: [argentina, mexico, messi, memo ochoa, mundial, un solo país, animación 3d, fyp]
+# Módulo: configuración de video_unpais.py, como el 154.
+scenes:
+  - anim: x_3d_golpe
+    say: "Messi y Memo Ochoa... en la misma selección."
+    highlight: ""
+  - anim: x_3d_mapa
+    pause: 0.3
+    say: "Quitamos la distancia: un país, una selección."
+    highlight: ""
+  - anim: x_3d_mundiales
+    pause: 0.3
+    say: "Argentina pone tres Mundiales. México, ninguno."
+    highlight: ""
+  - anim: x_3d_copas
+    pause: 0.3
+    say: "Pero en su continente... dieciséis Copas América y trece Copas Oro. ¡Veintinueve!"
+    highlight: ""
+  - anim: x_3d_pareja
+    pause: 0.3
+    say: "En Qatar, Messi le marcó a Ochoa desde fuera del área. Aquí, lo celebran juntos."
+    highlight: ""
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Quién sería el capitán? Comenta."
+    highlight: ""

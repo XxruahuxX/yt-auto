@@ -1,0 +1,40 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 250
+mascot: false
+experiment: mapa_fichas_3d
+sigueme: "Más países"
+title: "¿Y si PORTUGAL y MÉXICO fueran UN SOLO PAÍS? 🇵🇹🇲🇽 #shorts"
+description: |
+  Cristiano y Hugo Sánchez, en la misma delantera. 👇 ¿Quién tira los penaltis?
+  Datos: ni Portugal ni México han ganado un Mundial. Pichichis (máximo goleador de la Liga española): Hugo Sánchez 5 (1985, 1986, 1987, 1988 y 1990) y Cristiano Ronaldo 3 (2011, 2014 y 2015). Goles con el Real Madrid: Cristiano 450 y Hugo Sánchez 208.
+  Fuentes: FIFA, Marca, Real Madrid.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #portugal #mexico #cristiano #hugosanchez #animación3d #shorts
+tags: [portugal, mexico, cristiano ronaldo, hugo sanchez, pichichi, un solo país, animación 3d, fyp]
+# Módulo: configuración de video_unpais.py, como el 154.
+scenes:
+  - anim: x_3d_golpe
+    say: "Cristiano y Hugo Sánchez... en la misma selección."
+    highlight: ""
+  - anim: x_3d_mapa
+    pause: 0.3
+    say: "Quitamos el océano: un país, una selección."
+    highlight: ""
+  - anim: x_3d_mundiales
+    pause: 0.3
+    say: "Ni Portugal ni México tienen un Mundial. Cero y cero."
+    highlight: ""
+  - anim: x_3d_pichichis
+    pause: 0.3
+    say: "Pero mira los Pichichis. Cristiano, tres. Hugo, cinco. ¡Ocho entre los dos!"
+    highlight: ""
+  - anim: x_3d_pareja
+    pause: 0.3
+    say: "Y los dos pasaron de doscientos goles con el Real Madrid."
+    highlight: ""
+  - anim: x_3d_cierre
+    pause: 0.6
+    say: "¿Quién tiraría los penaltis? Comenta."
+    highlight: ""

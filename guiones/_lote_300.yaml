@@ -1,0 +1,66 @@
+format: serie
+style: karaoke
+title: lote
+scenes:
+  - anim: x_300_golpe
+    say: "Messi y Memo Ochoa... en la misma selección."
+  - anim: x_300_mapa
+    say: "Quitamos la distancia: un país, una selección."
+  - anim: x_300_mundiales
+    say: "Argentina pone tres Mundiales. México, ninguno."
+  - anim: x_300_copas
+    say: "Pero en su continente... dieciséis Copas América y trece Copas Oro. ¡Veintinueve!"
+  - anim: x_300_pareja
+    say: "En Qatar, Messi le marcó a Ochoa desde fuera del área. Aquí, lo celebran juntos."
+  - anim: x_300_cierre
+    say: "¿Quién sería el capitán? Comenta."
+  - anim: x_301_golpe
+    say: "Messi y Mbappé... en la misma selección."
+  - anim: x_301_mapa
+    say: "Quitamos el océano: un país, una selección."
+  - anim: x_301_mundiales
+    say: "Argentina pone tres Mundiales. Francia, dos. Juntos, cinco: los mismos que Brasil."
+  - anim: x_301_final
+    say: "Y pensar que en la final de 2022 metieron cinco goles entre los dos."
+  - anim: x_301_pareja
+    say: "En París ya jugaron juntos. Messi da el pase... y Mbappé corre."
+  - anim: x_301_cierre
+    say: "¿Quién tiraría los penaltis? Comenta."
+  - anim: x_302_golpe
+    say: "Vinicius y Lamine Yamal... en la misma selección."
+  - anim: x_302_mundiales
+    say: "Brasil pone cinco Mundiales. España, dos. Juntos, siete: más que nadie."
+  - anim: x_302_final
+    say: "Y ya jugaron una final, en 2013. Tres a cero... para Brasil."
+  - anim: x_302_pareja
+    say: "Aquí, Vinicius por una banda y Yamal por la otra."
+  - anim: x_302_cierre
+    say: "¿Quién tiraría las faltas? Comenta."
+  - anim: x_303_golpe
+    say: "Messi y James... en la misma selección."
+  - anim: x_303_mundiales
+    say: "Argentina pone tres Mundiales. Colombia, ninguno... todavía."
+  - anim: x_303_final
+    say: "Y pensar que en 2024 jugaron la final de la Copa América... y ganó Argentina."
+  - anim: x_303_james
+    say: "Pero el mejor jugador de esa copa fue... ¡James!"
+  - anim: x_303_cierre
+    say: "¿A quién le das el diez? Comenta."
+  - anim: x_304_golpe
+    say: "Cristiano y Hugo Sánchez... en la misma selección."
+  - anim: x_304_mundiales
+    say: "Ni Portugal ni México tienen un Mundial. Cero y cero."
+  - anim: x_304_pichichis
+    say: "Pero mira los Pichichis. Cristiano, tres. Hugo, cinco. ¡Ocho entre los dos!"
+  - anim: x_304_pareja
+    say: "Y los dos pasaron de doscientos goles con el Real Madrid."
+  - anim: x_305_golpe
+    say: "Messi, Maradona, Cristiano y Lamine Yamal... en la misma selección."
+  - anim: x_305_mundiales
+    say: "Argentina pone tres Mundiales. España y Portugal, dos. Juntos, cinco."
+  - anim: x_305_balones
+    say: "Y en Balones de Oro... Messi, ocho. Cristiano, cinco. ¡Trece!"
+  - anim: x_305_pareja
+    say: "Arriba, Cristiano. Y por la banda, Lamine Yamal."
+  - anim: x_305_cierre
+    say: "¿Quién se queda en el banquillo? Comenta."
