@@ -1,0 +1,43 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Y si BORRO el BARÇA a MESSI y el MADRID a CRISTIANO? ❄️❌ #shorts"
+description: |
+  Bolas de nieve: cada gol borrado las encoge. 👇 ¿Quién ganaría?
+  Goles oficiales al cerrar 2026:
+  Messi, 937: Barcelona 672, Argentina 126 y el resto con PSG e Inter Miami. Sin el Barça, 265.
+  Cristiano, 992: Real Madrid 450, Portugal 146, United 145, Al-Nassr 145, Juventus 101 y Sporting 5. Sin el Madrid, 542.
+  Benzema, 524 en toda su carrera (IFFHS a 23-12-2026).
+  Fuentes: messivsronaldo.app, FC Barcelona, Real Madrid, IFFHS.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #cristianoronaldo #barcelona #realmadrid #goat #animación3d #shorts
+tags: [fútbol, messi, cristianoronaldo, barcelona, realmadrid, goat, animación 3d, fyp]
+# Idea vista en duelos de cifras de otras cuentas (oct-dic 2026). Escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Y si le borro el Barça a Messi, y el Madrid a Cristiano? ¿Quién gana?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_messi
+    say: "Messi, novecientos treinta y siete. Fuera el Barça... y le quedan doscientos sesenta y cinco."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cris
+    say: "Cristiano, novecientos noventa y dos. Fuera el Madrid... ¡y le quedan quinientos cuarenta y dos!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Sin el Madrid, aún mete más que Benzema en toda su carrera: quinientos veinticuatro."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Pero a Messi le queda algo que nadie le borra. El Mundial."
+    pause: 0.7
+    highlight: ""
+    sfx: []

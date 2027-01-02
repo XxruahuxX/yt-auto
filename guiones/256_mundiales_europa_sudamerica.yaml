@@ -1,0 +1,45 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Quién tiene MÁS MUNDIALES: EUROPA o SUDAMÉRICA? 🏆💪 #shorts"
+description: |
+  Veintitrés Mundiales, un tirón de cuerda por cada uno. 👇 ¿Quién gana en 2030?
+  Europa, 13: Italia 4, Alemania 4, Francia 2, España 2 e Inglaterra 1. Sudamérica, 10: Brasil 5, Argentina 3 y Uruguay 2.
+  Empates: 2-2 en 1950, 4-4 en 1966, 7-7 en 1990, 8-8 en 1998 y 9-9 en 2006.
+  Fuente: FIFA.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #mundial #messi #ronaldo #brasil #argentina #españa #animación3d #shorts
+tags: [fútbol, mundial, messi, ronaldo, brasil, argentina, españa, animación 3d, fyp]
+# Idea vista en duelos de cifras de otras cuentas (oct-dic 2026). Escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Quién tiene más Mundiales? ¿Europa... o Sudamérica?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_inicio
+    say: "Empieza ganando Uruguay. Italia gana dos seguidos. Y Uruguay empata en Maracaná."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_empate
+    say: "Luego Pelé, tres. Maradona, otro. Y en mil novecientos noventa... ¡siete a siete!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_dosmildos
+    say: "Dos mil dos. Ronaldo pone a Sudamérica por delante: nueve a ocho."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y nunca más. Italia, España, Alemania y Francia. ¡Cuatro seguidos para Europa!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Messi tira en Catar. Pero en dos mil veintiséis gana España. ¡Trece a diez!"
+    pause: 0.7
+    highlight: ""
+    sfx: []

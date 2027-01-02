@@ -1,0 +1,43 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Y si BORRO la PIERNA BUENA de MESSI y CRISTIANO? 🦶❌ #shorts"
+description: |
+  A Messi le quito la zurda y a Cristiano la derecha. 👇 ¿Lo sabías?
+  Goles oficiales al cerrar 2026:
+  Messi, 937: zurda 788, derecha 113, cabeza 32 y otros 4. Sin la zurda, 149.
+  Cristiano, 992: derecha 638, zurda 189, cabeza 162 y otros 3. Sin la derecha, 354.
+  Maradona, 345 en toda su carrera (alguna fuente cuenta uno más).
+  Fuentes: messivsronaldo.app, beIN Sports, Goal.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #cristianoronaldo #maradona #goat #goles #animación3d #shorts
+tags: [fútbol, messi, cristianoronaldo, maradona, goat, goles, animación 3d, fyp]
+# Idea vista en duelos de cifras de otras cuentas (oct-dic 2026). Escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "Le borro a Messi la zurda, y a Cristiano la derecha. ¿Quién gana?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_messi
+    say: "Messi tiene novecientos treinta y siete. Sin la zurda... ¡se queda en ciento cuarenta y nueve!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cris
+    say: "Cristiano, novecientos noventa y dos. Sin la derecha... ¡trescientos cincuenta y cuatro!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_como
+    say: "¿Cómo? Ciento ochenta y nueve con la zurda, y ciento sesenta y dos de cabeza."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Maradona, con las dos piernas: trescientos cuarenta y cinco. ¡Cristiano le gana sin la buena!"
+    pause: 0.7
+    highlight: ""
+    sfx: []

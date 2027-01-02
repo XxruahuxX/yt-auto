@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Cuántas CHAMPIONS quedan SIN MESSI y SIN CRISTIANO? 🏆❌ #shorts"
+description: |
+  Cada columna baja un piso por cada Champions que borro. 👇 ¿Te lo esperabas?
+  Real Madrid, 15: Cristiano ganó las de 2014, 2016, 2017 y 2018. Sin ellas, 11.
+  Barcelona, 5: Messi estaba en las de 2006, 2009, 2011 y 2015. Sin ellas, 1: la de 1992, en Wembley, con gol de Koeman.
+  Milan, 7.
+  Fuente: UEFA.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #champions #messi #cristianoronaldo #realmadrid #barcelona #animación3d #shorts
+tags: [fútbol, champions, messi, cristianoronaldo, realmadrid, barcelona, animación 3d, fyp]
+# Idea vista en duelos de cifras de otras cuentas (oct-dic 2026). Escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Cuántas Champions tendrían el Barça sin Messi, y el Madrid sin Cristiano?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_hoy
+    say: "Hoy el Madrid tiene quince. El Barça, cinco."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_barca
+    say: "Borro las de Messi: cuatro. Al Barça le queda... ¡una!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_madrid
+    say: "Borro las de Cristiano con el Madrid: otras cuatro. Le quedan... ¡once!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Once. El siguiente es el Milan, con siete. ¡Sigue primero!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "¿Y la única del Barça sin Messi? Mil novecientos noventa y dos. El gol de Koeman."
+    pause: 0.7
+    highlight: ""
+    sfx: []

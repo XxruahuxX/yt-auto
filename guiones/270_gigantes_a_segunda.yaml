@@ -1,0 +1,45 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Cuál de estos GIGANTES NUNCA bajó a SEGUNDA? 😱🌊 #shorts"
+description: |
+  Cinco gigantes encima del agua. 👇 ¿Tu equipo ha bajado alguna vez?
+  River Plate bajó en 2011. El Milan, en 1980 (sanción) y en 1982. El Manchester United, en 1974, seis años después de ganar la Copa de Europa.
+  La Juventus, en 2006, por sanción, con Buffon recién campeón del mundo. El Flamengo no ha bajado nunca.
+  Fuentes: ESPN, 90min, Goal.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #riverplate #flamengo #juventus #milan #manchesterunited #animación3d #shorts
+tags: [fútbol, riverplate, flamengo, juventus, milan, manchesterunited, animación 3d, fyp]
+# Idea vista en duelos de cifras de otras cuentas (oct-dic 2026). Escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "River, Milan, United, Juventus y Flamengo. Solo uno nunca ha bajado a Segunda. ¿Cuál?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_river
+    say: "River no. Cayó en dos mil once."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_milan
+    say: "El Milan tampoco. ¡Bajó dos veces en los ochenta!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_united
+    say: "El United cayó en mil novecientos setenta y cuatro. ¡Seis años después de ganar la Copa de Europa!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y la Juventus, en dos mil seis... con Buffon recién campeón del mundo."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Queda el Flamengo. ¡Nunca ha bajado! ¿Y tu equipo?"
+    pause: 0.7
+    highlight: ""
+    sfx: []

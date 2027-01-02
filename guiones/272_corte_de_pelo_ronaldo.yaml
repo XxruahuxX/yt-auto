@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "El CORTE de PELO que ENGAÑÓ a TODO el MUNDO ✂️🤯 #shorts"
+description: |
+  Mundial 2002: Ronaldo Nazario se rapó todo menos el flequillo. 👇 ¿Tú te lo hiciste?
+  Contó que lo hizo para que la prensa dejara de hablar de su lesión. Lo estrenó en la semifinal contra Turquía y marcó el único gol.
+  En la final, dos goles a Alemania. Campeón y máximo goleador, con ocho.
+  Años después pidió perdón «a todas las madres que vieron a sus hijos hacerse el mismo corte».
+  Fuentes: Goal, Récord, Claro Sports, FIFA.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #ronaldo #brasil #mundial2002 #historia #curiosidades #animación3d #shorts
+tags: [fútbol, ronaldo, brasil, mundial2002, historia, curiosidades, animación 3d, fyp]
+# Historia real contada en clave de parodia. Escenas y guion propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "El corte de pelo más feo de la historia... era un truco."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_lesion
+    say: "Mundial de dos mil dos. Ronaldo tenía molestias, y la prensa solo preguntaba por eso."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_corte
+    say: "Antes de la semifinal se rapó todo... menos esto."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Y funcionó. Nadie volvió a preguntar por la lesión. ¡Solo hablaban del pelo!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_goles
+    say: "Gol en la semifinal. Dos en la final. ¡Campeón del mundo!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Años después pidió perdón... a las madres de los niños que lo copiaron."
+    pause: 0.7
+    highlight: ""
+    sfx: []

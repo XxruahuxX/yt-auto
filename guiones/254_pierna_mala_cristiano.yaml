@@ -1,0 +1,42 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿La PIERNA MALA de CRISTIANO o TODOS los goles de BECKHAM, ZIDANE y FIGO? 🦶🌊 #shorts"
+description: |
+  El agua sube con cada gol de Cristiano con la zurda. Él es diestro. 👇 ¿Quién aguanta?
+  Carreras enteras, club y selección absoluta: Beckham 146, Zidane 156 y Figo 169 (137 en clubes y 32 con Portugal).
+  Cristiano al cerrar 2026, 992: 638 con la derecha, 189 con la zurda, 162 de cabeza y 3 con otras partes.
+  Luis Suárez, 617 en toda su carrera (IFFHS a 23-12-2026).
+  Fuentes: messivsronaldo.app, beIN Sports, Wikipedia, IFFHS.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #cristianoronaldo #zidane #beckham #figo #goles #animación3d #shorts
+tags: [fútbol, cristianoronaldo, zidane, beckham, figo, goles, animación 3d, fyp]
+# Idea vista en duelos de cifras de otras cuentas (oct-dic 2026). Escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Qué es más? ¿Los goles de Cristiano con la pierna mala... o todos los de una leyenda?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_beckham
+    say: "Beckham, en toda su carrera: ciento cuarenta y seis."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_zidane
+    say: "Zidane, ciento cincuenta y seis. Y Figo, ciento sesenta y nueve."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Cristiano es diestro. Solo con la zurda lleva... ¡ciento ochenta y nueve!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "¿Y con la buena? Seiscientos treinta y ocho. ¡Más que Luis Suárez en toda su vida!"
+    pause: 0.7
+    highlight: ""
+    sfx: []

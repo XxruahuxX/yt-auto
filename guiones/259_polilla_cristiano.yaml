@@ -1,0 +1,46 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "La POLILLA que se posó en CRISTIANO en plena FINAL 🦋😢 #shorts"
+description: |
+  Final de la Eurocopa 2016, París, 10 de julio. 👇 ¿Te acordabas?
+  Cristiano se lesionó tras un choque con Payet y se fue en el minuto 25. Una polilla se le posó en la cara.
+  Los focos del estadio se quedaron encendidos la noche anterior y se llenó de polillas.
+  Portugal ganó 1-0 a Francia con gol de Éder en el minuto 109. Fue su primera Eurocopa.
+  Fuentes: UEFA, theScore, Newstalk, The Conversation.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #cristianoronaldo #portugal #eurocopa #francia #historia #animación3d #shorts
+tags: [fútbol, cristianoronaldo, portugal, eurocopa, francia, historia, animación 3d, fyp]
+# Historia real contada en clave de parodia. Escenas y guion propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "Cristiano lloraba en plena final... y una polilla se le posó en la cara."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_lesion
+    say: "Eurocopa de dos mil dieciséis. Portugal contra Francia. Minuto veinticinco: lesionado y fuera."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "¿Y por qué había miles de polillas? Porque dejaron los focos encendidos toda la noche."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_banda
+    say: "Cristiano volvió a la banda, cojeando y gritando como otro entrenador."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_gol
+    say: "Minuto ciento nueve. Éder... ¡gol de Portugal!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Y Cristiano volvió a llorar. Esta vez, con la copa."
+    pause: 0.7
+    highlight: ""
+    sfx: []

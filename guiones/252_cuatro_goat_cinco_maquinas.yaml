@@ -1,0 +1,47 @@
+format: serie
+style: karaoke
+caption: par
+caption_y: 1290
+mascot: false
+transition: none
+experiment: duelo_cifras_3d
+sigueme: "Más duelos"
+sigueme_y: 390
+title: "¿Quién metió MÁS GOLES: los 4 GOAT o 5 MÁQUINAS? 🐐⚽ #shorts"
+description: |
+  Tira y afloja: un kilo de fuerza por gol. 👇 ¿Quién es para ti el quinto GOAT?
+  Goles oficiales de toda la carrera, club y selección absoluta (IFFHS a 23-12-2026):
+  Lewandowski 711, Suárez 617, Ibrahimović 561, Kane 529 y Benzema 524. Total, 2.942.
+  Cristiano 992, Messi 937, Pelé 762 y Maradona 345. Total, 3.036.
+  Pelé y Maradona cambian algo según la fuente. Lewandowski, Suárez, Kane, Benzema, Messi y Cristiano siguen jugando.
+  Fuentes: IFFHS, Wikipedia, Goal.
+  Parodia animada: personajes caricaturizados e historia de ficción; sin escudos ni logos.
+  #fútbol #messi #cristianoronaldo #pele #maradona #lewandowski #animación3d #shorts
+tags: [fútbol, messi, cristianoronaldo, pele, maradona, lewandowski, animación 3d, fyp]
+# Idea vista en duelos de cifras de otras cuentas (oct-dic 2026). Escenario, guion y datos propios.
+scenes:
+  - anim: x_3d_gancho
+    say: "¿Quién metió más goles? ¿Los cuatro más grandes... o cinco máquinas de marcar?"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_tres
+    say: "Lewandowski, setecientos once. Suárez, seiscientos diecisiete. Ibrahimović, quinientos sesenta y uno."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cinco
+    say: "Kane, quinientos veintinueve. Y Benzema, quinientos veinticuatro. ¡Casi tres mil!"
+    highlight: ""
+    sfx: []
+  - anim: x_3d_goat
+    say: "Cristiano, novecientos noventa y dos. Messi, novecientos treinta y siete. Pelé, setecientos sesenta y dos."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_raro
+    say: "Faltan doscientos cincuenta y uno... y solo queda uno por tirar. Maradona."
+    highlight: ""
+    sfx: []
+  - anim: x_3d_cierre
+    say: "Trescientos cuarenta y cinco. ¡Ganan los cuatro!"
+    pause: 0.7
+    highlight: ""
+    sfx: []
