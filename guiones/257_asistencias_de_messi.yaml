@@ -21,25 +21,25 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Qué es más? ¿Los pases de gol de Messi... o los goles de Ronaldo Nazario?"
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.05", "whoosh@0.50", "whoosh@1.71", "whoosh@2.51", "whoosh@3.03"]
   - anim: x_3d_ronaldinho
     say: "Ronaldinho metió doscientos noventa y nueve. Messi ha dado más."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.95", "whoosh@2.19", "pop@3.17"]
   - anim: x_3d_maradona
     say: "Maradona, trescientos cuarenta y cinco. Messi ha dado más."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.99", "whoosh@2.31", "pop@3.25"]
   - anim: x_3d_ronaldo
     say: "¿Y Ronaldo? Cuatrocientos catorce goles en toda su carrera."
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.13", "boom@1.93", "whoosh@2.74"]
   - anim: x_3d_cierre
     say: "Messi... ¡cuatrocientas veintiocho asistencias!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.93", "boom@2.57"]
   - anim: x_3d_raro
     say: "Y además metió novecientos treinta y siete."
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["ding@1.16"]
