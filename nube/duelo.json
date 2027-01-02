@@ -1,29 +1,33 @@
 {
- "num": "205",
+ "num": "210",
  "escenas": [
   {
    "escena": "gancho",
-   "dur": 3.96
+   "dur": 3.77
   },
   {
-   "escena": "salida",
-   "dur": 2.75
+   "escena": "cris",
+   "dur": 4.19
   },
   {
-   "escena": "pele",
-   "dur": 3.27
+   "escena": "zidane",
+   "dur": 2.52
   },
   {
-   "escena": "treinta",
-   "dur": 6.28
+   "escena": "dinho",
+   "dur": 3.38
   },
   {
    "escena": "raro",
-   "dur": 6.61
+   "dur": 5.32
+  },
+  {
+   "escena": "falta",
+   "dur": 3.26
   },
   {
    "escena": "cierre",
-   "dur": 4.97
+   "dur": 4.17
   }
  ]
 }
