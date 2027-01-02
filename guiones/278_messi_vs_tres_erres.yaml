@@ -21,25 +21,25 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Quién metió más goles con su selección? ¿Messi solo... o las tres erres de Brasil?"
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.05", "whoosh@0.50", "whoosh@1.69", "whoosh@2.75"]
   - anim: x_3d_dos
     say: "Ronaldo, sesenta y dos. Rivaldo, treinta y cinco."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.67", "whoosh@1.49", "pop@2.13"]
   - anim: x_3d_tres
     say: "Y Ronaldinho, treinta y tres. ¡Ciento treinta entre los tres!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.77", "boom@1.71"]
   - anim: x_3d_messi
     say: "Tira Messi. Pasa a Ronaldinho... pasa a Rivaldo... ¡y mete el doble que Ronaldo!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.15", "whoosh@1.40", "pop@2.21", "pop@3.65"]
   - anim: x_3d_raro
     say: "Y aquí viene lo raro. Tres de esos goles se los metió a Brasil... el mismo día."
     highlight: ""
-    sfx: []
+    sfx: ["pop@1.12", "whoosh@2.47", "pop@3.19"]
   - anim: x_3d_cierre
     say: "Pero en total... ciento veintiséis contra ciento treinta. ¡Ganan las tres erres!"
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.89", "pop@1.91", "boom@2.91"]
