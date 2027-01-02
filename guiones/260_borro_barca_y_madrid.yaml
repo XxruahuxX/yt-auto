@@ -23,21 +23,21 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Y si le borro el Barça a Messi, y el Madrid a Cristiano? ¿Quién gana?"
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.05", "whoosh@0.50", "whoosh@0.90", "whoosh@1.56", "whoosh@2.79"]
   - anim: x_3d_messi
     say: "Messi, novecientos treinta y siete. Fuera el Barça... y le quedan doscientos sesenta y cinco."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.63", "whoosh@1.82", "boom@2.21", "pop@3.29"]
   - anim: x_3d_cris
     say: "Cristiano, novecientos noventa y dos. Fuera el Madrid... ¡y le quedan quinientos cuarenta y dos!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.77", "whoosh@1.96", "boom@2.35", "pop@3.37"]
   - anim: x_3d_raro
     say: "Sin el Madrid, aún mete más que Benzema en toda su carrera: quinientos veinticuatro."
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@1.36", "whoosh@1.83", "pop@3.45"]
   - anim: x_3d_cierre
     say: "Pero a Messi le queda algo que nadie le borra. El Mundial."
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@0.62", "whoosh@1.09", "boom@2.01"]
