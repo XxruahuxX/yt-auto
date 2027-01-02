@@ -1,6 +1,6 @@
 {
- "guion": "guiones/234_penaltis_vs_beckham.yaml",
- "modulo": "video_up234",
+ "guion": "guiones/252_cuatro_goat_cinco_maquinas.yaml",
+ "modulo": "video_up252",
  "ancho": 1080,
  "alto": 1920,
  "fps": 30,
@@ -8,152 +8,34 @@
  "escenas": [
   {
    "anim": "x_3d_gancho",
-   "dur": 4.0,
-   "n": 122
+   "dur": 4.339,
+   "n": 132
   },
   {
-   "anim": "x_3d_beckham",
-   "dur": 4.959,
-   "n": 151
+   "anim": "x_3d_tres",
+   "dur": 6.237,
+   "n": 190
   },
   {
-   "anim": "x_3d_total",
-   "dur": 3.605,
-   "n": 111
+   "anim": "x_3d_cinco",
+   "dur": 5.047,
+   "n": 154
   },
   {
-   "anim": "x_3d_cris",
-   "dur": 5.02,
-   "n": 152
+   "anim": "x_3d_goat",
+   "dur": 5.858,
+   "n": 179
   },
   {
    "anim": "x_3d_raro",
-   "dur": 4.998,
-   "n": 152
+   "dur": 4.599,
+   "n": 140
   },
   {
    "anim": "x_3d_cierre",
-   "dur": 5.461,
-   "n": 166
+   "dur": 2.813,
+   "n": 87
   }
  ],
- "pedido_en": "2026-12-31T08:48:28+00:00",
- "version": "v2",
- "fotogramas_de": "52857745349",
- "partes": [
-  {
-   "escena": "beckham",
-   "dur": 4.959,
-   "desde": 1,
-   "hasta": 14
-  },
-  {
-   "escena": "beckham",
-   "dur": 4.959,
-   "desde": 15,
-   "hasta": 28
-  },
-  {
-   "escena": "beckham",
-   "dur": 4.959,
-   "desde": 29,
-   "hasta": 42
-  },
-  {
-   "escena": "beckham",
-   "dur": 4.959,
-   "desde": 43,
-   "hasta": 56
-  },
-  {
-   "escena": "beckham",
-   "dur": 4.959,
-   "desde": 57,
-   "hasta": 70
-  },
-  {
-   "escena": "beckham",
-   "dur": 4.959,
-   "desde": 71,
-   "hasta": 84
-  },
-  {
-   "escena": "beckham",
-   "dur": 4.959,
-   "desde": 85,
-   "hasta": 98
-  },
-  {
-   "escena": "beckham",
-   "dur": 4.959,
-   "desde": 99,
-   "hasta": 112
-  },
-  {
-   "escena": "beckham",
-   "dur": 4.959,
-   "desde": 113,
-   "hasta": 125
-  },
-  {
-   "escena": "beckham",
-   "dur": 4.959,
-   "desde": 126,
-   "hasta": 138
-  },
-  {
-   "escena": "beckham",
-   "dur": 4.959,
-   "desde": 139,
-   "hasta": 151
-  },
-  {
-   "escena": "total",
-   "dur": 3.605,
-   "desde": 1,
-   "hasta": 14
-  },
-  {
-   "escena": "total",
-   "dur": 3.605,
-   "desde": 15,
-   "hasta": 28
-  },
-  {
-   "escena": "total",
-   "dur": 3.605,
-   "desde": 29,
-   "hasta": 42
-  },
-  {
-   "escena": "total",
-   "dur": 3.605,
-   "desde": 43,
-   "hasta": 56
-  },
-  {
-   "escena": "total",
-   "dur": 3.605,
-   "desde": 57,
-   "hasta": 70
-  },
-  {
-   "escena": "total",
-   "dur": 3.605,
-   "desde": 71,
-   "hasta": 84
-  },
-  {
-   "escena": "total",
-   "dur": 3.605,
-   "desde": 85,
-   "hasta": 98
-  },
-  {
-   "escena": "total",
-   "dur": 3.605,
-   "desde": 99,
-   "hasta": 111
-  }
- ]
+ "pedido_en": "2027-01-02T15:28:18+00:00"
 }
