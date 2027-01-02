@@ -12,6 +12,7 @@ Este archivo existe para AHORRAR TOKENS: lee esto en vez de explorar el repo.
   formatos, final en bucle, frase para compartir, público latino. Prevalecen sobre el reparto de formatos de la tarea
   diaria, pero nunca sobre la voz Orus.
 
+- Qué tipo de vídeo funciona mejor: `python -m ytauto.funciona` (apunta el tipo de cada vídeo nuevo en data/tipos_video.json).
 - Qué vídeo hacer antes: `python -m ytauto.temas` (docs/plan_crecimiento.md, «Actualización del 22-dic»). Messi o
   Cristiano siempre que los datos lo permitan.
 - Guiones nuevos con `sigueme: "texto corto"`: botón «SÍGUEME» en la última escena (se va 0,2 s antes del final).
