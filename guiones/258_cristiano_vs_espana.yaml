@@ -21,21 +21,21 @@ scenes:
   - anim: x_3d_gancho
     say: "¿Quién metió más con su selección? ¿Cristiano solo... o los tres máximos goleadores de España?"
     highlight: ""
-    sfx: []
+    sfx: ["boom@0.05", "whoosh@0.50", "whoosh@1.69", "whoosh@2.81", "whoosh@3.40", "whoosh@3.99"]
   - anim: x_3d_villa
     say: "David Villa, cincuenta y nueve. Nadie ha marcado más con España."
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.79", "whoosh@1.99"]
   - anim: x_3d_raul
     say: "Raúl, cuarenta y cuatro. Y Fernando Torres, treinta y ocho. ¡Ciento cuarenta y uno!"
     highlight: ""
-    sfx: []
+    sfx: ["pop@0.67", "whoosh@1.85", "pop@2.89", "pop@3.89"]
   - anim: x_3d_raro
     say: "Pero ojo. Los tres sumaron trescientos diez partidos. Cristiano, doscientos treinta y cuatro."
     highlight: ""
-    sfx: []
+    sfx: ["whoosh@0.71", "pop@1.37", "whoosh@2.51", "pop@2.97"]
   - anim: x_3d_cierre
     say: "Y Cristiano metió... ¡ciento cuarenta y seis!"
     pause: 0.7
     highlight: ""
-    sfx: []
+    sfx: ["ding@1.15", "boom@2.25"]
