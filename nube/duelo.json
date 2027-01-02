@@ -1,29 +1,29 @@
 {
- "num": "276",
+ "num": "277",
  "escenas": [
   {
    "escena": "gancho",
-   "dur": 4.77
+   "dur": 3.6
   },
   {
-   "escena": "ceros",
-   "dur": 3.95
+   "escena": "cinco",
+   "dur": 2.98
   },
   {
-   "escena": "dos",
-   "dur": 4.78
-  },
-  {
-   "escena": "pele",
-   "dur": 5.52
+   "escena": "mex",
+   "dur": 5.21
   },
   {
    "escena": "raro",
-   "dur": 4.65
+   "dur": 4.14
+  },
+  {
+   "escena": "seis",
+   "dur": 4.53
   },
   {
    "escena": "cierre",
-   "dur": 5.4
+   "dur": 4.48
   }
  ]
 }
